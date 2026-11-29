@@ -15,22 +15,37 @@
   <link rel="stylesheet" href="/style.css"/>
 
   <style>
+    /* ───────── TIGHTER PAGE SPACING ───────── */
+    .gallery-header {
+      padding-bottom: 1.5rem !important;
+    }
+
+    .gallery-header .page-subtitle {
+      margin-bottom: 0;
+    }
+
+    .gallery-section {
+      padding-top: 1.25rem !important;
+      padding-bottom: 3rem !important;
+      overflow-x: clip;
+    }
+
     /* ───────── GALLERY CONTROLS & FILTER PILLS ───────── */
     .gallery-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2.25rem;
-      padding-bottom: 1.25rem;
+      gap: 0.85rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.9rem;
       border-bottom: 1px solid var(--border);
     }
 
     .gallery-filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .filter-pill {
@@ -38,7 +53,7 @@
       font-size: 0.62rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 0.48rem 1rem;
+      padding: 0.44rem 0.95rem;
       color: var(--text-muted);
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid var(--border);
@@ -83,15 +98,16 @@
     .carousel-shell {
       position: relative;
       width: 100%;
-      padding: 1.25rem 0 2rem;
+      padding: 0.25rem 0 0.75rem;
       user-select: none;
       -webkit-user-select: none;
+      overflow: hidden;
     }
 
     .carousel-stage {
       position: relative;
       width: 100%;
-      height: 500px;
+      height: 460px;
       perspective: 1400px;
       overflow: hidden;
       touch-action: pan-y;
@@ -102,7 +118,6 @@
       cursor: grabbing;
     }
 
-    /* Ambient subtle glow behind active card */
     .carousel-stage::before {
       content: '';
       position: absolute;
@@ -122,9 +137,9 @@
       top: 50%;
       left: 50%;
       width: min(620px, 76vw);
-      height: 430px;
+      height: 410px;
       margin-left: calc(min(620px, 76vw) / -2);
-      margin-top: -215px;
+      margin-top: -205px;
       border-radius: 16px;
       overflow: hidden;
       background: rgba(20, 24, 34, 0.55);
@@ -132,25 +147,25 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.52),
-        0 4px 18px rgba(0, 0, 0, 0.28),
+        0 20px 52px rgba(0, 0, 0, 0.5),
+        0 4px 16px rgba(0, 0, 0, 0.26),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
       transform-style: preserve-3d;
       will-change: transform, opacity, filter;
       transition:
-        transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.5s ease,
-        filter 0.5s ease,
-        box-shadow 0.5s ease,
-        border-color 0.4s ease;
+        transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.48s ease,
+        filter 0.48s ease,
+        box-shadow 0.48s ease,
+        border-color 0.38s ease;
     }
 
     body.light .carousel-card {
       background: rgba(255, 255, 255, 0.65);
       border: 1px solid rgba(20, 28, 45, 0.12);
       box-shadow:
-        0 24px 55px rgba(15, 23, 42, 0.18),
-        0 6px 18px rgba(15, 23, 42, 0.08),
+        0 20px 50px rgba(15, 23, 42, 0.16),
+        0 6px 16px rgba(15, 23, 42, 0.08),
         inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
@@ -164,7 +179,7 @@
       filter: blur(0px) brightness(1);
       border-color: rgba(122, 162, 247, 0.45);
       box-shadow:
-        0 32px 80px rgba(0, 0, 0, 0.62),
+        0 28px 70px rgba(0, 0, 0, 0.58),
         0 0 0 1px rgba(122, 162, 247, 0.2),
         inset 0 1px 0 rgba(255, 255, 255, 0.25);
       cursor: zoom-in;
@@ -172,7 +187,7 @@
 
     body.light .carousel-card.is-active {
       box-shadow:
-        0 28px 65px rgba(15, 23, 42, 0.24),
+        0 24px 60px rgba(15, 23, 42, 0.22),
         0 0 0 1px rgba(122, 162, 247, 0.35),
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
@@ -199,7 +214,6 @@
       transform: scale(1.03);
     }
 
-    /* Subtle top glass sheen on cards */
     .carousel-card::after {
       content: '';
       position: absolute;
@@ -216,15 +230,15 @@
 
     .card-badge {
       position: absolute;
-      top: 1rem;
-      left: 1rem;
+      top: 0.9rem;
+      left: 0.9rem;
       z-index: 3;
       font-family: var(--mono);
       font-size: 0.58rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: #f3f6ff;
-      padding: 0.32rem 0.7rem;
+      padding: 0.3rem 0.68rem;
       border-radius: 999px;
       background: rgba(12, 16, 26, 0.52);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -242,8 +256,8 @@
 
     .card-zoom-hint {
       position: absolute;
-      top: 1rem;
-      right: 1rem;
+      top: 0.9rem;
+      right: 0.9rem;
       z-index: 3;
       width: 32px;
       height: 32px;
@@ -271,15 +285,15 @@
       top: 50%;
       transform: translateY(-50%);
       z-index: 20;
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.18);
       background: rgba(16, 20, 30, 0.55);
       color: var(--text);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -290,7 +304,7 @@
     body.light .carousel-nav {
       background: rgba(255, 255, 255, 0.78);
       border-color: rgba(15, 23, 42, 0.14);
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
     }
 
     .carousel-nav:hover {
@@ -304,72 +318,71 @@
       transform: translateY(-50%) scale(0.96);
     }
 
-    .carousel-nav.prev { left: 1rem; }
-    .carousel-nav.next { right: 1rem; }
+    .carousel-nav.prev { left: 0.85rem; }
+    .carousel-nav.next { right: 0.85rem; }
 
     /* ───────── GLASSY CAPTION PANEL ───────── */
     .caption-panel {
-      max-width: 680px;
+      max-width: 660px;
       margin: 0.25rem auto 0;
-      padding: 1.5rem 2rem;
+      padding: 1.15rem 1.75rem;
       border-radius: 14px;
       text-align: center;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid var(--border);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
-      transition: opacity 0.28s ease, transform 0.28s ease;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
     body.light .caption-panel {
       background: rgba(255, 255, 255, 0.72);
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
     }
 
     .caption-panel.switching {
       opacity: 0.25;
-      transform: translateY(4px);
+      transform: translateY(3px);
     }
 
     .caption-meta {
       font-family: var(--mono);
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       color: var(--accent);
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.35rem;
     }
 
     .caption-title {
       font-family: var(--serif);
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 400;
-      line-height: 1.3;
+      line-height: 1.28;
       color: var(--text);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.35rem;
     }
 
     .caption-desc {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
-      line-height: 1.7;
+      line-height: 1.65;
       max-width: 520px;
       margin: 0 auto;
     }
 
     /* ───────── THUMBNAIL FILMSTRIP ───────── */
     .thumb-strip-wrap {
-      margin-top: 2rem;
+      margin-top: 1.25rem;
       position: relative;
     }
 
     .thumb-strip {
       display: flex;
-      gap: 0.6rem;
+      gap: 0.55rem;
       overflow-x: auto;
-      padding: 0.5rem 0.25rem 0.75rem;
-      scroll-behavior: smooth;
+      padding: 0.4rem 0.25rem 0.6rem;
       scrollbar-width: thin;
       scrollbar-color: var(--border) transparent;
     }
@@ -385,8 +398,8 @@
 
     .thumb-btn {
       flex: 0 0 auto;
-      width: 66px;
-      height: 46px;
+      width: 64px;
+      height: 44px;
       padding: 0;
       border-radius: 8px;
       overflow: hidden;
@@ -405,8 +418,8 @@
     .thumb-btn.active {
       opacity: 1;
       border-color: var(--accent);
-      transform: translateY(-3px) scale(1.05);
-      box-shadow: 0 6px 18px rgba(122, 162, 247, 0.28);
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 16px rgba(122, 162, 247, 0.28);
     }
 
     .thumb-btn img {
@@ -418,10 +431,10 @@
 
     .swipe-hint {
       text-align: center;
-      margin-top: 0.65rem;
+      margin-top: 0.5rem;
       font-family: var(--mono);
       font-size: 0.58rem;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--text-dim);
     }
@@ -431,7 +444,7 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: rgba(8, 10, 16, 0.86);
+      background: rgba(8, 10, 16, 0.88);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       display: flex;
@@ -465,7 +478,7 @@
     }
 
     .lightbox-caption {
-      margin-top: 1.25rem;
+      margin-top: 1.1rem;
       text-align: center;
       max-width: 640px;
     }
@@ -509,12 +522,12 @@
 
     /* ───────── QUOTE ───────── */
     .gallery-quote {
-      margin-top: 3.5rem;
+      margin-top: 2.25rem;
       text-align: center;
-      padding-top: 2.5rem;
+      padding-top: 1.75rem;
       border-top: 1px solid var(--border);
       font-family: var(--serif);
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--text-muted);
       line-height: 1.7;
     }
@@ -522,40 +535,49 @@
     /* ───────── RESPONSIVE ───────── */
     @media (max-width: 900px) {
       .carousel-stage {
-        height: 410px;
+        height: 380px;
       }
 
       .carousel-card {
         width: min(500px, 78vw);
-        height: 350px;
+        height: 335px;
         margin-left: calc(min(500px, 78vw) / -2);
-        margin-top: -175px;
+        margin-top: -167.5px;
       }
 
       .carousel-nav {
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
       }
 
-      .carousel-nav.prev { left: 0.5rem; }
-      .carousel-nav.next { right: 0.5rem; }
+      .carousel-nav.prev { left: 0.45rem; }
+      .carousel-nav.next { right: 0.45rem; }
     }
 
     @media (max-width: 560px) {
+      .gallery-header {
+        padding-bottom: 1rem !important;
+      }
+
+      .gallery-section {
+        padding-top: 0.85rem !important;
+      }
+
       .gallery-controls {
         flex-direction: column;
         align-items: flex-start;
+        margin-bottom: 0.75rem;
       }
 
       .carousel-stage {
-        height: 330px;
+        height: 305px;
       }
 
       .carousel-card {
         width: 82vw;
-        height: 275px;
+        height: 265px;
         margin-left: -41vw;
-        margin-top: -137.5px;
+        margin-top: -132.5px;
         border-radius: 14px;
       }
 
@@ -564,24 +586,24 @@
         height: 36px;
       }
 
-      .carousel-nav.prev { left: 0.35rem; }
-      .carousel-nav.next { right: 0.35rem; }
+      .carousel-nav.prev { left: 0.3rem; }
+      .carousel-nav.next { right: 0.3rem; }
 
       .caption-panel {
-        padding: 1.2rem 1.15rem;
+        padding: 1rem 1.1rem;
       }
 
       .caption-title {
-        font-size: 1.25rem;
+        font-size: 1.2rem;
       }
 
       .caption-desc {
-        font-size: 0.8rem;
+        font-size: 0.79rem;
       }
 
       .thumb-btn {
-        width: 56px;
-        height: 40px;
+        width: 54px;
+        height: 38px;
       }
     }
   </style>
@@ -612,7 +634,7 @@
 </nav>
 
 <!-- HEADER -->
-<header class="page-header">
+<header class="page-header gallery-header">
   <div class="page-header-inner">
     <div class="page-eyebrow">Moments &amp; Memories</div>
     <h1 class="page-title">Visual <em>Archive</em></h1>
@@ -622,7 +644,7 @@
   </div>
 </header>
 
-<section class="section">
+<section class="section gallery-section">
   <div class="section-inner">
 
     <!-- FILTER & COUNTER -->
@@ -695,15 +717,14 @@
 </footer>
 
 <script>
-  // ───────── GALLERY DATA (ALL 33 IMAGES) ─────────
+  // ───────── GALLERY DATA (ALL 33 IMAGES, NO EM-DASHES) ─────────
   const ALL_ITEMS = [
-    // Original 7 (exact captions preserved)
     {
       file: "IISC.jpg",
       category: "physics",
       tag: "Physics & Academia",
       title: "Indian Institute of Science, Bengaluru",
-      desc: "One of the most inspiring academic spaces — where history, research, and architecture intersect."
+      desc: "One of the most inspiring academic spaces, where history, research, and architecture intersect."
     },
     {
       file: "GROUPS.jpg",
@@ -737,18 +758,17 @@
       file: "iicm.jpeg",
       category: "life",
       tag: "Food & Life",
-      title: "Inter-INCI Cultural Meet 2025 — Gold Medal",
-      desc: "Recognition beyond academics — celebrating interdisciplinary engagement."
+      title: "Inter-INCI Cultural Meet 2025, Gold Medal",
+      desc: "Recognition beyond academics, celebrating interdisciplinary engagement."
     },
     {
       file: "cric1.jpeg",
       category: "life",
       tag: "Food & Life",
       title: "Physics Department Cricket Team",
-      desc: "Because physics also involves momentum — just in a different form."
+      desc: "Because physics also involves momentum, just in a different form."
     },
 
-    // New Physics & Milestones
     {
       file: "Inside LHC CERN.jpeg",
       category: "physics",
@@ -775,10 +795,9 @@
       category: "life",
       tag: "Food & Life",
       title: "My 7th Birthday Telescope",
-      desc: "With my mom and my very first telescope — where looking closely at the universe began."
+      desc: "With my mom and my very first telescope, where looking closely at the universe began."
     },
 
-    // Grenoble & Annecy
     {
       file: "Alps in Grenoble.jpeg",
       category: "travels",
@@ -836,7 +855,6 @@
       desc: "Lively canalside alleys and weekend crowds through the old town."
     },
 
-    // Lyon, Paris, Cologne & Barcelona
     {
       file: "Lyon Confluence.jpeg",
       category: "travels",
@@ -908,7 +926,6 @@
       desc: "Sunlit corners, balconies, and unhurried walks through Barcelona."
     },
 
-    // Food & Kitchen
     {
       file: "Indian Food Cooked by me.jpeg",
       category: "life",
@@ -970,12 +987,29 @@
     return String(n + 1).padStart(2, '0');
   }
 
-  // Shortest circular offset between idx and activeIndex
   function getCircularOffset(idx, active, len) {
     let diff = idx - active;
     if (diff > len / 2) diff -= len;
     if (diff < -len / 2) diff += len;
     return diff;
+  }
+
+  // Horizontally center active thumbnail inside thumbStrip ONLY (never moves page scrollbar)
+  function centerActiveThumb(smooth = true) {
+    const activeThumb = thumbs[activeIndex];
+    if (!activeThumb) return;
+    const stripRect = thumbStrip.getBoundingClientRect();
+    const thumbRect = activeThumb.getBoundingClientRect();
+    const targetLeft =
+      thumbStrip.scrollLeft +
+      (thumbRect.left - stripRect.left) -
+      (stripRect.width / 2) +
+      (thumbRect.width / 2);
+
+    thumbStrip.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: smooth ? 'smooth' : 'auto'
+    });
   }
 
   // ───────── BUILD CAROUSEL DOM ─────────
@@ -986,7 +1020,6 @@
     thumbs = [];
 
     currentItems.forEach((item, idx) => {
-      // Main card
       const card = document.createElement('div');
       card.className = 'carousel-card';
       card.dataset.index = idx;
@@ -1022,7 +1055,6 @@
       stage.appendChild(card);
       cards.push(card);
 
-      // Thumbnail
       const thumb = document.createElement('button');
       thumb.className = 'thumb-btn';
       thumb.setAttribute('aria-label', 'View ' + item.title);
@@ -1041,7 +1073,7 @@
   }
 
   // ───────── POSITIONING ENGINE ─────────
-  function updatePositions(dragPx = 0) {
+  function updatePositions(dragPx = 0, smoothThumb = true) {
     const len = currentItems.length;
     const isMobile = window.innerWidth <= 560;
     const isTablet = window.innerWidth <= 900;
@@ -1064,7 +1096,6 @@
         return;
       }
 
-      // Smooth continuous coverflow math
       const translateX = offset * (isMobile ? 76 : isTablet ? 68 : 64);
       const translateZ = -absOff * (isMobile ? 130 : 180);
       const rotateY = Math.max(-28, Math.min(28, -offset * (isMobile ? 14 : 18)));
@@ -1082,12 +1113,12 @@
     });
 
     thumbs.forEach((t, idx) => {
-      const isActive = idx === activeIndex;
-      t.classList.toggle('active', isActive);
-      if (isActive && dragPx === 0) {
-        t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
+      t.classList.toggle('active', idx === activeIndex);
     });
+
+    if (dragPx === 0) {
+      centerActiveThumb(smoothThumb);
+    }
   }
 
   let captionTimer = null;
@@ -1110,13 +1141,13 @@
 
     clearTimeout(captionTimer);
     captionPanel.classList.add('switching');
-    captionTimer = setTimeout(applyText, 140);
+    captionTimer = setTimeout(applyText, 130);
   }
 
   function goTo(newIdx) {
     const len = currentItems.length;
     activeIndex = ((newIdx % len) + len) % len;
-    updatePositions(0);
+    updatePositions(0, true);
     updateCaption(true);
   }
 
@@ -1163,7 +1194,7 @@
 
     if (Math.abs(dx) > 8) didDrag = true;
     currentDragX = dx;
-    updatePositions(currentDragX);
+    updatePositions(currentDragX, false);
   });
 
   function endPointer(e) {
@@ -1182,7 +1213,7 @@
       } else if (currentDragX > threshold || (currentDragX > 20 && velocity > 0.35)) {
         prevSlide();
       } else {
-        updatePositions(0);
+        updatePositions(0, false);
       }
     }
     currentDragX = 0;
@@ -1202,7 +1233,7 @@
     if (e.key === 'ArrowLeft') prevSlide();
   });
 
-  window.addEventListener('resize', () => updatePositions(0));
+  window.addEventListener('resize', () => updatePositions(0, false));
 
   // ───────── CATEGORY FILTERS ─────────
   filterBar.querySelectorAll('.filter-pill').forEach(btn => {
