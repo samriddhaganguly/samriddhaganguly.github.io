@@ -131,18 +131,18 @@
       z-index: 0;
     }
 
-    /* ───────── GLASSY BOOK COVER CARD ───────── */
+    /* ───────── GLASSY BOOK COVER CARD (EXACT A4 RATIO 1:1.414) ───────── */
     .book-card {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 315px;
+      width: 311px;
       height: 440px;
-      margin-left: -157.5px;
+      margin-left: -155.5px;
       margin-top: -220px;
       border-radius: 6px 14px 14px 6px;
       overflow: hidden;
-      background: rgba(18, 22, 32, 0.72);
+      background: rgba(18, 22, 32, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.15);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -162,7 +162,7 @@
     }
 
     body.light .book-card {
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.88);
       border-color: rgba(15, 23, 42, 0.14);
       box-shadow:
         -8px 22px 48px rgba(15, 23, 42, 0.2),
@@ -185,9 +185,9 @@
       z-index: 4;
       background: linear-gradient(
         to right,
-        rgba(0, 0, 0, 0.35),
-        rgba(255, 255, 255, 0.16) 28%,
-        rgba(0, 0, 0, 0.18) 58%,
+        rgba(0, 0, 0, 0.32),
+        rgba(255, 255, 255, 0.14) 28%,
+        rgba(0, 0, 0, 0.16) 58%,
         transparent
       );
       pointer-events: none;
@@ -200,10 +200,10 @@
       z-index: 3;
       background: linear-gradient(
         130deg,
-        rgba(255, 255, 255, 0.15) 0%,
+        rgba(255, 255, 255, 0.14) 0%,
         rgba(255, 255, 255, 0.02) 38%,
         transparent 68%,
-        rgba(0, 0, 0, 0.18) 100%
+        rgba(0, 0, 0, 0.16) 100%
       );
       pointer-events: none;
     }
@@ -237,22 +237,59 @@
       overflow: hidden;
     }
 
-    .book-cover-fallback,
+    /* Clean typographic placeholder shown only during first-ever PDF load */
+    .book-cover-placeholder {
+      position: absolute;
+      inset: 0;
+      padding: 2.2rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(145deg, var(--bg2), var(--bg3));
+      color: var(--text);
+    }
+
+    .book-cover-placeholder .ph-tag {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+    }
+
+    .book-cover-placeholder .ph-title {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+    }
+
+    .book-cover-placeholder .ph-author {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+    }
+
+    .book-cover-img,
     .book-cover-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #fcfaf6;
       display: block;
       pointer-events: none;
-    }
-
-    .book-cover-canvas {
       opacity: 0;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.28s ease;
     }
 
+    .book-cover-img.ready,
     .book-cover-canvas.ready {
       opacity: 1;
     }
@@ -839,9 +876,9 @@
       }
 
       .book-card {
-        width: 270px;
+        width: 269px;
         height: 380px;
-        margin-left: -135px;
+        margin-left: -134.5px;
         margin-top: -190px;
       }
 
@@ -1077,8 +1114,7 @@
       pagesCount: 7,
       title: 'Why Should I Care About Condensed Matter Physics?',
       desc: 'How simple wave interference and periodicity connect semiconductors, butterfly wings, the Hofstadter butterfly fractal, and magic-angle graphene, and why many core ideas in modern field theory began in condensed matter.',
-      pdfUrl: '/assets/cmp.pdf',
-      fallbackCover: '/assets/cmp_cover.png'
+      pdfUrl: '/assets/cmp.pdf'
     },
     {
       id: 'nambu',
@@ -1088,8 +1124,7 @@
       pagesCount: 5,
       title: 'Yoichiro Nambu: Symmetry, Spontaneity, and the Unity of Physics',
       desc: 'How Yoichiro Nambu brought spontaneous symmetry breaking from superconductors into relativistic field theory, spanning Nambu-Goldstone modes, the NJL model, early string theory, and Nambu mechanics.',
-      pdfUrl: '/assets/nambu.pdf',
-      fallbackCover: '/assets/nambu_cover.png'
+      pdfUrl: '/assets/nambu.pdf'
     },
     {
       id: 'quantumbrain',
@@ -1099,8 +1134,7 @@
       pagesCount: 15,
       title: 'The Quantum Brain: Quantum Mechanics, Consciousness, and the Mind',
       desc: 'An overview of three frameworks linking quantum physics and consciousness: Bohm and Hiley\'s implicate order, Penrose and Hameroff\'s Orch-OR, and Pribram\'s holonomic brain theory, alongside decoherence and experimental critiques.',
-      pdfUrl: '/assets/quantumbrain.pdf',
-      fallbackCover: '/assets/quantumbraincover.png'
+      pdfUrl: '/assets/quantumbrain.pdf'
     }
   ];
 
@@ -1191,21 +1225,38 @@
     return doc;
   }
 
-  async function renderFirstPageCover(post, canvas) {
+  async function renderFirstPageCover(post, canvas, cachedImg) {
+    const cacheKey = 'sg_blog_cover_v2_' + post.id;
+    try {
+      const savedDataUrl = sessionStorage.getItem(cacheKey);
+      if (savedDataUrl) {
+        cachedImg.src = savedDataUrl;
+        cachedImg.classList.add('ready');
+        return;
+      }
+    } catch (_) {}
+
     if (!window.pdfjsLib) return;
     try {
       const doc = await loadPdfDocument(post.pdfUrl);
       const page = await doc.getPage(1);
       const unscaled = page.getViewport({ scale: 1 });
-      const targetWidth = 480;
+      const targetWidth = 440;
       const scale = targetWidth / unscaled.width;
       const viewport = page.getViewport({ scale });
 
       canvas.width = Math.floor(viewport.width);
       canvas.height = Math.floor(viewport.height);
       const ctx = canvas.getContext('2d', { alpha: false });
+      ctx.fillStyle = '#fcfaf6';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
       await page.render({ canvasContext: ctx, viewport }).promise;
       canvas.classList.add('ready');
+
+      try {
+        sessionStorage.setItem(cacheKey, canvas.toDataURL('image/jpeg', 0.84));
+      } catch (_) {}
     } catch (_) {}
   }
 
@@ -1222,11 +1273,18 @@
       const media = document.createElement('div');
       media.className = 'book-cover-media';
 
-      const fallback = document.createElement('img');
-      fallback.className = 'book-cover-fallback';
-      fallback.src = post.fallbackCover;
-      fallback.alt = post.title;
-      fallback.draggable = false;
+      const placeholder = document.createElement('div');
+      placeholder.className = 'book-cover-placeholder';
+      placeholder.innerHTML = `
+        <span class="ph-tag">${post.tag}</span>
+        <div class="ph-title">${post.title}</div>
+        <span class="ph-author">Samriddha Ganguly</span>
+      `;
+
+      const cachedImg = document.createElement('img');
+      cachedImg.className = 'book-cover-img';
+      cachedImg.alt = post.title;
+      cachedImg.draggable = false;
 
       const canvas = document.createElement('canvas');
       canvas.className = 'book-cover-canvas';
@@ -1247,7 +1305,8 @@
       });
       overlay.appendChild(openChip);
 
-      media.appendChild(fallback);
+      media.appendChild(placeholder);
+      media.appendChild(cachedImg);
       media.appendChild(canvas);
       media.appendChild(badge);
       media.appendChild(overlay);
@@ -1266,7 +1325,7 @@
       shelfStage.appendChild(card);
       shelfCards.push(card);
 
-      renderFirstPageCover(post, canvas);
+      renderFirstPageCover(post, canvas, cachedImg);
 
       const dot = document.createElement('button');
       dot.className = 'shelf-dot';
@@ -1349,7 +1408,7 @@
   document.getElementById('shelfNext').addEventListener('click', () => goToShelf(activeIndex + 1));
   openBookBtn.addEventListener('click', () => openBookReader(currentPosts[activeIndex]));
 
-  // Shelf swipe / drag (only capture pointer once actual drag starts so PC clicks always fire!)
+  // Shelf swipe / drag
   let shelfDown = false;
   let shelfStartX = 0;
   let shelfStartY = 0;
@@ -1395,7 +1454,7 @@
     updateShelfPositions(shelfDragX);
   });
 
-  function endShelfPointer(e) {
+  function endShelfPointer() {
     if (!shelfDown) return;
     shelfDown = false;
     shelfStage.classList.remove('dragging');
@@ -1768,7 +1827,6 @@
       const vp = firstPage.getViewport({ scale: 1 });
       pageAspect = vp.width / vp.height;
 
-      // Wait one frame so modal flex layout has exact final dimensions
       await new Promise(r => requestAnimationFrame(r));
       computeBookDimensions();
       await renderCurrentSpread();
@@ -1776,7 +1834,6 @@
       readerLoader.classList.remove('show');
       bookWrapper.classList.add('ready');
 
-      // Pre-render remaining pages in background so every flip is instant
       preRenderAllSequentially(activePdfDoc);
     } catch (_) {
       readerLoader.classList.remove('show');
