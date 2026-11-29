@@ -4,454 +4,743 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Resources: Samriddha Ganguly</title>
-    <meta property="og:title" content="Samriddha Ganguly">
-  <meta property="og:description" content="Research in condensed matter, topology, and quantum systems.">
-  <meta property="og:url" content="https://samriddhaganguly.github.io/">
+  <meta property="og:title" content="Samriddha Ganguly">
+  <meta property="og:description" content="Curated physics textbooks, review articles, and lecture notes in condensed matter, topology, superconductivity, and open quantum systems.">
+  <meta property="og:url" content="https://samriddhaganguly.github.io/resources/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/style.css"/>
   <style>
-
-    /* ── TAB STRIP ── */
-    .tab-strip-wrap {
-      position: relative;
-      margin-bottom: 0;
+    /* ───────── HEADER & LAYOUT TIGHTENING ───────── */
+    .res-page-header {
+      padding-bottom: 1.75rem !important;
     }
-    .tab-strip {
+
+    .res-main-section {
+      background: var(--bg);
+      padding-top: 1.5rem !important;
+      padding-bottom: 4.5rem !important;
+    }
+
+    /* ───────── INTERACTIVE COMMAND DOCK ───────── */
+    .library-dock {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.75rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: flex;
-      gap: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-    }
-    .tab-strip::-webkit-scrollbar { display: none; }
-
-    .tab-btn {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 1.1rem 1.5rem;
-      background: transparent;
-      border: none;
-      border-right: 1px solid var(--border);
-      color: var(--text-dim);
-      cursor: pointer;
-      transition: all 0.3s;
-      white-space: nowrap;
-      position: relative;
-      flex-shrink: 0;
-    }
-    .tab-btn::after {
-      content: '';
-      position: absolute;
-      bottom: -1px; left: 0; right: 0;
-      height: 2px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
-    }
-    .tab-btn:hover {
-      color: var(--text-muted);
-      background: rgba(255,255,255,0.02);
-    }
-    .tab-btn.active {
-      color: var(--accent);
-      background: rgba(122, 162, 247,0.04);
-    }
-    .tab-btn.active::after { transform: scaleX(1); }
-
-    .tab-icon {
-      display: inline-block;
-      margin-right: 0.5rem;
-      opacity: 0.7;
-      font-style: normal;
+      flex-direction: column;
+      gap: 1rem;
     }
 
-    /* ── TAB PANELS ── */
-    .tab-panel {
-      display: none;
-      animation: tabFadeIn 0.45s cubic-bezier(0.16,1,0.3,1) forwards;
-    }
-    .tab-panel.active { display: block; }
-
-    @keyframes tabFadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: translateY(0); }
+    body.light .library-dock {
+      background: rgba(255, 255, 255, 0.72);
     }
 
-    /* ── PANEL HEADER ── */
-    .panel-header {
-      padding: 3.5rem 0 2.5rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 3rem;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: end;
-      gap: 2rem;
-    }
-    .panel-category {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      color: var(--accent);
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
+    .dock-top {
       display: flex;
       align-items: center;
       gap: 0.75rem;
-    }
-    .panel-category::before {
-      content: '';
-      width: 24px; height: 1px;
-      background: var(--accent);
-      opacity: 0.5;
-    }
-    .panel-title {
-      font-family: var(--serif);
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 300;
-      line-height: 1.1;
-    }
-    .panel-title em { font-style: italic; color: var(--accent); }
-    .panel-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.85;
-      max-width: 600px;
-      margin-top: 0.75rem;
-    }
-    .panel-count {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--text-dim);
-      letter-spacing: 0.1em;
-      text-align: right;
-    }
-    .panel-count span {
-      display: block;
-      font-family: var(--serif);
-      font-size: 2.5rem;
-      font-weight: 300;
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 0.25rem;
+      flex-wrap: wrap;
     }
 
-    /* ── SUBTOPIC SECTIONS ── */
-    .subtopic-section {
-      margin-bottom: 4rem;
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      min-width: 0;
     }
-    .subtopic-header {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .subtopic-num {
-      font-family: var(--mono);
-      font-size: 0.6rem;
+
+    .search-box svg {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
       color: var(--text-dim);
-      letter-spacing: 0.1em;
-      flex-shrink: 0;
+      pointer-events: none;
     }
-    .subtopic-name {
-      font-family: var(--serif);
-      font-size: 1.3rem;
-      font-weight: 400;
-      flex: 1;
+
+    .search-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.68rem 2.4rem 0.68rem 2.5rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-family: var(--sans, 'DM Sans', sans-serif);
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
     }
-    .subtopic-bar {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(to right, rgba(122, 162, 247,0.15), transparent);
+
+    .search-input::placeholder {
+      color: var(--text-dim);
     }
-    .subtopic-count {
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122, 162, 247, 0.14);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 0.7rem;
+      top: 50%;
+      transform: translateY(-50%);
       font-family: var(--mono);
       font-size: 0.58rem;
       color: var(--text-dim);
-      letter-spacing: 0.08em;
-      flex-shrink: 0;
-    }
-
-    /* ── RESOURCE SCROLL TRACK ── */
-    .resource-scroll-wrap {
-      position: relative;
-    }
-    .resource-scroll-wrap::after {
-      content: '';
-      position: absolute;
-      top: 0; right: 0; bottom: 0;
-      width: 60px;
-      background: linear-gradient(to right, transparent, var(--bg));
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.12rem 0.4rem;
       pointer-events: none;
-      z-index: 1;
     }
 
-    .resource-grid {
+    .dock-actions {
       display: flex;
-      flex-direction: row;
-      gap: 1.25rem;
-      overflow-x: auto;
-      padding-bottom: 1rem;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(122, 162, 247,0.2) transparent;
-    }
-    .resource-grid::-webkit-scrollbar {
-      height: 3px;
-    }
-    .resource-grid::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .resource-grid::-webkit-scrollbar-thumb {
-      background: rgba(122, 162, 247,0.25);
-      border-radius: 2px;
-    }
-    .resource-grid::-webkit-scrollbar-thumb:hover {
-      background: rgba(122, 162, 247,0.45);
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
-    /* ── RESOURCE CARD ── */
+    .dock-btn {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.62rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .dock-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .dock-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(122, 162, 247, 0.1);
+    }
+
+    .view-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg2);
+    }
+
+    .view-btn {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.62rem 0.8rem;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .view-btn.active {
+      background: rgba(122, 162, 247, 0.14);
+      color: var(--accent);
+    }
+
+    /* ───────── CATEGORY PILLS ───────── */
+    .cat-strip {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+      scrollbar-width: none;
+    }
+
+    .cat-strip::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.24s ease;
+    }
+
+    .cat-pill .pill-count {
+      font-size: 0.55rem;
+      opacity: 0.65;
+    }
+
+    .cat-pill:hover {
+      border-color: rgba(122, 162, 247, 0.45);
+      color: var(--text);
+    }
+
+    .cat-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(122, 162, 247, 0.11);
+      box-shadow: 0 4px 16px rgba(122, 162, 247, 0.12);
+    }
+
+    /* ───────── SUB-FILTERS & STATUS BAR ───────── */
+    .dock-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .type-filters {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .type-chip {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.68rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .type-chip:hover {
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .type-chip.active {
+      color: var(--accent2);
+      border-color: rgba(123, 158, 168, 0.4);
+      background: rgba(123, 158, 168, 0.08);
+    }
+
+    .status-meta {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .status-meta strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ───────── SHELF CARD GRID ───────── */
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.2rem;
+    }
+
     .res-card {
+      position: relative;
       background: var(--bg2);
       border: 1px solid var(--border);
-      padding: 1.75rem;
+      border-radius: 12px;
+      padding: 1.4rem 1.45rem 1.2rem;
       display: flex;
       flex-direction: column;
-      gap: 0;
-      transition: background 0.25s, border-color 0.25s;
-      position: relative;
       overflow: hidden;
       cursor: pointer;
-      text-decoration: none;
-      color: inherit;
-      /* Fixed width for horizontal scroll */
-      flex: 0 0 300px;
-      min-width: 0;
-      scroll-snap-align: start;
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
+        box-shadow 0.32s ease,
+        background 0.25s ease;
     }
+
+    /* Colored book-spine left accent */
     .res-card::before {
       content: '';
       position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(to right, var(--accent), transparent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--spine-color, var(--accent));
+      opacity: 0.55;
+      transition: opacity 0.25s, width 0.25s;
     }
-    .res-card:hover { background: var(--bg3); border-color: rgba(122, 162, 247,0.2); }
-    .res-card:hover::before { transform: scaleX(1); }
 
-    .res-type-row {
+    .res-card[data-type="book"]   { --spine-color: var(--accent2); }
+    .res-card[data-type="paper"]  { --spine-color: var(--accent); }
+    .res-card[data-type="notes"]  { --spine-color: var(--accent3, #a07bb5); }
+
+    .res-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(122, 162, 247, 0.34);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+      background: var(--bg3);
+    }
+
+    body.light .res-card:hover {
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
+    }
+
+    .res-card:hover::before {
+      opacity: 1;
+      width: 4px;
+    }
+
+    .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1.1rem;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
     }
-    .res-type-badge {
-      font-family: var(--mono);
-      font-size: 0.56rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.55rem;
-      border: 1px solid;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-    .res-type-badge.pdf  { border-color: rgba(122, 162, 247,0.4); color: var(--accent); }
-    .res-type-badge.book { border-color: rgba(123,158,168,0.4); color: var(--accent2); }
-    .res-type-badge.notes { border-color: rgba(160,123,181,0.4); color: var(--accent3); }
-    .res-type-badge.link { border-color: rgba(255,255,255,0.12); color: var(--text-muted); }
-    .res-type-badge.video { border-color: rgba(122, 162, 247,0.3); color: var(--accent); }
 
-    .res-title {
-      font-family: var(--serif);
-      font-size: 1.05rem;
-      font-weight: 400;
-      line-height: 1.4;
-      margin-bottom: 0.4rem;
-      flex: 1;
-    }
-    .res-author {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 0.5rem;
-      font-style: italic;
-    }
-    .res-desc {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      line-height: 1.7;
-      flex: 1;
-      margin-bottom: 1.25rem;
-    }
-    .res-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-      margin-top: auto;
-    }
-    .res-action {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      color: var(--accent);
-      letter-spacing: 0.1em;
+    .card-badges {
       display: flex;
       align-items: center;
       gap: 0.4rem;
-      transition: gap 0.2s;
+      flex-wrap: wrap;
     }
-    .res-card:hover .res-action { gap: 0.65rem; }
-    .res-level {
+
+    .type-badge {
       font-family: var(--mono);
-      font-size: 0.57rem;
+      font-size: 0.54rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.52rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .type-badge.book  { border-color: rgba(123, 158, 168, 0.4); color: var(--accent2); }
+    .type-badge.paper { border-color: rgba(122, 162, 247, 0.4); color: var(--accent); }
+    .type-badge.notes { border-color: rgba(160, 123, 181, 0.4); color: var(--accent3, #a07bb5); }
+
+    .level-badge {
+      font-family: var(--mono);
+      font-size: 0.54rem;
       letter-spacing: 0.08em;
       color: var(--text-dim);
-      padding: 0.15rem 0.5rem;
+      padding: 0.18rem 0.48rem;
+      border-radius: 4px;
       border: 1px solid var(--border);
     }
 
-    .res-placeholder-label {
-      font-family: var(--mono);
-      font-size: 0.58rem;
+    .save-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--text-dim);
-      letter-spacing: 0.1em;
-      padding: 0.2rem 0.5rem;
-      border: 1px dashed var(--border);
-    }
-
-    /* ── FEATURED RESOURCE (wide card) ── */
-    .res-featured {
-      background: var(--bg2);
-      border: 1px solid rgba(122, 162, 247,0.15);
-      padding: 2rem 2.5rem;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 2rem;
-      align-items: center;
-      margin-bottom: 2.5rem;
-      transition: border-color 0.25s, transform 0.25s;
       cursor: pointer;
-      text-decoration: none;
-      color: inherit;
-      position: relative;
-      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
     }
-    .res-featured::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 2px;
-      background: var(--accent);
-      opacity: 0.6;
+
+    .save-btn:hover {
+      border-color: var(--border);
+      color: var(--accent);
     }
-    .res-featured:hover { border-color: rgba(122, 162, 247,0.3); transform: translateX(4px); }
-    .res-featured-tag {
+
+    .save-btn.saved {
+      color: var(--accent);
+      background: rgba(122, 162, 247, 0.12);
+      border-color: rgba(122, 162, 247, 0.35);
+    }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      font-weight: 500;
+      line-height: 1.32;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .card-author {
+      font-size: 0.78rem;
+      color: var(--accent2);
+      margin-bottom: 0.55rem;
+      line-height: 1.45;
+    }
+
+    .card-note {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.68;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .card-id-line {
       font-family: var(--mono);
       font-size: 0.58rem;
-      color: var(--accent);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      writing-mode: vertical-lr;
-      transform: rotate(180deg);
-      opacity: 0.6;
-    }
-    .res-featured-title {
-      font-family: var(--serif);
-      font-size: 1.3rem;
-      font-weight: 400;
-      line-height: 1.35;
-      margin-bottom: 0.4rem;
-    }
-    .res-featured-meta {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 0.5rem;
-    }
-    .res-featured-desc {
-      font-size: 0.82rem;
       color: var(--text-dim);
-      line-height: 1.75;
-    }
-    .res-featured-action {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-      padding: 0.6rem 1.25rem;
-      border: 1px solid rgba(122, 162, 247,0.3);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.85rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
-      transition: all 0.2s;
-      flex-shrink: 0;
-    }
-    .res-featured:hover .res-featured-action {
-      background: rgba(122, 162, 247,0.08);
     }
 
-    /* ── PHYSICS DECOR ── */
-    .physics-glyph {
-      position: absolute;
-      font-family: var(--serif);
-      font-size: 8rem;
-      font-weight: 300;
-      font-style: italic;
-      color: var(--accent);
-      opacity: 0.04;
-      pointer-events: none;
-      line-height: 1;
-      user-select: none;
-    }
-
-    /* ── EQUATION STRIP ── */
-    .eq-strip {
-      background: var(--bg2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 1.25rem var(--pad);
+    .card-footer {
       display: flex;
-      gap: 4rem;
-      overflow-x: auto;
-      scrollbar-width: none;
-      margin-bottom: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
     }
-    .eq-strip::-webkit-scrollbar { display: none; }
-    .eq-item {
+
+    .card-link {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: gap 0.2s;
+    }
+
+    .card-link:hover {
+      gap: 0.55rem;
+    }
+
+    .cite-mini-btn {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cite-mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ───────── COMPACT INDEX VIEW ───────── */
+    .index-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg2);
+    }
+
+    .index-row {
+      display: grid;
+      grid-template-columns: 74px 1fr auto auto;
+      align-items: center;
+      gap: 1.1rem;
+      padding: 0.95rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .index-row:last-child {
+      border-bottom: none;
+    }
+
+    .index-row:hover {
+      background: var(--bg3);
+    }
+
+    .index-title {
       font-family: var(--serif);
       font-size: 1.05rem;
-      font-style: italic;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .index-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.18rem;
+    }
+
+    .index-id {
+      font-family: var(--mono);
+      font-size: 0.58rem;
       color: var(--text-dim);
       white-space: nowrap;
-      flex-shrink: 0;
     }
-    .eq-item span { color: var(--accent); opacity: 0.5; }
 
-    @media (max-width: 700px) {
-      .panel-header { grid-template-columns: 1fr; }
-      .res-featured { grid-template-columns: 1fr; }
-      .res-featured-tag { writing-mode: horizontal-tb; transform: none; }
-      .panel-count { text-align: left; }
-      .res-card { flex: 0 0 260px; }
+    .index-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ───────── EMPTY STATE ───────── */
+    .empty-state {
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+
+    .empty-state p {
+      font-size: 0.84rem;
+      margin-bottom: 1.1rem;
+    }
+
+    /* ───────── DETAIL MODAL ───────── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(8, 10, 16, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: min(600px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg2);
+      border: 1px solid rgba(122, 162, 247, 0.3);
+      border-radius: 16px;
+      padding: 1.85rem 2rem;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .modal-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 0.4rem;
+      padding-right: 2rem;
+    }
+
+    .modal-author {
+      font-size: 0.85rem;
+      color: var(--accent2);
+      margin-bottom: 1rem;
+    }
+
+    .modal-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-meta-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1.35rem;
+      word-break: break-word;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .modal-primary-btn {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.68rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: rgba(122, 162, 247, 0.14);
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .modal-primary-btn:hover {
+      background: rgba(122, 162, 247, 0.24);
+    }
+
+    /* ───────── TOAST ───────── */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1200;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      padding: 0.7rem 1.1rem;
+      border-radius: 8px;
+      background: var(--bg2);
+      color: var(--accent);
+      border: 1px solid rgba(122, 162, 247, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ───────── RESPONSIVE ───────── */
+    @media (max-width: 760px) {
+      .shelf-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .index-row {
+        grid-template-columns: 1fr auto;
+        gap: 0.6rem;
+      }
+
+      .index-row .type-badge,
+      .index-row .index-id {
+        display: none;
+      }
+
+      .search-kbd {
+        display: none;
+      }
+
+      .modal-card {
+        padding: 1.4rem 1.35rem;
+      }
+
+      .modal-title {
+        font-size: 1.35rem;
+      }
     }
   </style>
 </head>
-  <script src="script.js"></script>
-  <script src="/site-extras.js" defer></script>
+<script src="/site-extras.js" defer></script>
 <body>
 
 <nav>
   <a href="/" class="nav-logo">S<span>.</span>Ganguly</a>
-
   <ul class="nav-links">
     <li><a href="/home/">Home</a></li>
     <li><a href="/research/">Research</a></li>
@@ -459,1318 +748,95 @@
     <li><a href="/blog/">Blog</a></li>
     <li><a href="/resources/" class="active">Resources</a></li>
     <li><a href="/open_board/">open_board</a></li>
-        <li><a href="/courses/">Courses</a></li>
+    <li><a href="/courses/">Courses</a></li>
     <li><a href="/gallery/">Gallery</a></li>
-<li><a href="/interests/">Interests</a></li>
+    <li><a href="/interests/">Interests</a></li>
     <li><a href="/contact/">Contact</a></li>
   </ul>
-<button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
-  <button class="nav-hamburger" id="menuBtn">
+  <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
+  <button class="nav-hamburger" id="menuBtn" aria-label="Toggle navigation">
     <span></span><span></span><span></span>
   </button>
 </nav>
 
-<header class="page-header" style="padding-bottom:3rem;">
-  <div class="physics-glyph" style="right:8%;top:60px;">ψ</div>
-  <div class="physics-glyph" style="right:22%;top:80px;font-size:5rem;opacity:0.03;">∇²</div>
-  <div class="bg-blob" style="width:600px;height:600px;background:radial-gradient(circle,rgba(122, 162, 247,0.05) 0%,transparent 70%);top:-120px;left:-80px;"></div>
-  <div class="bg-blob" style="width:400px;height:400px;background:radial-gradient(circle,rgba(160,123,181,0.04) 0%,transparent 70%);top:0;right:10%;"></div>
+<header class="page-header res-page-header">
   <div class="page-header-inner">
-    <div class="page-eyebrow">Curated Reading & References</div>
+    <div class="page-eyebrow">Reading Shelf &amp; References</div>
     <h1 class="page-title">Physics <em>Resources</em></h1>
-    <p class="page-subtitle">A personally curated library of lecture notes, textbooks, papers, and references — organized by topic. Selections reflect what I find rigorous, illuminating, or unusually well-written.</p>
+    <p class="page-subtitle">Textbooks, review articles, and lecture notes I actually keep coming back to across condensed matter, superconductivity, topology, open quantum systems, and mathematical physics.</p>
   </div>
 </header>
 
-<!-- Equation decorative strip -->
-<div class="eq-strip">
-  <div class="eq-item"><span>H</span>|ψ⟩ = E|ψ⟩</div>
-  <div class="eq-item">∂<sub>μ</sub>F<sup>μν</sup> = <span>j</span><sup>ν</sup></div>
-  <div class="eq-item">Z = Tr[e<sup>−β<span>H</span></sup>]</div>
-  <div class="eq-item">σ<sub>xy</sub> = <span>e²/h</span> · C</div>
-  <div class="eq-item">Δ<sub>k</sub> = −Σ<sub>k'</sub> V<sub>kk'</sub> ⟨c<sub>−k'↓</sub>c<sub>k'↑</sub>⟩</div>
-  <div class="eq-item">S[φ] = ∫ d⁴x <span>ℒ</span>(φ, ∂φ)</div>
-  <div class="eq-item">C<sub>n</sub> = i/2π ∮ ⟨u<sub>k</sub>|∇<sub>k</sub>|u<sub>k</sub>⟩ · dk</div>
-  <div class="eq-item">iℏ ∂<sub>t</sub>ψ = <span>H</span>ψ</div>
-</div>
-
-<!-- ── TABS ── -->
-<div style="background: var(--bg); padding: 0 var(--pad);">
-  <div style="max-width: var(--max-w); margin: 0 auto;">
-    <div class="tab-strip" id="tabStrip">
-      <button class="tab-btn active" data-tab="math">
-        <span class="tab-icon">∂</span>Mathematical Physics
-      </button>
-      <button class="tab-btn" data-tab="sc">
-        <span class="tab-icon">⊗</span>Superconductivity
-      </button>
-      <button class="tab-btn" data-tab="topo">
-        <span class="tab-icon">χ</span>Topological Matter
-      </button>
-      <button class="tab-btn" data-tab="openq">
-        <span class="tab-icon">⟂</span>Open Quantum Systems
-      </button>
-      <button class="tab-btn" data-tab="qft">
-        <span class="tab-icon">φ</span>Quantum Field Theory
-      </button>
-      <button class="tab-btn" data-tab="comp">
-        <span class="tab-icon">∑</span>Computational Physics
-      </button>
-      <button class="tab-btn" data-tab="pop">
-        <span class="tab-icon">★</span>Pop Physics
-      </button>
-    </div>
-  </div>
-</div>
-
-<section class="section" style="background:var(--bg); padding-top: 0;">
+<section class="section res-main-section">
   <div class="section-inner">
 
-    <!-- ══════════════════════════════════════════════════════
-         TAB 1 — MATHEMATICAL PHYSICS
-    ══════════════════════════════════════════════════════ -->
-    <div class="tab-panel active" id="tab-math">
-      <div class="panel-header">
-        <div>
-          <div class="panel-category">Mathematical Aspects of Physics</div>
-          <h2 class="panel-title">Mathematical <em>Foundations</em></h2>
-          <p class="panel-desc">The language underneath. Resources on differential geometry, topology, group theory, functional analysis, and mathematical structures that physicists rely on — written with the rigour the subject demands.</p>
+    <!-- INTERACTIVE COMMAND DOCK -->
+    <div class="library-dock">
+      <div class="dock-top">
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search by title, author, topic, ISBN, or arXiv..."/>
+          <span class="search-kbd">/</span>
         </div>
-        <div class="panel-count">
-          <span>9</span>Resources
-        </div>
-      </div>
 
-      <!-- Featured -->
-      <a href="https://www.taylorfrancis.com/books/mono/10.1201/9781315275826/geometry-topology-physics-mikio-nakahara" class="res-featured reveal">
-        <div class="res-featured-tag">Foundational</div>
-        <div class="res-featured-body">
-          <div class="res-featured-title">Nakahara — Geometry, Topology and Physics</div>
-          <div class="res-featured-meta">Mikio Nakahara · IOP Press · Graduate Level</div>
-          <div class="res-featured-desc">The definitive bridge between mathematics and theoretical physics. Covers manifolds, fibre bundles, connections, de Rham cohomology, and characteristic classes — precisely what is needed for gauge theories and topological field theory.</div>
-        </div>
-        <div class="res-featured-action">View →</div>
-      </a>
+        <div class="dock-actions">
+          <button class="dock-btn" id="randomBtn" title="Pick a random resource from current view">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            Random Pick
+          </button>
 
-      <!-- Subtopic 1 -->
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">01</span>
-          <h3 class="subtopic-name">Differential Geometry & Topology</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="https://poisson.phc.dm.unipi.it/~lmigliorini/tesi_tr/bott_tu_diff_forms_algtop.pdf" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ PDF / Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Differential Forms in Algebraic Topology</div>
-              <div class="res-author">Bott & Tu</div>
-              <div class="res-desc">The best account of de Rham theory, spectral sequences, and characteristic classes for physicists who want honest mathematics.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">de Rham Theory</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Advanced UG</span>
-              </div>
-              <div class="res-title">Lecture Notes on Differential Geometry</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Compiled notes covering smooth manifolds, tangent bundles, Lie derivatives, and connections — with examples drawn from classical mechanics.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Differentiable Manifolds</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Advanced UG</span>
-              </div>
-              <div class="res-title">Lecture Notes on Differential Geometry</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Compiled notes covering smooth manifolds, tangent bundles, Lie derivatives, and connections — with examples drawn from classical mechanics.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Differentiable Manifolds</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Textbook</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Topology from the Differentiable Viewpoint</div>
-              <div class="res-author">John Milnor</div>
-              <div class="res-desc">A masterclass in economy of thought. Milnor covers Sard's theorem, degree theory, and the Hopf invariant in under 70 pages of pure elegance.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Topological Manifolds</span>
-              </div>
-            </a>
+          <button class="dock-btn" id="savedToggleBtn" title="View your bookmarked reading list">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            Saved (<span id="savedCount">0</span>)
+          </button>
+
+          <div class="view-switch" role="group" aria-label="View mode">
+            <button class="view-btn active" data-view="cards">Shelf</button>
+            <button class="view-btn" data-view="index">Index</button>
           </div>
         </div>
       </div>
 
-      <!-- Subtopic 2 -->
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">02</span>
-          <h3 class="subtopic-name">Group Theory & Symmetry</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Textbook</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Group Theory in Physics</div>
-              <div class="res-author">Wu-Ki Tung</div>
-              <div class="res-desc">Systematic treatment of finite groups, Lie groups, and their representations — directly aimed at physicists. Excellent for learning how representations constrain physical Hamiltonians.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">placeholder</span>
-              </div>
-            </a>
-            <a href="https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec_full.pdf" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ PDF / Notes</span>
-                <span class="res-level">Advanced UG</span>
-              </div>
-              <div class="res-title">Notes on Lie Algebras and Lie Groups</div>
-              <div class="res-author">Pavel Etingof</div>
-              <div class="res-desc">Covering su(2), su(3), root systems, Dynkin diagrams, and the classification of semisimple Lie algebras with physical applications throughout.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Lie Theory</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Textbook</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Symmetry and the Monster</div>
-              <div class="res-author">Mark Ronan</div>
-              <div class="res-desc">A narrative account of the classification of finite simple groups, remarkable for making an abstract mathematical achievement feel genuinely dramatic.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Groups and Symmetries</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
+      <!-- CATEGORY PILLS -->
+      <div class="cat-strip" id="catStrip"></div>
 
-      <!-- Subtopic 3 -->
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">03</span>
-          <h3 class="subtopic-name">Functional Analysis & Operator Theory</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
+      <!-- TYPE FILTERS & COUNT -->
+      <div class="dock-bottom">
+        <div class="type-filters" id="typeFilters">
+          <button class="type-chip active" data-type="all">All Formats</button>
+          <button class="type-chip" data-type="book">Textbooks &amp; Books</button>
+          <button class="type-chip" data-type="paper">Papers &amp; Reviews</button>
+          <button class="type-chip" data-type="notes">Lecture Notes &amp; Docs</button>
         </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Textbook</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Mathematical Methods of Classical Mechanics</div>
-              <div class="res-author">V. I. Arnold</div>
-              <div class="res-desc">The gold standard for geometric mechanics — symplectic manifolds, Hamiltonian flows, and integrable systems treated with uncompromising mathematical precision.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Classical Mechanics</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Advanced UG</span>
-              </div>
-              <div class="res-title">Spectral Theory for Quantum Mechanics</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Self-adjoint operators, spectral theorem, Stone's theorem, and the rigorous foundations of quantum mechanics beyond Dirac notation.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Quantum Theory</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ PDF / Notes</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Analysis on Manifolds</div>
-              <div class="res-author">James Munkres</div>
-              <div class="res-desc">Rigorous multivariable analysis culminating in Stokes' theorem on manifolds. The preparation every theoretical physicist should have before differential geometry.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Analysis</span>
-              </div>
-            </a>
-          </div>
-        </div>
+        <div class="status-meta" id="statusMeta">Showing <strong>0</strong> items</div>
       </div>
     </div>
 
-
-    <!-- ══════════════════════════════════════════════════════
-         TAB 2 — SUPERCONDUCTIVITY
-    ══════════════════════════════════════════════════════ -->
-    <div class="tab-panel" id="tab-sc">
-      <div class="panel-header">
-        <div>
-          <div class="panel-category">Superconductivity</div>
-          <h2 class="panel-title">Cooper Pairs & <em>Broken Symmetry</em></h2>
-          <p class="panel-desc">From BCS theory and Ginzburg-Landau phenomenology to unconventional pairing, Andreev physics, and topological superconductivity. Resources spanning experiment, theory, and computation.</p>
-        </div>
-        <div class="panel-count">
-          <span>9</span>Resources
-        </div>
-      </div>
-
-      <a href="#" class="res-featured reveal">
-        <div class="res-featured-tag">Foundational</div>
-        <div class="res-featured-body">
-          <div class="res-featured-title">de Gennes — Superconductivity of Metals and Alloys</div>
-          <div class="res-featured-meta">P. G. de Gennes · Addison-Wesley · Graduate Level</div>
-          <div class="res-featured-desc">Arguably the most elegant pedagogical treatment of superconductivity ever written. de Gennes moves from pairing to London theory to the microscopic picture with a clarity that few textbooks match.</div>
-        </div>
-        <div class="res-featured-action">View →</div>
-      </a>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">01</span>
-          <h3 class="subtopic-name">BCS Theory & Conventional Superconductivity</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Textbook</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Introduction to Superconductivity</div>
-              <div class="res-author">Michael Tinkham</div>
-              <div class="res-desc">The standard reference for conventional superconductivity. Comprehensive treatment from Meissner effect and flux quantization through BCS and Josephson junctions.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Introductory</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Notes on BCS Theory and Gap Equation</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Derivation of the BCS ground state via variational approach, gap equation, density of states, quasiparticles, and the pairing interaction in momentum space.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">BCS Theory</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Lecture Notes</span>
-                <span class="res-level">Advanced UG</span>
-              </div>
-              <div class="res-title">Ginzburg-Landau Theory</div>
-              <div class="res-author">Various</div>
-              <div class="res-desc">Phenomenological GL theory, coherence length, penetration depth, type-I vs type-II classification, Abrikosov vortex lattice, and the free energy landscape.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">GL Paradigm</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">02</span>
-          <h3 class="subtopic-name">Unconventional Pairing & Bogoliubov–de Gennes</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Textbook</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Bogoliubov-de Gennes Method and Its Applications</div>
-              <div class="res-author">Jian-Xin Zhu</div>
-              <div class="res-desc">Self-contained treatment of the BdG formalism, quasiparticle eigenstates, and its applications to inhomogeneous superconductors, interfaces, and vortices.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">BDG Diagonalization</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Notes on p-wave Superconductivity</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Triplet pairing, spin structure of the order parameter, Kitaev chain, and the emergence of Majorana zero modes at the ends of a 1D p-wave wire.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">p-wave</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Review Article</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Andreev Reflection and Crossed Andreev Reflection</div>
-              <div class="res-author">Blonder, Tinkham & Klapwijk + extensions</div>
-              <div class="res-desc">The BTK formalism, subgap conductance, and the physics of non-local Andreev processes at SC–normal and SC–SC–normal junctions.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Andreev Reflection</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">03</span>
-          <h3 class="subtopic-name">Majorana Modes & Topological SC</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Review Article</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Alicea — New Directions in the Pursuit of Majorana Fermions</div>
-              <div class="res-author">Jason Alicea · Rep. Prog. Phys. 2012</div>
-              <div class="res-desc">Excellent review of the Kitaev chain, semiconductor nanowires, and topological superconducting phases. Clearly written with experiment in mind.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Majorana Modes</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Non-Abelian Braiding Statistics</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Fusion rules, braid group representations, and why Majorana zero modes implement non-Abelian anyons relevant for fault-tolerant quantum computation.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Non-Abelian anyons</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Lecture Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Topological Quantum Computing — Lecture Notes</div>
-              <div class="res-author">Nayak, Simon, Stern, Freedman, Das Sarma</div>
-              <div class="res-desc">The canonical review. From anyons and topological quantum field theory to physical platforms and error correction. Dense but rewarding.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Topological Quantum Computing</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- ══════════════════════════════════════════════════════
-         TAB 3 — TOPOLOGICAL MATTER
-    ══════════════════════════════════════════════════════ -->
-    <div class="tab-panel" id="tab-topo">
-      <div class="panel-header">
-        <div>
-          <div class="panel-category">Topological Matter</div>
-          <h2 class="panel-title">Topology Meets <em>Condensed Matter</em></h2>
-          <p class="panel-desc">Chern insulators, topological magnons, Berry phases, symmetry-protected topological phases, and the rich interplay between band geometry and physical observables. My primary research domain.</p>
-        </div>
-        <div class="panel-count">
-          <span>10</span>Resources
-        </div>
-      </div>
-
-      <a href="#" class="res-featured reveal">
-        <div class="res-featured-tag">Core Reference</div>
-        <div class="res-featured-body">
-          <div class="res-featured-title">Bernevig & Hughes — Topological Insulators and Superconductors</div>
-          <div class="res-featured-meta">B. A. Bernevig & T. L. Hughes · Princeton University Press · Graduate</div>
-          <div class="res-featured-desc">The textbook that defined a generation's approach to topological band theory. Model Hamiltonians, topological invariants, surface states, and the periodic table of topological phases, all developed from first principles.</div>
-        </div>
-        <div class="res-featured-action">View →</div>
-      </a>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">01</span>
-          <h3 class="subtopic-name">Berry Phase & Topological Invariants</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Berry Phase, Berry Curvature, and Chern Numbers</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Adiabatic theorem, Berry's geometric phase, the Berry connection and curvature as a gauge field, Chern number as an integral invariant, and TKNN formula.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Quantum Holonomy</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Review</span>
-                <span class="res-level">Advanced UG</span>
-              </div>
-              <div class="res-title">Xiao, Chang & Niu — Berry Phase Effects on Electronic Properties</div>
-              <div class="res-author">Rev. Mod. Phys. 82, 1959 (2010)</div>
-              <div class="res-desc">The go-to review on Berry phase effects — anomalous velocity, orbital magnetization, Hall effects — written with admirable clarity. Essential reading before research.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Berry Phase</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Textbook</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Geometry, Topology and Physics — Nakahara</div>
-              <div class="res-author">Mikio Nakahara</div>
-              <div class="res-desc">Fibre bundle perspective on Berry phase — the mathematical structure underlying gauge fields in quantum mechanics and band theory.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">The GOAT</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">02</span>
-          <h3 class="subtopic-name">Topological Magnons & Magnonic Phases</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Research Paper</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Topological Magnon Insulator in Insulating Ferromagnet</div>
-              <div class="res-author">L. Zhang, J. Ren, J.-S. Wang, B. Li</div>
-              <div class="res-desc">Pioneering paper establishing topological characterization of magnon bands in honeycomb ferromagnets — the bosonic analogue of electronic Chern insulators.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Magnon Band Topology</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Linear Spin-Wave Theory and Magnon Bands</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Holstein-Primakoff transformation, spin-wave Hamiltonian, Bogoliubov transformation for bosons, and Chern number computation for magnon bands.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Spin Waves</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Review</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Dirac Nodal Line Magnons in Honeycomb Antiferromagnets</div>
-              <div class="res-author">Ganguly (2024) — Preprint Notes</div>
-              <div class="res-desc">Personal research notes on PT-symmetric magnonic phases in layered honeycomb AFMs, interlayer spin canting, and topological phase transitions.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">DNL Magnon</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">03</span>
-          <h3 class="subtopic-name">Symmetry-Protected Topological Phases</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">4 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Review</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Hasan & Kane — Colloquium: Topological Insulators</div>
-              <div class="res-author">Rev. Mod. Phys. 82, 3045 (2010)</div>
-              <div class="res-desc">The review that introduced the field to much of the physics community. Time-reversal symmetry, Z₂ invariant, surface states, and experimental discoveries.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Topological Insulators</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Review</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Chiu et al. — Classification of Topological Quantum Matter with Symmetries</div>
-              <div class="res-author">Rev. Mod. Phys. 88, 035005 (2016)</div>
-              <div class="res-desc">The Altland-Zirnbauer classification, topological K-theory, and the periodic table of topological insulators and superconductors — systematic and comprehensive.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Periodic Table</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Bulk-Boundary Correspondence</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">The SSH model, winding numbers, edge states, and the precise statement of the bulk-boundary correspondence in 1D and 2D topological systems.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Edge Modes</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Lecture Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Topological Band Theory — Vanderbilt Group Notes</div>
-              <div class="res-author">David Vanderbilt</div>
-              <div class="res-desc">Wannier functions, modern theory of polarization, electric polarization as a Zak phase, and the connection to topological classification.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Topological Materials</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- ══════════════════════════════════════════════════════
-         TAB 4 — QUANTUM FIELD THEORY
-    ══════════════════════════════════════════════════════ -->
-    <div class="tab-panel" id="tab-qft">
-      <div class="panel-header">
-        <div>
-          <div class="panel-category">Quantum Field Theory</div>
-          <h2 class="panel-title">Fields, Path Integrals & <em>Renormalisation</em></h2>
-          <p class="panel-desc">QFT from canonical quantisation and path integrals through renormalisation group, anomalies, and topological field theories. Both the particle physics and condensed matter perspectives.</p>
-        </div>
-        <div class="panel-count">
-          <span>9</span>Resources
-        </div>
-      </div>
-
-      <a href="#" class="res-featured reveal">
-        <div class="res-featured-tag">Essential</div>
-        <div class="res-featured-body">
-          <div class="res-featured-title">Altland & Simons — Condensed Matter Field Theory</div>
-          <div class="res-featured-meta">Alexander Altland & Ben Simons · Cambridge University Press · Graduate</div>
-          <div class="res-featured-desc">The indispensable field theory textbook for condensed matter physicists. Path integrals, coherent states, RG, broken symmetry, and topological field theories all developed through physically motivated examples.</div>
-        </div>
-        <div class="res-featured-action">View →</div>
-      </a>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">01</span>
-          <h3 class="subtopic-name">Path Integrals & Canonical Quantisation</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Textbook</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Peskin & Schroeder — An Introduction to Quantum Field Theory</div>
-              <div class="res-author">M. E. Peskin & D. V. Schroeder</div>
-              <div class="res-desc">The standard first graduate QFT course. Canonical quantization, Feynman diagrams, QED, renormalization, and non-Abelian gauge theories.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">QFT Intro</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Path Integral Formulation of QM and QFT</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Feynman's sum over paths, coherent state path integrals for bosons and fermions, generating functionals, and the Hubbard-Stratonovich transformation.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Path Integral</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Textbook</span>
-                <span class="res-level">Advanced UG</span>
-              </div>
-              <div class="res-title">Zee — Quantum Field Theory in a Nutshell</div>
-              <div class="res-author">Anthony Zee</div>
-              <div class="res-desc">A conceptual tour of QFT with exceptional physical intuition. Better for building understanding than for calculation — the ideal companion to Peskin-Schroeder.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Lancaster</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">02</span>
-          <h3 class="subtopic-name">Renormalisation Group & Critical Phenomena</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Lecture Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Shankar — Renormalisation Group for Interacting Fermions</div>
-              <div class="res-author">R. Shankar · Rev. Mod. Phys. (1994)</div>
-              <div class="res-desc">The clearest pedagogical account of Wilsonian RG applied to Fermi liquids. Shows how BCS superconductivity emerges as a marginal instability. Beautifully written.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">RG Basics</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">RG Flow, Fixed Points, and Universality</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Wilson's RG in real and momentum space, beta functions, relevant vs irrelevant operators, universality classes, and the epsilon expansion near d=4.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">RG Flow</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Textbook</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Kardar — Statistical Physics of Fields</div>
-              <div class="res-author">Mehran Kardar</div>
-              <div class="res-desc">Fluctuations, scaling, and the RG developed through the lens of statistical mechanics. Kardar writes with unusual clarity on a technically demanding subject.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Statistical Physics</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">03</span>
-          <h3 class="subtopic-name">Topological Field Theories & Anomalies</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Review</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Chern-Simons Theory and Topological Order</div>
-              <div class="res-author">E. Witten & others</div>
-              <div class="res-desc">Chern-Simons gauge theories, their relation to knot invariants, fractional quantum Hall effect, and anyon statistics emerging from topological field theory.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Chern Simons Theory</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Anomalies in Quantum Field Theory</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Chiral anomaly, 't Hooft anomaly matching, anomaly inflow, and the deep connection between bulk anomalies and boundary physics in topological phases.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Anomaly</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Lecture Notes</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Wen — Quantum Field Theory of Many-Body Systems</div>
-              <div class="res-author">Xiao-Gang Wen</div>
-              <div class="res-desc">Topological order, string-net condensation, long-range entanglement, and the QFT of quantum Hall states. Wen's unique perspective on what makes a phase of matter truly new.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Many Body Theory</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- ══════════════════════════════════════════════════════
-         TAB 5 — COMPUTATIONAL PHYSICS
-    ══════════════════════════════════════════════════════ -->
-    <div class="tab-panel" id="tab-comp">
-      <div class="panel-header">
-        <div>
-          <div class="panel-category">Computational & Data-Driven Physics</div>
-          <h2 class="panel-title">Algorithms, Numerics & <em>ML for Physics</em></h2>
-          <p class="panel-desc">Exact diagonalization, tensor networks, Monte Carlo, and machine learning approaches to quantum many-body problems. Resources for both the mathematical foundations and practical implementation.</p>
-        </div>
-        <div class="panel-count">
-          <span>9</span>Resources
-        </div>
-      </div>
-
-      <a href="#" class="res-featured reveal">
-        <div class="res-featured-tag">Practical</div>
-        <div class="res-featured-body">
-          <div class="res-featured-title">Sandvik — Computational Studies of Quantum Spin Systems</div>
-          <div class="res-featured-meta">Anders W. Sandvik · AIP Conference Proceedings · Graduate</div>
-          <div class="res-featured-desc">Comprehensive lecture notes on exact diagonalization, quantum Monte Carlo, and stochastic series expansion for quantum spin systems. An invaluable practical guide to numerical many-body physics.</div>
-        </div>
-        <div class="res-featured-action">View →</div>
-      </a>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">01</span>
-          <h3 class="subtopic-name">Exact Diagonalization & Tight-Binding</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Exact Diagonalization of Quantum Many-Body Systems</div>
-              <div class="res-author">Personal Notes + Weisse & Fehske</div>
-              <div class="res-desc">Hilbert space construction, symmetry sectors, sparse matrix methods, Lanczos algorithm, and spectral functions via continued fractions.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Many Body Methods</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Tutorial</span>
-                <span class="res-level">Advanced UG</span>
-              </div>
-              <div class="res-title">PythTB and Tight-Binding Models</div>
-              <div class="res-author">Vanderbilt Group</div>
-              <div class="res-desc">Practical tutorial for constructing and solving tight-binding models using PythTB — computing band structures, Berry curvature, Chern numbers, and edge spectra.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">PythTB</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Code Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Computing Topological Invariants Numerically</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Discretized Berry curvature, link variables for Chern number on a lattice, Z₂ invariant by parity eigenvalues, and Wannier charge centres.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Numerical Invariants</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">02</span>
-          <h3 class="subtopic-name">Tensor Networks & DMRG</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Review</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Orús — A Practical Introduction to Tensor Networks</div>
-              <div class="res-author">Román Orús · Ann. Phys. (2014)</div>
-              <div class="res-desc">MPS, PEPS, MERA, and the variational manifold perspective on tensor network methods. Accessible entry point to a technically deep subject.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Tensor Networks</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Review</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Schollwöck — DMRG in the Age of Matrix Product States</div>
-              <div class="res-author">Ulrich Schollwöck · Ann. Phys. (2011)</div>
-              <div class="res-desc">The definitive modern account of DMRG. Unifies the original White algorithm with MPS formalism, time evolution, and finite-temperature methods.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">DMRG</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Entanglement and Area Laws</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Entanglement entropy in many-body systems, area laws for ground states, volume laws for excited states, and their implications for classical simulability.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">Entanglement</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">03</span>
-          <h3 class="subtopic-name">Machine Learning for Quantum Matter</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Review</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Carrasquilla & Melko — Machine Learning Phases of Matter</div>
-              <div class="res-author">Nature Physics 13, 431 (2017)</div>
-              <div class="res-desc">Seminal paper demonstrating that neural networks can learn to identify quantum phases of matter from Monte Carlo configurations — opening a rich research direction.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">ML for Physics</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Review</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">A Review of ML Approaches to Phase Diagrams</div>
-              <div class="res-author">Mehta et al. · Physics Reports (2019)</div>
-              <div class="res-desc">High-dimensional survey connecting statistical mechanics to machine learning — renormalization group as a deep learning analogy, restricted Boltzmann machines, variational autoencoders.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-placeholder-label">ML for Physics</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══════════════════════════════════════════════════════
-         TAB — OPEN QUANTUM SYSTEMS
-    ══════════════════════════════════════════════════════ -->
-    <div class="tab-panel" id="tab-openq">
-      <div class="panel-header">
-        <div>
-          <div class="panel-category">Decoherence & Open Quantum Systems</div>
-          <h2 class="panel-title">Environment, Noise & <em>Quantum Dissipation</em></h2>
-          <p class="panel-desc">Study of quantum systems coupled to environments — decoherence, dissipation, Lindblad dynamics, quantum trajectories, and non-equilibrium quantum statistical mechanics. Essential for quantum computing and realistic condensed matter systems.</p>
-        </div>
-        <div class="panel-count">
-          <span>6</span>Resources
-        </div>
-      </div>
-
-      <a href="#" class="res-featured reveal">
-        <div class="res-featured-tag">Core Reference</div>
-        <div class="res-featured-body">
-          <div class="res-featured-title">Breuer & Petruccione — The Theory of Open Quantum Systems</div>
-          <div class="res-featured-meta">Oxford University Press · Graduate</div>
-          <div class="res-featured-desc">The definitive reference on open quantum systems: density matrices, master equations, Markovian approximations, and quantum noise. A must-read for decoherence and quantum information.</div>
-        </div>
-        <div class="res-featured-action">View →</div>
-      </a>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">01</span>
-          <h3 class="subtopic-name">Decoherence & Density Matrix Formalism</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">2 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Density Matrix and Reduced Dynamics</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Partial trace, mixed states, von Neumann entropy, and how tracing out environment leads to decoherence and classicality.</div>
-              <div class="res-footer">
-                <span class="res-action">View →</span>
-                <span class="res-placeholder-label">Notes from S. Chaturvedi</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Review</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Decoherence and the Quantum-to-Classical Transition</div>
-              <div class="res-author">W. H. Zurek</div>
-              <div class="res-desc">Classic review explaining how environment-induced decoherence selects preferred basis and explains classical emergence.</div>
-              <div class="res-footer">
-                <span class="res-action">View →</span>
-                <span class="res-placeholder-label">Decoherence</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">02</span>
-          <h3 class="subtopic-name">Master Equations & Lindblad Dynamics</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">2 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Lindblad Master Equation</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">GKSL form, completely positive trace-preserving maps, dissipators, and physical interpretation of jump operators.</div>
-              <div class="res-footer">
-                <span class="res-action">View →</span>
-                <span class="res-placeholder-label">Master Equations</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Lecture Notes</span>
-                <span class="res-level">Graduate</span>
-              </div>
-              <div class="res-title">Open Quantum Systems — Lecture Notes</div>
-              <div class="res-author">Various</div>
-              <div class="res-desc">Born-Markov approximation, Redfield equation, and derivation of Lindblad form from system-bath coupling.</div>
-              <div class="res-footer">
-                <span class="res-action">View →</span>
-                <span class="res-placeholder-label">DOQS Notes</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">03</span>
-          <h3 class="subtopic-name">Quantum Trajectories & Measurement</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">2 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge notes">◈ Notes</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Quantum Jump Method</div>
-              <div class="res-author">Personal Notes</div>
-              <div class="res-desc">Stochastic evolution, quantum trajectories, and Monte Carlo wavefunction methods.</div>
-              <div class="res-footer">
-                <span class="res-action">View →</span>
-                <span class="res-placeholder-label">Quantum Jump</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge pdf">▣ Review</span>
-                <span class="res-level">Research</span>
-              </div>
-              <div class="res-title">Continuous Quantum Measurement</div>
-              <div class="res-author">Wiseman & Milburn</div>
-              <div class="res-desc">Measurement backaction, quantum trajectories, and feedback control in open quantum systems.</div>
-              <div class="res-footer">
-                <span class="res-action">View →</span>
-                <span class="res-placeholder-label">Measurement</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══════════════════════════════════════════════════════
-         TAB 6 — POP PHYSICS
-    ══════════════════════════════════════════════════════ -->
-    <div class="tab-panel" id="tab-pop">
-      <div class="panel-header">
-        <div>
-          <div class="panel-category">Pop Physics</div>
-          <h2 class="panel-title">Physics for the <em>Curious</em></h2>
-          <p class="panel-desc">Books, articles, and talks that convey the wonder of physics to a broad audience — without sacrificing honesty. A selection of what I consider genuinely excellent popular science writing.</p>
-        </div>
-        <div class="panel-count">
-          <span>8</span>Resources
-        </div>
-      </div>
-
-      <a href="#" class="res-featured reveal">
-        <div class="res-featured-tag">Remarkable</div>
-        <div class="res-featured-body">
-          <div class="res-featured-title">Feynman — The Character of Physical Law</div>
-          <div class="res-featured-meta">Richard P. Feynman · MIT Press · General Audience</div>
-          <div class="res-featured-desc">Seven Messenger Lectures from 1964 in which Feynman distils what is most strange and beautiful about the laws of nature. On gravity, symmetry, the quantum, and what it means to understand something at all.</div>
-        </div>
-        <div class="res-featured-action">View →</div>
-      </a>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">01</span>
-          <h3 class="subtopic-name">Condensed Matter & Emergence</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Book</span>
-                <span class="res-level">General</span>
-              </div>
-              <div class="res-title">A Different Universe — Reinventing Physics from the Bottom Down</div>
-              <div class="res-author">Robert B. Laughlin</div>
-              <div class="res-desc">A Nobel laureate's manifesto for emergence as the central principle of modern physics. Bracing, heterodox, and honestly one of the most thought-provoking physics books written in recent decades.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-level">General</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Book</span>
-                <span class="res-level">General</span>
-              </div>
-              <div class="res-title">The Order of Time</div>
-              <div class="res-author">Carlo Rovelli</div>
-              <div class="res-desc">An unusually literary meditation on time, thermal physics, entropy, and what quantum gravity might mean for our experience of the world. Rovelli writes physics like poetry.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-level">General</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge link">⊞ Essay</span>
-                <span class="res-level">General</span>
-              </div>
-              <div class="res-title">More is Different — P. W. Anderson (1972)</div>
-              <div class="res-author">Philip W. Anderson · Science</div>
-              <div class="res-desc">Perhaps the most important two-page essay in all of condensed matter. Anderson's argument for emergence over reductionism — required reading for anyone thinking about what physics is really about.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-level">General</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">02</span>
-          <h3 class="subtopic-name">Quantum Mechanics & Foundations</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">2 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Book</span>
-                <span class="res-level">General</span>
-              </div>
-              <div class="res-title">Something Deeply Hidden</div>
-              <div class="res-author">Sean Carroll</div>
-              <div class="res-desc">Carroll's defence of Many-Worlds quantum mechanics, written for a general audience. Lucid, philosophically honest, and genuinely engaging on the measurement problem.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-level">General</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Book</span>
-                <span class="res-level">General</span>
-              </div>
-              <div class="res-title">QED: The Strange Theory of Light and Matter</div>
-              <div class="res-author">Richard P. Feynman</div>
-              <div class="res-desc">Feynman explains quantum electrodynamics — interference, scattering amplitudes, and photon-electron interactions — without a single equation. An almost miraculous piece of science communication.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-level">General</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="subtopic-section">
-        <div class="subtopic-header">
-          <span class="subtopic-num">03</span>
-          <h3 class="subtopic-name">Biographies & History of Physics</h3>
-          <div class="subtopic-bar"></div>
-          <span class="subtopic-count">3 items</span>
-        </div>
-        <div class="resource-scroll-wrap">
-          <div class="resource-grid">
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Book</span>
-                <span class="res-level">General</span>
-              </div>
-              <div class="res-title">Surely You're Joking, Mr. Feynman!</div>
-              <div class="res-author">Richard P. Feynman</div>
-              <div class="res-desc">Adventures of a curious character — how the best physicist of the 20th century actually thought, played, and discovered. Irreplaceable for what it conveys about the culture of physics.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-level">General</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Book</span>
-                <span class="res-level">General</span>
-              </div>
-              <div class="res-title">The Strangest Man — The Hidden Life of Paul Dirac</div>
-              <div class="res-author">Graham Farmelo</div>
-              <div class="res-desc">A masterful biography of Dirac, the most silent and strange of the founders of quantum mechanics — and arguably the deepest mathematical physicist of the 20th century.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-level">General</span>
-              </div>
-            </a>
-            <a href="#" class="res-card reveal">
-              <div class="res-type-row">
-                <span class="res-type-badge book">◉ Book</span>
-                <span class="res-level">General</span>
-              </div>
-              <div class="res-title">The Dream of a Final Theory</div>
-              <div class="res-author">Steven Weinberg</div>
-              <div class="res-desc">Weinberg's case for reductionism and the search for ultimate physical laws. Thoughtful, honest about what physics can and cannot explain, and beautifully written by one of the architects of the Standard Model.</div>
-              <div class="res-footer">
-                <span class="res-action">View <span>→</span></span>
-                <span class="res-level">General</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
+    <!-- DYNAMIC CONTENT CONTAINER -->
+    <div id="libraryContainer"></div>
 
   </div>
 </section>
+
+<!-- DETAIL MODAL -->
+<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-label="Resource details">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div class="modal-eyebrow" id="modalEyebrow"></div>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <div class="modal-author" id="modalAuthor"></div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-meta-box" id="modalMeta"></div>
+    <div class="modal-footer">
+      <a href="#" target="_blank" rel="noopener" class="modal-primary-btn" id="modalLink">Open Resource ↗</a>
+      <button class="dock-btn" id="modalCopyBtn">Copy Citation</button>
+      <button class="dock-btn" id="modalSaveBtn">Save to List</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Citation copied to clipboard</div>
 
 <footer>
   <div class="footer-inner">
@@ -1785,59 +851,882 @@
 </footer>
 
 <script>
-  // Hamburger
+  const CATEGORIES = [
+    { id: 'all',   label: 'All Topics' },
+    { id: 'sc',    label: 'Superconductivity' },
+    { id: 'topo',  label: 'Topological Matter' },
+    { id: 'openq', label: 'Open Quantum Systems' },
+    { id: 'math',  label: 'Mathematical Physics' },
+    { id: 'qft',   label: 'Quantum Field Theory' },
+    { id: 'comp',  label: 'Computational' },
+    { id: 'pop',   label: 'Popular Science & Essays' }
+  ];
+
+  const RESOURCES = [
+    // ── SUPERCONDUCTIVITY ──
+    {
+      id: 'tinkham-sc',
+      category: 'sc',
+      categoryLabel: 'Superconductivity',
+      type: 'book',
+      typeLabel: 'Textbook',
+      level: 'Graduate',
+      title: 'Introduction to Superconductivity (2nd ed.)',
+      author: 'Michael Tinkham',
+      venue: 'Dover Publications (2004)',
+      identifier: 'ISBN 978-0-486-43503-9',
+      url: 'https://search.worldcat.org/search?q=bn:9780486435039',
+      note: 'Standard reference covering London equations, Ginzburg-Landau theory, BCS pairing, vortices, and Josephson junctions. Reliable for both experimentalists and theorists.',
+      citation: 'M. Tinkham, Introduction to Superconductivity, 2nd ed. (Dover Publications, 2004), ISBN 978-0-486-43503-9.'
+    },
+    {
+      id: 'degennes-sc',
+      category: 'sc',
+      categoryLabel: 'Superconductivity',
+      type: 'book',
+      typeLabel: 'Textbook',
+      level: 'Graduate',
+      title: 'Superconductivity of Metals and Alloys',
+      author: 'Pierre-Gilles de Gennes',
+      venue: 'CRC Press / Westview (1999)',
+      identifier: 'ISBN 978-0-7382-0101-6',
+      url: 'https://search.worldcat.org/search?q=bn:9780738201016',
+      note: 'Direct, physical derivation of the Bogoliubov-de Gennes equations, dirty superconductors, and proximity effects without unnecessary formalism.',
+      citation: 'P. G. de Gennes, Superconductivity of Metals and Alloys (Westview Press, 1999), ISBN 978-0-7382-0101-6.'
+    },
+    {
+      id: 'kopnin-noneq',
+      category: 'sc',
+      categoryLabel: 'Superconductivity',
+      type: 'book',
+      typeLabel: 'Textbook',
+      level: 'Research',
+      title: 'Theory of Nonequilibrium Superconductivity',
+      author: 'Nikolai B. Kopnin',
+      venue: 'Oxford University Press (2001)',
+      identifier: 'ISBN 978-0-19-850788-8',
+      url: 'https://search.worldcat.org/search?q=bn:9780198507888',
+      note: 'Comprehensive treatment of quasiclassical Keldysh Green\'s functions, Eilenberger and Usadel equations, stimulated superconductivity, and vortex dynamics.',
+      citation: 'N. B. Kopnin, Theory of Nonequilibrium Superconductivity (Oxford University Press, 2001), ISBN 978-0-19-850788-8.'
+    },
+    {
+      id: 'bergeret-rmp',
+      category: 'sc',
+      categoryLabel: 'Superconductivity',
+      type: 'paper',
+      typeLabel: 'Review',
+      level: 'Research',
+      title: 'Colloquium: Nonequilibrium effects in superconductors with a spin-splitting field',
+      author: 'F. S. Bergeret, M. Silaev, P. Virtanen, and T. T. Heikkilä',
+      venue: 'Rev. Mod. Phys. 90, 041001 (2018)',
+      identifier: 'DOI: 10.1103/RevModPhys.90.041001 · arXiv:1706.08268',
+      url: 'https://doi.org/10.1103/RevModPhys.90.041001',
+      note: 'Modern review of spin-split superconductors, S/FI interfaces, spin accumulation, and spin-dependent thermoelectric and kinetic effects.',
+      citation: 'F. S. Bergeret, M. Silaev, P. Virtanen, and T. T. Heikkilä, Rev. Mod. Phys. 90, 041001 (2018).'
+    },
+    {
+      id: 'alicea-majorana',
+      category: 'sc',
+      categoryLabel: 'Superconductivity',
+      type: 'paper',
+      typeLabel: 'Review',
+      level: 'Research',
+      title: 'New directions in the pursuit of Majorana fermions in solid state systems',
+      author: 'Jason Alicea',
+      venue: 'Rep. Prog. Phys. 75, 076501 (2012)',
+      identifier: 'DOI: 10.1088/0034-4885/75/7/076501 · arXiv:1202.1293',
+      url: 'https://arxiv.org/abs/1202.1293',
+      note: 'Clear introduction to the Kitaev chain, proximity-induced p-wave pairing in nanowires, and experimental signatures of Majorana zero modes.',
+      citation: 'J. Alicea, Rep. Prog. Phys. 75, 076501 (2012), arXiv:1202.1293.'
+    },
+
+    // ── TOPOLOGICAL MATTER ──
+    {
+      id: 'bernevig-hughes',
+      category: 'topo',
+      categoryLabel: 'Topological Matter',
+      type: 'book',
+      typeLabel: 'Textbook',
+      level: 'Graduate',
+      title: 'Topological Insulators and Topological Superconductors',
+      author: 'B. Andrei Bernevig with Taylor L. Hughes',
+      venue: 'Princeton University Press (2013)',
+      identifier: 'ISBN 978-0-691-15175-5',
+      url: 'https://search.worldcat.org/search?q=bn:9780691151755',
+      note: 'Model-driven introduction to topological band theory, starting from the SSH and Haldane models and building up to Chern insulators, Z2 invariants, and topological superconductors.',
+      citation: 'B. A. Bernevig and T. L. Hughes, Topological Insulators and Topological Superconductors (Princeton University Press, 2013), ISBN 978-0-691-15175-5.'
+    },
+    {
+      id: 'vanderbilt-berry',
+      category: 'topo',
+      categoryLabel: 'Topological Matter',
+      type: 'book',
+      typeLabel: 'Textbook',
+      level: 'Graduate',
+      title: 'Berry Phases in Electronic Structure Theory',
+      author: 'David Vanderbilt',
+      venue: 'Cambridge University Press (2018)',
+      identifier: 'ISBN 978-1-107-15765-1',
+      url: 'https://search.worldcat.org/search?q=bn:9781107157651',
+      note: 'Thorough treatment of Berry phases, Wannier functions, electric polarization, and numerical computation of topological invariants on discrete k-meshes.',
+      citation: 'D. Vanderbilt, Berry Phases in Electronic Structure Theory (Cambridge University Press, 2018), ISBN 978-1-107-15765-1.'
+    },
+    {
+      id: 'xiao-berry-rmp',
+      category: 'topo',
+      categoryLabel: 'Topological Matter',
+      type: 'paper',
+      typeLabel: 'Review',
+      level: 'Advanced UG',
+      title: 'Berry phase effects on electronic properties',
+      author: 'Di Xiao, Ming-Che Chang, and Qian Niu',
+      venue: 'Rev. Mod. Phys. 82, 1959 (2010)',
+      identifier: 'DOI: 10.1103/RevModPhys.82.1959 · arXiv:0907.2021',
+      url: 'https://doi.org/10.1103/RevModPhys.82.1959',
+      note: 'Self-contained review linking Berry curvature to semiclassical wavepacket dynamics, anomalous velocity, orbital magnetization, and Hall transport.',
+      citation: 'D. Xiao, M.-C. Chang, and Q. Niu, Rev. Mod. Phys. 82, 1959 (2010).'
+    },
+    {
+      id: 'hasan-kane',
+      category: 'topo',
+      categoryLabel: 'Topological Matter',
+      type: 'paper',
+      typeLabel: 'Review',
+      level: 'Graduate',
+      title: 'Colloquium: Topological insulators',
+      author: 'M. Z. Hasan and C. L. Kane',
+      venue: 'Rev. Mod. Phys. 82, 3045 (2010)',
+      identifier: 'DOI: 10.1103/RevModPhys.82.3045 · arXiv:1002.3895',
+      url: 'https://doi.org/10.1103/RevModPhys.82.3045',
+      note: 'Classic overview of 2D and 3D time-reversal invariant topological insulators, helical surface states, and early ARPES and transport experiments.',
+      citation: 'M. Z. Hasan and C. L. Kane, Rev. Mod. Phys. 82, 3045 (2010).'
+    },
+    {
+      id: 'chiu-classification',
+      category: 'topo',
+      categoryLabel: 'Topological Matter',
+      type: 'paper',
+      typeLabel: 'Review',
+      level: 'Research',
+      title: 'Classification of topological quantum matter with symmetries',
+      author: 'Ching-Kai Chiu, Jeffrey C. Y. Teo, Andreas P. Schnyder, and Shinsei Ryu',
+      venue: 'Rev. Mod. Phys. 88, 035005 (2016)',
+      identifier: 'DOI: 10.1103/RevModPhys.88.035005 · arXiv:1505.03535',
+      url: 'https://doi.org/10.1103/RevModPhys.88.035005',
+      note: 'Systematic guide to the tenfold Altland-Zirnbauer symmetry classification, crystalline symmetries, and topological defects.',
+      citation: 'C.-K. Chiu, J. C. Y. Teo, A. P. Schnyder, and S. Ryu, Rev. Mod. Phys. 88, 035005 (2016).'
+    },
+    {
+      id: 'mcclarty-magnons',
+      category: 'topo',
+      categoryLabel: 'Topological Matter',
+      type: 'paper',
+      typeLabel: 'Review',
+      level: 'Research',
+      title: 'Topological Magnons: A Review',
+      author: 'Paul A. McClarty',
+      venue: 'Annu. Rev. Condens. Matter Phys. 13, 171 (2022)',
+      identifier: 'DOI: 10.1146/annurev-conmatphys-031620-104715 · arXiv:2106.01430',
+      url: 'https://arxiv.org/abs/2106.01430',
+      note: 'Very clear review of bosonic topological band theory in magnets, covering magnon Chern insulators, Dirac and Weyl magnons, and thermal Hall signatures.',
+      citation: 'P. A. McClarty, Annu. Rev. Condens. Matter Phys. 13, 171 (2022), arXiv:2106.01430.'
+    },
+
+    // ── OPEN QUANTUM SYSTEMS ──
+    {
+      id: 'breuer-petruccione',
+      category: 'openq',
+      categoryLabel: 'Open Quantum Systems',
+      type: 'book',
+      typeLabel: 'Textbook',
+      level: 'Graduate',
+      title: 'The Theory of Open Quantum Systems',
+      author: 'Heinz-Peter Breuer and Francesco Petruccione',
+      venue: 'Oxford University Press (2002)',
+      identifier: 'ISBN 978-0-19-852063-4',
+      url: 'https://search.worldcat.org/search?q=bn:9780198520634',
+      note: 'Primary textbook for quantum dynamical semigroups, microscopic derivations of Lindblad master equations, quantum regression theorem, and non-Markovian dynamics.',
+      citation: 'H.-P. Breuer and F. Petruccione, The Theory of Open Quantum Systems (Oxford University Press, 2002), ISBN 978-0-19-852063-4.'
+    },
+    {
+      id: 'zurek-decoherence',
+      category: 'openq',
+      categoryLabel: 'Open Quantum Systems',
+      type: 'paper',
+      typeLabel: 'Review',
+      level: 'Graduate',
+      title: 'Decoherence, einselection, and the quantum origins of the classical',
+      author: 'Wojciech Hubert Zurek',
+      venue: 'Rev. Mod. Phys. 75, 715 (2003)',
+      identifier: 'DOI: 10.1103/RevModPhys.75.715 · arXiv:quant-ph/0105127',
+      url: 'https://doi.org/10.1103/RevModPhys.75.715',
+      note: 'Foundational review explaining environment-induced superselection, pointer states, and how environmental entanglement suppresses coherence.',
+      citation: 'W. H. Zurek, Rev. Mod. Phys. 75, 715 (2003).'
+    },
+    {
+      id: 'manzano-lindblad',
+      category: 'openq',
+      categoryLabel: 'Open Quantum Systems',
+      type: 'paper',
+      typeLabel: 'Tutorial',
+      level: 'Advanced UG',
+      title: 'A short introduction to the Lindblad master equation',
+      author: 'Daniel Manzano',
+      venue: 'AIP Advances 10, 025106 (2020)',
+      identifier: 'DOI: 10.1063/1.5115323 · arXiv:1906.04478',
+      url: 'https://arxiv.org/abs/1906.04478',
+      note: 'Concise, practical walkthrough of the Born-Markov and secular approximations, jump operators, and steady-state solutions.',
+      citation: 'D. Manzano, AIP Advances 10, 025106 (2020), arXiv:1906.04478.'
+    },
+
+    // ── MATHEMATICAL PHYSICS ──
+    {
+      id: 'nakahara-gtp',
+      category: 'math',
+      categoryLabel: 'Mathematical Physics',
+      type: 'book',
+      typeLabel: 'Textbook',
+      level: 'Graduate',
+      title: 'Geometry, Topology and Physics (2nd ed.)',
+      author: 'Mikio Nakahara',
+      venue: 'CRC Press / Taylor & Francis (2003)',
+      identifier: 'ISBN 978-0-7503-0606-5',
+      url: 'https://www.taylorfrancis.com/books/mono/10.1201/9781315275826/geometry-topology-physics-mikio-nakahara',
+      note: 'Best single-volume reference for manifolds, homology, de Rham cohomology, fiber bundles, connections, and characteristic classes aimed at physicists.',
+      citation: 'M. Nakahara, Geometry, Topology and Physics, 2nd ed. (CRC Press, 2003), ISBN 978-0-7503-0606-5.'
+    },
+    {
+      id: 'bott-tu',
+      category: 'math',
+      categoryLabel: 'Mathematical Physics',
+      type: 'book',
+      typeLabel: 'Textbook',
+      level: 'Graduate',
+      title: 'Differential Forms in Algebraic Topology',
+      author: 'Raoul Bott and Loring W. Tu',
+      venue: 'Springer GTM 82 (1982)',
+      identifier: 'ISBN 978-0-387-90613-3 · DOI: 10.1007/978-1-4757-3951-0',
+      url: 'https://doi.org/10.1007/978-1-4757-3951-0',
+      note: 'Rigorous yet readable treatment of de Rham cohomology, Mayer-Vietoris sequences, spectral sequences, and characteristic classes.',
+      citation: 'R. Bott and L. W. Tu, Differential Forms in Algebraic Topology (Springer, 1982), ISBN 978-0-387-90613-3.'
+    },
+    {
+      id: 'tung-groups',
+      category: 'math',
+      categoryLabel: 'Mathematical Physics',
+      type: 'book',
+      typeLabel: 'Textbook',
+      level: 'Advanced UG',
+      title: 'Group Theory in Physics',
+      author: 'Wu-Ki Tung',
+      venue: 'World Scientific (1985)',
+      identifier: 'ISBN 978-9971-966-57-7 · DOI: 10.1142/0097',
+      url: 'https://doi.org/10.1142/0097',
+      note: 'Clean treatment of finite groups, Lie groups, and representation theory written directly for physics applications.',
+      citation: 'W.-K. Tung, Group Theory in Physics (World Scientific, 1985), ISBN 978-9971-966-57-7.'
+    },
+    {
+      id: 'etingof-lie',
+      category: 'math',
+      categoryLabel: 'Mathematical Physics',
+      type: 'notes',
+      typeLabel: 'Lecture Notes',
+      level: 'Graduate',
+      title: 'Lie Groups and Lie Algebras I (MIT 18.745)',
+      author: 'Pavel Etingof',
+      venue: 'MIT OpenCourseWare (Fall 2020)',
+      identifier: 'Open PDF · MIT OCW 18.745',
+      url: 'https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec_full.pdf',
+      note: 'Complete lecture notes covering Lie algebras, root systems, Dynkin diagrams, and representations of semisimple Lie groups.',
+      citation: 'P. Etingof, Lie Groups and Lie Algebras I, MIT OpenCourseWare 18.745 (2020).'
+    },
+    {
+      id: 'arnold-mech',
+      category: 'math',
+      categoryLabel: 'Mathematical Physics',
+      type: 'book',
+      typeLabel: 'Textbook',
+      level: 'Graduate',
+      title: 'Mathematical Methods of Classical Mechanics (2nd ed.)',
+      author: 'V. I. Arnold',
+      venue: 'Springer GTM 60 (1989)',
+      identifier: 'ISBN 978-0-387-96890-2 · DOI: 10.1007/978-1-4757-2063-1',
+      url: 'https://doi.org/10.1007/978-1-4757-2063-1',
+      note: 'Symplectic geometry, Hamiltonian flows, and integrable systems presented with geometric clarity.',
+      citation: 'V. I. Arnold, Mathematical Methods of Classical Mechanics, 2nd ed. (Springer, 1989), ISBN 978-0-387-96890-2.'
+    },
+
+    // ── QUANTUM FIELD THEORY ──
+    {
+      id: 'altland-simons',
+      category: 'qft',
+      categoryLabel: 'Quantum Field Theory',
+      type: 'book',
+      typeLabel: 'Textbook',
+      level: 'Graduate',
+      title: 'Condensed Matter Field Theory (2nd ed.)',
+      author: 'Alexander Altland and Ben Simons',
+      venue: 'Cambridge University Press (2010)',
+      identifier: 'ISBN 978-0-521-76975-4',
+      url: 'https://search.worldcat.org/search?q=bn:9780521769754',
+      note: 'Essential field theory reference for condensed matter: coherent-state path integrals, Hubbard-Stratonovich decoupling, renormalization group, and Keldysh methods.',
+      citation: 'A. Altland and B. Simons, Condensed Matter Field Theory, 2nd ed. (Cambridge University Press, 2010), ISBN 978-0-521-76975-4.'
+    },
+    {
+      id: 'peskin-schroeder',
+      category: 'qft',
+      categoryLabel: 'Quantum Field Theory',
+      type: 'book',
+      typeLabel: 'Textbook',
+      level: 'Graduate',
+      title: 'An Introduction to Quantum Field Theory',
+      author: 'Michael E. Peskin and Daniel V. Schroeder',
+      venue: 'CRC Press / Westview (1995)',
+      identifier: 'ISBN 978-0-201-50397-5',
+      url: 'https://search.worldcat.org/search?q=bn:9780201503975',
+      note: 'Standard first graduate text for canonical quantization, Feynman diagrams, QED, renormalization, and non-Abelian gauge theory.',
+      citation: 'M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Westview Press, 1995), ISBN 978-0-201-50397-5.'
+    },
+    {
+      id: 'tong-qft',
+      category: 'qft',
+      categoryLabel: 'Quantum Field Theory',
+      type: 'notes',
+      typeLabel: 'Lecture Notes',
+      level: 'Graduate',
+      title: 'Lectures on Quantum Field Theory',
+      author: 'David Tong',
+      venue: 'University of Cambridge (DAMTP)',
+      identifier: 'Open PDF · DAMTP Cambridge',
+      url: 'https://www.damtp.cam.ac.uk/user/tong/qft.html',
+      note: 'Clear, well-paced lecture notes on classical fields, canonical quantization, Dirac spinors, and interacting field theories.',
+      citation: 'D. Tong, Lectures on Quantum Field Theory, University of Cambridge (DAMTP).'
+    },
+    {
+      id: 'shankar-rg',
+      category: 'qft',
+      categoryLabel: 'Quantum Field Theory',
+      type: 'paper',
+      typeLabel: 'Review',
+      level: 'Graduate',
+      title: 'Renormalization-group approach to interacting fermions',
+      author: 'R. Shankar',
+      venue: 'Rev. Mod. Phys. 66, 129 (1994)',
+      identifier: 'DOI: 10.1103/RevModPhys.66.129',
+      url: 'https://doi.org/10.1103/RevModPhys.66.129',
+      note: 'Pedagogical derivation of Wilsonian RG for Fermi liquids, showing directly why BCS pairing appears as a marginal instability.',
+      citation: 'R. Shankar, Rev. Mod. Phys. 66, 129 (1994).'
+    },
+    {
+      id: 'kardar-fields',
+      category: 'qft',
+      categoryLabel: 'Quantum Field Theory',
+      type: 'book',
+      typeLabel: 'Textbook',
+      level: 'Graduate',
+      title: 'Statistical Physics of Fields',
+      author: 'Mehran Kardar',
+      venue: 'Cambridge University Press (2007)',
+      identifier: 'ISBN 978-0-521-87341-3',
+      url: 'https://search.worldcat.org/search?q=bn:9780521873413',
+      note: 'Concise, well-structured treatment of Landau-Ginzburg theory, fluctuations, scaling, and the epsilon expansion.',
+      citation: 'M. Kardar, Statistical Physics of Fields (Cambridge University Press, 2007), ISBN 978-0-521-87341-3.'
+    },
+
+    // ── COMPUTATIONAL PHYSICS ──
+    {
+      id: 'sandvik-spin',
+      category: 'comp',
+      categoryLabel: 'Computational',
+      type: 'paper',
+      typeLabel: 'Lecture Notes',
+      level: 'Graduate',
+      title: 'Computational Studies of Quantum Spin Systems',
+      author: 'Anders W. Sandvik',
+      venue: 'AIP Conf. Proc. 1297, 135 (2010)',
+      identifier: 'DOI: 10.1063/1.3518900 · arXiv:1101.3281',
+      url: 'https://arxiv.org/abs/1101.3281',
+      note: 'Practical guide to exact diagonalization with lattice symmetries, Lanczos methods, and quantum Monte Carlo for spin Hamiltonians.',
+      citation: 'A. W. Sandvik, AIP Conf. Proc. 1297, 135 (2010), arXiv:1101.3281.'
+    },
+    {
+      id: 'schollwock-dmrg',
+      category: 'comp',
+      categoryLabel: 'Computational',
+      type: 'paper',
+      typeLabel: 'Review',
+      level: 'Research',
+      title: 'The density-matrix renormalization group in the age of matrix product states',
+      author: 'Ulrich Schollwöck',
+      venue: 'Annals of Physics 326, 96 (2011)',
+      identifier: 'DOI: 10.1016/j.aop.2010.09.012 · arXiv:1008.3477',
+      url: 'https://arxiv.org/abs/1008.3477',
+      note: 'Standard reference connecting DMRG algorithms to the Matrix Product State formalism and time-evolution methods.',
+      citation: 'U. Schollwöck, Ann. Phys. 326, 96 (2011), arXiv:1008.3477.'
+    },
+    {
+      id: 'orus-tensor',
+      category: 'comp',
+      categoryLabel: 'Computational',
+      type: 'paper',
+      typeLabel: 'Review',
+      level: 'Research',
+      title: 'A practical introduction to tensor networks: Matrix product states and projected entangled pair states',
+      author: 'Román Orús',
+      venue: 'Annals of Physics 349, 117 (2014)',
+      identifier: 'DOI: 10.1016/j.aop.2014.06.013 · arXiv:1306.2164',
+      url: 'https://arxiv.org/abs/1306.2164',
+      note: 'Accessible introduction to tensor network diagrams, area laws, MPS, and PEPS for correlated lattice models.',
+      citation: 'R. Orús, Ann. Phys. 349, 117 (2014), arXiv:1306.2164.'
+    },
+    {
+      id: 'pythtb-docs',
+      category: 'comp',
+      categoryLabel: 'Computational',
+      type: 'notes',
+      typeLabel: 'Documentation',
+      level: 'Advanced UG',
+      title: 'PythTB: Python Tight Binding Package & Examples',
+      author: 'Sinisa Coh and David Vanderbilt',
+      venue: 'Rutgers University',
+      identifier: 'Open Docs · Python Package',
+      url: 'https://www.physics.rutgers.edu/pythtb/',
+      note: 'Clean Python toolkit for building tight-binding models, computing ribbon edge spectra, Berry phases, and Chern numbers.',
+      citation: 'S. Coh and D. Vanderbilt, Python Tight Binding (PythTB), Rutgers University.'
+    },
+    {
+      id: 'carrasquilla-ml',
+      category: 'comp',
+      categoryLabel: 'Computational',
+      type: 'paper',
+      typeLabel: 'Paper',
+      level: 'Research',
+      title: 'Machine learning phases of matter',
+      author: 'Juan Carrasquilla and Roger G. Melko',
+      venue: 'Nature Physics 13, 431 (2017)',
+      identifier: 'DOI: 10.1038/nphys4035 · arXiv:1605.01735',
+      url: 'https://arxiv.org/abs/1605.01735',
+      note: 'Early demonstration of using neural networks to classify ordered and topological phases directly from Monte Carlo spin configurations.',
+      citation: 'J. Carrasquilla and R. G. Melko, Nature Physics 13, 431 (2017), arXiv:1605.01735.'
+    },
+
+    // ── POPULAR SCIENCE & ESSAYS ──
+    {
+      id: 'anderson-more',
+      category: 'pop',
+      categoryLabel: 'Popular Science & Essays',
+      type: 'paper',
+      typeLabel: 'Essay',
+      level: 'General',
+      title: 'More Is Different',
+      author: 'Philip W. Anderson',
+      venue: 'Science 177, 393 (1972)',
+      identifier: 'DOI: 10.1126/science.177.4047.393',
+      url: 'https://doi.org/10.1126/science.177.4047.393',
+      note: 'The classic four-page essay on symmetry breaking and emergence, explaining why condensed matter physics has its own fundamental laws.',
+      citation: 'P. W. Anderson, Science 177, 393 (1972).'
+    },
+    {
+      id: 'feynman-character',
+      category: 'pop',
+      categoryLabel: 'Popular Science & Essays',
+      type: 'book',
+      typeLabel: 'Book',
+      level: 'General',
+      title: 'The Character of Physical Law',
+      author: 'Richard P. Feynman',
+      venue: 'MIT Press (2017 ed.)',
+      identifier: 'ISBN 978-0-262-53341-6',
+      url: 'https://search.worldcat.org/search?q=bn:9780262533416',
+      note: 'Seven Messenger Lectures from 1964 on symmetry, conservation laws, irreversibility, and how physicists actually search for new laws.',
+      citation: 'R. P. Feynman, The Character of Physical Law (MIT Press, 2017), ISBN 978-0-262-53341-6.'
+    },
+    {
+      id: 'feynman-qed',
+      category: 'pop',
+      categoryLabel: 'Popular Science & Essays',
+      type: 'book',
+      typeLabel: 'Book',
+      level: 'General',
+      title: 'QED: The Strange Theory of Light and Matter',
+      author: 'Richard P. Feynman',
+      venue: 'Princeton University Press (2006 ed.)',
+      identifier: 'ISBN 978-0-691-12575-6',
+      url: 'https://search.worldcat.org/search?q=bn:9780691125756',
+      note: 'Explains path integrals, probability amplitudes, and quantum electrodynamics using rotating arrows instead of equations.',
+      citation: 'R. P. Feynman, QED: The Strange Theory of Light and Matter (Princeton University Press, 2006), ISBN 978-0-691-12575-6.'
+    },
+    {
+      id: 'laughlin-universe',
+      category: 'pop',
+      categoryLabel: 'Popular Science & Essays',
+      type: 'book',
+      typeLabel: 'Book',
+      level: 'General',
+      title: 'A Different Universe: Reinventing Physics from the Bottom Down',
+      author: 'Robert B. Laughlin',
+      venue: 'Basic Books (2005)',
+      identifier: 'ISBN 978-0-465-03828-2',
+      url: 'https://search.worldcat.org/search?q=bn:9780465038282',
+      note: 'Sharp, opinionated case for emergence in modern physics from a condensed matter theorist.',
+      citation: 'R. B. Laughlin, A Different Universe (Basic Books, 2005), ISBN 978-0-465-03828-2.'
+    },
+    {
+      id: 'farmelo-dirac',
+      category: 'pop',
+      categoryLabel: 'Popular Science & Essays',
+      type: 'book',
+      typeLabel: 'Book',
+      level: 'General',
+      title: 'The Strangest Man: The Hidden Life of Paul Dirac',
+      author: 'Graham Farmelo',
+      venue: 'Basic Books (2009)',
+      identifier: 'ISBN 978-0-465-02210-6',
+      url: 'https://search.worldcat.org/search?q=bn:9780465022106',
+      note: 'Detailed, well-researched biography of Paul Dirac that takes his mathematics and personality equally seriously.',
+      citation: 'G. Farmelo, The Strangest Man: The Hidden Life of Paul Dirac (Basic Books, 2009), ISBN 978-0-465-02210-6.'
+    },
+    {
+      id: 'weinberg-dreams',
+      category: 'pop',
+      categoryLabel: 'Popular Science & Essays',
+      type: 'book',
+      typeLabel: 'Book',
+      level: 'General',
+      title: 'Dreams of a Final Theory',
+      author: 'Steven Weinberg',
+      venue: 'Vintage Books (1994)',
+      identifier: 'ISBN 978-0-679-74408-5',
+      url: 'https://search.worldcat.org/search?q=bn:9780679744085',
+      note: 'Thoughtful defense of reductionism and symmetry principles in fundamental physics, making a great counterweight to Anderson and Laughlin.',
+      citation: 'S. Weinberg, Dreams of a Final Theory (Vintage Books, 1994), ISBN 978-0-679-74408-5.'
+    }
+  ];
+
+  // ───────── STATE ─────────
+  let activeCategory = 'all';
+  let activeType = 'all';
+  let searchQuery = '';
+  let viewMode = 'cards';
+  let onlySaved = false;
+  let savedIds = new Set(JSON.parse(localStorage.getItem('sg_saved_resources') || '[]'));
+  let activeModalItem = null;
+
+  const catStrip = document.getElementById('catStrip');
+  const typeFilters = document.getElementById('typeFilters');
+  const searchInput = document.getElementById('searchInput');
+  const libraryContainer = document.getElementById('libraryContainer');
+  const statusMeta = document.getElementById('statusMeta');
+  const savedCountEl = document.getElementById('savedCount');
+  const savedToggleBtn = document.getElementById('savedToggleBtn');
+  const randomBtn = document.getElementById('randomBtn');
+
+  const detailModal = document.getElementById('detailModal');
+  const modalClose = document.getElementById('modalClose');
+  const modalEyebrow = document.getElementById('modalEyebrow');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalAuthor = document.getElementById('modalAuthor');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalMeta = document.getElementById('modalMeta');
+  const modalLink = document.getElementById('modalLink');
+  const modalCopyBtn = document.getElementById('modalCopyBtn');
+  const modalSaveBtn = document.getElementById('modalSaveBtn');
+  const toastEl = document.getElementById('toast');
+
+  function persistSaved() {
+    localStorage.setItem('sg_saved_resources', JSON.stringify([...savedIds]));
+    savedCountEl.textContent = savedIds.size;
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  function copyText(text, msg = 'Citation copied to clipboard') {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+  }
+
+  function toggleSave(id) {
+    if (savedIds.has(id)) {
+      savedIds.delete(id);
+      showToast('Removed from saved list');
+    } else {
+      savedIds.add(id);
+      showToast('Saved to reading list');
+    }
+    persistSaved();
+    renderLibrary();
+    if (activeModalItem && activeModalItem.id === id) {
+      modalSaveBtn.textContent = savedIds.has(id) ? 'Saved ✓' : 'Save to List';
+      modalSaveBtn.classList.toggle('active', savedIds.has(id));
+    }
+  }
+
+  function getFilteredItems() {
+    const q = searchQuery.trim().toLowerCase();
+    return RESOURCES.filter(item => {
+      if (onlySaved && !savedIds.has(item.id)) return false;
+      if (activeCategory !== 'all' && item.category !== activeCategory) return false;
+      if (activeType !== 'all' && item.type !== activeType) return false;
+      if (q) {
+        const hay = `${item.title} ${item.author} ${item.venue} ${item.identifier} ${item.note} ${item.categoryLabel}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderCategories() {
+    catStrip.innerHTML = '';
+    CATEGORIES.forEach(cat => {
+      const count = cat.id === 'all'
+        ? RESOURCES.length
+        : RESOURCES.filter(r => r.category === cat.id).length;
+      const btn = document.createElement('button');
+      btn.className = 'cat-pill' + (cat.id === activeCategory ? ' active' : '');
+      btn.innerHTML = `${cat.label} <span class="pill-count">${count}</span>`;
+      btn.addEventListener('click', () => {
+        activeCategory = cat.id;
+        renderCategories();
+        renderLibrary();
+      });
+      catStrip.appendChild(btn);
+    });
+  }
+
+  function bookmarkSvg(filled) {
+    return `<svg width="14" height="14" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
+  }
+
+  function renderLibrary() {
+    const items = getFilteredItems();
+    statusMeta.innerHTML = `Showing <strong>${items.length}</strong> of ${RESOURCES.length} items`;
+
+    if (items.length === 0) {
+      libraryContainer.innerHTML = `
+        <div class="empty-state">
+          <h3>No matching resources</h3>
+          <p>Try clearing a filter or broadening your search query.</p>
+          <button class="dock-btn" id="resetFiltersBtn">Reset All Filters</button>
+        </div>
+      `;
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAll);
+      return;
+    }
+
+    if (viewMode === 'cards') {
+      const grid = document.createElement('div');
+      grid.className = 'shelf-grid';
+
+      items.forEach(item => {
+        const isSaved = savedIds.has(item.id);
+        const card = document.createElement('article');
+        card.className = 'res-card';
+        card.dataset.type = item.type;
+
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="card-badges">
+              <span class="type-badge ${item.type}">${item.typeLabel}</span>
+              <span class="level-badge">${item.level}</span>
+            </div>
+            <button class="save-btn ${isSaved ? 'saved' : ''}" aria-label="Bookmark resource" title="Save to reading list">
+              ${bookmarkSvg(isSaved)}
+            </button>
+          </div>
+          <h3 class="card-title">${item.title}</h3>
+          <div class="card-author">${item.author}</div>
+          <p class="card-note">${item.note}</p>
+          <div class="card-id-line" title="${item.venue} · ${item.identifier}">${item.venue} · ${item.identifier}</div>
+          <div class="card-footer">
+            <a class="card-link" href="${item.url}" target="_blank" rel="noopener">Open <span>↗</span></a>
+            <button class="cite-mini-btn">Copy Cite</button>
+          </div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.card-link') || e.target.closest('.save-btn') || e.target.closest('.cite-mini-btn')) return;
+          openModal(item);
+        });
+
+        card.querySelector('.save-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleSave(item.id);
+        });
+
+        card.querySelector('.cite-mini-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          copyText(item.citation);
+        });
+
+        grid.appendChild(card);
+      });
+
+      libraryContainer.innerHTML = '';
+      libraryContainer.appendChild(grid);
+    } else {
+      const list = document.createElement('div');
+      list.className = 'index-list';
+
+      items.forEach(item => {
+        const isSaved = savedIds.has(item.id);
+        const row = document.createElement('div');
+        row.className = 'index-row';
+        row.innerHTML = `
+          <span class="type-badge ${item.type}">${item.typeLabel}</span>
+          <div>
+            <div class="index-title">${item.title}</div>
+            <div class="index-sub">${item.author} · ${item.venue}</div>
+          </div>
+          <span class="index-id">${item.identifier}</span>
+          <div class="index-actions">
+            <button class="cite-mini-btn">Cite</button>
+            <a class="card-link" href="${item.url}" target="_blank" rel="noopener">↗</a>
+            <button class="save-btn ${isSaved ? 'saved' : ''}" aria-label="Bookmark">${bookmarkSvg(isSaved)}</button>
+          </div>
+        `;
+
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('.card-link') || e.target.closest('.save-btn') || e.target.closest('.cite-mini-btn')) return;
+          openModal(item);
+        });
+
+        row.querySelector('.cite-mini-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          copyText(item.citation);
+        });
+
+        row.querySelector('.save-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleSave(item.id);
+        });
+
+        list.appendChild(row);
+      });
+
+      libraryContainer.innerHTML = '';
+      libraryContainer.appendChild(list);
+    }
+  }
+
+  function resetAll() {
+    activeCategory = 'all';
+    activeType = 'all';
+    searchQuery = '';
+    onlySaved = false;
+    searchInput.value = '';
+    savedToggleBtn.classList.remove('active');
+    typeFilters.querySelectorAll('.type-chip').forEach(c => c.classList.toggle('active', c.dataset.type === 'all'));
+    renderCategories();
+    renderLibrary();
+  }
+
+  // ───────── MODAL ─────────
+  function openModal(item) {
+    activeModalItem = item;
+    const isSaved = savedIds.has(item.id);
+    modalEyebrow.textContent = `${item.categoryLabel} · ${item.typeLabel} · ${item.level}`;
+    modalTitle.textContent = item.title;
+    modalAuthor.textContent = item.author;
+    modalDesc.textContent = item.note;
+    modalMeta.innerHTML = `<div><strong>Publication:</strong> ${item.venue}</div><div><strong>Identifier:</strong> ${item.identifier}</div><div><strong>Citation:</strong> ${item.citation}</div>`;
+    modalLink.href = item.url;
+    modalSaveBtn.textContent = isSaved ? 'Saved ✓' : 'Save to List';
+    modalSaveBtn.classList.toggle('active', isSaved);
+    detailModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    detailModal.classList.remove('open');
+    document.body.style.overflow = '';
+    activeModalItem = null;
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  detailModal.addEventListener('click', (e) => {
+    if (e.target === detailModal) closeModal();
+  });
+  modalCopyBtn.addEventListener('click', () => {
+    if (activeModalItem) copyText(activeModalItem.citation);
+  });
+  modalSaveBtn.addEventListener('click', () => {
+    if (activeModalItem) toggleSave(activeModalItem.id);
+  });
+
+  // ───────── EVENT BINDINGS ─────────
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderLibrary();
+  });
+
+  typeFilters.querySelectorAll('.type-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      typeFilters.querySelectorAll('.type-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeType = chip.dataset.type;
+      renderLibrary();
+    });
+  });
+
+  document.querySelectorAll('.view-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      viewMode = btn.dataset.view;
+      renderLibrary();
+    });
+  });
+
+  savedToggleBtn.addEventListener('click', () => {
+    onlySaved = !onlySaved;
+    savedToggleBtn.classList.toggle('active', onlySaved);
+    renderLibrary();
+  });
+
+  randomBtn.addEventListener('click', () => {
+    const items = getFilteredItems();
+    if (!items.length) {
+      showToast('No items in current filter');
+      return;
+    }
+    const pick = items[Math.floor(Math.random() * items.length)];
+    openModal(pick);
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && detailModal.classList.contains('open')) {
+      closeModal();
+      return;
+    }
+    if (e.key === '/' && document.activeElement !== searchInput && !detailModal.classList.contains('open')) {
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+
+  // ───────── NAV & THEME TOGGLE ─────────
   document.getElementById('menuBtn').addEventListener('click', () => {
     document.querySelector('.nav-links').classList.toggle('open');
   });
 
-  // Tabs
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const tabPanels = document.querySelectorAll('.tab-panel');
-
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.tab;
-
-      tabBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      tabPanels.forEach(p => {
-        if (p.id === 'tab-' + target) {
-          p.classList.add('active');
-          p.querySelectorAll('.reveal:not(.visible)').forEach((el, i) => {
-            setTimeout(() => el.classList.add('visible'), i * 60);
-          });
-        } else {
-          p.classList.remove('active');
-        }
-      });
-
-      btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-    });
-  });
-
-  // Intersection observer for scroll reveals
-  const reveals = document.querySelectorAll('.reveal');
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 60);
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.06 });
-  reveals.forEach(r => obs.observe(r));
-
-  setTimeout(() => {
-    document.querySelectorAll('#tab-math .reveal').forEach((el, i) => {
-      setTimeout(() => el.classList.add('visible'), i * 60);
-    });
-  }, 300);
-
-  // Theme toggle
   const themeBtn = document.getElementById('themeBtn');
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light') {
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'light') {
     document.body.classList.add('light');
     themeBtn.textContent = 'DARK';
   }
@@ -1846,6 +1735,11 @@
     themeBtn.textContent = isLight ? 'DARK' : 'LIGHT';
     localStorage.setItem('theme', isLight ? 'light' : 'dark');
   });
+
+  // ───────── INIT ─────────
+  persistSaved();
+  renderCategories();
+  renderLibrary();
 </script>
 </body>
 </html>
