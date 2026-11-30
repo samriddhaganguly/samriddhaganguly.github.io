@@ -187,7 +187,7 @@
     }
 
     /* =========================================================================
-       CENTRAL HOME PORTAL TRANSITION OVERLAY
+       CENTRAL HOME PORTAL TRANSITION OVERLAY (FLUID STARRY-SWIRL CANVAS)
        ========================================================================= */
     #portal-transition-veil {
       position: fixed;
@@ -197,32 +197,44 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background:
-        radial-gradient(circle at var(--px, 50%) var(--py, 50%), rgba(var(--accent-rgb), 0.22) 0%, var(--bg) 58%);
-      clip-path: circle(0px at var(--px, 50%) var(--py, 50%));
+      background-color: var(--bg);
       opacity: 0;
-      transition:
-        clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.35s ease;
+      visibility: hidden;
+      will-change: opacity;
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.36s ease;
     }
     #portal-transition-veil.entering {
       pointer-events: auto;
       opacity: 1;
-      clip-path: circle(155vmax at var(--px, 50%) var(--py, 50%));
+      visibility: visible;
+    }
+    #portal-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .portal-caption {
+      position: relative;
+      z-index: 2;
       font-family: 'DM Mono', monospace;
       font-size: 11px;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--accent);
       opacity: 0;
-      transform: scale(0.94);
-      transition: opacity 0.35s ease 0.18s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;
+      transform: translateY(6px);
+      transition: opacity 0.42s ease 0.16s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.16s;
     }
     #portal-transition-veil.entering .portal-caption {
       opacity: 1;
-      transform: scale(1);
+      transform: translateY(0);
+    }
+    #portal-transition-veil.settling .portal-caption {
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
     /* =========================================================================
@@ -562,6 +574,7 @@
 
   <!-- Portal Transition Overlay for Navigating to /home/ -->
   <div id="portal-transition-veil" aria-hidden="true">
+    <canvas id="portal-canvas" aria-hidden="true"></canvas>
     <span class="portal-caption">Entering Home</span>
   </div>
 
@@ -693,7 +706,7 @@
       'use strict';
 
       /* -----------------------------------------------------------------------
-         1. MINIMALIST DUAL-THEME PALETTES (MIDNIGHT SLATE-SAPPHIRE / ALABASTER-SAPPHIRE)
+1. MINIMALIST DUAL-THEME PALETTES (MIDNIGHT SLATE-SAPPHIRE / ALABASTER-SAPPHIRE)
          ----------------------------------------------------------------------- */
       const THEMES = {
         dark: {
@@ -722,7 +735,7 @@
       document.documentElement.setAttribute('data-theme', currentThemeKey);
 
       /* -----------------------------------------------------------------------
-         2. SUBTLE HARMONIC WEB AUDIO (OFF BY DEFAULT)
+2. SUBTLE HARMONIC WEB AUDIO (OFF BY DEFAULT)
          ----------------------------------------------------------------------- */
       const SoundFX = {
         ctx: null,
@@ -773,7 +786,7 @@
       };
 
       /* -----------------------------------------------------------------------
-         3. PORTFOLIO MODULES (CONNECTED TO REAL SITE ROUTES)
+3. PORTFOLIO MODULES (CONNECTED TO REAL SITE ROUTES)
          ----------------------------------------------------------------------- */
       const MODULES = [
         {
@@ -815,7 +828,7 @@
                 </div>
               `
             },
-{
+            {
               label: 'News',
               html: `
                 <div class="space-y-2 text-[12.5px]">
@@ -1087,13 +1100,14 @@
       ];
 
       /* -----------------------------------------------------------------------
-         4. DUAL THREE.JS SCENES (BACKGROUND + SHARP ISOLATED FOREGROUND)
+4. DUAL THREE.JS SCENES (BACKGROUND + SHARP ISOLATED FOREGROUND)
          ----------------------------------------------------------------------- */
       const bgContainer = document.getElementById('webgl-bg');
       const fgContainer = document.getElementById('webgl-fg');
       const interactionStage = document.getElementById('interaction-stage');
       const focusBlurVeil = document.getElementById('focus-blur-veil');
       const portalVeil = document.getElementById('portal-transition-veil');
+      const portalCanvas = document.getElementById('portal-canvas');
 
       const bgScene = new THREE.Scene();
       bgScene.fog = new THREE.FogExp2(THEMES[currentThemeKey].bgHex, 0.019);
@@ -1211,7 +1225,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         5. ARCHITECTURAL FLOOR GRID, ASTROLABE RINGS & PARTICLES (BG SCENE)
+5. ARCHITECTURAL FLOOR GRID, ASTROLABE RINGS & PARTICLES (BG SCENE)
          ----------------------------------------------------------------------- */
       const floorY = -2.5;
 
@@ -1265,7 +1279,7 @@
       bgScene.add(particleField);
 
       /* -----------------------------------------------------------------------
-         6. CENTRAL GIMBAL CORE — INTERACTIVE HOME PORTAL (/home/)
+6. CENTRAL GIMBAL CORE — INTERACTIVE HOME PORTAL (/home/)
          ----------------------------------------------------------------------- */
       const raycastTargets = [];
 
@@ -1299,7 +1313,7 @@
       raycastTargets.push(coreHitMesh);
 
       /* -----------------------------------------------------------------------
-         7. 5 ARCHITECTURAL 3D SCULPTURES (CLEAN PARAMETRIC & SOLID MESHES)
+7. 5 ARCHITECTURAL 3D SCULPTURES (CLEAN PARAMETRIC & SOLID MESHES)
          ----------------------------------------------------------------------- */
       const ORBIT_RADIUS = 5.8;
       const moduleObjects = [];
@@ -1598,7 +1612,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         8. PROJECTED LABELS, CENTRAL HOME TAG & RESPONSIVE DOCK
+8. PROJECTED LABELS, CENTRAL HOME TAG & RESPONSIVE DOCK
          ----------------------------------------------------------------------- */
       const projectedLabelsLayer = document.getElementById('projected-labels-layer');
       const coreHomeTag = document.getElementById('core-home-tag');
@@ -1634,12 +1648,15 @@
       coreHomeTag.addEventListener('click', () => enterHomePortal());
 
       /* -----------------------------------------------------------------------
-         9. FOREGROUND ISOLATION, HOME PORTAL TRANSITION & CAMERA FRAMING
+9. FOREGROUND ISOLATION, FLUID STARRY-NIGHT HOME PORTAL & CAMERA FRAMING
          ----------------------------------------------------------------------- */
       let hoveredIndex = -1;
       let isCoreHovered = false;
       let coreHoverAmount = 0;
       let isEnteringHome = false;
+      let portalCoversWebGL = false;
+      let portalRafId = null;
+      let portalNavTimer = null;
 
       let focusedIndex = -1;
       let fgIsolatedIndex = -1;
@@ -1714,34 +1731,216 @@
         updateCursor();
       }
 
-      // Smooth dive + radial portal transition into /home/
+      // Silky 60fps Starry-Night Swirling Streamline Canvas Transition
+      function startStarryPortalAnimation(originX, originY) {
+        if (portalRafId) cancelAnimationFrame(portalRafId);
+        const ctx = portalCanvas.getContext('2d', { alpha: false });
+        if (!ctx) return;
+
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        portalCanvas.width = Math.floor(w * ratio);
+        portalCanvas.height = Math.floor(h * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        const isLight = currentThemeKey === 'light';
+        const bgColor = isLight ? '#f6f4ef' : '#0c1017';
+        const fadeFill = isLight ? 'rgba(246, 244, 239, 0.14)' : 'rgba(12, 16, 23, 0.14)';
+        const strokePalette = isLight
+          ? ['#2b4ea8', '#4a728c', '#1d3575', '#6c87b5']
+          : ['#7aa2f7', '#8fa6bf', '#c2d0e6', '#5678c8'];
+
+        // Seed painting-like swirling filaments and luminous stars around two Van Gogh eddies
+        const cx = originX || w * 0.5;
+        const cy = originY || h * 0.5;
+        const maxR = Math.hypot(w, h) * 0.65;
+
+        const eddies = [
+          { x: cx, y: cy, strength: 1.0, dir: 1 },
+          { x: w * 0.26, y: h * 0.34, strength: 0.55, dir: -1 },
+          { x: w * 0.76, y: h * 0.66, strength: 0.55, dir: 1 }
+        ];
+
+        const streamCount = w < 768 ? 110 : 185;
+        const streams = [];
+        for (let i = 0; i < streamCount; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 24 + Math.pow(Math.random(), 0.72) * maxR;
+          streams.push({
+            x: cx + Math.cos(angle) * dist,
+            y: cy + Math.sin(angle) * dist,
+            speed: 2.2 + Math.random() * 2.8,
+            width: 1.0 + Math.random() * 2.1,
+            color: strokePalette[i % strokePalette.length],
+            alpha: 0.35 + Math.random() * 0.55
+          });
+        }
+
+        const starCount = w < 768 ? 22 : 38;
+        const stars = [];
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 1.4 + Math.random() * 2.6,
+            phase: Math.random() * Math.PI * 2,
+            color: strokePalette[i % 2 === 0 ? 0 : 2]
+          });
+        }
+
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, w, h);
+
+        const startTime = performance.now();
+        const totalDuration = 920;
+
+        function renderFrame(now) {
+          if (!isEnteringHome) return;
+          const elapsed = now - startTime;
+          const progress = Math.min(1, elapsed / totalDuration);
+
+          // Pause underlying WebGL once veil has reached full opacity for 100% smooth 60fps
+          if (elapsed > 360) portalCoversWebGL = true;
+
+          // Soft trail decay for painterly brushstroke continuity
+          ctx.fillStyle = fadeFill;
+          ctx.fillRect(0, 0, w, h);
+
+          // Draw swirling Van Gogh style luminous eddies
+          ctx.lineCap = 'round';
+          for (let i = 0; i < streams.length; i++) {
+            const s = streams[i];
+            const prevX = s.x;
+            const prevY = s.y;
+
+            let vx = 0;
+            let vy = 0;
+            for (let e = 0; e < eddies.length; e++) {
+              const ed = eddies[e];
+              const dx = s.x - ed.x;
+              const dy = s.y - ed.y;
+              const d2 = dx * dx + dy * dy + 2400;
+              const d = Math.sqrt(d2);
+              // Tangential swirl + gentle inward pull
+              const falloff = (ed.strength * 260) / (d + 110);
+              vx += (-dy / d * ed.dir - dx / d * 0.14) * falloff;
+              vy += (dx / d * ed.dir - dy / d * 0.14) * falloff;
+            }
+
+            // Gentle harmonic undulation
+            const wave = Math.sin(s.x * 0.008 + elapsed * 0.002) * 0.35;
+            vx += Math.cos(wave) * 0.45;
+            vy += Math.sin(wave) * 0.45;
+
+            const vLen = Math.hypot(vx, vy) || 1;
+            const boost = 1 + Math.sin(progress * Math.PI) * 1.15;
+            s.x += (vx / vLen) * s.speed * boost;
+            s.y += (vy / vLen) * s.speed * boost;
+
+            // Wrap particles that drift too close to center or offscreen
+            if (Math.hypot(s.x - cx, s.y - cy) < 14 || s.x < -40 || s.x > w + 40 || s.y < -40 || s.y > h + 40) {
+              const a = Math.random() * Math.PI * 2;
+              const r = maxR * (0.55 + Math.random() * 0.45);
+              s.x = cx + Math.cos(a) * r;
+              s.y = cy + Math.sin(a) * r;
+              continue;
+            }
+
+            ctx.beginPath();
+            ctx.moveTo(prevX, prevY);
+            ctx.lineTo(s.x, s.y);
+            ctx.strokeStyle = s.color;
+            ctx.globalAlpha = s.alpha * (1 - Math.max(0, (progress - 0.72) / 0.28));
+            ctx.lineWidth = s.width;
+            ctx.stroke();
+          }
+
+          // Subtle luminous star halos
+          const starFade = 1 - Math.max(0, (progress - 0.72) / 0.28);
+          for (let i = 0; i < stars.length; i++) {
+            const st = stars[i];
+            const pulse = 0.65 + 0.35 * Math.sin(elapsed * 0.006 + st.phase);
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r * (1.8 + pulse * 0.7), 0, Math.PI * 2);
+            ctx.strokeStyle = st.color;
+            ctx.globalAlpha = 0.16 * pulse * starFade;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r * 0.55, 0, Math.PI * 2);
+            ctx.fillStyle = st.color;
+            ctx.globalAlpha = 0.6 * pulse * starFade;
+            ctx.fill();
+          }
+
+          ctx.globalAlpha = 1;
+
+          // Smooth final settle to clean background color right before page navigation
+          if (progress > 0.76) {
+            portalVeil.classList.add('settling');
+            const settleAlpha = Math.min(1, (progress - 0.76) / 0.22);
+            ctx.fillStyle = isLight
+              ? `rgba(246, 244, 239, ${(settleAlpha * 0.45).toFixed(3)})`
+              : `rgba(12, 16, 23, ${(settleAlpha * 0.45).toFixed(3)})`;
+            ctx.fillRect(0, 0, w, h);
+          }
+
+          if (progress < 1) {
+            portalRafId = requestAnimationFrame(renderFrame);
+          }
+        }
+
+        portalRafId = requestAnimationFrame(renderFrame);
+      }
+
+      // Smooth dive + fluid Starry-Night transition into /home/
       function enterHomePortal() {
         if (isEnteringHome) return;
         isEnteringHome = true;
+        portalCoversWebGL = false;
         setHovered(-1);
         setCoreHovered(false);
 
         const corePt = projectToScreen(coreGroup.getWorldPosition(new THREE.Vector3()));
-        portalVeil.style.setProperty('--px', `${corePt.x.toFixed(1)}px`);
-        portalVeil.style.setProperty('--py', `${corePt.y.toFixed(1)}px`);
 
         // Dive camera smoothly toward the central astrolabe core
         const diveDir = currentCamPos.clone().sub(coreGroup.position).normalize();
-        targetCamPos.copy(coreGroup.position).add(diveDir.multiplyScalar(2.1));
+        targetCamPos.copy(coreGroup.position).add(diveDir.multiplyScalar(2.6));
         targetLookAt.copy(coreGroup.position);
 
         SoundFX.portal();
+
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        portalVeil.classList.remove('settling');
         portalVeil.classList.add('entering');
 
-        setTimeout(() => {
-          window.location.href = '/home/';
-        }, 580);
+        if (!reduced) {
+          startStarryPortalAnimation(corePt.x, corePt.y);
+          portalNavTimer = setTimeout(() => {
+            window.location.href = '/home/';
+          }, 920);
+        } else {
+          portalNavTimer = setTimeout(() => {
+            window.location.href = '/home/';
+          }, 220);
+        }
       }
 
       // Reset portal state cleanly if visitor navigates back via browser bfcache
       window.addEventListener('pageshow', () => {
         isEnteringHome = false;
-        portalVeil.classList.remove('entering');
+        portalCoversWebGL = false;
+        if (portalRafId) {
+          cancelAnimationFrame(portalRafId);
+          portalRafId = null;
+        }
+        if (portalNavTimer) {
+          clearTimeout(portalNavTimer);
+          portalNavTimer = null;
+        }
+        portalVeil.classList.remove('entering', 'settling');
       });
 
       function isolateInForeground(idx) {
@@ -2009,7 +2208,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         10. LIVE THEME (WITH RADIAL IRIS + SITE-EXTRAS SYNC) & AUDIO CONTROLS
+10. LIVE THEME (WITH RADIAL IRIS + SITE-EXTRAS SYNC) & AUDIO CONTROLS
          ----------------------------------------------------------------------- */
       const themeBtn = document.getElementById('theme-btn');
       const themeLabel = document.getElementById('theme-label');
@@ -2081,7 +2280,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         11. 3D-TO-SCREEN PROJECTION & ARCHITECTURAL LEADER LINES
+11. 3D-TO-SCREEN PROJECTION & ARCHITECTURAL LEADER LINES
          ----------------------------------------------------------------------- */
       const hoverCalloutEl = document.getElementById('hover-callout');
       const hcCode = document.getElementById('hc-code');
@@ -2223,7 +2422,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         12. FLUID FRAME-RATE-INDEPENDENT RENDER LOOP (DUAL PASS)
+12. FLUID FRAME-RATE-INDEPENDENT RENDER LOOP (DUAL PASS)
          ----------------------------------------------------------------------- */
       const clock = new THREE.Clock();
 
@@ -2235,6 +2434,8 @@
         requestAnimationFrame(animate);
         const dt = Math.min(clock.getDelta(), 0.05);
         const t = clock.elapsedTime;
+
+        if (portalCoversWebGL) return;
 
         calibRings.forEach(r => {
           if (r.userData.speed) r.rotation.z += r.userData.speed * dt;
