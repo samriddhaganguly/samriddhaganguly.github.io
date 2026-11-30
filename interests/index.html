@@ -2,425 +2,589 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Interests — Samriddha Ganguly</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+  <title>Interests | Samriddha Ganguly</title>
+  <meta property="og:title" content="Interests | Samriddha Ganguly">
+  <meta property="og:description" content="Books, papers, and cinema outside physics.">
+  <meta property="og:url" content="https://samriddhaganguly.github.io/interests/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/style.css"/>
   <style>
-    /* ══════════════════════════════════════════════
-       INTERESTS PAGE — intentionally distinct feel
-       No standard nav. Organic, typographic, quiet.
-    ══════════════════════════════════════════════ */
-
-    /* Page-level palette shifts — warmer, more intimate */
     :root {
-  --int-warm:   #7aa2f7;
-  --int-book:   #8fa6bf;
-  --int-film:   #a3b8e8;
-  --int-bg:     #0c1017;
-  --int-card:   #10151f;
-  --int-border: rgba(122, 162, 247, 0.16);
-}
+      --int-bg: #0c1017;
+      --int-surface: rgba(16, 22, 33, 0.72);
+      --int-surface-hover: rgba(20, 28, 42, 0.86);
+      --int-accent: #7aa2f7;
+      --int-accent-rgb: 122, 162, 247;
+      --int-book: #8fa6bf;
+      --int-book-rgb: 143, 166, 191;
+      --int-film: #c8a27a;
+      --int-film-rgb: 200, 162, 122;
+      --int-text: #eceff4;
+      --int-muted: #9aa5b6;
+      --int-dim: #6b7688;
+      --int-border: rgba(122, 162, 247, 0.16);
+      --int-border-soft: rgba(236, 239, 244, 0.08);
+      --int-topbar: rgba(12, 16, 23, 0.72);
+    }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    body.light {
+      --int-bg: #f6f4ef;
+      --int-surface: rgba(252, 250, 246, 0.78);
+      --int-surface-hover: rgba(255, 254, 251, 0.92);
+      --int-accent: #2b4ea8;
+      --int-accent-rgb: 43, 78, 168;
+      --int-book: #3d6480;
+      --int-book-rgb: 61, 100, 128;
+      --int-film: #9a653c;
+      --int-film-rgb: 154, 101, 60;
+      --int-text: #181715;
+      --int-muted: #524e48;
+      --int-dim: #7d776e;
+      --int-border: rgba(43, 78, 168, 0.16);
+      --int-border-soft: rgba(24, 23, 21, 0.08);
+      --int-topbar: rgba(246, 244, 239, 0.82);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       background: var(--int-bg);
-      color: var(--text, #e8e4dc);
-      font-family: var(--sans, 'DM Sans', sans-serif);
+      color: var(--int-text);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 300;
-      line-height: 1.7;
+      line-height: 1.65;
       overflow-x: hidden;
-      min-height: 100vh;
+      min-height: 100dvh;
+      transition: background-color 0.4s ease, color 0.35s ease;
     }
 
-    /* Light mode */
-    body.light {
-      --int-bg:   #faf8f5;
-      --int-card: #f5f1ea;
-      --int-border: rgba(139,111,61,0.18);
-    }
-
-    /* Noise */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      opacity: 0.022;
-      pointer-events: none;
-      z-index: 9999;
-    }
-
-    /* Ambient blobs */
-    .int-blob {
+    /* ───────── STARRY NIGHT FLOW-FIELD CANVAS ───────── */
+    #starry-canvas {
       position: fixed;
-      border-radius: 50%;
-      filter: blur(100px);
-      pointer-events: none;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 0;
+      pointer-events: none;
+      display: block;
     }
 
-    /* ── MINIMAL TOP BAR ── */
+    .sky-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 42%, transparent 30%, rgba(7, 10, 16, 0.68) 100%);
+      transition: background 0.4s ease;
+    }
+
+    body.light .sky-vignette {
+      background:
+        radial-gradient(circle at 50% 42%, transparent 35%, rgba(232, 227, 217, 0.62) 100%);
+    }
+
+    /* ───────── MINIMAL TOP BAR ───────── */
     .int-topbar {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 56px;
-      z-index: 1000;
+      z-index: 100;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 clamp(24px, 5vw, 80px);
+      padding: 0 clamp(18px, 5vw, 72px);
       border-bottom: 1px solid var(--int-border);
-      background: rgba(5,8,16,0.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
-
-    body.light .int-topbar {
-      background: rgba(250,248,245,0.9);
+      background: var(--int-topbar);
+      backdrop-filter: blur(18px) saturate(125%);
+      -webkit-backdrop-filter: blur(18px) saturate(125%);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
     }
 
     .int-back {
-      font-family: var(--mono, 'DM Mono', monospace);
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--text-muted, #7a7f90);
+      color: var(--int-muted);
       text-decoration: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      transition: color 0.2s;
+      gap: 0.5rem;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
-    .int-back:hover { color: var(--int-warm); }
-    .int-back svg { flex-shrink: 0; }
+
+    .int-back:hover {
+      color: var(--int-accent);
+      transform: translateX(-2px);
+    }
 
     .int-topbar-logo {
-      font-family: var(--serif, 'Cormorant Garamond', serif);
-      font-size: 0.95rem;
-      color: var(--text-muted, #7a7f90);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--int-text);
       text-decoration: none;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
-    .int-topbar-logo span { color: var(--int-warm); }
+
+    .int-topbar-logo span {
+      color: var(--int-accent);
+    }
 
     .int-theme-btn {
-      font-family: var(--mono, monospace);
-      font-size: 0.62rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
       letter-spacing: 0.12em;
-      padding: 0.3rem 0.7rem;
+      text-transform: uppercase;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
       background: transparent;
-      color: var(--text-muted, #7a7f90);
+      color: var(--int-muted);
       border: 1px solid var(--int-border);
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
     }
-    .int-theme-btn:hover { border-color: var(--int-warm); color: var(--int-warm); }
 
-    /* ── MAIN LAYOUT ── */
+    .int-theme-btn:hover {
+      border-color: var(--int-accent);
+      color: var(--int-accent);
+    }
+
+    /* ───────── MAIN STAGE ───────── */
     .int-main {
       position: relative;
-      z-index: 1;
-      min-height: 100vh;
+      z-index: 2;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 56px clamp(24px, 6vw, 100px) 5rem;
+      padding: calc(56px + clamp(2rem, 5vh, 3.5rem)) clamp(18px, 5vw, 64px) clamp(2.5rem, 5vh, 4rem);
     }
 
-    /* ── HEADER ── */
+    /* ───────── HEADER ───────── */
     .int-header {
       text-align: center;
-      margin-bottom: clamp(3rem, 8vw, 6rem);
+      margin-bottom: clamp(1.85rem, 4.5vh, 3rem);
+      max-width: 560px;
       opacity: 0;
-      animation: intFadeUp 0.9s 0.1s forwards;
+      animation: riseIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
     }
 
     .int-eyebrow {
-      font-family: var(--mono, monospace);
-      font-size: 0.62rem;
-      letter-spacing: 0.3em;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: var(--int-warm);
-      margin-bottom: 1.25rem;
-      display: flex;
+      color: var(--int-accent);
+      margin-bottom: 0.85rem;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 1rem;
+      gap: 0.85rem;
     }
+
     .int-eyebrow::before,
     .int-eyebrow::after {
       content: '';
-      width: 40px; height: 1px;
-      background: var(--int-warm);
-      opacity: 0.4;
+      width: 28px;
+      height: 1px;
+      background: var(--int-accent);
+      opacity: 0.45;
     }
 
     .int-title {
-      font-family: var(--serif, 'Cormorant Garamond', serif);
-      font-size: clamp(3rem, 7vw, 6rem);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.65rem, 6vw, 4.4rem);
       font-weight: 300;
-      line-height: 1.0;
+      line-height: 1.02;
       letter-spacing: -0.01em;
-      margin-bottom: 1.5rem;
+      margin-bottom: 0.85rem;
     }
+
     .int-title em {
       font-style: italic;
-      color: var(--int-warm);
-      display: block;
+      color: var(--int-accent);
+      font-weight: 400;
     }
 
     .int-subtitle {
       font-size: 0.9rem;
-      color: var(--text-muted, #7a7f90);
+      color: var(--int-muted);
+      line-height: 1.7;
       max-width: 440px;
       margin: 0 auto;
-      line-height: 1.85;
-      font-style: italic;
-      font-family: var(--serif, 'Cormorant Garamond', serif);
-      font-size: 1.1rem;
-      font-weight: 300;
     }
 
-    /* ── CARDS ROW ── */
+    /* ───────── TWO-CARD GRID ───────── */
     .int-cards {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
       width: 100%;
       max-width: 860px;
+      perspective: 1200px;
       opacity: 0;
-      animation: intFadeUp 0.9s 0.35s forwards;
+      animation: riseIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
     }
 
     .int-card {
       position: relative;
-      display: block;
+      display: flex;
+      flex-direction: column;
       text-decoration: none;
       color: inherit;
-      background: var(--int-card);
+      background: var(--int-surface);
+      backdrop-filter: blur(20px) saturate(130%);
+      -webkit-backdrop-filter: blur(20px) saturate(130%);
       border-radius: 16px;
       border: 1px solid var(--int-border);
-      padding: 2.8rem 2.4rem 2.4rem;
+      padding: 2rem 2rem 1.85rem;
       overflow: hidden;
-      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1),
-                  border-color 0.3s,
-                  box-shadow 0.4s;
-      cursor: pointer;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition:
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.38s ease;
     }
 
-    /* Distinct glow per card */
-    .int-card--books::before {
+    /* Cursor-tracking spotlight */
+    .int-card::before {
       content: '';
       position: absolute;
-      top: -60px; left: -60px;
-      width: 260px; height: 260px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(138,180,192,0.12) 0%, transparent 70%);
+      inset: 0;
+      opacity: 0;
       pointer-events: none;
-      transition: opacity 0.4s;
-      opacity: 0.5;
+      transition: opacity 0.35s ease;
+      z-index: 0;
+    }
+
+    .int-card--books::before {
+      background: radial-gradient(
+        380px circle at var(--mx, 50%) var(--my, 40%),
+        rgba(var(--int-book-rgb), 0.16),
+        transparent 65%
+      );
     }
 
     .int-card--films::before {
-      content: '';
-      position: absolute;
-      top: -60px; right: -60px;
-      width: 260px; height: 260px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(200,112,96,0.12) 0%, transparent 70%);
-      pointer-events: none;
-      transition: opacity 0.4s;
-      opacity: 0.5;
+      background: radial-gradient(
+        380px circle at var(--mx, 50%) var(--my, 40%),
+        rgba(var(--int-film-rgb), 0.16),
+        transparent 65%
+      );
     }
 
-    .int-card:hover {
-      transform: translateY(-8px) scale(1.01);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-    }
-
-    .int-card--books:hover {
-      border-color: rgba(138,180,192,0.35);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.4), 0 0 60px rgba(138,180,192,0.07);
-    }
-    .int-card--books:hover::before { opacity: 1; }
-
-    .int-card--films:hover {
-      border-color: rgba(200,112,96,0.35);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.4), 0 0 60px rgba(200,112,96,0.07);
-    }
-    .int-card--films:hover::before { opacity: 1; }
-
-    /* Card top accent line */
+    /* Top hairline reveal */
     .int-card::after {
       content: '';
       position: absolute;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 2px;
-      border-radius: 16px 16px 0 0;
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
     }
-    .int-card--books::after { background: linear-gradient(to right, var(--int-book), transparent); }
-    .int-card--films::after { background: linear-gradient(to right, var(--int-film), transparent); }
-    .int-card:hover::after { transform: scaleX(1); }
 
-    /* Card content */
-    .int-card-icon {
-      font-size: 2.2rem;
-      margin-bottom: 1.5rem;
-      display: block;
-      line-height: 1;
+    .int-card--books::after {
+      background: linear-gradient(to right, var(--int-book), transparent 80%);
+    }
+
+    .int-card--films::after {
+      background: linear-gradient(to right, var(--int-film), transparent 80%);
+    }
+
+    .int-card:hover {
+      background: var(--int-surface-hover);
+      box-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.5);
+    }
+
+    body.light .int-card:hover {
+      box-shadow: 0 22px 48px -14px rgba(24, 28, 42, 0.14);
+    }
+
+    .int-card--books:hover {
+      border-color: rgba(var(--int-book-rgb), 0.48);
+    }
+
+    .int-card--films:hover {
+      border-color: rgba(var(--int-film-rgb), 0.48);
+    }
+
+    .int-card:hover::before {
+      opacity: 1;
+    }
+
+    .int-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .int-card > * {
       position: relative;
       z-index: 1;
+    }
+
+    .int-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.15rem;
+    }
+
+    .int-card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--int-border-soft);
+      background: rgba(255, 255, 255, 0.025);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s;
+    }
+
+    .int-card--books .int-card-icon {
+      color: var(--int-book);
+      border-color: rgba(var(--int-book-rgb), 0.28);
+    }
+
+    .int-card--films .int-card-icon {
+      color: var(--int-film);
+      border-color: rgba(var(--int-film-rgb), 0.28);
+    }
+
+    .int-card:hover .int-card-icon {
+      transform: scale(1.06);
     }
 
     .int-card-label {
-      font-family: var(--mono, monospace);
-      font-size: 0.6rem;
-      letter-spacing: 0.22em;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      margin-bottom: 0.6rem;
-      position: relative;
-      z-index: 1;
     }
-    .int-card--books .int-card-label { color: var(--int-book); }
-    .int-card--films .int-card-label { color: var(--int-film); }
+
+    .int-card--books .int-card-label {
+      color: var(--int-book);
+    }
+
+    .int-card--films .int-card-label {
+      color: var(--int-film);
+    }
 
     .int-card-title {
-      font-family: var(--serif, 'Cormorant Garamond', serif);
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-      font-weight: 300;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-      position: relative;
-      z-index: 1;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 0.65rem;
     }
-    .int-card-title em { font-style: italic; }
-    .int-card--books .int-card-title em { color: var(--int-book); }
-    .int-card--films .int-card-title em { color: var(--int-film); }
+
+    .int-card-title em {
+      font-style: italic;
+    }
+
+    .int-card--books .int-card-title em {
+      color: var(--int-book);
+    }
+
+    .int-card--films .int-card-title em {
+      color: var(--int-film);
+    }
 
     .int-card-desc {
-      font-size: 0.83rem;
-      color: var(--text-muted, #7a7f90);
-      line-height: 1.75;
-      margin-bottom: 2rem;
-      position: relative;
-      z-index: 1;
-      max-width: 280px;
+      font-size: 0.84rem;
+      color: var(--int-muted);
+      line-height: 1.68;
+      margin-bottom: 1.45rem;
     }
 
-    /* Snippets — small teaser items inside card */
+    /* Compact verified snippets */
     .int-card-snippets {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
-      margin-bottom: 2rem;
-      position: relative;
-      z-index: 1;
+      gap: 0.5rem;
+      margin-bottom: 1.6rem;
+      flex: 1;
     }
+
     .int-snippet {
-      font-family: var(--mono, monospace);
+      font-family: 'DM Mono', monospace;
       font-size: 0.62rem;
-      letter-spacing: 0.05em;
-      color: var(--text-dim, #3a3f52);
-      padding: 0.4rem 0.8rem;
-      border: 1px solid var(--int-border);
-      border-radius: 6px;
-      background: rgba(255,255,255,0.02);
+      letter-spacing: 0.03em;
+      color: var(--int-muted);
+      padding: 0.48rem 0.78rem;
+      border: 1px solid var(--int-border-soft);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.02);
       display: flex;
       align-items: center;
       gap: 0.6rem;
+      line-height: 1.45;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
     }
+
+    body.light .int-snippet {
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    .int-card--books:hover .int-snippet {
+      border-color: rgba(var(--int-book-rgb), 0.22);
+    }
+
+    .int-card--films:hover .int-snippet {
+      border-color: rgba(var(--int-film-rgb), 0.22);
+    }
+
     .int-snippet-dot {
-      width: 5px; height: 5px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       flex-shrink: 0;
     }
-    .int-card--books .int-snippet-dot { background: var(--int-book); opacity: 0.6; }
-    .int-card--films .int-snippet-dot { background: var(--int-film); opacity: 0.6; }
 
-    /* Enter arrow */
+    .int-card--books .int-snippet-dot {
+      background: var(--int-book);
+    }
+
+    .int-card--films .int-snippet-dot {
+      background: var(--int-film);
+    }
+
+    /* Footer CTA row */
     .int-card-enter {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      font-family: var(--mono, monospace);
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--int-border-soft);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      transition: gap 0.3s;
-      position: relative;
-      z-index: 1;
     }
-    .int-card--books .int-card-enter { color: var(--int-book); }
-    .int-card--films .int-card-enter { color: var(--int-film); }
-    .int-card:hover .int-card-enter { gap: 1rem; }
 
-    .int-card-enter-line {
-      flex: 1;
-      height: 1px;
-      max-width: 40px;
-      opacity: 0.4;
-      transition: max-width 0.3s, opacity 0.3s;
+    .int-card--books .int-card-enter {
+      color: var(--int-book);
     }
-    .int-card--books .int-card-enter-line { background: var(--int-book); }
-    .int-card--films .int-card-enter-line { background: var(--int-film); }
-    .int-card:hover .int-card-enter-line { max-width: 60px; opacity: 0.7; }
 
-    /* ── FOOTER NOTE ── */
-    .int-footer-note {
-      margin-top: 3.5rem;
-      text-align: center;
+    .int-card--films .int-card-enter {
+      color: var(--int-film);
+    }
+
+    .int-enter-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--int-border-soft);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s;
+    }
+
+    .int-card:hover .int-enter-arrow {
+      transform: translateX(4px);
+      border-color: currentColor;
+    }
+
+    /* ───────── SUBTLE BOTTOM NAV LINKS ───────── */
+    .int-foot-nav {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--int-dim);
       opacity: 0;
-      animation: intFadeUp 0.9s 0.55s forwards;
-    }
-    .int-footer-note p {
-      font-family: var(--serif, 'Cormorant Garamond', serif);
-      font-size: 0.95rem;
-      color: var(--text-dim, #3a3f52);
-      font-style: italic;
-      letter-spacing: 0.02em;
+      animation: riseIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.36s forwards;
     }
 
-    /* ── ANIMATIONS ── */
-    @keyframes intFadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
+    .int-foot-nav a {
+      color: var(--int-muted);
+      text-decoration: none;
+      transition: color 0.2s;
     }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 640px) {
+    .int-foot-nav a:hover {
+      color: var(--int-accent);
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ───────── RESPONSIVE ───────── */
+    @media (max-width: 720px) {
       .int-cards {
         grid-template-columns: 1fr;
-        max-width: 420px;
+        max-width: 460px;
+        gap: 1.15rem;
       }
-      .int-card { padding: 2.2rem 1.8rem 2rem; }
-      .int-card-title { font-size: 2rem; }
+
+      .int-card {
+        padding: 1.6rem 1.45rem 1.5rem;
+      }
+
+      .int-title {
+        font-size: clamp(2.3rem, 9vw, 3.1rem);
+      }
+
+      .int-subtitle {
+        font-size: 0.85rem;
+      }
     }
 
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 3px; }
-    ::-webkit-scrollbar-track { background: var(--int-bg); }
-    ::-webkit-scrollbar-thumb { background: var(--int-warm); }
+    @media (prefers-reduced-motion: reduce) {
+      .int-header,
+      .int-cards,
+      .int-foot-nav {
+        animation: none;
+        opacity: 1;
+      }
+    }
   </style>
 </head>
-  <script src="/site-extras.js" defer></script>
+<script src="/site-extras.js" defer></script>
 <body>
 
-<!-- Ambient background blobs -->
-<div class="int-blob" style="width:600px;height:600px;background:radial-gradient(circle,rgba(138,180,192,0.055) 0%,transparent 70%);top:-100px;left:-200px;"></div>
-<div class="int-blob" style="width:500px;height:500px;background:radial-gradient(circle,rgba(200,112,96,0.05) 0%,transparent 70%);bottom:-80px;right:-150px;"></div>
-<div class="int-blob" style="width:300px;height:300px;background:radial-gradient(circle,rgba(212,169,106,0.04) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+<canvas id="starry-canvas" aria-hidden="true"></canvas>
+<div class="sky-vignette" aria-hidden="true"></div>
 
 <!-- MINIMAL TOP BAR -->
 <header class="int-topbar">
-  <a href="/" class="int-back" aria-label="Return to main website">
-    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+  <a href="/home/" class="int-back" aria-label="Return to home page">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
       <path d="M19 12H5M5 12l7-7M5 12l7 7" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     Back to site
@@ -434,102 +598,353 @@
 <!-- MAIN -->
 <main class="int-main">
 
-  <!-- Header -->
   <div class="int-header">
-    <div class="int-eyebrow">Beyond the equations</div>
-    <h1 class="int-title">
-      Other
-      <em>Interests</em>
-    </h1>
+    <div class="int-eyebrow">Outside Physics</div>
+    <h1 class="int-title">Other <em>Interests</em></h1>
     <p class="int-subtitle">
-      What I return to when the physics gets quiet —<br>
-      books that linger, and films I keep thinking about.
+      Books on the shelf, papers on the desk, and films I keep returning to.
     </p>
   </div>
 
-  <!-- Cards -->
   <div class="int-cards">
 
     <!-- READING CARD -->
     <a href="/reading/" class="int-card int-card--books" aria-label="Go to Reading page">
-      <span class="int-card-icon">◎</span>
-      <div class="int-card-label">Reading</div>
-      <h2 class="int-card-title">Books &amp;<br><em>Papers</em></h2>
+      <div class="int-card-head">
+        <div class="int-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <span class="int-card-label">01 / Reading</span>
+      </div>
+
+      <h2 class="int-card-title">Books &amp; <em>Papers</em></h2>
       <p class="int-card-desc">
-        Fiction, philosophy, and the academic stack — what's on the shelf and what's on the desk.
+        Literature, non-fiction, and the current academic reading stack.
       </p>
+
       <div class="int-card-snippets">
         <div class="int-snippet">
           <span class="int-snippet-dot"></span>
-          Currently: The Master &amp; Margarita — Bulgakov
+          <span>Currently: The Master and Margarita, M. Bulgakov</span>
         </div>
         <div class="int-snippet">
           <span class="int-snippet-dot"></span>
-          Paper: Quasiclassical theory of superconductivity
+          <span>Paper: Bogoliubov Quasiparticles in SC Qubits</span>
         </div>
         <div class="int-snippet">
           <span class="int-snippet-dot"></span>
-          Queue: Crime &amp; Punishment · Gödel, Escher, Bach
+          <span>Queue: Crime and Punishment · Gödel, Escher, Bach</span>
         </div>
       </div>
+
       <div class="int-card-enter">
-        <span class="int-card-enter-line"></span>
-        Enter Reading Room
-        <span>→</span>
+        <span>Open Reading Room</span>
+        <span class="int-enter-arrow">→</span>
       </div>
     </a>
 
     <!-- CINEMA CARD -->
     <a href="/movies/" class="int-card int-card--films" aria-label="Go to Cinema page">
-      <span class="int-card-icon">◈</span>
-      <div class="int-card-label">Cinema</div>
-      <h2 class="int-card-title">Film &amp;<br><em>Moving Image</em></h2>
+      <div class="int-card-head">
+        <div class="int-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+            <line x1="7" y1="2" x2="7" y2="22"/>
+            <line x1="17" y1="2" x2="17" y2="22"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <line x1="2" y1="7" x2="7" y2="7"/>
+            <line x1="2" y1="17" x2="7" y2="17"/>
+            <line x1="17" y1="17" x2="22" y2="17"/>
+            <line x1="17" y1="7" x2="22" y2="7"/>
+          </svg>
+        </div>
+        <span class="int-card-label">02 / Cinema</span>
+      </div>
+
+      <h2 class="int-card-title">Film &amp; <em>Moving Image</em></h2>
       <p class="int-card-desc">
-        A deep love for slow cinema, long takes, and films that trust silence more than dialogue.
+        Slow cinema, long takes, and films logged over the years.
       </p>
+
       <div class="int-card-snippets">
         <div class="int-snippet">
           <span class="int-snippet-dot"></span>
-          Directors: Wong Kar-wai · Tarkovsky · Kubrick
+          <span>Directors: Wong Kar-wai · Tarkovsky · Kubrick</span>
         </div>
         <div class="int-snippet">
           <span class="int-snippet-dot"></span>
-          Letterboxd: boxd.it/3eINx
+          <span>Letterboxd: boxd.it/3eINx</span>
         </div>
         <div class="int-snippet">
           <span class="int-snippet-dot"></span>
-          35mm · letterbox · 24fps
+          <span>Archive: 35mm · Favorites · Watchlist</span>
         </div>
       </div>
+
       <div class="int-card-enter">
-        <span class="int-card-enter-line"></span>
-        Enter Cinema Room
-        <span>→</span>
+        <span>Open Cinema Room</span>
+        <span class="int-enter-arrow">→</span>
       </div>
     </a>
 
   </div>
 
-  <!-- Footer note -->
-  <div class="int-footer-note">
-    <p>"The most beautiful things in life are useless: peacocks and lilies — and films."</p>
+  <div class="int-foot-nav">
+    <a href="/home/">Home</a>
+    <span>·</span>
+    <a href="/gallery/">Gallery</a>
+    <span>·</span>
+    <a href="/blog/">Blog</a>
   </div>
 
 </main>
 
 <script>
-  // Theme toggle (synced with rest of site)
+  // ───────── THEME SYNC ─────────
   const themeBtn = document.getElementById('themeBtn');
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light') {
-    document.body.classList.add('light');
-    themeBtn.textContent = 'DARK';
+  let isLightMode = localStorage.getItem('theme') === 'light';
+
+  function applyTheme(light) {
+    isLightMode = light;
+    document.body.classList.toggle('light', light);
+    themeBtn.textContent = light ? 'DARK' : 'LIGHT';
+    localStorage.setItem('theme', light ? 'light' : 'dark');
+    if (window._resetStarryCanvas) window._resetStarryCanvas();
   }
-  themeBtn.addEventListener('click', () => {
-    const isLight = document.body.classList.toggle('light');
-    themeBtn.textContent = isLight ? 'DARK' : 'LIGHT';
-    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+
+  applyTheme(isLightMode);
+
+  themeBtn.addEventListener('click', () => applyTheme(!isLightMode));
+  window.addEventListener('site-theme-changed', (e) => {
+    const nextLight = e.detail && e.detail.theme === 'light';
+    if (nextLight !== isLightMode) applyTheme(nextLight);
   });
+
+  // ───────── FLUID CARD SPOTLIGHT & SUBTLE 3D TILT (DESKTOP) ─────────
+  const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+  document.querySelectorAll('.int-card').forEach(card => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mx', x + 'px');
+      card.style.setProperty('--my', y + 'px');
+
+      if (!isCoarsePointer) {
+        const rx = ((y / rect.height) - 0.5) * -5;
+        const ry = ((x / rect.width) - 0.5) * 5;
+        card.style.transform = `translateY(-6px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      }
+    });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  // ───────── STARRY NIGHT SWIRLING FLOW-FIELD CANVAS ─────────
+  (function initStarryNight() {
+    const canvas = document.getElementById('starry-canvas');
+    const ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, h = 0, dpr = 1;
+    let streams = [];
+    let stars = [];
+    let eddies = [];
+    let pointerX = 0.5, pointerY = 0.5;
+    let smoothPX = 0.5, smoothPY = 0.5;
+
+    function getPalette() {
+      if (isLightMode) {
+        return {
+          bg: '#f6f4ef',
+          fade: 'rgba(246, 244, 239, 0.09)',
+          strokes: ['#2b4ea8', '#4a728c', '#9a653c', '#6e87ad'],
+          starCore: '#2b4ea8',
+          starHalo: '#9a653c'
+        };
+      }
+      return {
+        bg: '#0c1017',
+        fade: 'rgba(12, 16, 23, 0.08)',
+        strokes: ['#7aa2f7', '#5678c8', '#8fa6bf', '#c8a27a'],
+        starCore: '#eceff4',
+        starHalo: '#c8a27a'
+      };
+    }
+
+    function setup() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const pal = getPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      eddies = [
+        { x: w * 0.24, y: h * 0.30, strength: 1.0, dir: 1 },
+        { x: w * 0.76, y: h * 0.36, strength: 0.9, dir: -1 },
+        { x: w * 0.52, y: h * 0.78, strength: 0.75, dir: 1 }
+      ];
+
+      const streamCount = w < 700 ? 75 : 140;
+      streams = [];
+      for (let i = 0; i < streamCount; i++) {
+        streams.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          speed: 0.55 + Math.random() * 0.85,
+          width: 0.9 + Math.random() * 1.4,
+          colorIdx: i % pal.strokes.length,
+          alpha: 0.16 + Math.random() * 0.26,
+          life: Math.random() * 240
+        });
+      }
+
+      const starCount = w < 700 ? 18 : 32;
+      stars = [];
+      for (let i = 0; i < starCount; i++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h * 0.85,
+          r: 1.1 + Math.random() * 1.9,
+          phase: Math.random() * Math.PI * 2,
+          warm: i % 3 === 0
+        });
+      }
+
+      if (reducedMotion) drawStaticFrame();
+    }
+
+    function drawStaticFrame() {
+      const pal = getPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+      stars.forEach(st => {
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r * 2.4, 0, Math.PI * 2);
+        ctx.strokeStyle = st.warm ? pal.starHalo : pal.starCore;
+        ctx.globalAlpha = 0.14;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r * 0.6, 0, Math.PI * 2);
+        ctx.fillStyle = st.warm ? pal.starHalo : pal.starCore;
+        ctx.globalAlpha = 0.55;
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    window._resetStarryCanvas = () => {
+      const pal = getPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+      if (reducedMotion) drawStaticFrame();
+    };
+
+    window.addEventListener('pointermove', (e) => {
+      pointerX = e.clientX / Math.max(1, w);
+      pointerY = e.clientY / Math.max(1, h);
+    }, { passive: true });
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(setup, 150);
+    });
+
+    function tick(now) {
+      if (reducedMotion) return;
+      requestAnimationFrame(tick);
+
+      smoothPX += (pointerX - smoothPX) * 0.03;
+      smoothPY += (pointerY - smoothPY) * 0.03;
+      const shiftX = (smoothPX - 0.5) * 40;
+      const shiftY = (smoothPY - 0.5) * 30;
+
+      const pal = getPalette();
+      ctx.fillStyle = pal.fade;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.lineCap = 'round';
+      for (let i = 0; i < streams.length; i++) {
+        const s = streams[i];
+        const px = s.x;
+        const py = s.y;
+
+        let vx = 0.18;
+        let vy = Math.sin(s.x * 0.0045 + now * 0.00035) * 0.25;
+
+        for (let j = 0; j < eddies.length; j++) {
+          const ed = eddies[j];
+          const ex = ed.x + shiftX * (j === 0 ? 1 : -0.7);
+          const ey = ed.y + shiftY * (j === 1 ? 1 : -0.7);
+          const dx = s.x - ex;
+          const dy = s.y - ey;
+          const d = Math.sqrt(dx * dx + dy * dy + 3200);
+          const pull = (ed.strength * 210) / (d + 130);
+          vx += (-dy / d * ed.dir - dx / d * 0.05) * pull;
+          vy += (dx / d * ed.dir - dy / d * 0.05) * pull;
+        }
+
+        const len = Math.hypot(vx, vy) || 1;
+        s.x += (vx / len) * s.speed;
+        s.y += (vy / len) * s.speed;
+        s.life += 1;
+
+        if (s.life > 260 || s.x < -20 || s.x > w + 20 || s.y < -20 || s.y > h + 20) {
+          s.x = Math.random() * w;
+          s.y = Math.random() * h;
+          s.life = 0;
+          continue;
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(s.x, s.y);
+        ctx.strokeStyle = pal.strokes[s.colorIdx];
+        ctx.globalAlpha = s.alpha;
+        ctx.lineWidth = s.width;
+        ctx.stroke();
+      }
+
+      // Soft twinkling stars with concentric halos
+      for (let i = 0; i < stars.length; i++) {
+        const st = stars[i];
+        const pulse = 0.65 + 0.35 * Math.sin(now * 0.0022 + st.phase);
+        const col = st.warm ? pal.starHalo : pal.starCore;
+
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r * (2.1 + pulse * 0.65), 0, Math.PI * 2);
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = (isLightMode ? 0.14 : 0.16) * pulse;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r * 0.55, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.globalAlpha = (isLightMode ? 0.45 : 0.62) * pulse;
+        ctx.fill();
+      }
+
+      ctx.globalAlpha = 1;
+    }
+
+    setup();
+    if (!reducedMotion) requestAnimationFrame(tick);
+  })();
 </script>
 </body>
 </html>
