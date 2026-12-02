@@ -20,20 +20,20 @@
 
   <style>
     /* =========================================================================
-       DARK MODE:  2001 DISCOVERY ONE & STARGATE
-                   (MONOLITH OBSIDIAN, SILVER GLASS, HAL 9000 CRIMSON)
+       DARK MODE:  2001 STARGATE & DISCOVERY ONE
+                   (OBSIDIAN VOID, YELLOW & BLUE STARGATE LIGHTS, TELEMETRY CYAN)
        LIGHT MODE: 2001 WHITE ROOM & SPACE STATION V
-                   (ILLUMINATED ALABASTER, CRYSTAL GLASS, STATION V CRIMSON)
+                   (ILLUMINATED ALABASTER, CRYSTAL GLASS, DEEP ORBITAL TEAL)
        ========================================================================= */
     :root {
       --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-      --bg: #050507;
-      --glass-bg: rgba(18, 18, 22, 0.36);
+      --bg: #05060a;
+      --glass-bg: rgba(16, 18, 24, 0.36);
       --glass-bg-hover: rgba(255, 255, 255, 0.11);
-      --glass-strong: rgba(12, 12, 16, 0.78);
+      --glass-strong: rgba(10, 12, 18, 0.8);
       --glass-card: rgba(255, 255, 255, 0.05);
       --glass-border: rgba(255, 255, 255, 0.16);
       --glass-border-hover: rgba(255, 255, 255, 0.38);
@@ -41,17 +41,20 @@
       --glass-sheen: rgba(255, 255, 255, 0.22);
       --glass-spot: rgba(255, 255, 255, 0.14);
 
-      --text: #f5f5f7;
-      --text-muted: rgba(242, 242, 246, 0.78);
-      --text-dim: rgba(220, 220, 228, 0.5);
+      --text: #f5f6f8;
+      --text-muted: rgba(242, 244, 248, 0.78);
+      --text-dim: rgba(220, 224, 232, 0.5);
 
-      --accent: #eb3b34;
-      --accent-soft: rgba(235, 59, 52, 0.14);
-      --accent-border: rgba(235, 59, 52, 0.45);
+      /* Non-red Discovery One telemetry cyan accent (high contrast on dark) */
+      --accent: #5cd6e6;
+      --accent-soft: rgba(92, 214, 230, 0.14);
+      --accent-border: rgba(92, 214, 230, 0.42);
+
+      /* Reserved strictly for HAL 9000 optic lens */
       --hal-red: #ff3429;
       --hal-glow: rgba(255, 52, 41, 0.32);
 
-      /* Central & Primary Glass Buttons (Neutral Silver-Crystal, No Blue/Gold) */
+      /* Central & Primary Glass Buttons (Neutral Silver-Crystal) */
       --btn-solid-bg: rgba(255, 255, 255, 0.18);
       --btn-solid-hover: rgba(255, 255, 255, 0.28);
       --btn-solid-text: #ffffff;
@@ -66,39 +69,42 @@
     }
 
     [data-theme="light"] {
-      --bg: #f6f6f4;
-      --glass-bg: rgba(255, 255, 255, 0.42);
-      --glass-bg-hover: rgba(255, 255, 255, 0.72);
-      --glass-strong: rgba(252, 252, 250, 0.84);
-      --glass-card: rgba(20, 20, 24, 0.035);
-      --glass-border: rgba(18, 18, 22, 0.11);
-      --glass-border-hover: rgba(18, 18, 22, 0.28);
-      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(18, 18, 22, 0.05);
+      --bg: #f6f6f3;
+      --glass-bg: rgba(255, 255, 255, 0.44);
+      --glass-bg-hover: rgba(255, 255, 255, 0.74);
+      --glass-strong: rgba(252, 252, 250, 0.86);
+      --glass-card: rgba(18, 20, 26, 0.035);
+      --glass-border: rgba(18, 20, 26, 0.11);
+      --glass-border-hover: rgba(18, 20, 26, 0.28);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(18, 20, 26, 0.05);
       --glass-sheen: rgba(255, 255, 255, 0.78);
       --glass-spot: rgba(255, 255, 255, 0.85);
 
-      --text: #111114;
-      --text-muted: rgba(17, 17, 20, 0.72);
-      --text-dim: rgba(17, 17, 20, 0.48);
+      --text: #111216;
+      --text-muted: rgba(17, 18, 22, 0.74);
+      --text-dim: rgba(17, 18, 22, 0.48);
 
-      --accent: #c8222a;
-      --accent-soft: rgba(200, 34, 42, 0.09);
-      --accent-border: rgba(200, 34, 42, 0.36);
+      /* Deep orbital teal accent (WCAG AA/AAA contrast on alabaster light) */
+      --accent: #0e7490;
+      --accent-soft: rgba(14, 116, 144, 0.1);
+      --accent-border: rgba(14, 116, 144, 0.36);
+
+      /* Reserved strictly for HAL 9000 optic lens */
       --hal-red: #cf2428;
       --hal-glow: rgba(207, 36, 40, 0.22);
 
       /* Central & Primary Glass Buttons (Monolith Smoked Glass) */
-      --btn-solid-bg: rgba(18, 18, 22, 0.82);
-      --btn-solid-hover: rgba(12, 12, 16, 0.94);
+      --btn-solid-bg: rgba(18, 19, 24, 0.82);
+      --btn-solid-hover: rgba(12, 13, 18, 0.94);
       --btn-solid-text: #fafafa;
-      --btn-solid-border: rgba(18, 18, 22, 0.24);
-      --btn-solid-shadow: 0 12px 32px rgba(14, 14, 18, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      --btn-solid-border: rgba(18, 19, 24, 0.24);
+      --btn-solid-shadow: 0 12px 32px rgba(14, 15, 20, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 
-      --nav-pill-bg: rgba(17, 17, 20, 0.07);
-      --nav-pill-border: rgba(17, 17, 20, 0.12);
+      --nav-pill-bg: rgba(17, 18, 22, 0.07);
+      --nav-pill-border: rgba(17, 18, 22, 0.12);
 
-      --shadow-glass: 0 14px 36px rgba(15, 15, 20, 0.09);
-      --shadow-panel: 0 30px 76px rgba(15, 15, 20, 0.15);
+      --shadow-glass: 0 14px 36px rgba(15, 16, 22, 0.09);
+      --shadow-panel: 0 30px 76px rgba(15, 16, 22, 0.15);
     }
 
     *, *::before, *::after {
@@ -121,7 +127,7 @@
       transition: background-color 0.5s ease, color 0.35s ease;
     }
 
-    /* ── STARGATE ASCII VIDEO BACKGROUND + PRISMATIC BLOOM ── */
+    /* ── STARGATE ASCII VIDEO BACKGROUND + LUMINOUS BLOOM LAYER ── */
     #stargate-bloom {
       position: fixed;
       inset: -5%;
@@ -129,13 +135,13 @@
       height: 110%;
       z-index: 0;
       pointer-events: none;
-      filter: blur(28px) saturate(1.35);
-      opacity: 0.72;
+      filter: blur(28px) saturate(1.4);
+      opacity: 0.78;
       transition: opacity 0.45s ease;
     }
     [data-theme="light"] #stargate-bloom {
-      filter: blur(32px) saturate(1.1);
-      opacity: 0.65;
+      filter: blur(32px) saturate(1.15);
+      opacity: 0.72;
     }
 
     #stargate-ascii {
@@ -154,13 +160,12 @@
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 64% 56% at 50% 48%, rgba(5, 5, 7, 0.42) 0%, rgba(5, 5, 7, 0.14) 56%, rgba(5, 5, 7, 0.64) 100%);
+        radial-gradient(ellipse 64% 56% at 50% 48%, rgba(5, 6, 10, 0.4) 0%, rgba(5, 6, 10, 0.12) 56%, rgba(5, 6, 10, 0.62) 100%);
       transition: background 0.5s ease;
     }
     [data-theme="light"] .atmosphere-veil {
-      /* Illuminated 2001 White Room floor & clean architectural brightness */
       background:
-        radial-gradient(ellipse 70% 58% at 50% 46%, rgba(248, 248, 246, 0.62) 0%, rgba(246, 246, 244, 0.24) 58%, rgba(235, 235, 232, 0.6) 100%),
+        radial-gradient(ellipse 70% 58% at 50% 46%, rgba(248, 248, 245, 0.6) 0%, rgba(246, 246, 243, 0.22) 58%, rgba(234, 234, 230, 0.58) 100%),
         linear-gradient(to top, rgba(255, 255, 255, 0.68) 0%, transparent 26%);
     }
 
@@ -253,7 +258,6 @@
       --h-op: 0;
     }
 
-    /* Cursor-following glass refraction highlight inside header */
     .top-nav::after {
       content: '';
       position: absolute;
@@ -295,7 +299,6 @@
       align-items: center;
     }
 
-    /* Smooth gliding glass pill behind hovered/active nav item */
     .nav-hover-pill {
       position: absolute;
       top: 0;
@@ -543,10 +546,10 @@
     }
 
     [data-theme="light"] .hal-chassis {
-      background: rgba(246, 246, 244, 0.86);
-      border-color: rgba(18, 18, 22, 0.22);
+      background: rgba(246, 246, 243, 0.86);
+      border-color: rgba(18, 20, 26, 0.22);
       box-shadow:
-        0 16px 38px rgba(15, 15, 20, 0.16),
+        0 16px 38px rgba(15, 16, 22, 0.16),
         0 0 34px rgba(207, 36, 40, 0.16),
         inset 0 1px 0 rgba(255, 255, 255, 0.96);
     }
@@ -561,10 +564,10 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.36);
     }
     [data-theme="light"] .hal-portal:hover .hal-chassis {
-      border-color: rgba(200, 34, 42, 0.55);
+      border-color: rgba(207, 36, 40, 0.55);
       box-shadow:
-        0 20px 48px rgba(15, 15, 20, 0.2),
-        0 0 48px rgba(200, 34, 42, 0.28),
+        0 20px 48px rgba(15, 16, 22, 0.2),
+        0 0 48px rgba(207, 36, 40, 0.28),
         inset 0 1px 0 rgba(255, 255, 255, 0.98);
     }
 
@@ -590,7 +593,7 @@
 
     .hal-portal:hover .hal-label {
       color: var(--text);
-      border-color: var(--accent-border);
+      border-color: var(--glass-border-hover);
     }
 
     .hal-dot {
@@ -612,7 +615,7 @@
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: rgba(5, 5, 8, 0.48);
+      background: rgba(5, 6, 10, 0.48);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       opacity: 0;
@@ -620,7 +623,7 @@
       transition: opacity 0.3s ease, visibility 0.3s ease;
     }
     [data-theme="light"] .drawer-backdrop {
-      background: rgba(244, 244, 242, 0.52);
+      background: rgba(244, 244, 241, 0.52);
     }
     .drawer-backdrop.open {
       opacity: 1;
@@ -1005,7 +1008,7 @@
   </style>
 </head>
 <body>
-  <!-- Soft Prismatic Bloom Layer + Ultra-Dense ASCII Stargate Corridor -->
+  <!-- Soft Luminous Bloom Layer + Ultra-Dense ASCII Stargate Corridor -->
   <canvas id="stargate-bloom" aria-hidden="true"></canvas>
   <canvas id="stargate-ascii" aria-hidden="true"></canvas>
   <div class="atmosphere-veil" aria-hidden="true"></div>
@@ -1772,12 +1775,7 @@
 
       /* ---------------------------------------------------------------------
          8. ULTRA-DENSE ASCII 2001 STARGATE & WHITE ROOM RENDERER
-            Dark Mode: Authentic Kubrick Stargate spectrum
-                       (Obsidian, Vermilion, Magenta-Violet, Phosphor Emerald,
-                        Prismatic Cyan, Incandescent Starlight White)
-            Light Mode: 2001 White Room & Space Station V
-                       (Illuminated Alabaster, Monolith Graphite, Silver Grid,
-                        Station V Djinn Crimson, Soft Prismatic Cyan/Emerald)
+            Luminous yellow-gold & celestial blue slit-scan corridors
          --------------------------------------------------------------------- */
       const stargateCanvas = document.getElementById('stargate-ascii');
       const stargateCtx = stargateCanvas.getContext('2d', { alpha: false });
@@ -1791,30 +1789,30 @@
       let cols = 0, rows = 0, cellW = 7, cellH = 8.6, fontSize = 8.5;
       let isMobile = false;
 
-      // Authentic 2001 Stargate Slit-Scan Palette (9 tiers)
+      // Dark Mode: 2001 Stargate Luminous Yellow-Gold & Celestial Blue Spectrum
       const DARK_PALETTE = [
-        'rgba(86, 56, 128, 0.36)',   // 0: Deep ultraviolet corridor
-        'rgba(182, 48, 92, 0.56)',   // 1: Stargate magenta-crimson
-        'rgba(242, 68, 48, 0.78)',   // 2: Slit-scan vermilion
-        'rgba(32, 168, 134, 0.64)',  // 3: Kubrick phosphor emerald
-        'rgba(78, 224, 212, 0.78)',  // 4: Prismatic spectral cyan
-        'rgba(176, 146, 246, 0.72)', // 5: Luminous violet band
-        'rgba(248, 248, 252, 0.94)', // 6: Incandescent starlight crest
-        'rgba(255, 132, 118, 0.68)', // 7: Soft coral-red nebula edge
-        'rgba(255, 64, 54, 0.92)'    // 8: Interactive HAL crimson ripple
+        'rgba(48, 74, 140, 0.36)',   // 0: Deep cosmic sapphire
+        'rgba(74, 140, 232, 0.62)',  // 1: Stargate cobalt blue
+        'rgba(124, 212, 255, 0.80)', // 2: Celestial sky-cyan light
+        'rgba(218, 144, 42, 0.70)',  // 3: Slit-scan amber
+        'rgba(255, 206, 78, 0.88)',  // 4: Radiant Stargate yellow-gold
+        'rgba(255, 236, 142, 0.94)', // 5: Bright solar yellow flare
+        'rgba(255, 252, 242, 0.96)', // 6: Incandescent starlight crest
+        'rgba(164, 118, 224, 0.56)', // 7: Subtle prism violet
+        'rgba(104, 228, 240, 0.90)'  // 8: Interactive telemetry cyan ripple
       ];
 
-      // 2001 White Room & Space Station V Architectural Palette (9 tiers)
+      // Light Mode: 2001 White Room with Sunlit Yellow & Sky-Blue Diffraction
       const LIGHT_PALETTE = [
-        'rgba(164, 164, 170, 0.32)', // 0: Soft backlit floor-grid grey
-        'rgba(118, 118, 126, 0.44)', // 1: Architectural aluminum shadow
-        'rgba(58, 60, 68, 0.54)',    // 2: Monolith slate
-        'rgba(202, 42, 54, 0.48)',   // 3: Space Station V Djinn crimson
-        'rgba(224, 76, 98, 0.44)',   // 4: Soft magenta-crimson prism
-        'rgba(36, 144, 126, 0.42)',  // 5: Subtle emerald diffraction
-        'rgba(20, 20, 24, 0.64)',    // 6: Crisp monolith obsidian ridge
-        'rgba(128, 92, 178, 0.36)',  // 7: Faint spectral violet
-        'rgba(204, 34, 42, 0.76)'    // 8: Interactive HAL crimson ripple
+        'rgba(154, 162, 174, 0.32)', // 0: Soft backlit floor-grid grey
+        'rgba(56, 118, 206, 0.52)',  // 1: Orbital window blue
+        'rgba(34, 146, 208, 0.60)',  // 2: Clear cerulean prism
+        'rgba(202, 146, 26, 0.52)',  // 3: Warm sunlit ochre-yellow
+        'rgba(226, 172, 38, 0.64)',  // 4: Luminous golden-yellow beam
+        'rgba(42, 48, 60, 0.50)',    // 5: Monolith graphite
+        'rgba(20, 22, 28, 0.62)',    // 6: Crisp obsidian ridge
+        'rgba(114, 98, 184, 0.36)',  // 7: Faint spectral violet
+        'rgba(14, 138, 154, 0.74)'   // 8: Interactive orbital teal ripple
       ];
 
       const sgBuckets = Array.from({ length: 9 }, () => ({ ch: [], x: [], y: [] }));
@@ -1895,7 +1893,7 @@
         const ch = h / halRows;
         const isLight = currentTheme === 'light';
 
-        halCtx.fillStyle = isLight ? '#121216' : '#060608';
+        halCtx.fillStyle = isLight ? '#121318' : '#060609';
         halCtx.fillRect(0, 0, w, h);
         halCtx.font = `500 ${Math.max(5.2, cw * 1.12)}px "Roboto Mono", monospace`;
 
@@ -1918,13 +1916,13 @@
             const distEye = Math.hypot(dx, dy);
 
             let glyph = '·';
-            let color = 'rgba(130, 130, 140, 0.25)';
+            let color = 'rgba(130, 134, 144, 0.25)';
 
             if (distOuter > 0.85) {
               const angle = Math.atan2(ny, nx);
               const sheen = 0.5 + 0.5 * Math.cos(angle * 2 - 0.8);
               glyph = sheen > 0.65 ? '=' : (sheen > 0.35 ? ':' : '.');
-              color = sheen > 0.65 ? 'rgba(238, 238, 242, 0.88)' : 'rgba(138, 138, 148, 0.5)';
+              color = sheen > 0.65 ? 'rgba(238, 240, 244, 0.88)' : 'rgba(138, 140, 150, 0.5)';
             } else if (distEye < 0.16 + halHover * 0.04 + breath * 0.02) {
               glyph = '@';
               color = '#fff8e2';
@@ -1970,7 +1968,7 @@
       function renderStargate(t) {
         const isLight = currentTheme === 'light';
         const palette = isLight ? LIGHT_PALETTE : DARK_PALETTE;
-        const bgColor = isLight ? '#f6f6f4' : '#050507';
+        const bgColor = isLight ? '#f6f6f3' : '#05060a';
 
         halHover += (halHoverTarget - halHover) * 0.08;
         warpBoost += ((isWarping ? 6.8 : halHover * 0.95) - warpBoost) * 0.065;
@@ -1990,7 +1988,7 @@
           sgBuckets[b].y.length = 0;
         }
 
-        // Soft Stargate prismatic bloom backdrop
+        // Soft Stargate yellow & blue bloom backdrop
         const bw = bloomCanvas.width;
         const bh = bloomCanvas.height;
         bloomCtx.fillStyle = bgColor;
@@ -1999,18 +1997,18 @@
         const cxNorm = 0.5 + pointer.nx * 0.05;
         const cyNorm = 0.48 + pointer.ny * 0.04;
 
-        // Left/bottom: Kubrick Stargate vermilion-magenta glow
-        const g1 = bloomCtx.createRadialGradient(bw * (0.24 + Math.sin(t * 0.2) * 0.04), bh * 0.72, 2, bw * 0.26, bh * 0.7, bw * 0.66);
-        g1.addColorStop(0, isLight ? 'rgba(218, 66, 78, 0.22)' : 'rgba(235, 58, 72, 0.44)');
-        g1.addColorStop(0.55, isLight ? 'rgba(164, 92, 178, 0.10)' : 'rgba(138, 42, 136, 0.20)');
+        // Left/bottom: Warm Stargate yellow-gold light wash
+        const g1 = bloomCtx.createRadialGradient(bw * (0.26 + Math.sin(t * 0.2) * 0.04), bh * 0.72, 2, bw * 0.28, bh * 0.7, bw * 0.68);
+        g1.addColorStop(0, isLight ? 'rgba(244, 196, 74, 0.36)' : 'rgba(255, 198, 66, 0.50)');
+        g1.addColorStop(0.55, isLight ? 'rgba(218, 162, 62, 0.14)' : 'rgba(198, 122, 38, 0.18)');
         g1.addColorStop(1, 'rgba(0,0,0,0)');
         bloomCtx.fillStyle = g1;
         bloomCtx.fillRect(0, 0, bw, bh);
 
-        // Right/upper: Kubrick Stargate phosphor emerald-cyan prism
-        const g2 = bloomCtx.createRadialGradient(bw * (0.76 - Math.cos(t * 0.18) * 0.04), bh * 0.30, 2, bw * 0.74, bh * 0.32, bw * 0.66);
-        g2.addColorStop(0, isLight ? 'rgba(46, 168, 148, 0.18)' : 'rgba(48, 206, 184, 0.36)');
-        g2.addColorStop(0.55, isLight ? 'rgba(128, 112, 186, 0.08)' : 'rgba(98, 72, 188, 0.18)');
+        // Right/upper: Celestial Stargate blue light beam
+        const g2 = bloomCtx.createRadialGradient(bw * (0.74 - Math.cos(t * 0.18) * 0.04), bh * 0.30, 2, bw * 0.72, bh * 0.32, bw * 0.68);
+        g2.addColorStop(0, isLight ? 'rgba(78, 158, 244, 0.30)' : 'rgba(84, 174, 255, 0.46)');
+        g2.addColorStop(0.55, isLight ? 'rgba(88, 126, 206, 0.12)' : 'rgba(54, 102, 206, 0.18)');
         g2.addColorStop(1, 'rgba(0,0,0,0)');
         bloomCtx.fillStyle = g2;
         bloomCtx.fillRect(0, 0, bw, bh);
@@ -2042,7 +2040,7 @@
             const rad = Math.hypot(vx, vy);
             const centerFade = Math.min(1, Math.max(0.24, (rad - 0.1) * 1.68));
 
-            let intensity = (0.44 + 0.34 * bandA + 0.24 * bandB) * centerFade + horizonShaft * 0.32;
+            let intensity = (0.44 + 0.34 * bandA + 0.24 * bandB) * centerFade + horizonShaft * 0.34;
             let rippleBoost = 0;
 
             if (hasRipples) {
@@ -2068,20 +2066,20 @@
             const chIdx = Math.min(rampMax, Math.max(1, Math.floor(intensity * rampMax)));
             const ch = ASCII_RAMP[chIdx];
 
-            // Spectral slit-scan color mapping (Crimson-Magenta left/lower <-> Emerald-Cyan right/upper)
+            // Luminous yellow-gold (left/lower) <-> celestial blue (right/upper) slit-scan mapping
             let bucketIdx = 0;
-            const prismPhase = -vx * 0.78 + vy * 0.48 + Math.sin(streamZ * 0.48) * 0.32;
+            const warmBias = -vx * 0.74 + vy * 0.56 + Math.sin(streamZ * 0.46) * 0.26;
 
             if (rippleBoost > 0.34) {
               bucketIdx = 8;
-            } else if (intensity > 0.86) {
+            } else if (intensity > 0.85) {
               bucketIdx = 6;
-            } else if (prismPhase > 0.14) {
-              bucketIdx = intensity > 0.66 ? 2 : (intensity > 0.44 ? 1 : 7);
-            } else if (prismPhase < -0.14) {
-              bucketIdx = intensity > 0.62 ? 4 : 3;
+            } else if (warmBias > 0.1) {
+              bucketIdx = intensity > 0.68 ? 5 : (intensity > 0.46 ? 4 : 3);
+            } else if (warmBias < -0.1) {
+              bucketIdx = intensity > 0.56 ? 2 : 1;
             } else {
-              bucketIdx = intensity > 0.54 ? 5 : 0;
+              bucketIdx = intensity > 0.52 ? 7 : 0;
             }
 
             const b = sgBuckets[bucketIdx];
