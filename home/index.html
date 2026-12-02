@@ -12,13 +12,83 @@
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/style.css"/>
   <style>
-    /* ── LIVE ASCII BACKGROUND LAYER ── */
+    /* ── THEME PALETTE & ROBOTO TYPOGRAPHY ── */
+    :root {
+      --sans: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Dark Mode — Deep Navy Sky & Dithered Cloud Ice Palette */
+      --bg: #070e1d;
+      --bg2: #0c172c;
+      --bg3: #132340;
+      --surface: rgba(10, 19, 38, 0.72);
+      --surface-hover: rgba(18, 34, 64, 0.86);
+      --surface-section: rgba(7, 14, 29, 0.56);
+      --surface-section-alt: rgba(11, 21, 41, 0.64);
+      --text: #eef4f2;
+      --text-muted: #b4c3d6;
+      --text-dim: #7388a3;
+      --accent: #dcebe6;
+      --accent-strong: #f2f8f5;
+      --accent2: #7fa6c9;
+      --accent3: #9ec4b8;
+      --border: rgba(188, 210, 232, 0.14);
+      --border-hover: rgba(220, 235, 230, 0.42);
+      --shadow-card: 0 12px 34px rgba(2, 6, 16, 0.36);
+      --glow-hover: 0 0 0 1px rgba(220, 235, 230, 0.16), 0 14px 36px rgba(3, 9, 24, 0.45);
+      --nav-bg: rgba(7, 14, 29, 0.76);
+      --radius: 10px;
+    }
+
+    body.light {
+      /* Light Mode — Crisp Daylight Paper & Prussian Slate Palette */
+      --bg: #eef3f8;
+      --bg2: #e4ecf4;
+      --bg3: #d7e3ef;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-hover: rgba(255, 255, 255, 0.94);
+      --surface-section: rgba(238, 243, 248, 0.58);
+      --surface-section-alt: rgba(228, 236, 244, 0.68);
+      --text: #0d1b2f;
+      --text-muted: #3b506b;
+      --text-dim: #667c99;
+      --accent: #18365e;
+      --accent-strong: #0c213d;
+      --accent2: #3a648c;
+      --accent3: #2a6b62;
+      --border: rgba(15, 34, 64, 0.13);
+      --border-hover: rgba(24, 54, 94, 0.42);
+      --shadow-card: 0 10px 28px rgba(15, 34, 64, 0.08);
+      --glow-hover: 0 0 0 1px rgba(24, 54, 94, 0.14), 0 14px 32px rgba(15, 34, 64, 0.12);
+      --nav-bg: rgba(238, 243, 248, 0.82);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans) !important;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, p, a, li, span, button {
+      font-family: inherit;
+    }
+
+    /* ── LIVE DENSE ASCII CLOUD BACKGROUND LAYER ── */
     #ascii-bg {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100vh;
       height: 100lvh;
@@ -26,10 +96,142 @@
       pointer-events: none;
       display: block;
     }
+
+    /* Subtle atmospheric readability vignette over the ASCII sky */
+    .ascii-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 85% 70% at 24% 38%, color-mix(in srgb, var(--bg) 76%, transparent) 0%, transparent 72%),
+        linear-gradient(to bottom, color-mix(in srgb, var(--bg) 32%, transparent) 0%, transparent 25%, transparent 78%, color-mix(in srgb, var(--bg) 52%, transparent) 100%);
+      transition: background 0.35s ease;
+    }
+
     section,
     footer {
       position: relative;
       z-index: 1;
+    }
+
+    /* ── NAV REFINEMENT ── */
+    nav {
+      background: var(--nav-bg) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+    .nav-logo {
+      font-family: var(--sans);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .nav-logo:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      position: relative;
+      transition: color 0.22s ease;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .theme-toggle {
+      font-family: var(--mono);
+      border-radius: 999px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary,
+    .btn-outline {
+      font-family: var(--mono);
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.24s ease,
+                  border-color 0.24s ease,
+                  background-color 0.24s ease,
+                  color 0.24s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 28%, transparent);
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+    }
+    .btn-outline {
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-hover);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ── KINETIC / CIPHER TITLE WORD EFFECT ── */
+    .kinetic-title {
+      --title-ready: 1;
+    }
+    .kinetic-word {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+      transition: color 0.25s ease;
+    }
+    .kinetic-word.is-scrambling {
+      color: var(--accent2);
+    }
+    .section-heading {
+      font-family: var(--sans);
+      font-weight: 300;
+      letter-spacing: -0.025em;
+      cursor: default;
+    }
+    .section-heading em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+    .section-label {
+      font-family: var(--mono);
+      color: var(--accent2);
     }
 
     /* ── HERO ── */
@@ -37,415 +239,782 @@
       min-height: 100vh;
       display: flex;
       align-items: center;
-      padding: var(--nav-h) var(--pad) 0;
+      padding: calc(var(--nav-h, 72px) + 1.5rem) var(--pad, 2rem) 3rem;
       position: relative;
       overflow: hidden;
       background: transparent;
+    }
+    .bg-blob {
+      display: none;
     }
     .hero-inner {
       max-width: var(--max-w);
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 360px;
-      gap: 5rem;
+      grid-template-columns: 1fr 270px;
+      gap: 4.5rem;
       align-items: center;
       width: 100%;
     }
     .hero-eyebrow {
       font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--accent);
-      letter-spacing: 0.22em;
+      font-size: 0.7rem;
+      color: var(--accent2);
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      margin-bottom: 1.5rem;
-      display: flex;
+      margin-bottom: 1.35rem;
+      display: inline-flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.85rem;
+      padding: 0.35rem 0.85rem 0.35rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       opacity: 0;
-      animation: fadeUp 0.8s 0.15s forwards;
+      animation: fadeUp 0.7s 0.1s forwards;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .hero-eyebrow:hover {
+      border-color: var(--accent2);
+      transform: translateY(-1px);
     }
     .hero-eyebrow::before {
       content: '';
-      width: 28px; height: 1px;
-      background: var(--accent);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent3);
+      box-shadow: 0 0 10px var(--accent3);
     }
     .hero-name {
-      font-family: var(--serif);
-      font-size: clamp(3.2rem, 6.5vw, 5.8rem);
+      font-family: var(--sans);
+      font-size: clamp(3rem, 6.2vw, 5.4rem);
       font-weight: 300;
-      line-height: 1.0;
-      margin-bottom: 1.2rem;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      margin-bottom: 1.1rem;
+      color: var(--text);
       opacity: 0;
-      animation: fadeUp 0.8s 0.3s forwards;
+      animation: fadeUp 0.75s 0.22s forwards;
     }
     .hero-name em {
       font-style: italic;
+      font-weight: 400;
       color: var(--accent);
       display: block;
     }
     .hero-degree {
-      font-family: var(--serif);
-      font-size: clamp(1rem, 2vw, 1.35rem);
-      font-weight: 300;
-      color: var(--text-muted);
-      margin-bottom: 0.6rem;
+      font-family: var(--sans);
+      font-size: clamp(1.02rem, 1.9vw, 1.28rem);
+      font-weight: 400;
+      color: var(--text);
       opacity: 0;
-      animation: fadeUp 0.8s 0.45s forwards;
+      margin-bottom: 0.45rem;
+      animation: fadeUp 0.75s 0.38s forwards;
     }
     .hero-inst {
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--accent2);
-      letter-spacing: 0.08em;
-      margin-bottom: 2.5rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 2rem;
       opacity: 0;
-      animation: fadeUp 0.8s 0.55s forwards;
+      animation: fadeUp 0.75s 0.48s forwards;
     }
     .hero-bio {
-      font-size: 0.93rem;
+      font-family: var(--sans);
+      font-size: 0.96rem;
+      font-weight: 300;
       color: var(--text-muted);
-      line-height: 1.9;
-      max-width: 560px;
-      margin-bottom: 2.5rem;
+      line-height: 1.85;
+      max-width: 575px;
+      margin-bottom: 2.25rem;
       opacity: 0;
-      animation: fadeUp 0.8s 0.65s forwards;
+      animation: fadeUp 0.75s 0.58s forwards;
     }
     .hero-ctas {
       display: flex;
-      gap: 1rem;
+      gap: 0.9rem;
       flex-wrap: wrap;
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
       opacity: 0;
-      animation: fadeUp 0.8s 0.8s forwards;
+      animation: fadeUp 0.75s 0.7s forwards;
     }
     .hero-socials {
       display: flex;
-      gap: 1.25rem;
+      gap: 0.85rem;
       opacity: 0;
-      animation: fadeUp 0.8s 0.95s forwards;
+      animation: fadeUp 0.75s 0.82s forwards;
     }
     .hero-socials a {
-      width: 36px; height: 36px;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--text-muted);
       text-decoration: none;
-      transition: all 0.25s;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  color 0.25s ease,
+                  background-color 0.25s ease,
+                  box-shadow 0.25s ease;
       font-family: var(--mono);
       font-size: 0.65rem;
-      background: color-mix(in srgb, var(--bg) 65%, transparent);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
     .hero-socials a:hover {
       border-color: var(--accent);
       color: var(--accent);
-      transform: translateY(-3px);
+      background: var(--surface-hover);
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: var(--shadow-card);
     }
-    /* Photo */
+
+    /* ── LIGHTWEIGHT, AIRY HERO PORTRAIT ── */
     .hero-photo-wrap {
       position: relative;
       opacity: 0;
-      animation: fadeIn 1.2s 0.5s forwards;
+      animation: fadeIn 1s 0.45s forwards;
+      justify-self: end;
     }
     .hero-photo-frame {
-      width: 320px;
-      height: 400px;
+      width: 244px;
+      height: 304px;
       position: relative;
-      margin-left: auto;
+      border-radius: 14px;
+      padding: 6px;
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 18px 42px rgba(2, 8, 22, 0.22);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.45s ease;
+      transform-style: preserve-3d;
+    }
+    .hero-photo-frame:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-hover);
+      box-shadow: 0 24px 52px rgba(2, 8, 22, 0.32);
     }
     .hero-photo-frame::before {
       content: '';
       position: absolute;
-      inset: -1px;
-      background: linear-gradient(135deg, var(--accent) 0%, transparent 50%, var(--accent2) 100%);
-      z-index: 0;
-    }
-    .hero-photo-placeholder {
-      position: relative;
-      z-index: 1;
-      width: calc(100% - 2px);
-      height: calc(100% - 2px);
-      margin: 1px;
-      background: var(--bg3);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      color: var(--text-dim);
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
+      inset: 0;
+      border-radius: 14px;
+      padding: 1px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 42%, transparent), transparent 55%, color-mix(in srgb, var(--accent2) 38%, transparent));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
     .hero-photo-frame img {
       position: relative;
       z-index: 1;
-      width: calc(100% - 2px);
-      height: calc(100% - 2px);
-      margin: 1px;
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
       object-fit: cover;
       object-position: top center;
       display: block;
+      filter: saturate(0.92) contrast(1.02);
+      transition: filter 0.4s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-photo-frame:hover img {
+      filter: saturate(1.05) contrast(1.04);
+      transform: scale(1.015);
     }
     .hero-deco {
       position: absolute;
-      top: -20px; right: -20px;
-      width: 80px; height: 80px;
-      border: 1px solid var(--accent);
-      opacity: 0.2;
+      top: -12px;
+      right: -12px;
+      width: 52px;
+      height: 52px;
+      border-top: 1px solid var(--accent2);
+      border-right: 1px solid var(--accent2);
+      border-top-right-radius: 10px;
+      opacity: 0.45;
+      pointer-events: none;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .hero-photo-frame:hover .hero-deco {
+      transform: translate(3px, -3px);
+      opacity: 0.8;
     }
     .hero-coords {
-      position: absolute;
-      bottom: -28px; left: 0;
+      margin-top: 0.85rem;
       font-family: var(--mono);
       font-size: 0.62rem;
       color: var(--text-dim);
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
+      text-align: right;
+      transition: color 0.25s ease;
     }
-    /* Scroll hint */
-    .scroll-hint {
-      position: absolute;
-      bottom: 36px; left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-dim);
-      font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      animation: fadeIn 1.5s 1.8s both;
-    }
-    .scroll-line {
-      width: 1px; height: 38px;
-      background: linear-gradient(to bottom, var(--accent), transparent);
-      animation: scrollPulse 2s infinite;
+    .hero-photo-wrap:hover .hero-coords {
+      color: var(--accent2);
     }
 
     /* ── RESEARCH FOCUS CARDS ── */
     #research-focus {
-      background: color-mix(in srgb, var(--bg2) 56%, transparent);
+      background: var(--surface-section-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
     .focus-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1px;
-      background: var(--border);
+      gap: 1.15rem;
+      background: transparent;
     }
     .focus-card {
-      background: color-mix(in srgb, var(--bg2) 78%, transparent);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      padding: 2.5rem 2rem;
-      transition: background 0.3s;
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.15rem 1.85rem;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.3s ease,
+                  border-color 0.3s ease,
+                  box-shadow 0.32s ease;
       position: relative;
       overflow: hidden;
     }
     .focus-card::before {
       content: '';
       position: absolute;
-      bottom: 0; left: 0;
-      width: 0; height: 2px;
-      background: var(--accent);
-      transition: width 0.5s;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .focus-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent2) 12%, transparent), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
     }
     .focus-card:hover {
-      background: color-mix(in srgb, var(--bg3) 86%, transparent);
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-5px);
+      box-shadow: var(--glow-hover);
     }
-    .focus-card:hover::before { width: 100%; }
-    .fc-icon { font-size: 1.8rem; margin-bottom: 1.25rem; display: block; }
+    .focus-card:hover::before {
+      width: 100%;
+    }
+    .focus-card:hover::after {
+      opacity: 1;
+    }
+    .fc-icon {
+      font-size: 1.65rem;
+      margin-bottom: 1.1rem;
+      display: inline-block;
+      color: var(--accent2);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+    }
+    .focus-card:hover .fc-icon {
+      transform: scale(1.14) rotate(6deg);
+      color: var(--accent);
+    }
     .fc-num {
       font-family: var(--mono);
-      font-size: 0.6rem;
+      font-size: 0.62rem;
       color: var(--text-dim);
-      letter-spacing: 0.15em;
-      margin-bottom: 0.8rem;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.7rem;
+      display: block;
     }
     .fc-title {
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      font-weight: 400;
+      font-family: var(--sans);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
       margin-bottom: 0.75rem;
-      line-height: 1.3;
+      line-height: 1.32;
+      color: var(--text);
     }
     .fc-desc {
-      font-size: 0.83rem;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 300;
       color: var(--text-muted);
-      line-height: 1.8;
+      line-height: 1.78;
     }
 
-    /* ── NEWS ── */
+    /* ── NEWS & QUICK LINKS ── */
     #news-section {
-      background: color-mix(in srgb, var(--bg) 42%, transparent);
+      background: var(--surface-section);
     }
     .news-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.75rem;
       align-items: start;
     }
-    .news-list { display: flex; flex-direction: column; }
+    .news-list {
+      display: flex;
+      flex-direction: column;
+    }
     .news-item {
       display: grid;
-      grid-template-columns: 90px 1fr;
-      gap: 1.5rem;
-      padding: 1.25rem 0;
+      grid-template-columns: 88px 1fr;
+      gap: 1.25rem;
+      padding: 1.15rem 0.9rem;
+      margin: 0 -0.9rem;
       border-bottom: 1px solid var(--border);
+      border-radius: 8px;
+      transition: background-color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+    }
+    .news-item:hover {
+      background: var(--surface);
+      transform: translateX(5px);
+      border-bottom-color: transparent;
     }
     .news-date {
       font-family: var(--mono);
-      font-size: 0.63rem;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-      padding-top: 2px;
+      font-size: 0.65rem;
+      color: var(--accent2);
+      letter-spacing: 0.08em;
+      padding-top: 3px;
+      white-space: nowrap;
     }
     .news-text {
-      font-size: 0.88rem;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 300;
       color: var(--text-muted);
       line-height: 1.7;
     }
-    .news-text a { color: var(--accent2); text-decoration: none; }
-    .news-text a:hover { text-decoration: underline; }
+    .news-text a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .news-text a:hover {
+      border-bottom-color: var(--accent);
+    }
 
     /* Quick links panel */
-    .quick-links { display: flex; flex-direction: column; gap: 1rem; }
+    .quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
     .ql-item {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
-      padding: 1.25rem 1.5rem;
+      gap: 1.15rem;
+      padding: 1.15rem 1.35rem;
       border: 1px solid var(--border);
+      border-radius: var(--radius);
       text-decoration: none;
-      transition: all 0.25s;
-      background: color-mix(in srgb, var(--bg2) 78%, transparent);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background-color 0.25s ease,
+                  box-shadow 0.28s ease;
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
     .ql-item:hover {
-      border-color: rgba(200,169,110,0.3);
-      background: color-mix(in srgb, var(--bg3) 86%, transparent);
-      transform: translateX(4px);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+      transform: translateX(6px);
+      box-shadow: var(--glow-hover);
     }
     .ql-icon {
       font-family: var(--mono);
-      font-size: 1.1rem;
-      color: var(--accent);
+      font-size: 1.05rem;
+      color: var(--accent2);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: color-mix(in srgb, var(--accent2) 10%, transparent);
       flex-shrink: 0;
+      transition: transform 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+    }
+    .ql-item:hover .ql-icon {
+      transform: scale(1.08);
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent);
     }
     .ql-info { flex: 1; }
     .ql-label {
       font-family: var(--mono);
-      font-size: 0.63rem;
-      color: var(--accent);
+      font-size: 0.62rem;
+      color: var(--accent2);
       letter-spacing: 0.12em;
       text-transform: uppercase;
+      margin-bottom: 0.15rem;
     }
     .ql-title {
-      font-family: var(--serif);
-      font-size: 1rem;
+      font-family: var(--sans);
+      font-size: 0.98rem;
+      font-weight: 400;
       color: var(--text);
     }
     .ql-arrow {
       font-family: var(--mono);
       font-size: 0.9rem;
       color: var(--text-dim);
-      transition: color 0.2s;
+      transition: color 0.22s ease, transform 0.22s ease;
     }
-    .ql-item:hover .ql-arrow { color: var(--accent); }
+    .ql-item:hover .ql-arrow {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
 
     /* ── PUBLICATIONS SNIPPET ── */
     #pub-snippet {
-      background: color-mix(in srgb, var(--bg2) 56%, transparent);
+      background: var(--surface-section-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
     .pub-item-home {
       display: grid;
-      grid-template-columns: 70px 1fr;
+      grid-template-columns: 72px 1fr;
       gap: 1.5rem;
-      padding: 1.75rem 0;
+      padding: 1.6rem 1.25rem;
+      margin: 0 -1.25rem;
       border-bottom: 1px solid var(--border);
-      transition: all 0.2s;
+      border-radius: var(--radius);
+      transition: background-color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
     }
-    .pub-item-home:first-child { border-top: 1px solid var(--border); }
-    .pub-item-home:hover { padding-left: 0.5rem; }
+    .pub-item-home:first-of-type {
+      border-top: 1px solid var(--border);
+    }
+    .pub-item-home:hover {
+      background: var(--surface);
+      transform: translateX(6px);
+      box-shadow: var(--shadow-card);
+    }
     .pub-yr {
       font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--accent);
-      padding-top: 4px;
+      font-size: 0.74rem;
+      color: var(--accent2);
+      padding-top: 3px;
     }
     .pub-ti {
-      font-family: var(--serif);
-      font-size: 1.05rem;
-      font-weight: 400;
-      line-height: 1.4;
-      margin-bottom: 0.35rem;
+      font-family: var(--sans);
+      font-size: 1.06rem;
+      font-weight: 500;
+      line-height: 1.42;
+      margin-bottom: 0.4rem;
+      color: var(--text);
     }
     .pub-au {
-      font-size: 0.8rem;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 300;
       color: var(--text-muted);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.3rem;
     }
-    .pub-au strong { color: var(--accent); font-weight: 500; }
+    .pub-au strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
     .pub-ve {
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--accent2);
     }
     .pub-badges-row {
       display: flex;
-      gap: 0.4rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
-      margin-top: 0.5rem;
+      margin-top: 0.65rem;
     }
     .badge {
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 0.6rem;
       letter-spacing: 0.08em;
-      padding: 0.2rem 0.55rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
       border: 1px solid;
       text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
-    .badge-gold { border-color: var(--accent); color: var(--accent); }
-    .badge-blue { border-color: var(--accent2); color: var(--accent2); }
-    .badge-purple { border-color: var(--accent3); color: var(--accent3); }
+    .badge:hover {
+      transform: translateY(-1px);
+    }
+    .badge-gold {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    a.badge-gold:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+    .badge-blue {
+      border-color: var(--accent2);
+      color: var(--accent2);
+    }
+    .badge-purple {
+      border-color: var(--accent3);
+      color: var(--accent3);
+    }
 
-    /* ── READING WIDGET SECTION TRANSPARENCY ── */
+    /* ── READING WIDGET ── */
     #reading-widget {
-      background: color-mix(in srgb, var(--bg2) 52%, transparent) !important;
+      background: var(--surface-section) !important;
     }
-    #courses-widget {
-      background: color-mix(in srgb, var(--bg) 42%, transparent);
+    .reading-widget-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.75rem;
     }
-
-    @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; }
-      .hero-photo-wrap { display: none; }
-      .news-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ── COURSES WIDGET (home) ── */
-    .cw-widget {
-      background: color-mix(in srgb, var(--bg2) 78%, transparent);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+    .rw-book-card {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding: 1.5rem;
       border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  background-color 0.28s ease,
+                  box-shadow 0.32s ease;
+    }
+    .rw-book-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+      box-shadow: var(--glow-hover);
+    }
+    .rw-book-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent2), var(--accent), transparent);
+    }
+    .rw-book-3d {
+      width: 68px;
+      height: 92px;
+      flex-shrink: 0;
+      perspective: 420px;
+    }
+    .rw-book-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #162b4f, #091326);
+      border-radius: 2px 5px 5px 2px;
+      border: 1px solid rgba(220, 235, 230, 0.24);
+      box-shadow: -5px 6px 14px rgba(0, 0, 0, 0.42), inset -2px 0 5px rgba(0, 0, 0, 0.38);
+      transform: rotateY(-18deg);
+      animation: rw-float 4.2s ease-in-out infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0.5rem 0.4rem;
+      transition: transform 0.35s ease;
+    }
+    .rw-book-card:hover .rw-book-inner {
+      animation-play-state: paused;
+      transform: rotateY(-6deg) translateY(-3px) scale(1.03);
+    }
+    @keyframes rw-float {
+      0%, 100% { transform: rotateY(-18deg) translateY(0); }
+      50% { transform: rotateY(-18deg) translateY(-4px); }
+    }
+    .rw-book-title {
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 0.48rem;
+      color: #edf4f0;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .rw-book-deco {
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(220, 235, 230, 0.55), transparent);
+    }
+    .rw-book-author {
+      font-family: var(--mono);
+      font-size: 0.4rem;
+      color: rgba(180, 204, 224, 0.72);
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
+    .rw-book-info { flex: 1; }
+    .rw-book-name {
+      font-family: var(--sans);
+      font-size: 1.02rem;
+      font-weight: 500;
+      line-height: 1.3;
+      margin-bottom: 0.2rem;
+      color: var(--text);
+    }
+    .rw-book-by {
+      font-size: 0.78rem;
+      color: var(--accent2);
+      margin-bottom: 0.6rem;
+    }
+    .rw-book-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+      line-height: 1.65;
+      margin-bottom: 0.85rem;
+    }
+    .rw-prog-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .rw-prog-bar {
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .rw-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--accent2), var(--accent));
+      width: var(--prog);
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .rw-prog-label {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+    }
+
+    /* Paper list */
+    .rw-paper-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .rw-paper-item {
+      display: grid;
+      grid-template-columns: 10px 1fr auto;
+      gap: 0.85rem;
+      align-items: center;
+      padding: 0.85rem 0.75rem;
+      margin: 0 -0.75rem;
+      border-bottom: 1px solid var(--border);
+      border-radius: 8px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease;
+    }
+    .rw-paper-item:hover {
+      transform: translateX(6px);
+      background: var(--surface);
+      border-bottom-color: transparent;
+    }
+    .rw-paper-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .rw-dot-reading {
+      background: var(--accent3);
+      animation: pulse-dot 2s infinite;
+    }
+    .rw-dot-queue {
+      background: var(--text-dim);
+    }
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+    .rw-paper-title {
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 400;
+      line-height: 1.38;
+      color: var(--text);
+    }
+    .rw-paper-author {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      margin-top: 0.15rem;
+    }
+    .rw-paper-status {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+    .rw-status-reading {
+      color: var(--accent3);
+      border-color: color-mix(in srgb, var(--accent3) 40%, transparent);
+      background: color-mix(in srgb, var(--accent3) 10%, transparent);
+    }
+    .rw-status-queue {
+      color: var(--text-dim);
+      border-color: var(--border);
+    }
+
+    /* ── COURSES WIDGET ── */
+    #courses-widget {
+      background: var(--surface-section-alt);
+      border-top: 1px solid var(--border);
+    }
+    .cw-widget {
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       overflow: hidden;
       position: relative;
+      transition: border-color 0.28s ease, box-shadow 0.32s ease;
+    }
+    .cw-widget:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--glow-hover);
     }
     .cw-widget::before {
       content: '';
       position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 2px;
-      background: linear-gradient(to right, var(--accent3), transparent);
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent3), var(--accent2), transparent);
     }
     .cw-top {
-      padding: 1.4rem 1.75rem 1rem;
+      padding: 1.45rem 1.75rem 1.05rem;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -454,8 +1023,8 @@
     }
     .cw-label {
       font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.18em;
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent3);
       margin-bottom: 0.35rem;
@@ -465,39 +1034,25 @@
     }
     .cw-label::before {
       content: '';
-      width: 5px; height: 5px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--accent3);
       animation: cwPulse 1.8s ease-in-out infinite;
     }
     @keyframes cwPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.3; transform: scale(0.7); }
+      50% { opacity: 0.3; transform: scale(0.7); }
     }
     .cw-sem-title {
-      font-family: var(--serif);
-      font-size: 1.05rem;
-      font-weight: 400;
+      font-family: var(--sans);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text);
     }
-    .cw-sem-title em { color: var(--accent3); font-style: italic; }
-    .cw-cpi-box {
-      text-align: right;
-      flex-shrink: 0;
-    }
-    .cw-cpi-val {
-      font-family: var(--serif);
-      font-size: 2rem;
-      font-weight: 300;
-      color: var(--accent);
-      line-height: 1;
-    }
-    .cw-cpi-label {
-      font-family: var(--mono);
-      font-size: 0.55rem;
-      letter-spacing: 0.1em;
-      color: var(--text-dim);
-      margin-top: 0.2rem;
-      text-transform: uppercase;
+    .cw-sem-title em {
+      color: var(--accent3);
+      font-style: italic;
     }
     .cw-divider {
       height: 1px;
@@ -505,67 +1060,65 @@
       margin: 0 1.75rem;
     }
     .cw-course-list {
-      padding: 0.4rem 0;
+      padding: 0.45rem 0;
     }
     .cw-row {
       display: grid;
-      grid-template-columns: auto 1fr auto auto;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.65rem 1.75rem;
+      gap: 1rem;
+      padding: 0.78rem 1.75rem;
       border-bottom: 1px solid var(--border);
-      transition: background 0.15s;
+      transition: background-color 0.2s ease, padding-left 0.22s ease;
       cursor: default;
     }
     .cw-row:last-child { border-bottom: none; }
-    .cw-row:hover { background: color-mix(in srgb, var(--bg3) 82%, transparent); }
+    .cw-row:hover {
+      background: var(--surface-hover);
+      padding-left: 2.1rem;
+    }
     .cw-code {
       font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.07em;
+      font-size: 0.64rem;
+      letter-spacing: 0.06em;
       color: var(--accent3);
-      min-width: 52px;
+      min-width: 64px;
     }
     .cw-name {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.3;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.35;
     }
     .cw-credits {
       font-family: var(--mono);
-      font-size: 0.55rem;
+      font-size: 0.6rem;
       color: var(--text-dim);
       letter-spacing: 0.06em;
       white-space: nowrap;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
     }
-    .cw-grade-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .cw-grade-dot.grade-O  { background: var(--accent); }
-    .cw-grade-dot.grade-A  { background: var(--accent2); }
-    .cw-grade-dot.grade-Bp { background: #7a9ec8; }
-    .cw-grade-dot.grade-B  { background: #7a9ec8; opacity: 0.7; }
-    .cw-grade-dot.grade-IP { background: var(--accent3); animation: cwPulse 1.8s infinite; }
     .cw-footer-row {
-      padding: 0.9rem 1.75rem;
+      padding: 1rem 1.75rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: color-mix(in srgb, var(--bg3) 82%, transparent);
+      background: color-mix(in srgb, var(--bg3) 55%, transparent);
       border-top: 1px solid var(--border);
     }
     .cw-progress-wrap {
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
+      gap: 0.35rem;
       flex: 1;
       margin-right: 2rem;
     }
     .cw-progress-label {
       font-family: var(--mono);
-      font-size: 0.55rem;
+      font-size: 0.58rem;
       letter-spacing: 0.1em;
       color: var(--text-dim);
       text-transform: uppercase;
@@ -573,185 +1126,152 @@
       justify-content: space-between;
     }
     .cw-progress-bar {
-      height: 2px;
+      height: 3px;
+      border-radius: 999px;
       background: var(--border);
       position: relative;
       overflow: hidden;
     }
     .cw-progress-fill {
       position: absolute;
-      top: 0; left: 0; bottom: 0;
-      background: linear-gradient(to right, var(--accent3), var(--accent));
-      width: 90%; /* 9 of 10 semesters completed */
+      top: 0;
+      left: 0;
+      bottom: 0;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--accent3), var(--accent2), var(--accent));
+      width: 90%;
       transition: width 1s ease;
     }
 
-    /* Reading Widget */
-    .reading-widget-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
+    /* ── FOOTER ── */
+    footer {
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+    }
+    footer a {
+      transition: color 0.2s ease;
     }
 
-    /* Mini animated book card */
-    .rw-book-card {
-      display: flex;
-      gap: 1.5rem;
-      align-items: flex-start;
-      padding: 1.5rem;
-      border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--bg) 78%, transparent);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      position: relative;
-      overflow: hidden;
+    /* ── RESPONSIVE / MOBILE OPTIMIZATION ── */
+    @media (max-width: 960px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .hero-photo-wrap {
+        justify-self: start;
+        order: -1;
+      }
+      .hero-photo-frame {
+        width: 148px;
+        height: 178px;
+        padding: 4px;
+        border-radius: 12px;
+      }
+      .hero-photo-frame img {
+        border-radius: 8px;
+      }
+      .hero-deco {
+        width: 34px;
+        height: 34px;
+        top: -8px;
+        right: -8px;
+      }
+      .hero-coords {
+        text-align: left;
+        margin-top: 0.55rem;
+        font-size: 0.58rem;
+      }
+      .news-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
     }
-    .rw-book-card::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(to right, var(--accent), transparent);
-    }
-
-    /* Mini 3D book */
-    .rw-book-3d {
-      width: 68px;
-      height: 90px;
-      flex-shrink: 0;
-      perspective: 400px;
-    }
-    .rw-book-inner {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(145deg, #1a2a4a, #0d1628);
-      border-radius: 1px 4px 4px 1px;
-      border: 1px solid rgba(200,169,110,0.2);
-      box-shadow: -4px 4px 12px rgba(0,0,0,0.5), inset -2px 0 5px rgba(0,0,0,0.4);
-      transform: rotateY(-18deg);
-      animation: rw-float 4s ease-in-out infinite;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 0.5rem 0.4rem;
-    }
-    @keyframes rw-float {
-      0%, 100% { transform: rotateY(-18deg) translateY(0); }
-      50% { transform: rotateY(-18deg) translateY(-4px); }
-    }
-    .rw-book-title {
-      font-family: var(--serif);
-      font-size: 0.5rem;
-      color: var(--accent);
-      text-align: center;
-      line-height: 1.3;
-    }
-    .rw-book-deco {
-      width: 28px; height: 1px;
-      background: linear-gradient(to right, transparent, rgba(200,169,110,0.5), transparent);
-    }
-    .rw-book-author {
-      font-family: var(--mono);
-      font-size: 0.4rem;
-      color: rgba(200,169,110,0.45);
-      text-align: center;
-      letter-spacing: 0.06em;
-    }
-
-    .rw-book-info { flex: 1; }
-    .rw-book-name {
-      font-family: var(--serif);
-      font-size: 1rem;
-      font-weight: 400;
-      line-height: 1.3;
-      margin-bottom: 0.15rem;
-    }
-    .rw-book-by {
-      font-size: 0.75rem;
-      color: var(--accent2);
-      margin-bottom: 0.6rem;
-    }
-    .rw-book-note {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-style: italic;
-      line-height: 1.65;
-      margin-bottom: 0.85rem;
-    }
-    .rw-prog-wrap { display: flex; align-items: center; gap: 0.65rem; }
-    .rw-prog-bar {
-      flex: 1;
-      height: 2px;
-      background: var(--border);
-      position: relative;
-      overflow: hidden;
-    }
-    .rw-prog-fill {
-      height: 100%;
-      background: linear-gradient(to right, var(--accent), var(--accent2));
-      width: var(--prog);
-      transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
-    }
-    .rw-prog-label {
-      font-family: var(--mono);
-      font-size: 0.58rem;
-      color: var(--text-dim);
-      letter-spacing: 0.08em;
-    }
-
-    /* Paper list */
-    .rw-paper-list { display: flex; flex-direction: column; gap: 0; }
-    .rw-paper-item {
-      display: grid;
-      grid-template-columns: 10px 1fr auto;
-      gap: 0.85rem;
-      align-items: center;
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--border);
-      transition: transform 0.2s;
-    }
-    .rw-paper-item:hover { transform: translateX(4px); }
-    .rw-paper-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .rw-dot-reading { background: var(--accent2); animation: pulse-dot 2s infinite; }
-    .rw-dot-queue { background: var(--text-dim); }
-    @keyframes pulse-dot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.6; }
-    }
-    .rw-paper-title {
-      font-family: var(--serif);
-      font-size: 0.88rem;
-      font-weight: 400;
-      line-height: 1.35;
-    }
-    .rw-paper-author {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      color: var(--text-dim);
-      letter-spacing: 0.06em;
-      margin-top: 0.1rem;
-    }
-    .rw-paper-status {
-      font-family: var(--mono);
-      font-size: 0.55rem;
-      letter-spacing: 0.1em;
-      padding: 0.15rem 0.5rem;
-      border: 1px solid;
-      white-space: nowrap;
-    }
-    .rw-status-reading { color: var(--accent2); border-color: rgba(123,158,168,0.3); }
-    .rw-status-queue { color: var(--text-dim); border-color: var(--border); }
 
     @media (max-width: 768px) {
-      .reading-widget-grid { grid-template-columns: 1fr; gap: 3rem; }
-      .cw-footer-row { flex-direction: column; align-items: flex-start; gap: 1rem; }
-      .cw-progress-wrap { width: 100%; margin-right: 0; }
+      #hero {
+        min-height: auto;
+        padding-top: calc(var(--nav-h, 64px) + 2.25rem);
+        padding-bottom: 3.5rem;
+      }
+      .hero-name {
+        font-size: clamp(2.55rem, 11vw, 3.6rem);
+      }
+      .hero-bio {
+        font-size: 0.92rem;
+        line-height: 1.75;
+      }
+      .hero-ctas {
+        gap: 0.7rem;
+      }
+      .hero-ctas a {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+      .reading-widget-grid {
+        grid-template-columns: 1fr;
+        gap: 2.75rem;
+      }
+      .news-item {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+        padding: 1rem 0.65rem;
+        margin: 0 -0.65rem;
+      }
+      .pub-item-home {
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+        padding: 1.35rem 0.8rem;
+        margin: 0 -0.8rem;
+      }
+      .rw-book-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.15rem;
+      }
+      .cw-top,
+      .cw-row,
+      .cw-footer-row {
+        padding-left: 1.15rem;
+        padding-right: 1.15rem;
+      }
+      .cw-divider {
+        margin: 0 1.15rem;
+      }
+      .cw-row {
+        gap: 0.65rem;
+      }
+      .cw-row:hover {
+        padding-left: 1.35rem;
+      }
+      .cw-footer-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .cw-progress-wrap {
+        width: 100%;
+        margin-right: 0;
+      }
+    }
+
+    @media (hover: none) {
+      .focus-card:hover,
+      .ql-item:hover,
+      .pub-item-home:hover,
+      .news-item:hover,
+      .rw-book-card:hover,
+      .rw-paper-item:hover {
+        transform: none;
+      }
+      .focus-card:active,
+      .ql-item:active,
+      .btn-primary:active,
+      .btn-outline:active {
+        transform: scale(0.985);
+      }
     }
   </style>
   <script src="/script.js"></script>
@@ -759,15 +1279,16 @@
 </head>
 <body>
 
-<!-- LIVE SCROLL-MORPHING ASCII PHYSICS CANVAS -->
+<!-- LIVE DENSE DITHERED ASCII CLOUD CANVAS -->
 <canvas id="ascii-bg" aria-hidden="true"></canvas>
+<div class="ascii-vignette" aria-hidden="true"></div>
 
 <!-- NAV -->
 <nav>
   <a href="/" class="nav-logo">S<span>.</span>Ganguly</a>
 
   <ul class="nav-links">
-    <li><a href="/home/"  class="active">Home</a></li>
+    <li><a href="/home/" class="active">Home</a></li>
     <li><a href="/research/">Research</a></li>
     <li><a href="/cv/">About Me</a></li>
     <li><a href="/blog/">Blog</a></li>
@@ -778,8 +1299,8 @@
     <li><a href="/interests/">Interests</a></li>
     <li><a href="/contact/">Contact</a></li>
   </ul>
-<button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
-  <button class="nav-hamburger" id="menuBtn">
+  <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
+  <button class="nav-hamburger" id="menuBtn" aria-label="Toggle navigation menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -792,7 +1313,7 @@
   <div class="hero-inner">
     <div class="hero-text">
       <div class="hero-eyebrow">Quantum Condensed Matter Physics</div>
-      <h1 class="hero-name">
+      <h1 class="hero-name kinetic-title">
         Samriddha<em>Ganguly</em>
       </h1>
       <p class="hero-degree">BS–MS Physics Student</p>
@@ -822,21 +1343,20 @@
     </div>
 
     <div class="hero-photo-wrap">
-      <div class="hero-photo-frame">
+      <div class="hero-photo-frame" id="heroPhotoFrame">
         <div class="hero-deco"></div>
         <img src="/assets/photo.jpg" alt="Samriddha Ganguly"/>
       </div>
       <div class="hero-coords">23.2599° N, 77.4126° E — Bhopal, India</div>
     </div>
   </div>
-
 </section>
 
 <!-- RESEARCH FOCUS -->
 <section id="research-focus" class="section">
   <div class="section-inner">
     <div class="section-label">Research Areas</div>
-    <h2 class="section-heading">What I Work <em>On</em></h2>
+    <h2 class="section-heading kinetic-title">What I Work <em>On</em></h2>
     <div class="focus-grid">
       <div class="focus-card reveal">
         <span class="fc-num">01</span>
@@ -875,7 +1395,7 @@
     <div class="news-grid">
       <div>
         <div class="section-label">Updates</div>
-        <h2 class="section-heading">Recent <em>News</em></h2>
+        <h2 class="section-heading kinetic-title">Recent <em>News</em></h2>
         <div class="news-list">
           <div class="news-item reveal">
             <span class="news-date">Dec 2026</span>
@@ -906,7 +1426,7 @@
 
       <div>
         <div class="section-label">Quick Access</div>
-        <h2 class="section-heading">Explore <em>Portfolio</em></h2>
+        <h2 class="section-heading kinetic-title">Explore <em>Portfolio</em></h2>
         <div class="quick-links">
           <a href="/publications/" class="ql-item reveal">
             <span class="ql-icon">◈</span>
@@ -916,14 +1436,14 @@
             </div>
             <span class="ql-arrow">→</span>
           </a>
-          <a href="/resources/" class="ql-item">
-  <div class="ql-icon">∂</div>
-  <div class="ql-info">
-    <div class="ql-label">Library</div>
-    <div class="ql-title">Physics Resources</div>
-  </div>
-  <div class="ql-arrow">→</div>
-</a>
+          <a href="/resources/" class="ql-item reveal">
+            <div class="ql-icon">∂</div>
+            <div class="ql-info">
+              <div class="ql-label">Library</div>
+              <div class="ql-title">Physics Resources</div>
+            </div>
+            <span class="ql-arrow">→</span>
+          </a>
           <a href="/blog/" class="ql-item reveal">
             <span class="ql-icon">✦</span>
             <div class="ql-info">
@@ -958,7 +1478,7 @@
 <section id="pub-snippet" class="section">
   <div class="section-inner">
     <div class="section-label">Selected Publications</div>
-    <h2 class="section-heading">Recent <em>Work</em></h2>
+    <h2 class="section-heading kinetic-title">Recent <em>Work</em></h2>
 
     <div class="pub-item-home reveal">
       <div class="pub-yr">2026</div>
@@ -992,14 +1512,16 @@
     </div>
   </div>
 </section>
-<section id="reading-widget" class="section" style="background: var(--bg2);">
+
+<!-- READING WIDGET -->
+<section id="reading-widget" class="section">
   <div class="section-inner">
     <div class="reading-widget-grid">
 
       <!-- NON-ACADEMIC -->
       <div class="rw-col reveal">
         <div class="section-label">Currently Reading</div>
-        <h2 class="section-heading" style="margin-bottom:1.5rem;">On the <em>Shelf</em></h2>
+        <h2 class="section-heading kinetic-title" style="margin-bottom:1.5rem;">On the <em>Shelf</em></h2>
 
         <!-- Animated mini book card -->
         <div class="rw-book-card">
@@ -1029,45 +1551,45 @@
       <!-- ACADEMIC -->
       <div class="rw-col reveal">
         <div class="section-label">Academic Stack</div>
-        <h2 class="section-heading" style="margin-bottom:1.5rem;">On the <em>Desk</em></h2>
+        <h2 class="section-heading kinetic-title" style="margin-bottom:1.5rem;">On the <em>Desk</em></h2>
 
-<div class="rw-paper-list">
-  <div class="rw-paper-item">
-    <div class="rw-paper-dot rw-dot-reading"></div>
-    <div>
-      <div class="rw-paper-title">Bogoliubov Quasiparticles in Superconducting Qubits</div>
-      <div class="rw-paper-author">Glazman, Catelani · SciPost Physics Lecture Notes 2021</div>
-    </div>
-    <span class="rw-paper-status rw-status-reading">Reading</span>
-  </div>
+        <div class="rw-paper-list">
+          <div class="rw-paper-item">
+            <div class="rw-paper-dot rw-dot-reading"></div>
+            <div>
+              <div class="rw-paper-title">Bogoliubov Quasiparticles in Superconducting Qubits</div>
+              <div class="rw-paper-author">Glazman, Catelani · SciPost Physics Lecture Notes 2021</div>
+            </div>
+            <span class="rw-paper-status rw-status-reading">Reading</span>
+          </div>
 
-  <div class="rw-paper-item">
-    <div class="rw-paper-dot rw-dot-reading"></div>
-    <div>
-      <div class="rw-paper-title">Nonequilibrium physics of brain dynamics</div>
-      <div class="rw-paper-author">Nartallo-Kaluarachchi et al. · Physics Reports 2026</div>
-    </div>
-    <span class="rw-paper-status rw-status-reading">Reading</span>
-  </div>
+          <div class="rw-paper-item">
+            <div class="rw-paper-dot rw-dot-reading"></div>
+            <div>
+              <div class="rw-paper-title">Nonequilibrium physics of brain dynamics</div>
+              <div class="rw-paper-author">Nartallo-Kaluarachchi et al. · Physics Reports 2026</div>
+            </div>
+            <span class="rw-paper-status rw-status-reading">Reading</span>
+          </div>
 
-  <div class="rw-paper-item">
-    <div class="rw-paper-dot rw-dot-queue"></div>
-    <div>
-      <div class="rw-paper-title">Quantum Cognition</div>
-      <div class="rw-paper-author">Pothos, Busemeyer · Annual Review of Psychology 2022</div>
-    </div>
-    <span class="rw-paper-status rw-status-queue">Queue</span>
-  </div>
+          <div class="rw-paper-item">
+            <div class="rw-paper-dot rw-dot-queue"></div>
+            <div>
+              <div class="rw-paper-title">Quantum Cognition</div>
+              <div class="rw-paper-author">Pothos, Busemeyer · Annual Review of Psychology 2022</div>
+            </div>
+            <span class="rw-paper-status rw-status-queue">Queue</span>
+          </div>
 
-  <div class="rw-paper-item">
-    <div class="rw-paper-dot rw-dot-queue"></div>
-    <div>
-      <div class="rw-paper-title">Dynamical Systems in Neuroscience</div>
-      <div class="rw-paper-author">Eugene M. Izhikevich · Textbook 2007</div>
-    </div>
-    <span class="rw-paper-status rw-status-queue">Queue</span>
-  </div>
-</div>
+          <div class="rw-paper-item">
+            <div class="rw-paper-dot rw-dot-queue"></div>
+            <div>
+              <div class="rw-paper-title">Dynamical Systems in Neuroscience</div>
+              <div class="rw-paper-author">Eugene M. Izhikevich · Textbook 2007</div>
+            </div>
+            <span class="rw-paper-status rw-status-queue">Queue</span>
+          </div>
+        </div>
 
         <a href="/reading/#academic" class="btn-outline" style="margin-top:1.5rem;font-size:0.65rem;">Full Reading Stack →</a>
       </div>
@@ -1075,24 +1597,23 @@
     </div>
   </div>
 </section>
- <section class="section" style="padding-top:0;" id="courses-widget">
+
+<!-- COURSES WIDGET -->
+<section class="section" style="padding-top:0;" id="courses-widget">
   <div class="section-inner">
     <div class="section-label">Academic Record</div>
-    <h2 class="section-heading">Current <em>Coursework</em></h2>
+    <h2 class="section-heading kinetic-title">Current <em>Coursework</em></h2>
 
     <div class="cw-widget reveal">
-      <!-- Header -->
       <div class="cw-top">
         <div>
           <div class="cw-label">Upcoming · 2026-2027 Semester II</div>
           <div class="cw-sem-title">Semester <em>X</em> · BS-MS Physics</div>
         </div>
-
       </div>
 
       <div class="cw-divider"></div>
 
-      <!-- Current courses list -->
       <div class="cw-course-list">
         <div class="cw-row">
           <span class="cw-code">PHY599B</span>
@@ -1111,7 +1632,6 @@
         </div>
       </div>
 
-      <!-- Progress footer -->
       <div class="cw-footer-row">
         <div class="cw-progress-wrap">
           <div class="cw-progress-label">
@@ -1130,6 +1650,7 @@
 
   </div>
 </section>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
@@ -1154,11 +1675,11 @@
   const observer = new IntersectionObserver(entries => {
     entries.forEach((e, i) => {
       if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        setTimeout(() => e.target.classList.add('visible'), i * 55);
         observer.unobserve(e.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.08 });
   reveals.forEach(r => observer.observe(r));
 
   // Theme toggle
@@ -1174,211 +1695,276 @@
     localStorage.setItem('theme', isLight ? 'light' : 'dark');
   });
 
+  // Interactive cursor spotlight on focus cards
+  document.querySelectorAll('.focus-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    }, { passive: true });
+  });
+
+  // Subtle 3D tilt on hero portrait (desktop pointer only)
+  const heroFrame = document.getElementById('heroPhotoFrame');
+  if (heroFrame && window.matchMedia('(hover: hover)').matches) {
+    heroFrame.addEventListener('pointermove', e => {
+      const rect = heroFrame.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      heroFrame.style.transform = `perspective(700px) rotateY(${nx * 8}deg) rotateX(${-ny * 8}deg) translateY(-4px)`;
+    }, { passive: true });
+    heroFrame.addEventListener('pointerleave', () => {
+      heroFrame.style.transform = '';
+    });
+  }
+
   /* =========================================================================
-     SCROLL-TRANSFORMING, TOUCH-REACTIVE MICRO-ASCII PHYSICS BACKGROUND
-     Optimized for PC, Tablet, Mobile, Dark Mode & Light Mode
+     SLEEK KINETIC ASCII-DECODE WORD EFFECT FOR TITLES
+     Preserves <em> markup & runs smoothly on viewport entry + subtle hover
+     ========================================================================= */
+  (() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+
+    const GLYPHS = '·:+*=#%01';
+
+    function collectTextNodes(root) {
+      const nodes = [];
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = walker.nextNode())) {
+        if (n.nodeValue && n.nodeValue.trim().length > 0) {
+          nodes.push(n);
+        }
+      }
+      return nodes;
+    }
+
+    function decodeTitle(el, durationMs = 680) {
+      if (el.dataset.decoding === '1') return;
+      el.dataset.decoding = '1';
+
+      const textNodes = collectTextNodes(el);
+      const originals = textNodes.map(n => n.nodeValue);
+      const totalChars = originals.reduce((acc, s) => acc + s.length, 0);
+      const start = performance.now();
+
+      function step(now) {
+        const progress = Math.min(1, (now - start) / durationMs);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const revealedCount = Math.floor(eased * totalChars);
+
+        let running = 0;
+        for (let i = 0; i < textNodes.length; i++) {
+          const orig = originals[i];
+          let out = '';
+          for (let j = 0; j < orig.length; j++) {
+            const ch = orig[j];
+            if (ch === ' ' || ch === '\n' || ch === '\t') {
+              out += ch;
+            } else if (running < revealedCount) {
+              out += ch;
+            } else if (running < revealedCount + 4) {
+              const gIdx = Math.floor((now * 0.04 + running * 3.7) % GLYPHS.length);
+              out += GLYPHS[gIdx];
+            } else {
+              out += '·';
+            }
+            running++;
+          }
+          textNodes[i].nodeValue = out;
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          for (let i = 0; i < textNodes.length; i++) {
+            textNodes[i].nodeValue = originals[i];
+          }
+          el.dataset.decoding = '0';
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    const titles = document.querySelectorAll('.kinetic-title');
+    const titleObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          decodeTitle(entry.target, entry.target.classList.contains('hero-name') ? 760 : 620);
+          titleObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    titles.forEach(title => {
+      titleObserver.observe(title);
+      if (window.matchMedia('(hover: hover)').matches) {
+        title.addEventListener('mouseenter', () => decodeTitle(title, 420));
+      }
+    });
+  })();
+
+  /* =========================================================================
+     DENSE, RESPONSIVE BAYER-DITHERED ASCII CLOUD TEXTURE CANVAS
+     Matches billowing diagonal cumulus mass over deep navy sky (Dark Mode)
+     & crisp Prussian-slate atmospheric clouds (Light Mode)
      ========================================================================= */
   (() => {
     const canvas = document.getElementById('ascii-bg');
     if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: true });
+    const ctx = canvas.getContext('2d', { alpha: false });
     if (!ctx) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const sectionIds = [
-      'hero',
-      'research-focus',
-      'news-section',
-      'pub-snippet',
-      'reading-widget',
-      'courses-widget'
-    ];
-    const sectionEls = sectionIds.map(id => document.getElementById(id));
 
-    // Delicate, uniform-width ASCII glyph ramps tailored to each section's physics
-    const RAMPS = [
-      [' ', '.', '·', ':', '-', '+', '*', '°', '×'], // 0: Hero - Topological vortex & Berry phase
-      [' ', '.', '·', ':', '=', '~', '+', 'x', '#'], // 1: Research - Honeycomb lattice & spin waves
-      [' ', '.', '·', '-', ':', '|', '/', '+', '*'], // 2: News - Driven bilayer interference
-      [' ', '.', '·', ':', '~', '>', '<', '+', '°'], // 3: Publications - Chiral edge & acoustic modes
-      [' ', '.', '·', ',', ';', '~', 'o', '*', '°'], // 4: Reading - Coupled phase oscillators
-      [' ', '.', '·', '-', '=', ':', '+', '×', 'o']  // 5: Courses - Bloch iso-energy contours
+    // 4x4 Ordered Bayer Dither Matrix (normalized 0..1) for crisp stippled cloud contours
+    const BAYER4 = [
+      0 / 16,  8 / 16,  2 / 16, 10 / 16,
+      12 / 16, 4 / 16, 14 / 16,  6 / 16,
+      3 / 16, 11 / 16,  1 / 16,  9 / 16,
+      15 / 16, 7 / 16, 13 / 16,  5 / 16
     ];
 
-    // Grid & viewport state
+    // Dense ASCII glyph tiers matching sky dots -> shadow clouds -> mid clouds -> bright cumulus crests
+    const TIER_GLYPHS = [
+      ['.', '·', ':'],        // 0: Deep sky grid
+      [':', '-', '+', '='],   // 1: Cloud shadow / penumbra
+      ['+', 'x', '*', '%'],   // 2: Mid-density cumulus
+      ['%', '#', '@', 'W'],   // 3: Bright billowy highlights
+      ['*', '+', '#', '@']    // 4: Interactive pointer wake
+    ];
+
+    // Fast deterministic 2D value noise + 4-octave fBm
+    function hash2(ix, iy) {
+      let n = (ix * 374761393 + iy * 668265263) | 0;
+      n = (n ^ (n >>> 13)) * 1274126177;
+      return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+    }
+
+    function noise2(x, y) {
+      const ix = Math.floor(x);
+      const iy = Math.floor(y);
+      const fx = x - ix;
+      const fy = y - iy;
+      const ux = fx * fx * (3 - 2 * fx);
+      const uy = fy * fy * (3 - 2 * fy);
+
+      const a = hash2(ix, iy);
+      const b = hash2(ix + 1, iy);
+      const c = hash2(ix, iy + 1);
+      const d = hash2(ix + 1, iy + 1);
+
+      return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+    }
+
+    function fbm(x, y) {
+      let val = 0;
+      let amp = 0.52;
+      let freq = 1.0;
+      for (let o = 0; o < 4; o++) {
+        val += amp * noise2(x * freq, y * freq);
+        // Slight domain rotation per octave for organic billowy cumulus edges
+        const nx = x * 0.8 - y * 0.6;
+        const ny = x * 0.6 + y * 0.8;
+        x = nx + 13.7;
+        y = ny + 7.3;
+        freq *= 2.04;
+        amp *= 0.5;
+      }
+      return val;
+    }
+
+    // Viewport & dense grid parameters
     let width = 0;
     let height = 0;
     let dpr = 1;
     let cols = 0;
     let rows = 0;
-    let cellW = 12;
-    let cellH = 15;
-    let fontSize = 10;
-    let monoFont = 'monospace';
+    let cellW = 8;
+    let cellH = 10;
+    let fontSize = 9;
     let isMobile = false;
 
-    // Color palette state (synced live to CSS variables + dark/light mode)
+    // Color palette (synced to Dark / Light mode)
     const palette = {
-      isLight: false,
-      dim: 'rgba(180,185,198,0.14)',
-      mid: 'rgba(180,185,198,0.26)',
-      accent1: 'rgba(200,169,110,0.42)',
-      accent2: 'rgba(123,158,168,0.38)',
-      touch: 'rgba(200,169,110,0.72)'
+      bg: '#070e1d',
+      tiers: [
+        'rgba(108, 136, 178, 0.30)', // 0: Sky fine dot matrix
+        'rgba(86, 118, 152, 0.46)',  // 1: Deep cloud shadow
+        'rgba(142, 170, 194, 0.58)', // 2: Mid cloud mass
+        'rgba(226, 238, 234, 0.62)', // 3: Bright cumulus ridge
+        'rgba(240, 248, 245, 0.85)'  // 4: Interactive wake
+      ]
     };
-
-    // Interaction state (mouse + multi-device touch)
-    const pointer = {
-      x: -9999,
-      y: -9999,
-      tx: -9999,
-      ty: -9999,
-      energy: 0,
-      targetEnergy: 0,
-      vx: 0,
-      vy: 0
-    };
-    const ripples = [];
-    const MAX_RIPPLES = 6;
-
-    // Scroll & morph state
-    let scrollY = window.scrollY || 0;
-    let smoothScrollY = scrollY;
-    let targetMorph = 0;
-    let currentMorph = 0;
-    let sectionCenters = [];
-
-    // Reused draw buckets (minimizes Canvas fillStyle switches to 5 per frame)
-    const buckets = [
-      { ch: [], x: [], y: [] }, // 0: dim neutral
-      { ch: [], x: [], y: [] }, // 1: mid neutral
-      { ch: [], x: [], y: [] }, // 2: accent1
-      { ch: [], x: [], y: [] }, // 3: accent2
-      { ch: [], x: [], y: [] }  // 4: touch/ripple highlight
-    ];
-
-    function parseCssColor(raw, fallback) {
-      if (!raw) return fallback;
-      const probe = document.createElement('canvas');
-      probe.width = 1;
-      probe.height = 1;
-      const pctx = probe.getContext('2d');
-      pctx.fillStyle = fallback;
-      pctx.fillStyle = raw.trim();
-      const computed = pctx.fillStyle;
-      if (computed.startsWith('#')) {
-        const hex = computed.slice(1);
-        const full = hex.length === 3
-          ? hex.split('').map(c => c + c).join('')
-          : hex;
-        const n = parseInt(full, 16);
-        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-      }
-      const m = computed.match(/\d+/g);
-      return m ? [+m[0], +m[1], +m[2]] : fallback;
-    }
 
     function syncTheme() {
-      const style = getComputedStyle(document.body);
-      const bgRgb = parseCssColor(style.getPropertyValue('--bg'), [12, 14, 18]);
-      const luminance = (0.299 * bgRgb[0] + 0.587 * bgRgb[1] + 0.114 * bgRgb[2]) / 255;
-      const isLight = document.body.classList.contains('light') || luminance > 0.55;
-      palette.isLight = isLight;
-
-      const textRgb = parseCssColor(
-        style.getPropertyValue('--text-muted'),
-        isLight ? [70, 75, 85] : [185, 192, 205]
-      );
-      const acc1Rgb = parseCssColor(
-        style.getPropertyValue('--accent'),
-        isLight ? [154, 114, 48] : [200, 169, 110]
-      );
-      const acc2Rgb = parseCssColor(
-        style.getPropertyValue('--accent2'),
-        isLight ? [68, 108, 122] : [123, 158, 168]
-      );
-
-      // Slightly deepen bright accents in light mode so fine glyphs stay legible on paper-light backgrounds
-      const a1 = isLight ? acc1Rgb.map(v => Math.round(v * 0.78)) : acc1Rgb;
-      const a2 = isLight ? acc2Rgb.map(v => Math.round(v * 0.80)) : acc2Rgb;
-      const base = isLight ? textRgb.map(v => Math.round(v * 0.75)) : textRgb;
-
+      const isLight = document.body.classList.contains('light');
       if (isLight) {
-        palette.dim     = `rgba(${base[0]},${base[1]},${base[2]},0.15)`;
-        palette.mid     = `rgba(${base[0]},${base[1]},${base[2]},0.27)`;
-        palette.accent1 = `rgba(${a1[0]},${a1[1]},${a1[2]},0.42)`;
-        palette.accent2 = `rgba(${a2[0]},${a2[1]},${a2[2]},0.38)`;
-        palette.touch   = `rgba(${a1[0]},${a1[1]},${a1[2]},0.76)`;
+        palette.bg = '#eef3f8';
+        palette.tiers = [
+          'rgba(32, 58, 96, 0.14)',   // 0: Pale sky dot grid
+          'rgba(58, 88, 128, 0.24)',  // 1: Soft slate shadow
+          'rgba(28, 56, 94, 0.34)',   // 2: Mid Prussian cloud
+          'rgba(16, 38, 72, 0.44)',   // 3: Crisp ink-navy ridge
+          'rgba(24, 64, 112, 0.68)'   // 4: Interactive wake
+        ];
       } else {
-        palette.dim     = `rgba(${base[0]},${base[1]},${base[2]},0.13)`;
-        palette.mid     = `rgba(${base[0]},${base[1]},${base[2]},0.24)`;
-        palette.accent1 = `rgba(${a1[0]},${a1[1]},${a1[2]},0.36)`;
-        palette.accent2 = `rgba(${a2[0]},${a2[1]},${a2[2]},0.32)`;
-        palette.touch   = `rgba(${a1[0]},${a1[1]},${a1[2]},0.72)`;
+        palette.bg = '#070e1d';
+        palette.tiers = [
+          'rgba(104, 134, 182, 0.28)', // 0: Deep navy sky dot grid
+          'rgba(88, 120, 156, 0.44)',  // 1: Slate cloud shadow
+          'rgba(146, 174, 198, 0.54)', // 2: Cool steel cloud body
+          'rgba(226, 238, 234, 0.58)', // 3: Billowy off-white highlight
+          'rgba(242, 250, 246, 0.86)'  // 4: Interactive wake
+        ];
       }
-
-      const cssMono = style.getPropertyValue('--mono').trim();
-      monoFont = cssMono || 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
     }
 
-    function measureSections() {
-      const sy = window.scrollY || 0;
-      sectionCenters = sectionEls.map((el, idx) => {
-        if (!el) return idx * height;
-        const rect = el.getBoundingClientRect();
-        return rect.top + sy + rect.height * 0.35;
-      });
-    }
+    // Reused draw buckets (5 fillStyle calls per frame)
+    const buckets = Array.from({ length: 5 }, () => ({ ch: [], x: [], y: [] }));
 
-    function computeTargetMorph() {
-      if (!sectionCenters.length) return 0;
-      const focusY = (window.scrollY || 0) + height * 0.42;
-      if (focusY <= sectionCenters[0]) return 0;
-      const last = sectionCenters.length - 1;
-      if (focusY >= sectionCenters[last]) return last;
-      for (let i = 0; i < last; i++) {
-        const y0 = sectionCenters[i];
-        const y1 = sectionCenters[i + 1];
-        if (focusY >= y0 && focusY <= y1) {
-          const span = Math.max(1, y1 - y0);
-          return i + (focusY - y0) / span;
-        }
-      }
-      return 0;
+    // Interaction & scroll state
+    const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, energy: 0, targetEnergy: 0 };
+    const ripples = [];
+    let scrollY = window.scrollY || 0;
+    let smoothScrollY = scrollY;
+
+    function addRipple(x, y, strength) {
+      ripples.push({ x, y, t0: performance.now() * 0.001, strength });
+      if (ripples.length > 5) ripples.shift();
     }
 
     function resize(force) {
       const newW = window.innerWidth;
       const newH = window.innerHeight;
-      // Avoid mobile URL-bar jitter on tiny vertical height changes
-      if (!force && Math.abs(newW - width) < 2 && Math.abs(newH - height) < 90) {
-        measureSections();
-        return;
-      }
+      if (!force && Math.abs(newW - width) < 2 && Math.abs(newH - height) < 90) return;
+
       width = newW;
       height = newH;
       isMobile = width <= 640;
       const isTablet = width > 640 && width <= 1024;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      // Fine, delicate micro-ASCII sizing tuned per device class
+      // Dense, tight monospace grid replicating the dithered ASCII texture
       if (isMobile) {
-        fontSize = 8.5;
-        cellW = 12;
-        cellH = 15;
+        fontSize = 8;
+        cellW = 8.5;
+        cellH = 10;
       } else if (isTablet) {
-        fontSize = 9.5;
-        cellW = 12;
-        cellH = 15;
+        fontSize = 8.5;
+        cellW = 8.5;
+        cellH = 10;
       } else {
-        fontSize = 10;
-        cellW = 11.5;
-        cellH = 14.5;
+        fontSize = 9;
+        cellW = 8.2;
+        cellH = 9.8;
       }
 
-      // Cap cell count cleanly for ultra-wide / 4K monitors
+      // Smart cell cap so ultra-wide/4K screens stay silky smooth
+      const maxCells = isMobile ? 3800 : 12500;
       const estCells = (width / cellW) * (height / cellH);
-      const maxCells = isMobile ? 2200 : 7200;
       if (estCells > maxCells) {
         const scale = Math.sqrt(estCells / maxCells);
         cellW *= scale;
@@ -1398,104 +1984,13 @@
       ctx.textBaseline = 'middle';
 
       syncTheme();
-      measureSections();
-      targetMorph = computeTargetMorph();
     }
 
-    function addRipple(x, y, strength) {
-      ripples.push({ x, y, t0: performance.now() * 0.001, strength });
-      if (ripples.length > MAX_RIPPLES) ripples.shift();
-    }
-
-    // ── PHYSICS FIELD EVALUATORS (return [intensity 0..1, accentBias -1..1]) ──
-    function evalField(mode, u, v, wy, aspect, t) {
-      const ua = u * aspect;
-      switch (mode) {
-        case 0: {
-          // HERO: Topological vortex-antivortex dipole & Berry phase spirals
-          const vx1 = -0.38 * aspect + 0.14 * Math.cos(t * 0.35);
-          const vy1 = -0.10 + 0.12 * Math.sin(t * 0.42);
-          const vx2 =  0.42 * aspect - 0.14 * Math.sin(t * 0.31);
-          const vy2 =  0.14 + 0.12 * Math.cos(t * 0.38);
-
-          const dx1 = ua - vx1, dy1 = v - vy1;
-          const dx2 = ua - vx2, dy2 = v - vy2;
-          const r1 = Math.hypot(dx1, dy1) + 0.06;
-          const r2 = Math.hypot(dx2, dy2) + 0.06;
-          const theta = Math.atan2(dy1, dx1) - Math.atan2(dy2, dx2);
-
-          const wave = Math.sin(2.0 * theta - 5.2 * (r1 - r2) + t * 1.15);
-          const ring = Math.cos(6.5 * Math.min(r1, r2) - t * 1.4) * Math.exp(-Math.min(r1, r2) * 1.4);
-          const val = 0.5 + 0.36 * wave + 0.24 * ring;
-          return [val, wave];
-        }
-
-        case 1: {
-          // RESEARCH: Honeycomb Brillouin lattice + propagating magnon spin waves
-          const k = 5.4;
-          const x = ua * 0.95;
-          const y = wy * 0.95;
-          const h1 = Math.cos(k * x);
-          const h2 = Math.cos(k * (-0.5 * x + 0.866025 * y));
-          const h3 = Math.cos(k * (-0.5 * x - 0.866025 * y));
-          const hex = (h1 + h2 + h3) / 3.0;
-          const magnon = Math.cos(2.8 * x - 1.55 * t + 0.85 * Math.sin(2.4 * y + 0.6 * t));
-          const val = 0.48 + 0.38 * hex * (0.65 + 0.35 * magnon) + 0.14 * magnon;
-          return [val, magnon];
-        }
-
-        case 2: {
-          // NEWS: Driven magnet-superconductor bilayer standing interference fringes
-          const w1 = Math.sin(7.2 * ua + t * 1.35) * Math.cos(5.4 * wy - t * 0.75);
-          const w2 = Math.cos(4.4 * (ua - wy) + t * 0.95);
-          const env = 0.65 + 0.35 * Math.sin(2.2 * wy - t * 0.5);
-          const val = 0.46 + (0.34 * w1 + 0.22 * w2) * env;
-          return [val, w2];
-        }
-
-        case 3: {
-          // PUBLICATIONS: Chiral edge modes along boundaries + faint bulk acoustic ripples
-          const edgeDist = 1.0 - Math.abs(u);
-          const edgeEnv = Math.exp(-(edgeDist * edgeDist) / 0.11);
-          const dir = u >= 0 ? -1.0 : 1.0; // Opposite chirality on left vs right edge
-          const edgeWave = Math.sin(11.5 * wy + dir * t * 3.1) * edgeEnv;
-
-          const r = Math.hypot(ua, v * 1.15);
-          const acoustic = Math.sin(10.5 * r - t * 1.9) * Math.exp(-r * 0.75) * 0.55;
-          const val = 0.34 + 0.56 * Math.abs(edgeWave) + 0.28 * acoustic;
-          return [val, edgeEnv > 0.3 ? dir : acoustic];
-        }
-
-        case 4: {
-          // READING: Coupled Kuramoto phase oscillators / neural-quasiparticle wavefield
-          const p1 = Math.sin(3.2 * ua + Math.sin(2.3 * wy + t * 0.65) + t * 0.75);
-          const p2 = Math.cos(2.9 * wy - Math.cos(2.5 * ua - t * 0.55) - t * 0.45);
-          const val = 0.48 + 0.44 * (p1 * p2);
-          return [val, p1 - p2];
-        }
-
-        default: {
-          // COURSES: Bloch tight-binding iso-energy Fermi contours E(k) = -2t(cos kx + cos ky)
-          const kx = 4.1 * ua + t * 0.28;
-          const ky = 4.1 * wy - t * 0.22;
-          const energy = Math.cos(kx) + Math.cos(ky);
-          const contour = Math.cos(4.2 * energy);
-          const sharp = contour * contour * contour;
-          const val = 0.46 + 0.46 * sharp;
-          return [val, energy * 0.5];
-        }
-      }
-    }
-
-    // Event Listeners (passive for silky scrolling on mobile & tablet)
     window.addEventListener('scroll', () => {
       scrollY = window.scrollY || 0;
-      targetMorph = computeTargetMorph();
     }, { passive: true });
 
     window.addEventListener('pointermove', e => {
-      pointer.vx = e.clientX - pointer.tx;
-      pointer.vy = e.clientY - pointer.ty;
       pointer.tx = e.clientX;
       pointer.ty = e.clientY;
       pointer.targetEnergy = 1;
@@ -1511,34 +2006,14 @@
     }, { passive: true });
 
     window.addEventListener('pointerup', e => {
-      if (e.pointerType === 'touch') {
-        pointer.targetEnergy = 0;
-      }
-    }, { passive: true });
-
-    window.addEventListener('pointercancel', () => {
-      pointer.targetEnergy = 0;
+      if (e.pointerType === 'touch') pointer.targetEnergy = 0;
     }, { passive: true });
 
     window.addEventListener('pointerleave', () => {
       pointer.targetEnergy = 0;
     }, { passive: true });
 
-    let lastTouchRipple = 0;
-    window.addEventListener('touchmove', e => {
-      if (!e.touches.length) return;
-      const touch = e.touches[0];
-      pointer.tx = touch.clientX;
-      pointer.ty = touch.clientY;
-      pointer.targetEnergy = 1;
-      const now = performance.now();
-      if (now - lastTouchRipple > 160) {
-        addRipple(touch.clientX, touch.clientY, 0.72);
-        lastTouchRipple = now;
-      }
-    }, { passive: true });
-
-    window.addEventListener('touchend', () => {
+    window.addEventListener('pointercancel', () => {
       pointer.targetEnergy = 0;
     }, { passive: true });
 
@@ -1552,14 +2027,12 @@
       setTimeout(() => resize(true), 200);
     }, { passive: true });
 
-    // Watch theme changes cleanly
     const themeObserver = new MutationObserver(() => {
       syncTheme();
       if (reducedMotion) renderFrame(performance.now());
     });
     themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
-    // Pause when tab is hidden to save battery
     let isHidden = document.hidden;
     document.addEventListener('visibilitychange', () => {
       isHidden = document.hidden;
@@ -1569,150 +2042,129 @@
       }
     });
 
-    // Main render loop
     let lastFrameTime = 0;
     function renderFrame(nowMs) {
       const t = nowMs * 0.001;
 
-      // Smooth pointer & scroll easing
-      pointer.x += (pointer.tx - pointer.x) * 0.16;
-      pointer.y += (pointer.ty - pointer.y) * 0.16;
+      pointer.x += (pointer.tx - pointer.x) * 0.14;
+      pointer.y += (pointer.ty - pointer.y) * 0.14;
       pointer.energy += (pointer.targetEnergy - pointer.energy) * 0.08;
-      smoothScrollY += (scrollY - smoothScrollY) * 0.12;
-      currentMorph += (targetMorph - currentMorph) * 0.075;
+      smoothScrollY += (scrollY - smoothScrollY) * 0.1;
 
-      // Expire finished ripples
       for (let i = ripples.length - 1; i >= 0; i--) {
-        if (t - ripples[i].t0 > 2.4) ripples.splice(i, 1);
+        if (t - ripples[i].t0 > 2.2) ripples.splice(i, 1);
       }
 
-      // Active section blend (evaluates at most 2 fields per cell)
-      const idxA = Math.max(0, Math.min(RAMPS.length - 1, Math.floor(currentMorph)));
-      const idxB = Math.min(RAMPS.length - 1, idxA + 1);
-      const rawBlend = currentMorph - idxA;
-      const blend = rawBlend * rawBlend * (3 - 2 * rawBlend); // smoothstep
-      const activeRamp = blend < 0.5 ? RAMPS[idxA] : RAMPS[idxB];
-      const rampLen = activeRamp.length - 1;
-
-      const aspect = width / Math.max(1, height);
-      const scrollParallax = (smoothScrollY / Math.max(1, height)) * 1.15;
-      const touchRadius = isMobile ? 135 : 185;
-      const invTouchRadiusSq = 1 / (touchRadius * touchRadius);
-      const hasPointer = pointer.energy > 0.015;
-      const hasRipples = ripples.length > 0;
-
-      // Clear buckets
       for (let b = 0; b < 5; b++) {
         buckets[b].ch.length = 0;
         buckets[b].x.length = 0;
         buckets[b].y.length = 0;
       }
 
+      const aspect = width / Math.max(1, height);
+      const driftX = t * 0.032;
+      const driftY = -t * 0.014 + (smoothScrollY / Math.max(1, height)) * 0.42;
+      const touchR = isMobile ? 110 : 165;
+      const touchR2 = touchR * touchR;
+      const hasPointer = pointer.energy > 0.015;
+      const hasRipples = ripples.length > 0;
+
       for (let r = 0; r < rows; r++) {
         const y = (r + 0.5) * cellH;
-        const v = (y / height) * 2 - 1;
-        const wy = v + scrollParallax;
+        const ny = y / height;
+        const bRow = (r & 3) << 2;
 
         for (let c = 0; c < cols; c++) {
           const x = (c + 0.5) * cellW;
-          const u = (x / width) * 2 - 1;
+          const nx = x / width;
 
-          // Evaluate active section field(s)
-          const resA = evalField(idxA, u, v, wy, aspect, t);
-          let val = resA[0];
-          let bias = resA[1];
+          // Diagonal billowing cloud bank rising from bottom-left to top-right
+          const diag = nx * 0.72 + ny * 0.88;
 
-          if (blend > 0.015 && idxB !== idxA) {
-            const resB = evalField(idxB, u, v, wy, aspect, t);
-            val = val * (1 - blend) + resB[0] * blend;
-            bias = bias * (1 - blend) + resB[1] * blend;
+          // Domain-warped fBm for organic cumulus puffs
+          const sx = nx * 2.55 * Math.min(1.45, aspect) - driftX;
+          const sy = ny * 2.55 + driftY;
+          const warp = noise2(sx * 1.15 + 4.2, sy * 1.15 - 2.8) * 0.48;
+          const cloudNoise = fbm(sx + warp, sy - warp * 0.65);
+
+          // Combine diagonal bank + sculpted cloud tops + subtle lower shadow trough
+          let density = (diag - 0.52) * 0.92 + (cloudNoise - 0.44) * 1.38;
+
+          // Carve crisp sunlit cloud crevices
+          const ridge = fbm(sx * 1.9 + 9.1, sy * 1.9 + 3.4);
+          if (density > 0.22) {
+            density += (ridge - 0.48) * 0.42;
           }
 
-          // Subtle center-column readability feathering on wide screens
-          if (!isMobile) {
-            const centerSoften = 0.78 + 0.24 * Math.min(1, u * u * 1.2);
-            val *= centerSoften;
-          }
-
-          // Pointer wake & touch perturbation
-          let touchBoost = 0;
+          // Interactive cursor turbulence & tap ripples
+          let wake = 0;
           if (hasPointer) {
             const dx = x - pointer.x;
             const dy = y - pointer.y;
             const d2 = dx * dx + dy * dy;
-            if (d2 < touchRadius * touchRadius) {
-              const falloff = 1 - d2 * invTouchRadiusSq;
-              const dist = Math.sqrt(d2);
-              const swirl = Math.sin(dist * 0.075 - t * 5.2);
-              touchBoost = falloff * falloff * pointer.energy * (0.55 + 0.45 * swirl);
-              val += touchBoost * 0.65;
+            if (d2 < touchR2) {
+              const f = 1 - d2 / touchR2;
+              const swirl = Math.sin(Math.sqrt(d2) * 0.08 - t * 4.5);
+              wake = f * f * pointer.energy * (0.55 + 0.45 * swirl);
+              density += wake * 0.35;
             }
           }
 
-          // Click / tap expanding wave ripples
           if (hasRipples) {
             for (let k = 0; k < ripples.length; k++) {
               const rp = ripples[k];
               const age = t - rp.t0;
-              const waveRadius = age * (isMobile ? 220 : 280);
-              const dx = x - rp.x;
-              const dy = y - rp.y;
-              const dist = Math.hypot(dx, dy);
-              const band = Math.abs(dist - waveRadius);
-              if (band < 70) {
-                const env = (1 - band / 70) * Math.exp(-age * 1.35) * rp.strength;
-                const crest = Math.cos((dist - waveRadius) * 0.09);
-                const contrib = env * (0.55 + 0.45 * crest);
-                touchBoost = Math.max(touchBoost, contrib);
-                val += contrib * 0.7;
+              const rad = age * (isMobile ? 210 : 270);
+              const dist = Math.hypot(x - rp.x, y - rp.y);
+              const band = Math.abs(dist - rad);
+              if (band < 56) {
+                const env = (1 - band / 56) * Math.exp(-age * 1.45) * rp.strength;
+                wake = Math.max(wake, env * 0.85);
+                density += env * 0.32;
               }
             }
           }
 
-          // Generous negative-space threshold for ultra-clean academic minimalism
-          if (val < 0.25) continue;
+          // Ordered 4x4 Bayer dithering into crisp ASCII tonal tiers
+          const bayer = BAYER4[bRow | (c & 3)];
+          const dithered = density + (bayer - 0.5) * 0.28;
 
-          const norm = Math.min(1, (val - 0.25) / 0.75);
-          const charIdx = Math.min(rampLen, Math.max(1, Math.floor(norm * rampLen) + 1));
-          const ch = activeRamp[charIdx];
-          if (ch === ' ') continue;
-
-          // Assign to color tier bucket
-          let bucketIdx;
-          if (touchBoost > 0.26) {
-            bucketIdx = 4; // Touch/ripple accent highlight
-          } else if (norm > 0.68) {
-            bucketIdx = bias >= 0 ? 2 : 3; // Accent 1 or Accent 2 on wave crests
-          } else if (norm > 0.36) {
-            bucketIdx = 1; // Mid neutral
+          let tier = 0;
+          if (wake > 0.36) {
+            tier = 4;
+          } else if (dithered > 0.68) {
+            tier = 3; // Bright cloud highlight
+          } else if (dithered > 0.42) {
+            tier = 2; // Mid cloud body
+          } else if (dithered > 0.22) {
+            tier = 1; // Cloud shadow / edge
           } else {
-            bucketIdx = 0; // Dim neutral
+            tier = 0; // Deep sky dot matrix
           }
 
-          const b = buckets[bucketIdx];
-          b.ch.push(ch);
+          const glyphs = TIER_GLYPHS[tier];
+          const gIdx = Math.min(
+            glyphs.length - 1,
+            Math.max(0, Math.floor(((bayer * 0.65 + (cloudNoise % 1) * 0.35)) * glyphs.length))
+          );
+
+          const b = buckets[tier];
+          b.ch.push(glyphs[gIdx]);
           b.x.push(x);
           b.y.push(y);
         }
       }
 
-      // Draw all buckets in 5 crisp passes
-      ctx.clearRect(0, 0, width, height);
-      ctx.font = `400 ${fontSize}px ${monoFont}`;
-
-      const colors = [
-        palette.dim,
-        palette.mid,
-        palette.accent1,
-        palette.accent2,
-        palette.touch
-      ];
+      // Render background + 5 crisp glyph passes
+      ctx.fillStyle = palette.bg;
+      ctx.fillRect(0, 0, width, height);
+      ctx.font = `500 ${fontSize}px "Roboto Mono", monospace`;
 
       for (let b = 0; b < 5; b++) {
         const list = buckets[b];
         const len = list.ch.length;
         if (!len) continue;
-        ctx.fillStyle = colors[b];
+        ctx.fillStyle = palette.tiers[b];
         for (let i = 0; i < len; i++) {
           ctx.fillText(list.ch[i], list.x[i], list.y[i]);
         }
@@ -1721,8 +2173,7 @@
 
     function loop(nowMs) {
       if (isHidden) return;
-      // Smooth 30fps on mobile to protect battery, ~45-60fps on desktop
-      const frameInterval = isMobile ? 33 : 20;
+      const frameInterval = isMobile ? 38 : 24;
       if (nowMs - lastFrameTime >= frameInterval) {
         lastFrameTime = nowMs;
         renderFrame(nowMs);
@@ -1730,25 +2181,9 @@
       requestAnimationFrame(loop);
     }
 
-    // Initialize after layout settles
     resize(true);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        syncTheme();
-        measureSections();
-      });
-    }
-    window.addEventListener('load', () => {
-      measureSections();
-      targetMorph = computeTargetMorph();
-    });
-
     if (reducedMotion) {
       renderFrame(performance.now());
-      window.addEventListener('scroll', () => {
-        currentMorph = computeTargetMorph();
-        renderFrame(performance.now());
-      }, { passive: true });
     } else {
       requestAnimationFrame(loop);
     }
