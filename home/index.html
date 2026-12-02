@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="google-site-verification" content="C_Im14mGfPaQwH1G1sTvueh9C_huqQwkSxNMBVBDMaA" />
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
   <title>Samriddha Ganguly</title>
   <meta property="og:title" content="Samriddha Ganguly">
   <meta property="og:description" content="Research in condensed matter, topology, and quantum systems.">
@@ -12,59 +12,100 @@
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/style.css"/>
   <style>
-    /* ── THEME PALETTE & ROBOTO TYPOGRAPHY ── */
+    /* =========================================================================
+       STUDIO GHIBLI DAY-TO-NIGHT HOME THEME
+       Typography synced with landing page: Nunito (Display), Roboto (Body),
+       Roboto Mono (Telemetry / Labels)
+       ========================================================================= */
     :root {
-      --sans: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-      --serif: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-      --mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-      /* Dark Mode — Deep Navy Sky & Dithered Cloud Ice Palette */
-      --bg: #070e1d;
-      --bg2: #0c172c;
-      --bg3: #132340;
-      --surface: rgba(10, 19, 38, 0.72);
-      --surface-hover: rgba(18, 34, 64, 0.86);
-      --surface-section: rgba(7, 14, 29, 0.56);
-      --surface-section-alt: rgba(11, 21, 41, 0.64);
-      --text: #eef4f2;
-      --text-muted: #b4c3d6;
-      --text-dim: #7388a3;
-      --accent: #dcebe6;
-      --accent-strong: #f2f8f5;
-      --accent2: #7fa6c9;
-      --accent3: #9ec4b8;
-      --border: rgba(188, 210, 232, 0.14);
-      --border-hover: rgba(220, 235, 230, 0.42);
-      --shadow-card: 0 12px 34px rgba(2, 6, 16, 0.36);
-      --glow-hover: 0 0 0 1px rgba(220, 235, 230, 0.16), 0 14px 36px rgba(3, 9, 24, 0.45);
-      --nav-bg: rgba(7, 14, 29, 0.76);
-      --radius: 10px;
+      --sans: var(--font-body);
+      --serif: var(--font-display);
+      --mono: var(--font-mono);
+
+      --max-w: 1120px;
+      --pad: clamp(1.15rem, 3.5vw, 2.5rem);
+      --radius: 18px;
+      --radius-sm: 12px;
+
+      /* Dark Mode — Deep Ghibli Twilight Glass (High legibility across Morning -> Night) */
+      --bg: #0c1724;
+      --glass-bg: rgba(11, 20, 34, 0.48);
+      --glass-bg-hover: rgba(17, 30, 48, 0.68);
+      --glass-strong: rgba(9, 17, 29, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.19);
+      --glass-border-hover: rgba(255, 255, 255, 0.42);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+      --glass-sheen: rgba(255, 255, 255, 0.22);
+      --glass-spot: rgba(255, 255, 255, 0.14);
+
+      --text: #f7f9fc;
+      --text-muted: rgba(238, 244, 252, 0.84);
+      --text-dim: rgba(212, 224, 240, 0.62);
+
+      --accent: #f4d078;
+      --accent-soft: rgba(244, 208, 120, 0.16);
+      --accent-border: rgba(244, 208, 120, 0.44);
+      --accent2: #8cd4e6;
+      --accent3: #96d8b4;
+
+      --btn-solid-bg: rgba(255, 255, 255, 0.2);
+      --btn-solid-hover: rgba(255, 255, 255, 0.32);
+      --btn-solid-text: #ffffff;
+      --btn-solid-border: rgba(255, 255, 255, 0.36);
+      --btn-solid-shadow: 0 14px 36px rgba(4, 10, 20, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.52);
+
+      --nav-pill-bg: rgba(255, 255, 255, 0.14);
+      --nav-pill-border: rgba(255, 255, 255, 0.24);
+      --shadow-glass: 0 16px 42px rgba(4, 10, 22, 0.34);
+      --shadow-hover: 0 22px 54px rgba(4, 10, 22, 0.48);
+      --border: var(--glass-border);
     }
 
     body.light {
-      /* Light Mode — Crisp Daylight Paper & Prussian Slate Palette */
-      --bg: #eef3f8;
-      --bg2: #e4ecf4;
-      --bg3: #d7e3ef;
-      --surface: rgba(255, 255, 255, 0.78);
-      --surface-hover: rgba(255, 255, 255, 0.94);
-      --surface-section: rgba(238, 243, 248, 0.58);
-      --surface-section-alt: rgba(228, 236, 244, 0.68);
-      --text: #0d1b2f;
-      --text-muted: #3b506b;
-      --text-dim: #667c99;
-      --accent: #18365e;
-      --accent-strong: #0c213d;
-      --accent2: #3a648c;
-      --accent3: #2a6b62;
-      --border: rgba(15, 34, 64, 0.13);
-      --border-hover: rgba(24, 54, 94, 0.42);
-      --shadow-card: 0 10px 28px rgba(15, 34, 64, 0.08);
-      --glow-hover: 0 0 0 1px rgba(24, 54, 94, 0.14), 0 14px 32px rgba(15, 34, 64, 0.12);
-      --nav-bg: rgba(238, 243, 248, 0.82);
+      /* Light Mode — Bright Watercolor Ghibli Glass */
+      --bg: #dfeef7;
+      --glass-bg: rgba(255, 254, 250, 0.56);
+      --glass-bg-hover: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 254, 250, 0.84);
+      --glass-border: rgba(18, 36, 52, 0.14);
+      --glass-border-hover: rgba(18, 36, 52, 0.32);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(18, 36, 52, 0.05);
+      --glass-sheen: rgba(255, 255, 255, 0.78);
+      --glass-spot: rgba(255, 255, 255, 0.85);
+
+      --text: #11202e;
+      --text-muted: rgba(17, 32, 46, 0.78);
+      --text-dim: rgba(17, 32, 46, 0.56);
+
+      --accent: #b86714;
+      --accent-soft: rgba(184, 103, 20, 0.11);
+      --accent-border: rgba(184, 103, 20, 0.36);
+      --accent2: #1a6d8a;
+      --accent3: #227858;
+
+      --btn-solid-bg: rgba(17, 32, 46, 0.84);
+      --btn-solid-hover: rgba(12, 24, 36, 0.95);
+      --btn-solid-text: #fbfaf6;
+      --btn-solid-border: rgba(17, 32, 46, 0.26);
+      --btn-solid-shadow: 0 12px 30px rgba(17, 32, 46, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+
+      --nav-pill-bg: rgba(17, 32, 46, 0.08);
+      --nav-pill-border: rgba(17, 32, 46, 0.14);
+      --shadow-glass: 0 14px 36px rgba(17, 32, 46, 0.1);
+      --shadow-hover: 0 20px 46px rgba(17, 32, 46, 0.16);
+      --border: var(--glass-border);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -72,545 +113,731 @@
     }
 
     body {
-      font-family: var(--sans) !important;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body) !important;
       background-color: var(--bg);
       color: var(--text);
-      transition: background-color 0.35s ease, color 0.35s ease;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.45s ease, color 0.35s ease;
     }
 
-    h1, h2, h3, h4, p, a, li, span, button {
-      font-family: inherit;
+    /* ── DUAL-LAYER GHIBLI WATERCOLOR BLOOM + ULTRA-DENSE ASCII CANVAS ── */
+    #ghibli-bloom {
+      position: fixed;
+      inset: -5%;
+      width: 110%;
+      height: 110%;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(26px) saturate(1.22);
+      opacity: 0.92;
+      transition: opacity 0.45s ease;
     }
 
-    /* ── LIVE DENSE ASCII CLOUD BACKGROUND LAYER ── */
     #ascii-bg {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100vh;
       height: 100lvh;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
       display: block;
     }
 
-    /* Subtle atmospheric readability vignette over the ASCII sky */
     .ascii-vignette {
       position: fixed;
       inset: 0;
-      z-index: 0;
+      z-index: 2;
       pointer-events: none;
-      background:
-        radial-gradient(ellipse 85% 70% at 24% 38%, color-mix(in srgb, var(--bg) 76%, transparent) 0%, transparent 72%),
-        linear-gradient(to bottom, color-mix(in srgb, var(--bg) 32%, transparent) 0%, transparent 25%, transparent 78%, color-mix(in srgb, var(--bg) 52%, transparent) 100%);
-      transition: background 0.35s ease;
+      background: radial-gradient(ellipse 88% 76% at 50% 45%, transparent 25%, rgba(8, 16, 28, 0.34) 100%);
+      transition: background 0.45s ease;
+    }
+    body.light .ascii-vignette {
+      background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(255, 255, 255, 0.08) 20%, rgba(20, 42, 62, 0.12) 100%);
     }
 
-    section,
-    footer {
+    main, section, footer {
+      position: relative;
+      z-index: 5;
+    }
+
+    /* ── LUCID GLASS SURFACES & BUTTONS (MATCHING LANDING PAGE) ── */
+    .lucid-glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass), var(--glass-rim);
+      transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .btn-primary,
+    .btn-outline,
+    .lucid-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 999px !important;
+      font-family: var(--font-body) !important;
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      overflow: hidden;
+      padding: 0.72rem 1.45rem;
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.24s ease,
+        border-color 0.24s ease,
+        box-shadow 0.28s ease,
+        color 0.22s ease;
+    }
+
+    .btn-primary::before,
+    .btn-outline::before,
+    .lucid-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 22%, var(--glass-sheen) 50%, transparent 78%);
+      transform: translateX(-135%);
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .btn-primary:hover::before,
+    .btn-outline:hover::before,
+    .lucid-btn:hover::before {
+      transform: translateX(135%);
+    }
+
+    .btn-primary {
+      background: var(--btn-solid-bg) !important;
+      color: var(--btn-solid-text) !important;
+      border: 1px solid var(--btn-solid-border) !important;
+      box-shadow: var(--btn-solid-shadow);
+    }
+    .btn-primary:hover {
+      background: var(--btn-solid-hover) !important;
+      border-color: var(--glass-border-hover) !important;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline,
+    .lucid-btn {
+      background: var(--glass-bg) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--glass-border) !important;
+      box-shadow: var(--shadow-glass), var(--glass-rim);
+    }
+    .btn-outline:hover,
+    .lucid-btn:hover {
+      background: var(--glass-bg-hover) !important;
+      border-color: var(--glass-border-hover) !important;
+      color: var(--text) !important;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
+    }
+    .btn-primary:active,
+    .btn-outline:active,
+    .lucid-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ── FLOATING REACTIVE LUCID GLASS HEADER ── */
+    .top-nav-wrap {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      width: min(calc(100vw - 20px), 1080px);
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    nav.top-nav {
+      pointer-events: auto;
+      position: relative;
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 8px 6px 18px !important;
+      height: auto !important;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--glass-bg) !important;
+      backdrop-filter: blur(26px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(180%) !important;
+      border: 1px solid var(--glass-border) !important;
+      box-shadow: var(--shadow-glass), var(--glass-rim) !important;
+      --hx: 50%;
+      --hy: 50%;
+      --h-op: 0;
+      overflow: hidden;
+    }
+
+    nav.top-nav::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(240px circle at var(--hx) var(--hy), var(--glass-spot), transparent 68%);
+      opacity: var(--h-op);
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav.top-nav > * {
       position: relative;
       z-index: 1;
     }
 
-    /* ── NAV REFINEMENT ── */
-    nav {
-      background: var(--nav-bg) !important;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      transition: background 0.35s ease, border-color 0.35s ease;
-    }
     .nav-logo {
-      font-family: var(--sans);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      font-family: var(--font-display) !important;
+      font-weight: 600 !important;
+      font-size: 0.96rem !important;
+      letter-spacing: -0.015em;
+      color: var(--text) !important;
+      text-decoration: none;
+      white-space: nowrap;
+      padding-right: 4px;
+      transition: opacity 0.2s ease;
+    }
+    .nav-logo span {
+      color: var(--accent);
     }
     .nav-logo:hover {
-      opacity: 0.85;
-      transform: translateY(-1px);
+      opacity: 0.82;
     }
-    .nav-links a {
-      font-family: var(--sans);
+
+    .nav-links-wrap {
       position: relative;
-      transition: color 0.22s ease;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .nav-links a::after {
-      content: '';
+    .nav-links-wrap::-webkit-scrollbar { display: none; }
+
+    .nav-hover-pill {
       position: absolute;
+      top: 0;
       left: 0;
-      bottom: -4px;
-      width: 100%;
-      height: 1.5px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .nav-links a:hover::after,
-    .nav-links a.active::after {
-      transform: scaleX(1);
-      transform-origin: left;
-    }
-    .theme-toggle {
-      font-family: var(--mono);
+      height: 100%;
       border-radius: 999px;
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--nav-pill-bg);
+      border: 1px solid var(--nav-pill-border);
+      box-shadow: var(--glass-rim);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+
+    .nav-links {
+      position: relative !important;
+      z-index: 1;
+      display: flex !important;
+      align-items: center;
+      gap: 1px !important;
+      list-style: none;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: none !important;
+    }
+
+    .nav-links li a {
+      display: inline-block;
+      padding: 6px 10px !important;
+      border-radius: 999px;
+      font-family: var(--font-body) !important;
+      font-size: 0.79rem !important;
+      font-weight: 400;
+      color: var(--text-muted) !important;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .nav-links li a::after { display: none !important; }
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      color: var(--text) !important;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      height: 32px;
+      padding: 0 12px !important;
+      border-radius: 999px !important;
+      font-family: var(--font-mono) !important;
+      font-size: 0.66rem !important;
+      letter-spacing: 0.08em;
+      background: var(--glass-bg) !important;
+      color: var(--text-muted) !important;
+      border: 1px solid var(--glass-border) !important;
+      box-shadow: var(--glass-rim);
+      cursor: pointer;
+      transition: all 0.22s ease;
     }
     .theme-toggle:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      color: var(--text) !important;
+      border-color: var(--glass-border-hover) !important;
+      background: var(--glass-bg-hover) !important;
       transform: translateY(-1px);
-      background: color-mix(in srgb, var(--accent) 10%, transparent);
     }
 
-    /* ── BUTTONS ── */
-    .btn-primary,
-    .btn-outline {
-      font-family: var(--mono);
-      border-radius: 6px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.24s ease,
-                  border-color 0.24s ease,
-                  background-color 0.24s ease,
-                  color 0.24s ease;
+    .nav-hamburger {
+      display: none !important;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      box-shadow: var(--glass-rim);
+      cursor: pointer;
+      padding: 0;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: var(--bg);
-      border: 1px solid var(--accent);
+    .nav-hamburger span {
+      display: block;
+      width: 14px;
+      height: 1.5px;
+      background: var(--text);
+      border-radius: 2px;
     }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 28%, transparent);
-      background: var(--accent-strong);
-      border-color: var(--accent-strong);
+
+    /* Mobile glass dropdown sheet */
+    .mobile-nav-sheet {
+      position: fixed;
+      top: calc(66px + env(safe-area-inset-top, 0px));
+      left: 10px;
+      right: 10px;
+      z-index: 48;
+      border-radius: 20px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
     }
-    .btn-outline {
-      background: var(--surface);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
+    .mobile-nav-sheet.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .mobile-nav-sheet a {
+      padding: 11px 14px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .mobile-nav-sheet a:hover,
+    .mobile-nav-sheet a.active {
       color: var(--text);
-    }
-    .btn-outline:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--surface-hover);
-      box-shadow: var(--shadow-card);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border);
     }
 
-    /* ── KINETIC / CIPHER TITLE WORD EFFECT ── */
-    .kinetic-title {
-      --title-ready: 1;
+    /* ── SECTION SHELLS (OPEN SKY BREATHING ROOM SO GHIBLI SHINES) ── */
+    .section {
+      background: transparent !important;
+      padding: clamp(4.2rem, 8.5vw, 7rem) var(--pad) !important;
+      border: none !important;
     }
-    .kinetic-word {
+    .section-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .section-header-glass {
       display: inline-block;
-      will-change: transform, opacity, filter;
-      transition: color 0.25s ease;
+      margin-bottom: 2.25rem;
     }
-    .kinetic-word.is-scrambling {
-      color: var(--accent2);
+    .section-label {
+      font-family: var(--font-mono) !important;
+      font-size: 0.68rem !important;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent) !important;
+      margin-bottom: 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--glass-rim);
     }
     .section-heading {
-      font-family: var(--sans);
-      font-weight: 300;
+      font-family: var(--font-display) !important;
+      font-size: clamp(2rem, 4vw, 2.85rem) !important;
+      font-weight: 400 !important;
       letter-spacing: -0.025em;
-      cursor: default;
+      line-height: 1.12;
+      margin: 0.5rem 0 0 !important;
+      color: var(--text);
+      text-shadow: 0 6px 26px rgba(4, 12, 24, 0.24);
+    }
+    body.light .section-heading {
+      text-shadow: 0 3px 18px rgba(255, 255, 255, 0.7);
     }
     .section-heading em {
       font-style: italic;
-      font-weight: 400;
+      font-weight: 300;
       color: var(--accent);
     }
-    .section-label {
-      font-family: var(--mono);
-      color: var(--accent2);
-    }
 
-    /* ── HERO ── */
+    /* ── HERO (MORNING SUMMER GHIBLI OPENING) ── */
     #hero {
-      min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       align-items: center;
-      padding: calc(var(--nav-h, 72px) + 1.5rem) var(--pad, 2rem) 3rem;
-      position: relative;
-      overflow: hidden;
-      background: transparent;
+      padding: calc(96px + env(safe-area-inset-top, 0px)) var(--pad) 4rem;
+      background: transparent !important;
     }
-    .bg-blob {
-      display: none;
-    }
+
     .hero-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 270px;
-      gap: 4.5rem;
-      align-items: center;
       width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 310px);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
     }
+
+    .hero-card {
+      padding: clamp(1.75rem, 3.8vw, 2.85rem);
+      border-radius: 26px;
+    }
+
     .hero-eyebrow {
-      font-family: var(--mono);
-      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
       color: var(--accent2);
-      letter-spacing: 0.2em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.15rem;
       display: inline-flex;
       align-items: center;
-      gap: 0.85rem;
-      padding: 0.35rem 0.85rem 0.35rem 0.65rem;
+      gap: 0.65rem;
+      padding: 0.32rem 0.85rem;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      opacity: 0;
-      animation: fadeUp 0.7s 0.1s forwards;
-      transition: border-color 0.25s ease, transform 0.25s ease;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      box-shadow: var(--glass-rim);
     }
-    .hero-eyebrow:hover {
-      border-color: var(--accent2);
-      transform: translateY(-1px);
-    }
-    .hero-eyebrow::before {
-      content: '';
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent3);
-      box-shadow: 0 0 10px var(--accent3);
-    }
+
     .hero-name {
-      font-family: var(--sans);
-      font-size: clamp(3rem, 6.2vw, 5.4rem);
-      font-weight: 300;
-      letter-spacing: -0.035em;
+      font-family: var(--font-display) !important;
+      font-size: clamp(2.85rem, 6vw, 4.9rem) !important;
+      font-weight: 400 !important;
+      letter-spacing: -0.03em;
       line-height: 1.02;
-      margin-bottom: 1.1rem;
+      margin: 0 0 0.85rem;
       color: var(--text);
-      opacity: 0;
-      animation: fadeUp 0.75s 0.22s forwards;
     }
     .hero-name em {
       font-style: italic;
-      font-weight: 400;
+      font-weight: 300;
       color: var(--accent);
       display: block;
     }
+
     .hero-degree {
-      font-family: var(--sans);
-      font-size: clamp(1.02rem, 1.9vw, 1.28rem);
-      font-weight: 400;
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 1.9vw, 1.28rem);
+      font-weight: 500;
       color: var(--text);
-      opacity: 0;
-      margin-bottom: 0.45rem;
-      animation: fadeUp 0.75s 0.38s forwards;
+      margin: 0 0 0.35rem;
     }
+
     .hero-inst {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 0.74rem;
       color: var(--accent2);
-      letter-spacing: 0.06em;
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeUp 0.75s 0.48s forwards;
+      letter-spacing: 0.04em;
+      margin: 0 0 1.45rem;
     }
+
     .hero-bio {
-      font-family: var(--sans);
+      font-family: var(--font-body);
       font-size: 0.96rem;
       font-weight: 300;
       color: var(--text-muted);
-      line-height: 1.85;
-      max-width: 575px;
-      margin-bottom: 2.25rem;
-      opacity: 0;
-      animation: fadeUp 0.75s 0.58s forwards;
+      line-height: 1.8;
+      max-width: 560px;
+      margin: 0 0 1.95rem;
     }
+
     .hero-ctas {
       display: flex;
-      gap: 0.9rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
-      margin-bottom: 2.5rem;
-      opacity: 0;
-      animation: fadeUp 0.75s 0.7s forwards;
+      margin-bottom: 1.75rem;
     }
+
     .hero-socials {
       display: flex;
-      gap: 0.85rem;
-      opacity: 0;
-      animation: fadeUp 0.75s 0.82s forwards;
+      gap: 0.7rem;
+      flex-wrap: wrap;
     }
     .hero-socials a {
       width: 40px;
       height: 40px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      display: flex;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      box-shadow: var(--glass-rim);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       color: var(--text-muted);
       text-decoration: none;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.25s ease,
-                  color 0.25s ease,
-                  background-color 0.25s ease,
-                  box-shadow 0.25s ease;
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      background: var(--surface);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  color 0.22s ease,
+                  background-color 0.22s ease;
     }
     .hero-socials a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--surface-hover);
-      transform: translateY(-3px) scale(1.04);
-      box-shadow: var(--shadow-card);
+      border-color: var(--glass-border-hover);
+      color: var(--text);
+      background: var(--glass-bg-hover);
+      transform: translateY(-3px) scale(1.06);
     }
 
-    /* ── LIGHTWEIGHT, AIRY HERO PORTRAIT ── */
+    /* Airy Floating Glass Portrait */
     .hero-photo-wrap {
-      position: relative;
-      opacity: 0;
-      animation: fadeIn 1s 0.45s forwards;
       justify-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.8rem;
     }
+
     .hero-photo-frame {
-      width: 244px;
-      height: 304px;
+      width: 248px;
+      height: 308px;
       position: relative;
-      border-radius: 14px;
-      padding: 6px;
-      background: color-mix(in srgb, var(--surface) 78%, transparent);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 18px 42px rgba(2, 8, 22, 0.22);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.35s ease,
-                  box-shadow 0.45s ease;
+      border-radius: 22px;
+      padding: 8px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass), var(--glass-rim);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.4s ease;
       transform-style: preserve-3d;
     }
     .hero-photo-frame:hover {
-      transform: translateY(-5px);
-      border-color: var(--border-hover);
-      box-shadow: 0 24px 52px rgba(2, 8, 22, 0.32);
-    }
-    .hero-photo-frame::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 14px;
-      padding: 1px;
-      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 42%, transparent), transparent 55%, color-mix(in srgb, var(--accent2) 38%, transparent));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
     }
     .hero-photo-frame img {
-      position: relative;
-      z-index: 1;
       width: 100%;
       height: 100%;
-      border-radius: 9px;
+      border-radius: 15px;
       object-fit: cover;
       object-position: top center;
       display: block;
-      filter: saturate(0.92) contrast(1.02);
-      transition: filter 0.4s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .hero-photo-frame:hover img {
-      filter: saturate(1.05) contrast(1.04);
-      transform: scale(1.015);
-    }
-    .hero-deco {
-      position: absolute;
-      top: -12px;
-      right: -12px;
-      width: 52px;
-      height: 52px;
-      border-top: 1px solid var(--accent2);
-      border-right: 1px solid var(--accent2);
-      border-top-right-radius: 10px;
-      opacity: 0.45;
-      pointer-events: none;
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-    .hero-photo-frame:hover .hero-deco {
-      transform: translate(3px, -3px);
-      opacity: 0.8;
-    }
-    .hero-coords {
-      margin-top: 0.85rem;
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      color: var(--text-dim);
-      letter-spacing: 0.08em;
-      text-align: right;
-      transition: color 0.25s ease;
-    }
-    .hero-photo-wrap:hover .hero-coords {
-      color: var(--accent2);
+      transform: scale(1.02);
     }
 
-    /* ── RESEARCH FOCUS CARDS ── */
-    #research-focus {
-      background: var(--surface-section-alt);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    .hero-coords {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim);
     }
+
+    /* ── RESEARCH FOCUS (2x2 BENTO FLOATING GLASS) ── */
     .focus-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.15rem;
-      background: transparent;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
     }
+
     .focus-card {
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
+      padding: 2rem 1.85rem;
       border-radius: var(--radius);
-      padding: 2.15rem 1.85rem;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.3s ease,
-                  border-color 0.3s ease,
-                  box-shadow 0.32s ease;
       position: relative;
       overflow: hidden;
-    }
-    .focus-card::before {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent2), var(--accent));
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      --mx: 50%;
+      --my: 50%;
     }
     .focus-card::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent2) 12%, transparent), transparent 65%);
+      background: radial-gradient(340px circle at var(--mx) var(--my), var(--glass-spot), transparent 68%);
       opacity: 0;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.32s ease;
       pointer-events: none;
     }
     .focus-card:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-hover);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
       transform: translateY(-5px);
-      box-shadow: var(--glow-hover);
-    }
-    .focus-card:hover::before {
-      width: 100%;
+      box-shadow: var(--shadow-hover), var(--glass-rim);
     }
     .focus-card:hover::after {
       opacity: 1;
     }
-    .fc-icon {
-      font-size: 1.65rem;
+    .fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 1.1rem;
-      display: inline-block;
-      color: var(--accent2);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+    }
+    .fc-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .focus-card:hover .fc-icon {
-      transform: scale(1.14) rotate(6deg);
-      color: var(--accent);
+      transform: scale(1.1) rotate(6deg);
     }
     .fc-num {
-      font-family: var(--mono);
-      font-size: 0.62rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
       color: var(--text-dim);
-      letter-spacing: 0.16em;
-      margin-bottom: 0.7rem;
-      display: block;
+      letter-spacing: 0.14em;
     }
     .fc-title {
-      font-family: var(--sans);
-      font-size: 1.15rem;
+      font-family: var(--font-display);
+      font-size: 1.22rem;
       font-weight: 500;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.75rem;
-      line-height: 1.32;
+      margin: 0 0 0.7rem;
+      line-height: 1.3;
       color: var(--text);
     }
     .fc-desc {
-      font-family: var(--sans);
-      font-size: 0.86rem;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
       font-weight: 300;
       color: var(--text-muted);
-      line-height: 1.78;
+      line-height: 1.75;
+      margin: 0;
     }
 
-    /* ── NEWS & QUICK LINKS ── */
-    #news-section {
-      background: var(--surface-section);
-    }
+    /* ── NEWS & QUICK ACCESS (EDITORIAL SPLIT) ── */
     .news-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 3.75rem;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(2rem, 4.5vw, 3.5rem);
       align-items: start;
     }
-    .news-list {
-      display: flex;
-      flex-direction: column;
+
+    .news-panel {
+      border-radius: var(--radius);
+      padding: 0.65rem 1.5rem;
     }
+
     .news-item {
       display: grid;
-      grid-template-columns: 88px 1fr;
-      gap: 1.25rem;
-      padding: 1.15rem 0.9rem;
-      margin: 0 -0.9rem;
-      border-bottom: 1px solid var(--border);
-      border-radius: 8px;
-      transition: background-color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+      grid-template-columns: 82px 1fr;
+      gap: 1.15rem;
+      padding: 1.1rem 0.65rem;
+      margin: 0 -0.65rem;
+      border-bottom: 1px solid var(--glass-border);
+      border-radius: 12px;
+      transition: background-color 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .news-item:last-child { border-bottom: none; }
     .news-item:hover {
-      background: var(--surface);
-      transform: translateX(5px);
-      border-bottom-color: transparent;
+      background: var(--glass-bg-hover);
+      transform: translateX(4px);
     }
     .news-date {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--accent2);
-      letter-spacing: 0.08em;
-      padding-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      padding-top: 2px;
       white-space: nowrap;
     }
     .news-text {
-      font-family: var(--sans);
-      font-size: 0.9rem;
+      font-family: var(--font-body);
+      font-size: 0.89rem;
       font-weight: 300;
       color: var(--text-muted);
-      line-height: 1.7;
+      line-height: 1.68;
     }
     .news-text a {
-      color: var(--accent);
+      color: var(--accent2);
       text-decoration: none;
-      border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-      transition: border-color 0.2s ease, color 0.2s ease;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent2) 40%, transparent);
+      transition: border-color 0.2s ease;
     }
     .news-text a:hover {
-      border-bottom-color: var(--accent);
+      border-bottom-color: var(--accent2);
     }
 
-    /* Quick links panel */
     .quick-links {
       display: flex;
       flex-direction: column;
@@ -619,216 +846,169 @@
     .ql-item {
       display: flex;
       align-items: center;
-      gap: 1.15rem;
-      padding: 1.15rem 1.35rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      gap: 1.05rem;
+      padding: 1.05rem 1.25rem;
+      border-radius: var(--radius-sm);
       text-decoration: none;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.25s ease,
-                  background-color 0.25s ease,
-                  box-shadow 0.28s ease;
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      color: inherit;
     }
     .ql-item:hover {
-      border-color: var(--border-hover);
-      background: var(--surface-hover);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
       transform: translateX(6px);
-      box-shadow: var(--glow-hover);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
     }
     .ql-icon {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 1.05rem;
-      color: var(--accent2);
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      display: flex;
+      color: var(--accent);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: color-mix(in srgb, var(--accent2) 10%, transparent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       flex-shrink: 0;
-      transition: transform 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+      transition: transform 0.26s ease;
     }
     .ql-item:hover .ql-icon {
       transform: scale(1.08);
-      background: color-mix(in srgb, var(--accent) 16%, transparent);
-      color: var(--accent);
     }
-    .ql-info { flex: 1; }
+    .ql-info { flex: 1; min-width: 0; }
     .ql-label {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 0.62rem;
       color: var(--accent2);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 0.15rem;
+      margin-bottom: 0.12rem;
     }
     .ql-title {
-      font-family: var(--sans);
+      font-family: var(--font-display);
       font-size: 0.98rem;
-      font-weight: 400;
+      font-weight: 500;
       color: var(--text);
+      line-height: 1.3;
     }
     .ql-arrow {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 0.9rem;
       color: var(--text-dim);
-      transition: color 0.22s ease, transform 0.22s ease;
+      transition: transform 0.22s ease, color 0.22s ease;
     }
     .ql-item:hover .ql-arrow {
       color: var(--accent);
       transform: translateX(4px);
     }
 
-    /* ── PUBLICATIONS SNIPPET ── */
-    #pub-snippet {
-      background: var(--surface-section-alt);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    /* ── PUBLICATIONS SNIPPET (FLOATING SUNSET CARDS) ── */
+    .pub-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
     }
     .pub-item-home {
       display: grid;
-      grid-template-columns: 72px 1fr;
-      gap: 1.5rem;
-      padding: 1.6rem 1.25rem;
-      margin: 0 -1.25rem;
-      border-bottom: 1px solid var(--border);
+      grid-template-columns: 74px 1fr;
+      gap: 1.25rem;
+      padding: 1.6rem 1.75rem;
       border-radius: var(--radius);
-      transition: background-color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
-    }
-    .pub-item-home:first-of-type {
-      border-top: 1px solid var(--border);
     }
     .pub-item-home:hover {
-      background: var(--surface);
-      transform: translateX(6px);
-      box-shadow: var(--shadow-card);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
     }
     .pub-yr {
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      color: var(--accent2);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
       padding-top: 3px;
     }
     .pub-ti {
-      font-family: var(--sans);
-      font-size: 1.06rem;
+      font-family: var(--font-display);
+      font-size: 1.14rem;
       font-weight: 500;
-      line-height: 1.42;
-      margin-bottom: 0.4rem;
+      line-height: 1.38;
+      margin-bottom: 0.42rem;
       color: var(--text);
     }
     .pub-au {
-      font-family: var(--sans);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 300;
       color: var(--text-muted);
       margin-bottom: 0.3rem;
     }
     .pub-au strong {
-      color: var(--accent);
+      color: var(--text);
       font-weight: 500;
     }
     .pub-ve {
-      font-family: var(--mono);
-      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       color: var(--accent2);
     }
     .pub-badges-row {
       display: flex;
       gap: 0.45rem;
       flex-wrap: wrap;
-      margin-top: 0.65rem;
+      margin-top: 0.75rem;
     }
     .badge {
-      font-family: var(--mono);
-      font-size: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
       letter-spacing: 0.08em;
-      padding: 0.22rem 0.6rem;
+      padding: 0.24rem 0.68rem;
       border-radius: 999px;
       border: 1px solid;
       text-decoration: none;
-      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
-    .badge:hover {
-      transform: translateY(-1px);
-    }
-    .badge-gold {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    a.badge-gold:hover {
-      background: var(--accent);
-      color: var(--bg);
-    }
-    .badge-blue {
-      border-color: var(--accent2);
-      color: var(--accent2);
-    }
-    .badge-purple {
-      border-color: var(--accent3);
-      color: var(--accent3);
-    }
+    .badge:hover { transform: translateY(-1px); }
+    .badge-gold { border-color: var(--accent-border); color: var(--accent); background: var(--accent-soft); }
+    .badge-blue { border-color: color-mix(in srgb, var(--accent2) 45%, transparent); color: var(--accent2); }
+    .badge-purple { border-color: color-mix(in srgb, var(--accent3) 45%, transparent); color: var(--accent3); }
 
-    /* ── READING WIDGET ── */
-    #reading-widget {
-      background: var(--surface-section) !important;
-    }
+    /* ── READING WIDGET (TWILIGHT SHELF & DESK) ── */
     .reading-widget-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3.75rem;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(2rem, 4.5vw, 3.5rem);
+      align-items: start;
     }
+
     .rw-book-card {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.45rem;
       align-items: flex-start;
-      padding: 1.5rem;
-      border: 1px solid var(--border);
+      padding: 1.65rem;
       border-radius: var(--radius);
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.28s ease,
-                  background-color 0.28s ease,
-                  box-shadow 0.32s ease;
     }
     .rw-book-card:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
       transform: translateY(-4px);
-      border-color: var(--border-hover);
-      background: var(--surface-hover);
-      box-shadow: var(--glow-hover);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
     }
-    .rw-book-card::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(to right, var(--accent2), var(--accent), transparent);
-    }
+
     .rw-book-3d {
-      width: 68px;
-      height: 92px;
+      width: 70px;
+      height: 96px;
       flex-shrink: 0;
       perspective: 420px;
     }
     .rw-book-inner {
       width: 100%;
       height: 100%;
-      background: linear-gradient(145deg, #162b4f, #091326);
-      border-radius: 2px 5px 5px 2px;
-      border: 1px solid rgba(220, 235, 230, 0.24);
-      box-shadow: -5px 6px 14px rgba(0, 0, 0, 0.42), inset -2px 0 5px rgba(0, 0, 0, 0.38);
+      background: linear-gradient(145deg, #1b314a, #0b1624);
+      border-radius: 2px 6px 6px 2px;
+      border: 1px solid rgba(244, 208, 120, 0.32);
+      box-shadow: -5px 6px 16px rgba(0, 0, 0, 0.42), inset -2px 0 5px rgba(0, 0, 0, 0.38);
       transform: rotateY(-18deg);
-      animation: rw-float 4.2s ease-in-out infinite;
+      animation: rw-float 4.4s ease-in-out infinite;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -839,64 +1019,60 @@
     }
     .rw-book-card:hover .rw-book-inner {
       animation-play-state: paused;
-      transform: rotateY(-6deg) translateY(-3px) scale(1.03);
+      transform: rotateY(-6deg) translateY(-3px) scale(1.04);
     }
     @keyframes rw-float {
       0%, 100% { transform: rotateY(-18deg) translateY(0); }
       50% { transform: rotateY(-18deg) translateY(-4px); }
     }
     .rw-book-title {
-      font-family: var(--sans);
-      font-weight: 500;
+      font-family: var(--font-display);
+      font-weight: 600;
       font-size: 0.48rem;
-      color: #edf4f0;
+      color: #f6e7c1;
       text-align: center;
       line-height: 1.3;
     }
     .rw-book-deco {
       width: 28px;
       height: 1px;
-      background: linear-gradient(to right, transparent, rgba(220, 235, 230, 0.55), transparent);
+      background: linear-gradient(to right, transparent, rgba(244, 208, 120, 0.6), transparent);
     }
     .rw-book-author {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 0.4rem;
-      color: rgba(180, 204, 224, 0.72);
+      color: rgba(212, 224, 240, 0.74);
       text-align: center;
       letter-spacing: 0.06em;
     }
+
     .rw-book-info { flex: 1; }
     .rw-book-name {
-      font-family: var(--sans);
-      font-size: 1.02rem;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
       font-weight: 500;
       line-height: 1.3;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.18rem;
       color: var(--text);
     }
     .rw-book-by {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--accent2);
       margin-bottom: 0.6rem;
     }
     .rw-book-note {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       font-style: italic;
       line-height: 1.65;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
     }
-    .rw-prog-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
+    .rw-prog-wrap { display: flex; align-items: center; gap: 0.65rem; }
     .rw-prog-bar {
       flex: 1;
-      height: 3px;
+      height: 4px;
       border-radius: 999px;
-      background: var(--border);
-      position: relative;
+      background: var(--glass-border);
       overflow: hidden;
     }
     .rw-prog-fill {
@@ -904,117 +1080,91 @@
       border-radius: 999px;
       background: linear-gradient(to right, var(--accent2), var(--accent));
       width: var(--prog);
-      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .rw-prog-label {
-      font-family: var(--mono);
-      font-size: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
       color: var(--text-dim);
-      letter-spacing: 0.08em;
     }
 
-    /* Paper list */
-    .rw-paper-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
+    .rw-paper-panel {
+      border-radius: var(--radius);
+      padding: 0.55rem 1.35rem;
     }
     .rw-paper-item {
       display: grid;
       grid-template-columns: 10px 1fr auto;
       gap: 0.85rem;
       align-items: center;
-      padding: 0.85rem 0.75rem;
-      margin: 0 -0.75rem;
-      border-bottom: 1px solid var(--border);
-      border-radius: 8px;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease;
+      padding: 0.9rem 0.65rem;
+      margin: 0 -0.65rem;
+      border-bottom: 1px solid var(--glass-border);
+      border-radius: 12px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
     }
+    .rw-paper-item:last-child { border-bottom: none; }
     .rw-paper-item:hover {
-      transform: translateX(6px);
-      background: var(--surface);
-      border-bottom-color: transparent;
+      transform: translateX(5px);
+      background: var(--glass-bg-hover);
     }
     .rw-paper-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      flex-shrink: 0;
     }
     .rw-dot-reading {
       background: var(--accent3);
-      animation: pulse-dot 2s infinite;
+      box-shadow: 0 0 8px var(--accent3);
+      animation: pulse-dot 2.2s infinite;
     }
-    .rw-dot-queue {
-      background: var(--text-dim);
-    }
+    .rw-dot-queue { background: var(--text-dim); }
     @keyframes pulse-dot {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.55; }
+      50% { transform: scale(1.4); opacity: 0.55; }
     }
     .rw-paper-title {
-      font-family: var(--sans);
-      font-size: 0.92rem;
-      font-weight: 400;
-      line-height: 1.38;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 500;
+      line-height: 1.35;
       color: var(--text);
     }
     .rw-paper-author {
-      font-family: var(--mono);
-      font-size: 0.62rem;
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
       color: var(--text-dim);
-      letter-spacing: 0.04em;
-      margin-top: 0.15rem;
+      margin-top: 0.16rem;
     }
     .rw-paper-status {
-      font-family: var(--mono);
-      font-size: 0.56rem;
-      letter-spacing: 0.1em;
-      padding: 0.2rem 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      padding: 0.22rem 0.6rem;
       border-radius: 999px;
       border: 1px solid;
       white-space: nowrap;
     }
     .rw-status-reading {
       color: var(--accent3);
-      border-color: color-mix(in srgb, var(--accent3) 40%, transparent);
-      background: color-mix(in srgb, var(--accent3) 10%, transparent);
+      border-color: color-mix(in srgb, var(--accent3) 42%, transparent);
+      background: color-mix(in srgb, var(--accent3) 12%, transparent);
     }
     .rw-status-queue {
       color: var(--text-dim);
-      border-color: var(--border);
+      border-color: var(--glass-border);
     }
 
-    /* ── COURSES WIDGET ── */
-    #courses-widget {
-      background: var(--surface-section-alt);
-      border-top: 1px solid var(--border);
-    }
+    /* ── COURSES WIDGET (STARRY NIGHT FINALE) ── */
     .cw-widget {
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
-      position: relative;
-      transition: border-color 0.28s ease, box-shadow 0.32s ease;
     }
     .cw-widget:hover {
-      border-color: var(--border-hover);
-      box-shadow: var(--glow-hover);
-    }
-    .cw-widget::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(to right, var(--accent3), var(--accent2), transparent);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
     }
     .cw-top {
-      padding: 1.45rem 1.75rem 1.05rem;
+      padding: 1.5rem 1.75rem 1.1rem;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -1022,9 +1172,9 @@
       flex-wrap: wrap;
     }
     .cw-label {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.16em;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent3);
       margin-bottom: 0.35rem;
@@ -1038,222 +1188,222 @@
       height: 6px;
       border-radius: 50%;
       background: var(--accent3);
-      animation: cwPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes cwPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.3; transform: scale(0.7); }
+      animation: pulse-dot 2s infinite;
     }
     .cw-sem-title {
-      font-family: var(--sans);
-      font-size: 1.1rem;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
       font-weight: 500;
       color: var(--text);
     }
     .cw-sem-title em {
-      color: var(--accent3);
+      color: var(--accent);
       font-style: italic;
     }
     .cw-divider {
       height: 1px;
-      background: var(--border);
+      background: var(--glass-border);
       margin: 0 1.75rem;
     }
-    .cw-course-list {
-      padding: 0.45rem 0;
-    }
+    .cw-course-list { padding: 0.45rem 0; }
     .cw-row {
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
       gap: 1rem;
-      padding: 0.78rem 1.75rem;
-      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.75rem;
+      border-bottom: 1px solid var(--glass-border);
       transition: background-color 0.2s ease, padding-left 0.22s ease;
-      cursor: default;
     }
     .cw-row:last-child { border-bottom: none; }
     .cw-row:hover {
-      background: var(--surface-hover);
+      background: var(--glass-bg-hover);
       padding-left: 2.1rem;
     }
     .cw-code {
-      font-family: var(--mono);
-      font-size: 0.64rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
       letter-spacing: 0.06em;
-      color: var(--accent3);
-      min-width: 64px;
+      color: var(--accent2);
+      min-width: 68px;
     }
     .cw-name {
-      font-family: var(--sans);
-      font-size: 0.88rem;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
       font-weight: 400;
       color: var(--text);
-      line-height: 1.35;
     }
     .cw-credits {
-      font-family: var(--mono);
-      font-size: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
       color: var(--text-dim);
-      letter-spacing: 0.06em;
-      white-space: nowrap;
-      padding: 0.15rem 0.5rem;
+      padding: 0.18rem 0.58rem;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--glass-border);
     }
     .cw-footer-row {
-      padding: 1rem 1.75rem;
+      padding: 1.1rem 1.75rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: color-mix(in srgb, var(--bg3) 55%, transparent);
-      border-top: 1px solid var(--border);
+      gap: 1.5rem;
+      border-top: 1px solid var(--glass-border);
+      background: color-mix(in srgb, var(--glass-strong) 55%, transparent);
     }
     .cw-progress-wrap {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.4rem;
       flex: 1;
-      margin-right: 2rem;
     }
     .cw-progress-label {
-      font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.1em;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
       color: var(--text-dim);
       text-transform: uppercase;
       display: flex;
       justify-content: space-between;
     }
     .cw-progress-bar {
-      height: 3px;
+      height: 4px;
       border-radius: 999px;
-      background: var(--border);
-      position: relative;
+      background: var(--glass-border);
       overflow: hidden;
     }
     .cw-progress-fill {
-      position: absolute;
-      top: 0;
-      left: 0;
-      bottom: 0;
+      height: 100%;
+      width: 90%;
       border-radius: 999px;
       background: linear-gradient(to right, var(--accent3), var(--accent2), var(--accent));
-      width: 90%;
-      transition: width 1s ease;
     }
 
     /* ── FOOTER ── */
     footer {
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
+      background: transparent !important;
+      border-top: none !important;
+      padding: 1.5rem var(--pad) calc(2.4rem + env(safe-area-inset-bottom, 0px)) !important;
     }
-    footer a {
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.15rem 1.65rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-links {
+      display: flex;
+      list-style: none;
+      gap: 1.35rem;
+      margin: 0;
+      padding: 0;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.84rem;
       transition: color 0.2s ease;
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ── RESPONSIVE / MOBILE OPTIMIZATION ── */
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
+      .nav-links-wrap { display: none; }
+      .nav-hamburger { display: inline-flex !important; }
       .hero-inner {
         grid-template-columns: 1fr;
-        gap: 2.5rem;
+        gap: 1.75rem;
       }
       .hero-photo-wrap {
-        justify-self: start;
         order: -1;
+        justify-self: start;
+        align-items: flex-start;
       }
       .hero-photo-frame {
-        width: 148px;
+        width: 146px;
         height: 178px;
-        padding: 4px;
-        border-radius: 12px;
+        padding: 5px;
+        border-radius: 16px;
       }
-      .hero-photo-frame img {
-        border-radius: 8px;
-      }
-      .hero-deco {
-        width: 34px;
-        height: 34px;
-        top: -8px;
-        right: -8px;
-      }
-      .hero-coords {
-        text-align: left;
-        margin-top: 0.55rem;
-        font-size: 0.58rem;
-      }
-      .news-grid {
+      .hero-photo-frame img { border-radius: 11px; }
+      .focus-grid,
+      .news-grid,
+      .reading-widget-grid {
         grid-template-columns: 1fr;
-        gap: 3rem;
       }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 720px) {
       #hero {
         min-height: auto;
-        padding-top: calc(var(--nav-h, 64px) + 2.25rem);
-        padding-bottom: 3.5rem;
+        padding-top: calc(86px + env(safe-area-inset-top, 0px));
+        padding-bottom: 2.5rem;
+      }
+      .hero-card {
+        padding: 1.4rem 1.25rem;
+        border-radius: 20px;
       }
       .hero-name {
-        font-size: clamp(2.55rem, 11vw, 3.6rem);
-      }
-      .hero-bio {
-        font-size: 0.92rem;
-        line-height: 1.75;
-      }
-      .hero-ctas {
-        gap: 0.7rem;
+        font-size: clamp(2.35rem, 11vw, 3.35rem) !important;
       }
       .hero-ctas a {
         flex: 1 1 auto;
-        text-align: center;
       }
-      .reading-widget-grid {
-        grid-template-columns: 1fr;
-        gap: 2.75rem;
-      }
-      .news-item {
-        grid-template-columns: 1fr;
-        gap: 0.35rem;
-        padding: 1rem 0.65rem;
-        margin: 0 -0.65rem;
-      }
+      .news-item,
       .pub-item-home {
         grid-template-columns: 1fr;
-        gap: 0.45rem;
-        padding: 1.35rem 0.8rem;
-        margin: 0 -0.8rem;
+        gap: 0.38rem;
+      }
+      .pub-item-home {
+        padding: 1.25rem 1.2rem;
       }
       .rw-book-card {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 1.15rem;
+        gap: 1.1rem;
       }
       .cw-top,
       .cw-row,
       .cw-footer-row {
-        padding-left: 1.15rem;
-        padding-right: 1.15rem;
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
       }
-      .cw-divider {
-        margin: 0 1.15rem;
-      }
-      .cw-row {
-        gap: 0.65rem;
-      }
-      .cw-row:hover {
-        padding-left: 1.35rem;
-      }
+      .cw-divider { margin: 0 1.2rem; }
       .cw-footer-row {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         gap: 1rem;
       }
-      .cw-progress-wrap {
-        width: 100%;
-        margin-right: 0;
+      .footer-inner {
+        border-radius: 20px;
+        flex-direction: column;
+        text-align: center;
       }
     }
 
@@ -1266,12 +1416,6 @@
       .rw-paper-item:hover {
         transform: none;
       }
-      .focus-card:active,
-      .ql-item:active,
-      .btn-primary:active,
-      .btn-outline:active {
-        transform: scale(0.985);
-      }
     }
   </style>
   <script src="/script.js"></script>
@@ -1279,39 +1423,59 @@
 </head>
 <body>
 
-<!-- LIVE DENSE DITHERED ASCII CLOUD CANVAS -->
+<!-- STUDIO GHIBLI MORNING -> SUNSET -> NIGHT WATERCOLOR BLOOM + ULTRA-DENSE ASCII -->
+<canvas id="ghibli-bloom" aria-hidden="true"></canvas>
 <canvas id="ascii-bg" aria-hidden="true"></canvas>
 <div class="ascii-vignette" aria-hidden="true"></div>
 
-<!-- NAV -->
-<nav>
-  <a href="/" class="nav-logo">S<span>.</span>Ganguly</a>
+<!-- FLOATING REACTIVE LUCID GLASS NAVIGATION -->
+<div class="top-nav-wrap">
+  <nav class="top-nav" id="topNav" aria-label="Primary Navigation">
+    <a href="/" class="nav-logo">S<span>.</span>Ganguly</a>
 
-  <ul class="nav-links">
-    <li><a href="/home/" class="active">Home</a></li>
-    <li><a href="/research/">Research</a></li>
-    <li><a href="/cv/">About Me</a></li>
-    <li><a href="/blog/">Blog</a></li>
-    <li><a href="/resources/">Resources</a></li>
-    <li><a href="/open_board/">open_board</a></li>
-    <li><a href="/courses/">Courses</a></li>
-    <li><a href="/gallery/">Gallery</a></li>
-    <li><a href="/interests/">Interests</a></li>
-    <li><a href="/contact/">Contact</a></li>
-  </ul>
-  <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
-  <button class="nav-hamburger" id="menuBtn" aria-label="Toggle navigation menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+    <div class="nav-links-wrap" id="navLinksWrap">
+      <div class="nav-hover-pill" id="navHoverPill" aria-hidden="true"></div>
+      <ul class="nav-links" id="desktopNavLinks">
+        <li><a href="/home/" class="active">Home</a></li>
+        <li><a href="/research/">Research</a></li>
+        <li><a href="/cv/">About Me</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/resources/">Resources</a></li>
+        <li><a href="/open_board/">open_board</a></li>
+        <li><a href="/courses/">Courses</a></li>
+        <li><a href="/gallery/">Gallery</a></li>
+        <li><a href="/interests/">Interests</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
 
-<!-- HERO -->
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
+      <button class="nav-hamburger" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- MOBILE NAVIGATION GLASS SHEET -->
+<div class="mobile-nav-sheet" id="mobileNavSheet" aria-label="Mobile Navigation">
+  <a href="/home/" class="active">Home</a>
+  <a href="/research/">Research</a>
+  <a href="/cv/">About Me</a>
+  <a href="/blog/">Blog</a>
+  <a href="/resources/">Resources</a>
+  <a href="/open_board/">open_board</a>
+  <a href="/courses/">Courses</a>
+  <a href="/gallery/">Gallery</a>
+  <a href="/interests/">Interests</a>
+  <a href="/contact/">Contact</a>
+</div>
+
+<!-- HERO (MORNING SUMMER SKY & MEADOWS) -->
 <section id="hero">
-  <div class="bg-blob" style="width:700px;height:700px;background:radial-gradient(circle,rgba(200,169,110,0.055) 0%,transparent 70%);top:5%;right:-150px;"></div>
-  <div class="bg-blob" style="width:400px;height:400px;background:radial-gradient(circle,rgba(123,158,168,0.05) 0%,transparent 70%);bottom:5%;left:-80px;"></div>
-
   <div class="hero-inner">
-    <div class="hero-text">
+    <div class="hero-card lucid-glass">
       <div class="hero-eyebrow">Quantum Condensed Matter Physics</div>
       <h1 class="hero-name kinetic-title">
         Samriddha<em>Ganguly</em>
@@ -1344,7 +1508,6 @@
 
     <div class="hero-photo-wrap">
       <div class="hero-photo-frame" id="heroPhotoFrame">
-        <div class="hero-deco"></div>
         <img src="/assets/photo.jpg" alt="Samriddha Ganguly"/>
       </div>
       <div class="hero-coords">23.2599° N, 77.4126° E — Bhopal, India</div>
@@ -1352,72 +1515,87 @@
   </div>
 </section>
 
-<!-- RESEARCH FOCUS -->
+<!-- RESEARCH FOCUS (VALLEY OF THE WIND & WIND RISES BREEZE) -->
 <section id="research-focus" class="section">
   <div class="section-inner">
-    <div class="section-label">Research Areas</div>
-    <h2 class="section-heading kinetic-title">What I Work <em>On</em></h2>
+    <div class="section-header-glass">
+      <div class="section-label">Research Areas</div>
+      <h2 class="section-heading kinetic-title">What I Work <em>On</em></h2>
+    </div>
+
     <div class="focus-grid">
-      <div class="focus-card reveal">
-        <span class="fc-num">01</span>
-        <span class="fc-icon">⬡</span>
+      <div class="focus-card lucid-glass reveal">
+        <div class="fc-top">
+          <span class="fc-icon">⬡</span>
+          <span class="fc-num">01</span>
+        </div>
         <h3 class="fc-title">Topological Phases &amp; Magnonics</h3>
         <p class="fc-desc">I study topological band structures in magnetic systems, including symmetry-protected Dirac nodal-line magnons in layered antiferromagnets and chiral edge modes in bosonic Chern insulators. I also investigate how periodic driving induces Floquet topological phase transitions.</p>
       </div>
-      <div class="focus-card reveal">
-        <span class="fc-num">02</span>
-        <span class="fc-icon">◉</span>
+      <div class="focus-card lucid-glass reveal">
+        <div class="fc-top">
+          <span class="fc-icon">◉</span>
+          <span class="fc-num">02</span>
+        </div>
         <h3 class="fc-title">Unconventional &amp; Non-Equilibrium Superconductivity</h3>
         <p class="fc-desc">I work on quasi-2D Ising superconductivity, finite-momentum pairing, and proximity effects in naturally layered misfit compounds like (PbS)<sub>1.13</sub>TaS<sub>2</sub> and superconductor-ferromagnetic insulator bilayers. This combines crystal growth and low-temperature characterization with Lawrence-Doniach and quasiclassical Keldysh modeling of spin-driven non-equilibrium phenomena.</p>
       </div>
-      <div class="focus-card reveal">
-        <span class="fc-num">03</span>
-        <span class="fc-icon">⇅</span>
+      <div class="focus-card lucid-glass reveal">
+        <div class="fc-top">
+          <span class="fc-icon">⇅</span>
+          <span class="fc-num">03</span>
+        </div>
         <h3 class="fc-title">Open Quantum Systems &amp; Decoherence</h3>
         <p class="fc-desc">I investigate how coupling to thermal environments degrades coherence and entanglement in topological many-body systems. Using Born-Markov and Lindblad master equations, I distinguish channels constrained by band topology, such as the suppression of elastic backscattering, from unavoidable dynamical relaxation and pure dephasing.</p>
       </div>
-      <div class="focus-card reveal">
-        <span class="fc-num">04</span>
-        <span class="fc-icon">∿</span>
+      <div class="focus-card lucid-glass reveal">
+        <div class="fc-top">
+          <span class="fc-icon">∿</span>
+          <span class="fc-num">04</span>
+        </div>
         <h3 class="fc-title">Field-Theoretic &amp; Computational Methods</h3>
         <p class="fc-desc">I combine analytical many-body frameworks with numerical modeling in Python and Mathematica. My computational work spans exact lattice diagonalization for topological spectra, numerical solvers for non-equilibrium Keldysh kinetic equations, Lawrence-Doniach free-energy modeling, and Markov Chain Monte Carlo simulations of statistical spin models.</p>
       </div>
     </div>
-    <div style="margin-top:2.5rem;">
+
+    <div style="margin-top:2.2rem;">
       <a href="/research/" class="btn-outline">Full Research Overview →</a>
     </div>
   </div>
 </section>
 
-<!-- NEWS + QUICK LINKS -->
+<!-- NEWS + QUICK LINKS (GOLDEN AFTERNOON & OCEAN WAVES) -->
 <section id="news-section" class="section">
   <div class="section-inner">
     <div class="news-grid">
       <div>
-        <div class="section-label">Updates</div>
-        <h2 class="section-heading kinetic-title">Recent <em>News</em></h2>
-        <div class="news-list">
-          <div class="news-item reveal">
+        <div class="section-header-glass">
+          <div class="section-label">Updates</div>
+          <h2 class="section-heading kinetic-title">Recent <em>News</em></h2>
+        </div>
+
+        <div class="news-panel lucid-glass reveal">
+          <div class="news-item">
             <span class="news-date">Dec 2026</span>
             <span class="news-text">Presenting a poster on <em>Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</em> at the <a href="https://gdr-meso-ple-26.sciencesconf.org/program?lang=en" target="_blank">GDR 2426 Physique Quantique Mésoscopique</a> plenary meeting in Aussois, France.</span>
           </div>
-          <div class="news-item reveal">
+          <div class="news-item">
             <span class="news-date">Aug 2026</span>
             <span class="news-text">Arrived at PHELIQS, CEA-IRIG Grenoble to work with Prof. Julia Meyer and Prof. Manuel Houzet on quasiclassical Keldysh theory of spin-driven non-equilibrium dynamics and stimulated superconductivity in superconductor-ferromagnetic insulator bilayers.</span>
           </div>
-          <div class="news-item reveal">
+          <div class="news-item">
             <span class="news-date">May 2026</span>
             <span class="news-text">Started my MS thesis under Prof. Ravi Prakash Singh (IISER Bhopal) and Profs. Julia Meyer and Manuel Houzet (CEA-IRIG Grenoble) on quasi-2D Ising superconductivity, crystal growth, and finite-momentum pairing in the misfit layered compound (PbS)<sub>1.13</sub>TaS<sub>2</sub>.</span>
           </div>
-          <div class="news-item reveal">
+          <div class="news-item">
             <span class="news-date">Feb 2026</span>
             <span class="news-text">Working with Dr. Nirmal Ganguli on Floquet-induced topological phase transitions, with a manuscript currently in preparation.</span>
           </div>
-          <div class="news-item reveal">
+          <div class="news-item">
             <span class="news-date">Feb 2026</span>
             <span class="news-text">Paper published in <em>Journal of Physics: Condensed Matter</em>: <a href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</a>.</span>
           </div>
-          <div class="news-item reveal">
+          <div class="news-item">
             <span class="news-date">Dec 2025</span>
             <span class="news-text">Poster presentation at <a href="https://sites.google.com/view/qmec-2025/home" target="_blank">QMEC 2025</a> on topological magnon nodal lines in layered antiferromagnets. The poster was also accepted at the 12th National Conference on Material Science, IIST Trivandrum.</span>
           </div>
@@ -1425,10 +1603,13 @@
       </div>
 
       <div>
-        <div class="section-label">Quick Access</div>
-        <h2 class="section-heading kinetic-title">Explore <em>Portfolio</em></h2>
+        <div class="section-header-glass">
+          <div class="section-label">Quick Access</div>
+          <h2 class="section-heading kinetic-title">Explore <em>Portfolio</em></h2>
+        </div>
+
         <div class="quick-links">
-          <a href="/publications/" class="ql-item reveal">
+          <a href="/publications/" class="ql-item lucid-glass reveal">
             <span class="ql-icon">◈</span>
             <div class="ql-info">
               <div class="ql-label">Publications</div>
@@ -1436,15 +1617,15 @@
             </div>
             <span class="ql-arrow">→</span>
           </a>
-          <a href="/resources/" class="ql-item reveal">
-            <div class="ql-icon">∂</div>
+          <a href="/resources/" class="ql-item lucid-glass reveal">
+            <span class="ql-icon">∂</span>
             <div class="ql-info">
               <div class="ql-label">Library</div>
               <div class="ql-title">Physics Resources</div>
             </div>
             <span class="ql-arrow">→</span>
           </a>
-          <a href="/blog/" class="ql-item reveal">
+          <a href="/blog/" class="ql-item lucid-glass reveal">
             <span class="ql-icon">✦</span>
             <div class="ql-info">
               <div class="ql-label">Blog</div>
@@ -1452,7 +1633,7 @@
             </div>
             <span class="ql-arrow">→</span>
           </a>
-          <a href="/gallery/" class="ql-item reveal">
+          <a href="/gallery/" class="ql-item lucid-glass reveal">
             <span class="ql-icon">◻</span>
             <div class="ql-info">
               <div class="ql-label">Gallery</div>
@@ -1460,7 +1641,7 @@
             </div>
             <span class="ql-arrow">→</span>
           </a>
-          <a href="/cv/" class="ql-item reveal">
+          <a href="/cv/" class="ql-item lucid-glass reveal">
             <span class="ql-icon">⊟</span>
             <div class="ql-info">
               <div class="ql-label">Curriculum Vitae</div>
@@ -1474,35 +1655,39 @@
   </div>
 </section>
 
-<!-- PUBLICATIONS SNIPPET -->
+<!-- PUBLICATIONS SNIPPET (SPIRITED AWAY CRIMSON SUNSET) -->
 <section id="pub-snippet" class="section">
   <div class="section-inner">
-    <div class="section-label">Selected Publications</div>
-    <h2 class="section-heading kinetic-title">Recent <em>Work</em></h2>
-
-    <div class="pub-item-home reveal">
-      <div class="pub-yr">2026</div>
-      <div>
-        <div class="pub-ti">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</div>
-        <div class="pub-au"><strong>Samriddha Ganguly</strong></div>
-        <div class="pub-ve">Journal of Physics: Condensed Matter, 38, 075801 (2026) — Focus Issue on Topological Physics</div>
-        <div class="pub-badges-row">
-          <a class="badge badge-gold" href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank">DOI</a>
-          <span class="badge badge-purple">Focus Issue</span>
-          <span class="badge badge-blue">Condensed Matter</span>
-        </div>
-      </div>
+    <div class="section-header-glass">
+      <div class="section-label">Selected Publications</div>
+      <h2 class="section-heading kinetic-title">Recent <em>Work</em></h2>
     </div>
 
-    <div class="pub-item-home reveal">
-      <div class="pub-yr">2025</div>
-      <div>
-        <div class="pub-ti">A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning</div>
-        <div class="pub-au">Mayukh Biswas; Aditya Narayan; Debaudh Ghosh; <strong>Samriddha Ganguly</strong>; Raj Rakshit; Chirabrata Bhaumik</div>
-        <div class="pub-ve">IEEE Sensors Letters, 10(1) (2025)</div>
-        <div class="pub-badges-row">
-          <a class="badge badge-gold" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank">DOI</a>
-          <span class="badge badge-blue">IEEE</span>
+    <div class="pub-stack">
+      <div class="pub-item-home lucid-glass reveal">
+        <div class="pub-yr">2026</div>
+        <div>
+          <div class="pub-ti">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</div>
+          <div class="pub-au"><strong>Samriddha Ganguly</strong></div>
+          <div class="pub-ve">Journal of Physics: Condensed Matter, 38, 075801 (2026) — Focus Issue on Topological Physics</div>
+          <div class="pub-badges-row">
+            <a class="badge badge-gold" href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank">DOI</a>
+            <span class="badge badge-purple">Focus Issue</span>
+            <span class="badge badge-blue">Condensed Matter</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item-home lucid-glass reveal">
+        <div class="pub-yr">2025</div>
+        <div>
+          <div class="pub-ti">A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning</div>
+          <div class="pub-au">Mayukh Biswas; Aditya Narayan; Debaudh Ghosh; <strong>Samriddha Ganguly</strong>; Raj Rakshit; Chirabrata Bhaumik</div>
+          <div class="pub-ve">IEEE Sensors Letters, 10(1) (2025)</div>
+          <div class="pub-badges-row">
+            <a class="badge badge-gold" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank">DOI</a>
+            <span class="badge badge-blue">IEEE</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1513,18 +1698,19 @@
   </div>
 </section>
 
-<!-- READING WIDGET -->
+<!-- READING WIDGET (TWILIGHT FIREFLY FOREST — TOTORO & BOY AND THE HERON) -->
 <section id="reading-widget" class="section">
   <div class="section-inner">
     <div class="reading-widget-grid">
 
       <!-- NON-ACADEMIC -->
       <div class="rw-col reveal">
-        <div class="section-label">Currently Reading</div>
-        <h2 class="section-heading kinetic-title" style="margin-bottom:1.5rem;">On the <em>Shelf</em></h2>
+        <div class="section-header-glass">
+          <div class="section-label">Currently Reading</div>
+          <h2 class="section-heading kinetic-title">On the <em>Shelf</em></h2>
+        </div>
 
-        <!-- Animated mini book card -->
-        <div class="rw-book-card">
+        <div class="rw-book-card lucid-glass">
           <div class="rw-book-3d">
             <div class="rw-book-inner">
               <div class="rw-book-title">The Master<br>&amp; Margarita</div>
@@ -1545,15 +1731,19 @@
           </div>
         </div>
 
-        <a href="/reading/" class="btn-outline" style="margin-top:1.5rem;font-size:0.65rem;">Full Bookshelf →</a>
+        <div style="margin-top:1.4rem;">
+          <a href="/reading/" class="btn-outline" style="font-size:0.78rem;padding:0.6rem 1.25rem;">Full Bookshelf →</a>
+        </div>
       </div>
 
       <!-- ACADEMIC -->
       <div class="rw-col reveal">
-        <div class="section-label">Academic Stack</div>
-        <h2 class="section-heading kinetic-title" style="margin-bottom:1.5rem;">On the <em>Desk</em></h2>
+        <div class="section-header-glass">
+          <div class="section-label">Academic Stack</div>
+          <h2 class="section-heading kinetic-title">On the <em>Desk</em></h2>
+        </div>
 
-        <div class="rw-paper-list">
+        <div class="rw-paper-panel lucid-glass">
           <div class="rw-paper-item">
             <div class="rw-paper-dot rw-dot-reading"></div>
             <div>
@@ -1591,20 +1781,24 @@
           </div>
         </div>
 
-        <a href="/reading/#academic" class="btn-outline" style="margin-top:1.5rem;font-size:0.65rem;">Full Reading Stack →</a>
+        <div style="margin-top:1.4rem;">
+          <a href="/reading/#academic" class="btn-outline" style="font-size:0.78rem;padding:0.6rem 1.25rem;">Full Reading Stack →</a>
+        </div>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- COURSES WIDGET -->
-<section class="section" style="padding-top:0;" id="courses-widget">
+<!-- COURSES WIDGET (HOWL'S STARLAKE & GHIBLI NIGHT SKY) -->
+<section class="section" id="courses-widget">
   <div class="section-inner">
-    <div class="section-label">Academic Record</div>
-    <h2 class="section-heading kinetic-title">Current <em>Coursework</em></h2>
+    <div class="section-header-glass">
+      <div class="section-label">Academic Record</div>
+      <h2 class="section-heading kinetic-title">Current <em>Coursework</em></h2>
+    </div>
 
-    <div class="cw-widget reveal">
+    <div class="cw-widget lucid-glass reveal">
       <div class="cw-top">
         <div>
           <div class="cw-label">Upcoming · 2026-2027 Semester II</div>
@@ -1642,18 +1836,17 @@
             <div class="cw-progress-fill"></div>
           </div>
         </div>
-        <a href="/courses/" class="btn-outline" style="font-size:0.63rem;padding:0.6rem 1.2rem;white-space:nowrap;">
+        <a href="/courses/" class="btn-outline" style="font-size:0.78rem;padding:0.58rem 1.25rem;white-space:nowrap;">
           Full Course Record →
         </a>
       </div>
     </div>
-
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-inner">
+  <div class="footer-inner lucid-glass">
     <a href="/" class="footer-logo">S<span>.</span>Ganguly</a>
     <ul class="footer-links">
       <li><a href="/research/">Research</a></li>
@@ -1665,9 +1858,57 @@
 </footer>
 
 <script>
-  // Mobile nav
-  document.getElementById('menuBtn').addEventListener('click', () => {
-    document.querySelector('.nav-links').classList.toggle('open');
+  /* -------------------------------------------------------------------------
+     1. REACTIVE GLASS HEADER + MOBILE SHEET + SCROLL REVEAL + THEME
+     ------------------------------------------------------------------------- */
+  const topNav = document.getElementById('topNav');
+  const navLinksWrap = document.getElementById('navLinksWrap');
+  const navHoverPill = document.getElementById('navHoverPill');
+  const navAnchors = document.querySelectorAll('#desktopNavLinks a');
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNavSheet = document.getElementById('mobileNavSheet');
+
+  topNav.addEventListener('pointermove', e => {
+    const r = topNav.getBoundingClientRect();
+    topNav.style.setProperty('--hx', `${e.clientX - r.left}px`);
+    topNav.style.setProperty('--hy', `${e.clientY - r.top}px`);
+    topNav.style.setProperty('--h-op', '1');
+  }, { passive: true });
+  topNav.addEventListener('pointerleave', () => topNav.style.setProperty('--h-op', '0'), { passive: true });
+
+  function moveNavPill(el) {
+    if (!el || !navLinksWrap || !navHoverPill) {
+      if (navHoverPill) navHoverPill.style.opacity = '0';
+      return;
+    }
+    const wr = navLinksWrap.getBoundingClientRect();
+    const er = el.getBoundingClientRect();
+    navHoverPill.style.width = `${er.width}px`;
+    navHoverPill.style.transform = `translateX(${er.left - wr.left + navLinksWrap.scrollLeft}px)`;
+    navHoverPill.style.opacity = '1';
+  }
+
+  navAnchors.forEach(a => a.addEventListener('pointerenter', () => moveNavPill(a)));
+  navLinksWrap.addEventListener('pointerleave', () => {
+    moveNavPill(document.querySelector('#desktopNavLinks a.active'));
+  });
+  window.addEventListener('load', () => moveNavPill(document.querySelector('#desktopNavLinks a.active')));
+  window.addEventListener('resize', () => moveNavPill(document.querySelector('#desktopNavLinks a.active')));
+
+  function setMobileMenu(open) {
+    mobileNavSheet.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  menuBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    setMobileMenu(!mobileNavSheet.classList.contains('open'));
+  });
+  document.addEventListener('click', e => {
+    if (mobileNavSheet.classList.contains('open') &&
+        !mobileNavSheet.contains(e.target) &&
+        !menuBtn.contains(e.target)) {
+      setMobileMenu(false);
+    }
   });
 
   // Scroll reveal
@@ -1675,27 +1916,36 @@
   const observer = new IntersectionObserver(entries => {
     entries.forEach((e, i) => {
       if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 55);
+        setTimeout(() => e.target.classList.add('visible'), i * 50);
         observer.unobserve(e.target);
       }
     });
   }, { threshold: 0.08 });
   reveals.forEach(r => observer.observe(r));
 
-  // Theme toggle
+  // Theme toggle (synced with site-extras.js & landing page)
   const themeBtn = document.getElementById('themeBtn');
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light') {
-    document.body.classList.add('light');
-    themeBtn.textContent = 'DARK';
-  }
-  themeBtn.addEventListener('click', () => {
-    const isLight = document.body.classList.toggle('light');
+  function applyTheme(isLight) {
+    document.body.classList.toggle('light', isLight);
+    document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
     themeBtn.textContent = isLight ? 'DARK' : 'LIGHT';
     localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  }
+  applyTheme(localStorage.getItem('theme') === 'light');
+
+  themeBtn.addEventListener('click', e => {
+    if (window.SGExtras && typeof window.SGExtras.toggleTheme === 'function') {
+      window.SGExtras.toggleTheme(e);
+    } else {
+      applyTheme(!document.body.classList.contains('light'));
+    }
+  });
+  window.addEventListener('site-theme-changed', e => {
+    const isLight = e.detail && e.detail.theme === 'light';
+    if (document.body.classList.contains('light') !== isLight) applyTheme(isLight);
   });
 
-  // Interactive cursor spotlight on focus cards
+  // Cursor spotlight on research cards
   document.querySelectorAll('.focus-card').forEach(card => {
     card.addEventListener('pointermove', e => {
       const rect = card.getBoundingClientRect();
@@ -1704,28 +1954,23 @@
     }, { passive: true });
   });
 
-  // Subtle 3D tilt on hero portrait (desktop pointer only)
+  // Subtle 3D tilt on hero portrait
   const heroFrame = document.getElementById('heroPhotoFrame');
   if (heroFrame && window.matchMedia('(hover: hover)').matches) {
     heroFrame.addEventListener('pointermove', e => {
-      const rect = heroFrame.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      const r = heroFrame.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
       heroFrame.style.transform = `perspective(700px) rotateY(${nx * 8}deg) rotateX(${-ny * 8}deg) translateY(-4px)`;
     }, { passive: true });
-    heroFrame.addEventListener('pointerleave', () => {
-      heroFrame.style.transform = '';
-    });
+    heroFrame.addEventListener('pointerleave', () => { heroFrame.style.transform = ''; });
   }
 
-  /* =========================================================================
-     SLEEK KINETIC ASCII-DECODE WORD EFFECT FOR TITLES
-     Preserves <em> markup & runs smoothly on viewport entry + subtle hover
-     ========================================================================= */
+  /* -------------------------------------------------------------------------
+     2. SLEEK KINETIC ASCII-DECODE WORD EFFECT FOR TITLES
+     ------------------------------------------------------------------------- */
   (() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
-
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const GLYPHS = '·:+*=#%01';
 
     function collectTextNodes(root) {
@@ -1733,17 +1978,14 @@
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       let n;
       while ((n = walker.nextNode())) {
-        if (n.nodeValue && n.nodeValue.trim().length > 0) {
-          nodes.push(n);
-        }
+        if (n.nodeValue && n.nodeValue.trim().length > 0) nodes.push(n);
       }
       return nodes;
     }
 
-    function decodeTitle(el, durationMs = 680) {
+    function decodeTitle(el, durationMs = 660) {
       if (el.dataset.decoding === '1') return;
       el.dataset.decoding = '1';
-
       const textNodes = collectTextNodes(el);
       const originals = textNodes.map(n => n.nodeValue);
       const totalChars = originals.reduce((acc, s) => acc + s.length, 0);
@@ -1752,91 +1994,74 @@
       function step(now) {
         const progress = Math.min(1, (now - start) / durationMs);
         const eased = 1 - Math.pow(1 - progress, 3);
-        const revealedCount = Math.floor(eased * totalChars);
+        const revealed = Math.floor(eased * totalChars);
+        let idx = 0;
 
-        let running = 0;
         for (let i = 0; i < textNodes.length; i++) {
           const orig = originals[i];
           let out = '';
           for (let j = 0; j < orig.length; j++) {
             const ch = orig[j];
-            if (ch === ' ' || ch === '\n' || ch === '\t') {
-              out += ch;
-            } else if (running < revealedCount) {
-              out += ch;
-            } else if (running < revealedCount + 4) {
-              const gIdx = Math.floor((now * 0.04 + running * 3.7) % GLYPHS.length);
-              out += GLYPHS[gIdx];
-            } else {
-              out += '·';
-            }
-            running++;
+            if (ch === ' ' || ch === '\n' || ch === '\t') out += ch;
+            else if (idx < revealed) out += ch;
+            else if (idx < revealed + 4) out += GLYPHS[Math.floor((now * 0.04 + idx * 3.7) % GLYPHS.length)];
+            else out += '·';
+            idx++;
           }
           textNodes[i].nodeValue = out;
         }
-
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        } else {
-          for (let i = 0; i < textNodes.length; i++) {
-            textNodes[i].nodeValue = originals[i];
-          }
+        if (progress < 1) requestAnimationFrame(step);
+        else {
+          for (let i = 0; i < textNodes.length; i++) textNodes[i].nodeValue = originals[i];
           el.dataset.decoding = '0';
         }
       }
-
       requestAnimationFrame(step);
     }
 
     const titles = document.querySelectorAll('.kinetic-title');
-    const titleObserver = new IntersectionObserver(entries => {
+    const titleObs = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          decodeTitle(entry.target, entry.target.classList.contains('hero-name') ? 760 : 620);
-          titleObserver.unobserve(entry.target);
+          decodeTitle(entry.target, entry.target.classList.contains('hero-name') ? 740 : 580);
+          titleObs.unobserve(entry.target);
         }
       });
     }, { threshold: 0.25 });
 
-    titles.forEach(title => {
-      titleObserver.observe(title);
+    titles.forEach(t => {
+      titleObs.observe(t);
       if (window.matchMedia('(hover: hover)').matches) {
-        title.addEventListener('mouseenter', () => decodeTitle(title, 420));
+        t.addEventListener('mouseenter', () => decodeTitle(t, 400));
       }
     });
   })();
 
   /* =========================================================================
-     DENSE, RESPONSIVE BAYER-DITHERED ASCII CLOUD TEXTURE CANVAS
-     Matches billowing diagonal cumulus mass over deep navy sky (Dark Mode)
-     & crisp Prussian-slate atmospheric clouds (Light Mode)
+     3. STUDIO GHIBLI LIVING DAY-TO-NIGHT ULTRA-DENSE ASCII WORLD
+        0.00 - 0.30 : Summer Morning (The Wind Rises / Totoro / Howl Meadows)
+        0.30 - 0.56 : Golden Afternoon & Sea Horizon (Ocean Waves / Ponyo)
+        0.56 - 0.78 : Crimson Sunset & Lantern Water (Spirited Away / Heron)
+        0.78 - 1.00 : Firefly Grove & Starlake Night (Totoro / Howl Night)
      ========================================================================= */
   (() => {
     const canvas = document.getElementById('ascii-bg');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: false });
-    if (!ctx) return;
+    const bloom = document.getElementById('ghibli-bloom');
+    if (!canvas || !bloom) return;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    const bctx = bloom.getContext('2d', { alpha: false });
+    if (!ctx || !bctx) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 4x4 Ordered Bayer Dither Matrix (normalized 0..1) for crisp stippled cloud contours
-    const BAYER4 = [
-      0 / 16,  8 / 16,  2 / 16, 10 / 16,
-      12 / 16, 4 / 16, 14 / 16,  6 / 16,
-      3 / 16, 11 / 16,  1 / 16,  9 / 16,
-      15 / 16, 7 / 16, 13 / 16,  5 / 16
+    // 4x4 Ordered Bayer matrix for painterly stippled Ghibli shading
+    const BAYER = [
+      0/16,  8/16,  2/16, 10/16,
+     12/16,  4/16, 14/16,  6/16,
+      3/16, 11/16,  1/16,  9/16,
+     15/16,  7/16, 13/16,  5/16
     ];
 
-    // Dense ASCII glyph tiers matching sky dots -> shadow clouds -> mid clouds -> bright cumulus crests
-    const TIER_GLYPHS = [
-      ['.', '·', ':'],        // 0: Deep sky grid
-      [':', '-', '+', '='],   // 1: Cloud shadow / penumbra
-      ['+', 'x', '*', '%'],   // 2: Mid-density cumulus
-      ['%', '#', '@', 'W'],   // 3: Bright billowy highlights
-      ['*', '+', '#', '@']    // 4: Interactive pointer wake
-    ];
-
-    // Fast deterministic 2D value noise + 4-octave fBm
     function hash2(ix, iy) {
       let n = (ix * 374761393 + iy * 668265263) | 0;
       n = (n ^ (n >>> 13)) * 1274126177;
@@ -1844,131 +2069,190 @@
     }
 
     function noise2(x, y) {
-      const ix = Math.floor(x);
-      const iy = Math.floor(y);
-      const fx = x - ix;
-      const fy = y - iy;
+      const ix = Math.floor(x), iy = Math.floor(y);
+      const fx = x - ix, fy = y - iy;
       const ux = fx * fx * (3 - 2 * fx);
       const uy = fy * fy * (3 - 2 * fy);
-
-      const a = hash2(ix, iy);
-      const b = hash2(ix + 1, iy);
-      const c = hash2(ix, iy + 1);
-      const d = hash2(ix + 1, iy + 1);
-
+      const a = hash2(ix, iy), b = hash2(ix + 1, iy);
+      const c = hash2(ix, iy + 1), d = hash2(ix + 1, iy + 1);
       return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
     }
 
     function fbm(x, y) {
-      let val = 0;
-      let amp = 0.52;
-      let freq = 1.0;
-      for (let o = 0; o < 4; o++) {
-        val += amp * noise2(x * freq, y * freq);
-        // Slight domain rotation per octave for organic billowy cumulus edges
+      let v = 0, amp = 0.54, freq = 1.0;
+      for (let i = 0; i < 3; i++) {
+        v += amp * noise2(x * freq, y * freq);
         const nx = x * 0.8 - y * 0.6;
         const ny = x * 0.6 + y * 0.8;
-        x = nx + 13.7;
-        y = ny + 7.3;
-        freq *= 2.04;
-        amp *= 0.5;
+        x = nx + 11.3; y = ny + 5.7;
+        freq *= 2.02; amp *= 0.48;
       }
-      return val;
+      return v;
     }
 
-    // Viewport & dense grid parameters
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let cols = 0;
-    let rows = 0;
-    let cellW = 8;
-    let cellH = 10;
-    let fontSize = 9;
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function smoothstep(e0, e1, x) {
+      const t = clamp((x - e0) / (e1 - e0), 0, 1);
+      return t * t * (3 - 2 * t);
+    }
+
+    function mixRgb(c1, c2, t) {
+      return [
+        Math.round(lerp(c1[0], c2[0], t)),
+        Math.round(lerp(c1[1], c2[1], t)),
+        Math.round(lerp(c1[2], c2[2], t))
+      ];
+    }
+
+    function rgba(c, a) {
+      return `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(2)})`;
+    }
+
+    // 4 Ghibli Time-of-Day Keyframes (Morning -> Afternoon -> Sunset -> Night)
+    // Light Mode = Bright sunlit Miyazaki watercolor
+    // Dark Mode  = Slightly richer, deeper atmospheric tones so dark glass stays luminous
+    const KEYFRAMES_LIGHT = [
+      { // 0: Morning Summer (Wind Rises / Totoro)
+        skyTop: [74, 152, 224], skyMid: [152, 208, 242], skyBot: [232, 245, 240],
+        cloudHi: [255, 254, 246], cloudLo: [158, 194, 224],
+        landNear: [52, 134, 82], landFar: [92, 162, 128],
+        waterHi: [148, 218, 238], waterLo: [64, 148, 188],
+        sun: [255, 244, 194], sparkle: [255, 250, 220]
+      },
+      { // 1: Golden Afternoon & Ocean Breeze (Ocean Waves / Ponyo)
+        skyTop: [68, 138, 208], skyMid: [172, 206, 226], skyBot: [252, 224, 178],
+        cloudHi: [255, 244, 216], cloudLo: [168, 180, 204],
+        landNear: [64, 122, 74], landFar: [98, 142, 118],
+        waterHi: [255, 226, 168], waterLo: [62, 132, 178],
+        sun: [255, 224, 142], sparkle: [255, 238, 178]
+      },
+      { // 2: Crimson & Apricot Sunset (Spirited Away / Boy and the Heron)
+        skyTop: [72, 74, 138], skyMid: [212, 118, 124], skyBot: [252, 188, 118],
+        cloudHi: [255, 212, 154], cloudLo: [142, 88, 128],
+        landNear: [44, 62, 74], landFar: [94, 78, 112],
+        waterHi: [255, 194, 126], waterLo: [86, 78, 128],
+        sun: [255, 178, 96], sparkle: [255, 218, 138]
+      },
+      { // 3: Firefly Grove & Starlake Night (Totoro / Howl's Starlake)
+        skyTop: [22, 34, 68], skyMid: [42, 62, 108], skyBot: [72, 96, 138],
+        cloudHi: [148, 174, 214], cloudLo: [58, 78, 122],
+        landNear: [24, 48, 56], landFar: [38, 62, 86],
+        waterHi: [138, 184, 224], waterLo: [30, 50, 88],
+        sun: [236, 244, 255], sparkle: [255, 224, 122]
+      }
+    ];
+
+    const KEYFRAMES_DARK = [
+      { // 0: Crisp Dawn-Morning Summer (rich cerulean & emerald)
+        skyTop: [24, 68, 124], skyMid: [54, 118, 168], skyBot: [116, 170, 188],
+        cloudHi: [238, 246, 252], cloudLo: [96, 136, 178],
+        landNear: [28, 94, 64], landFar: [48, 114, 96],
+        waterHi: [118, 192, 218], waterLo: [28, 86, 128],
+        sun: [255, 238, 176], sparkle: [255, 246, 204]
+      },
+      { // 1: Warm Afternoon Coast (Ocean Waves)
+        skyTop: [26, 62, 116], skyMid: [86, 116, 152], skyBot: [198, 154, 104],
+        cloudHi: [248, 226, 186], cloudLo: [108, 118, 148],
+        landNear: [34, 82, 58], landFar: [58, 92, 96],
+        waterHi: [242, 198, 132], waterLo: [32, 78, 118],
+        sun: [255, 212, 124], sparkle: [255, 230, 156]
+      },
+      { // 2: Spirited Away Vermilion Dusk
+        skyTop: [34, 34, 78], skyMid: [148, 68, 88], skyBot: [224, 134, 76],
+        cloudHi: [255, 192, 126], cloudLo: [102, 56, 98],
+        landNear: [24, 34, 50], landFar: [64, 48, 82],
+        waterHi: [248, 168, 98], waterLo: [46, 42, 84],
+        sun: [255, 164, 84], sparkle: [255, 212, 122]
+      },
+      { // 3: Howl's Moving Castle Starlake Midnight
+        skyTop: [7, 12, 28], skyMid: [15, 26, 54], skyBot: [28, 48, 82],
+        cloudHi: [118, 152, 198], cloudLo: [34, 52, 92],
+        landNear: [12, 28, 36], landFar: [20, 38, 62],
+        waterHi: [124, 174, 224], waterLo: [14, 28, 56],
+        sun: [232, 242, 255], sparkle: [255, 222, 116]
+      }
+    ];
+
+    function samplePalette(p, isLight) {
+      const kf = isLight ? KEYFRAMES_LIGHT : KEYFRAMES_DARK;
+      const scaled = clamp(p, 0, 1) * (kf.length - 1);
+      const i0 = Math.floor(scaled);
+      const i1 = Math.min(kf.length - 1, i0 + 1);
+      const t = scaled - i0;
+      const a = kf[i0], b = kf[i1];
+      return {
+        skyTop: mixRgb(a.skyTop, b.skyTop, t),
+        skyMid: mixRgb(a.skyMid, b.skyMid, t),
+        skyBot: mixRgb(a.skyBot, b.skyBot, t),
+        cloudHi: mixRgb(a.cloudHi, b.cloudHi, t),
+        cloudLo: mixRgb(a.cloudLo, b.cloudLo, t),
+        landNear: mixRgb(a.landNear, b.landNear, t),
+        landFar: mixRgb(a.landFar, b.landFar, t),
+        waterHi: mixRgb(a.waterHi, b.waterHi, t),
+        waterLo: mixRgb(a.waterLo, b.waterLo, t),
+        sun: mixRgb(a.sun, b.sun, t),
+        sparkle: mixRgb(a.sparkle, b.sparkle, t)
+      };
+    }
+
+    // Persistent ambient particles (wind petals in day, golden fireflies at dusk/night, stars at night)
+    const STARS = Array.from({ length: 65 }, (_, i) => ({
+      u: hash2(i * 17, 3),
+      v: hash2(i * 31, 9) * 0.62,
+      phase: hash2(i * 13, 5) * 6.28,
+      bright: hash2(i * 23, 7) > 0.62
+    }));
+
+    const MOTES = Array.from({ length: 34 }, (_, i) => ({
+      u: hash2(i * 19, 11),
+      v: 0.18 + hash2(i * 29, 17) * 0.72,
+      speed: 0.012 + hash2(i * 7, 23) * 0.022,
+      phase: hash2(i * 41, 2) * 6.28
+    }));
+
+    let width = 0, height = 0, dpr = 1;
+    let cols = 0, rows = 0, cellW = 7.4, cellH = 9.0, fontSize = 8.6;
     let isMobile = false;
 
-    // Color palette (synced to Dark / Light mode)
-    const palette = {
-      bg: '#070e1d',
-      tiers: [
-        'rgba(108, 136, 178, 0.30)', // 0: Sky fine dot matrix
-        'rgba(86, 118, 152, 0.46)',  // 1: Deep cloud shadow
-        'rgba(142, 170, 194, 0.58)', // 2: Mid cloud mass
-        'rgba(226, 238, 234, 0.62)', // 3: Bright cumulus ridge
-        'rgba(240, 248, 245, 0.85)'  // 4: Interactive wake
-      ]
-    };
-
-    function syncTheme() {
-      const isLight = document.body.classList.contains('light');
-      if (isLight) {
-        palette.bg = '#eef3f8';
-        palette.tiers = [
-          'rgba(32, 58, 96, 0.14)',   // 0: Pale sky dot grid
-          'rgba(58, 88, 128, 0.24)',  // 1: Soft slate shadow
-          'rgba(28, 56, 94, 0.34)',   // 2: Mid Prussian cloud
-          'rgba(16, 38, 72, 0.44)',   // 3: Crisp ink-navy ridge
-          'rgba(24, 64, 112, 0.68)'   // 4: Interactive wake
-        ];
-      } else {
-        palette.bg = '#070e1d';
-        palette.tiers = [
-          'rgba(104, 134, 182, 0.28)', // 0: Deep navy sky dot grid
-          'rgba(88, 120, 156, 0.44)',  // 1: Slate cloud shadow
-          'rgba(146, 174, 198, 0.54)', // 2: Cool steel cloud body
-          'rgba(226, 238, 234, 0.58)', // 3: Billowy off-white highlight
-          'rgba(242, 250, 246, 0.86)'  // 4: Interactive wake
-        ];
-      }
-    }
-
-    // Reused draw buckets (5 fillStyle calls per frame)
-    const buckets = Array.from({ length: 5 }, () => ({ ch: [], x: [], y: [] }));
-
-    // Interaction & scroll state
-    const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, energy: 0, targetEnergy: 0 };
+    const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, energy: 0, target: 0 };
     const ripples = [];
-    let scrollY = window.scrollY || 0;
-    let smoothScrollY = scrollY;
+    let scrollProg = 0;
+    let smoothProg = 0;
 
-    function addRipple(x, y, strength) {
-      ripples.push({ x, y, t0: performance.now() * 0.001, strength });
-      if (ripples.length > 5) ripples.shift();
+    // 8 batched draw buckets per frame (ultra-fast Canvas rendering)
+    const buckets = Array.from({ length: 8 }, () => ({ ch: [], x: [], y: [] }));
+
+    function updateScrollProgress() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollProg = clamp((window.scrollY || 0) / maxScroll, 0, 1);
     }
 
     function resize(force) {
-      const newW = window.innerWidth;
-      const newH = window.innerHeight;
-      if (!force && Math.abs(newW - width) < 2 && Math.abs(newH - height) < 90) return;
-
-      width = newW;
-      height = newH;
-      isMobile = width <= 640;
-      const isTablet = width > 640 && width <= 1024;
+      const nw = window.innerWidth;
+      const nh = window.innerHeight;
+      if (!force && Math.abs(nw - width) < 2 && Math.abs(nh - height) < 90) {
+        updateScrollProgress();
+        return;
+      }
+      width = nw; height = nh;
+      isMobile = width <= 680;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      // Dense, tight monospace grid replicating the dithered ASCII texture
+      // Dense, lush monospace grid
       if (isMobile) {
-        fontSize = 8;
-        cellW = 8.5;
-        cellH = 10;
-      } else if (isTablet) {
-        fontSize = 8.5;
-        cellW = 8.5;
-        cellH = 10;
+        fontSize = 7.8; cellW = 7.8; cellH = 9.6;
+      } else if (width <= 1080) {
+        fontSize = 8.3; cellW = 7.5; cellH = 9.2;
       } else {
-        fontSize = 9;
-        cellW = 8.2;
-        cellH = 9.8;
+        fontSize = 8.7; cellW = 7.2; cellH = 8.8;
       }
 
-      // Smart cell cap so ultra-wide/4K screens stay silky smooth
-      const maxCells = isMobile ? 3800 : 12500;
-      const estCells = (width / cellW) * (height / cellH);
-      if (estCells > maxCells) {
-        const scale = Math.sqrt(estCells / maxCells);
-        cellW *= scale;
-        cellH *= scale;
+      const maxCells = isMobile ? 4200 : 14800;
+      const est = (width / cellW) * (height / cellH);
+      if (est > maxCells) {
+        const s = Math.sqrt(est / maxCells);
+        cellW *= s; cellH *= s;
       }
 
       cols = Math.ceil(width / cellW);
@@ -1978,44 +2262,25 @@
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = width + 'px';
       canvas.style.height = height + 'px';
-
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      syncTheme();
+      bloom.width = 120;
+      bloom.height = 76;
+      updateScrollProgress();
     }
 
-    window.addEventListener('scroll', () => {
-      scrollY = window.scrollY || 0;
-    }, { passive: true });
-
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
     window.addEventListener('pointermove', e => {
-      pointer.tx = e.clientX;
-      pointer.ty = e.clientY;
-      pointer.targetEnergy = 1;
+      pointer.tx = e.clientX; pointer.ty = e.clientY; pointer.target = 1;
     }, { passive: true });
-
     window.addEventListener('pointerdown', e => {
-      pointer.tx = e.clientX;
-      pointer.ty = e.clientY;
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.targetEnergy = 1;
-      addRipple(e.clientX, e.clientY, 1.0);
+      pointer.tx = e.clientX; pointer.ty = e.clientY; pointer.target = 1;
+      ripples.push({ x: e.clientX, y: e.clientY, t0: performance.now() * 0.001 });
+      if (ripples.length > 4) ripples.shift();
     }, { passive: true });
-
-    window.addEventListener('pointerup', e => {
-      if (e.pointerType === 'touch') pointer.targetEnergy = 0;
-    }, { passive: true });
-
-    window.addEventListener('pointerleave', () => {
-      pointer.targetEnergy = 0;
-    }, { passive: true });
-
-    window.addEventListener('pointercancel', () => {
-      pointer.targetEnergy = 0;
-    }, { passive: true });
+    window.addEventListener('pointerleave', () => { pointer.target = 0; }, { passive: true });
 
     let resizeTimer = 0;
     window.addEventListener('resize', () => {
@@ -2023,51 +2288,90 @@
       resizeTimer = setTimeout(() => resize(false), 120);
     }, { passive: true });
 
-    window.addEventListener('orientationchange', () => {
-      setTimeout(() => resize(true), 200);
-    }, { passive: true });
-
-    const themeObserver = new MutationObserver(() => {
-      syncTheme();
-      if (reducedMotion) renderFrame(performance.now());
-    });
-    themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-
     let isHidden = document.hidden;
     document.addEventListener('visibilitychange', () => {
       isHidden = document.hidden;
       if (!isHidden && !reducedMotion) {
-        lastFrameTime = performance.now();
+        lastFrame = performance.now();
         requestAnimationFrame(loop);
       }
     });
 
-    let lastFrameTime = 0;
-    function renderFrame(nowMs) {
+    let lastFrame = 0;
+    function render(nowMs) {
       const t = nowMs * 0.001;
+      const isLight = document.body.classList.contains('light');
 
+      smoothProg += (scrollProg - smoothProg) * 0.08;
       pointer.x += (pointer.tx - pointer.x) * 0.14;
       pointer.y += (pointer.ty - pointer.y) * 0.14;
-      pointer.energy += (pointer.targetEnergy - pointer.energy) * 0.08;
-      smoothScrollY += (scrollY - smoothScrollY) * 0.1;
+      pointer.energy += (pointer.target - pointer.energy) * 0.08;
 
       for (let i = ripples.length - 1; i >= 0; i--) {
-        if (t - ripples[i].t0 > 2.2) ripples.splice(i, 1);
+        if (t - ripples[i].t0 > 2.3) ripples.splice(i, 1);
       }
 
-      for (let b = 0; b < 5; b++) {
+      const p = smoothProg;
+      const pal = samplePalette(p, isLight);
+
+      // Scene phase weights
+      const oceanWeight = smoothstep(0.24, 0.44, p) * (1 - smoothstep(0.76, 0.94, p));
+      const sunsetWeight = smoothstep(0.45, 0.68, p) * (1 - smoothstep(0.84, 0.98, p));
+      const nightWeight = smoothstep(0.66, 0.92, p);
+
+      // Sun descends from morning high-right -> golden horizon -> moon rises at night
+      const sunX = lerp(0.76, 0.52, clamp(p * 1.25, 0, 1));
+      const sunY = p < 0.78
+        ? lerp(0.20, 0.64, p / 0.78)
+        : lerp(0.48, 0.20, (p - 0.78) / 0.22);
+
+      // 1. Paint soft Ghibli watercolor sky & horizon on GPU-blurred bloom canvas
+      const bw = bloom.width, bh = bloom.height;
+      const skyGrad = bctx.createLinearGradient(0, 0, 0, bh);
+      skyGrad.addColorStop(0, rgba(pal.skyTop, 1));
+      skyGrad.addColorStop(0.54, rgba(pal.skyMid, 1));
+      skyGrad.addColorStop(1, rgba(pal.skyBot, 1));
+      bctx.fillStyle = skyGrad;
+      bctx.fillRect(0, 0, bw, bh);
+
+      // Sun / Moon atmospheric halo
+      const halo = bctx.createRadialGradient(bw * sunX, bh * sunY, 1, bw * sunX, bh * sunY, bw * 0.48);
+      halo.addColorStop(0, rgba(pal.sun, isLight ? 0.85 : 0.72));
+      halo.addColorStop(0.42, rgba(pal.sun, 0.24));
+      halo.addColorStop(1, 'rgba(0,0,0,0)');
+      bctx.fillStyle = halo;
+      bctx.fillRect(0, 0, bw, bh);
+
+      // Soft lower meadow / ocean color wash
+      const groundGrad = bctx.createLinearGradient(0, bh * 0.62, 0, bh);
+      groundGrad.addColorStop(0, 'rgba(0,0,0,0)');
+      groundGrad.addColorStop(0.45, rgba(oceanWeight > 0.35 ? pal.waterLo : pal.landFar, 0.45));
+      groundGrad.addColorStop(1, rgba(oceanWeight > 0.35 ? pal.waterLo : pal.landNear, 0.85));
+      bctx.fillStyle = groundGrad;
+      bctx.fillRect(0, bh * 0.58, bw, bh * 0.42);
+
+      // 2. Evaluate dense ASCII Ghibli world
+      for (let b = 0; b < 8; b++) {
         buckets[b].ch.length = 0;
         buckets[b].x.length = 0;
         buckets[b].y.length = 0;
       }
 
       const aspect = width / Math.max(1, height);
-      const driftX = t * 0.032;
-      const driftY = -t * 0.014 + (smoothScrollY / Math.max(1, height)) * 0.42;
-      const touchR = isMobile ? 110 : 165;
+      const cloudDrift = t * 0.038;
+      const windSpeed = t * 1.15;
+      const touchR = isMobile ? 105 : 165;
       const touchR2 = touchR * touchR;
-      const hasPointer = pointer.energy > 0.015;
+      const hasPointer = pointer.energy > 0.02;
       const hasRipples = ripples.length > 0;
+      const horizonY = lerp(0.73, 0.66, oceanWeight);
+
+      // Occasional Howl's Moving Castle falling star at night
+      const shootCycle = (t * 0.22) % 1;
+      const shootActive = nightWeight > 0.35 && shootCycle < 0.28;
+      const shootProg = shootCycle / 0.28;
+      const shootHeadU = 0.2 + shootProg * 0.55;
+      const shootHeadV = 0.08 + shootProg * 0.34;
 
       for (let r = 0; r < rows; r++) {
         const y = (r + 0.5) * cellH;
@@ -2077,94 +2381,192 @@
         for (let c = 0; c < cols; c++) {
           const x = (c + 0.5) * cellW;
           const nx = x / width;
+          const bayer = BAYER[bRow | (c & 3)];
 
-          // Diagonal billowing cloud bank rising from bottom-left to top-right
-          const diag = nx * 0.72 + ny * 0.88;
-
-          // Domain-warped fBm for organic cumulus puffs
-          const sx = nx * 2.55 * Math.min(1.45, aspect) - driftX;
-          const sy = ny * 2.55 + driftY;
-          const warp = noise2(sx * 1.15 + 4.2, sy * 1.15 - 2.8) * 0.48;
-          const cloudNoise = fbm(sx + warp, sy - warp * 0.65);
-
-          // Combine diagonal bank + sculpted cloud tops + subtle lower shadow trough
-          let density = (diag - 0.52) * 0.92 + (cloudNoise - 0.44) * 1.38;
-
-          // Carve crisp sunlit cloud crevices
-          const ridge = fbm(sx * 1.9 + 9.1, sy * 1.9 + 3.4);
-          if (density > 0.22) {
-            density += (ridge - 0.48) * 0.42;
-          }
-
-          // Interactive cursor turbulence & tap ripples
+          // Interactive wind gust / ripple perturbation
           let wake = 0;
           if (hasPointer) {
-            const dx = x - pointer.x;
-            const dy = y - pointer.y;
+            const dx = x - pointer.x, dy = y - pointer.y;
             const d2 = dx * dx + dy * dy;
             if (d2 < touchR2) {
               const f = 1 - d2 / touchR2;
-              const swirl = Math.sin(Math.sqrt(d2) * 0.08 - t * 4.5);
-              wake = f * f * pointer.energy * (0.55 + 0.45 * swirl);
-              density += wake * 0.35;
+              wake = f * f * pointer.energy;
             }
           }
-
           if (hasRipples) {
             for (let k = 0; k < ripples.length; k++) {
               const rp = ripples[k];
               const age = t - rp.t0;
-              const rad = age * (isMobile ? 210 : 270);
-              const dist = Math.hypot(x - rp.x, y - rp.y);
-              const band = Math.abs(dist - rad);
-              if (band < 56) {
-                const env = (1 - band / 56) * Math.exp(-age * 1.45) * rp.strength;
-                wake = Math.max(wake, env * 0.85);
-                density += env * 0.32;
+              const rad = age * (isMobile ? 200 : 280);
+              const band = Math.abs(Math.hypot(x - rp.x, y - rp.y) - rad);
+              if (band < 52) {
+                wake = Math.max(wake, (1 - band / 52) * Math.exp(-age * 1.4));
               }
             }
           }
 
-          // Ordered 4x4 Bayer dithering into crisp ASCII tonal tiers
-          const bayer = BAYER4[bRow | (c & 3)];
-          const dithered = density + (bayer - 0.5) * 0.28;
+          // Rolling Ghibli hillside heights (far & near hills)
+          const hillFarY = horizonY
+            - 0.055 * Math.sin(nx * 4.2 + 0.8 + p * 0.6)
+            - 0.032 * Math.cos(nx * 8.6 - 0.5);
+          const hillNearY = (horizonY + 0.075)
+            - 0.068 * Math.sin(nx * 3.1 - 1.1 + p * 0.9)
+            - 0.024 * Math.sin(nx * 11.4 + 0.4);
 
-          let tier = 0;
-          if (wake > 0.36) {
-            tier = 4;
-          } else if (dithered > 0.68) {
-            tier = 3; // Bright cloud highlight
-          } else if (dithered > 0.42) {
-            tier = 2; // Mid cloud body
-          } else if (dithered > 0.22) {
-            tier = 1; // Cloud shadow / edge
-          } else {
-            tier = 0; // Deep sky dot matrix
+          let ch = '';
+          let bucket = -1;
+
+          // REGION A: WATER / OCEAN (Ocean Waves / Spirited Away twilight sea / Howl's Starlake)
+          if (ny >= horizonY && oceanWeight > 0.25) {
+            const depth = clamp((ny - horizonY) / (1 - horizonY), 0, 1);
+            const wave = Math.sin(ny * 44 - t * 1.8 + Math.sin(nx * 9 + t * 0.6) * 2.1);
+            const sunPath = Math.exp(-Math.pow((nx - sunX) / (0.06 + depth * 0.22), 2));
+            const glint = (wave * 0.5 + 0.5) * sunPath + wake * 0.6;
+
+            if (glint + (bayer - 0.5) * 0.35 > 0.68) {
+              ch = glint > 0.85 ? '*' : '~';
+              bucket = 6; // Sunlit / moonlit water sparkle
+            } else if (wave + (bayer - 0.5) * 0.4 > 0.12) {
+              ch = depth > 0.5 ? '=' : '~';
+              bucket = 4; // Water highlight wave
+            } else {
+              ch = (c + r) % 2 === 0 ? '-' : '·';
+              bucket = 5; // Deep water trough
+            }
+          }
+          // REGION B: ROLLING MEADOW HILLS & WIND-SWEPT GRASS (Morning / Valley / Firefly Grove)
+          else if (ny >= hillNearY && oceanWeight <= 0.65) {
+            // Sweeping Totoro / Nausicaa grass wind waves
+            const windWave = Math.sin(nx * 12.5 - windSpeed + ny * 9.0 + wake * 3.2);
+            const grassVal = windWave * 0.5 + 0.5 + (bayer - 0.5) * 0.38;
+            if (wake > 0.38) {
+              ch = '/';
+              bucket = 6;
+            } else if (grassVal > 0.68) {
+              ch = windWave > 0.3 ? '/' : ',';
+              bucket = 2; // Sunlit meadow crest
+            } else if (grassVal > 0.36) {
+              ch = ';';
+              bucket = 3; // Mid emerald grass
+            } else {
+              ch = '"';
+              bucket = 3; // Deep lush meadow
+            }
+          } else if (ny >= hillFarY && oceanWeight <= 0.65) {
+            const slope = Math.sin(nx * 18 + ny * 14 - t * 0.35) * 0.5 + 0.5;
+            ch = slope + (bayer - 0.5) * 0.3 > 0.52 ? ':' : '.';
+            bucket = 2; // Distant misty valley hills
+          }
+          // REGION C: TOWERING GHIBLI SKY, CUMULUS CLOUDS, SUN/MOON & STARS
+          else {
+            const distSun = Math.hypot((nx - sunX) * aspect, ny - sunY);
+
+            // Sun / Moon disc
+            if (distSun < (nightWeight > 0.5 ? 0.055 : 0.072)) {
+              ch = distSun < 0.032 ? '@' : (distSun < 0.052 ? '#' : '*');
+              bucket = 6;
+            } else {
+              // Towering Miyazaki cumulus cloud banks (fullest in morning/afternoon, thinning softly at night)
+              const cloudScale = lerp(1.0, 0.42, nightWeight);
+              const sx = nx * 2.75 * Math.min(1.45, aspect) - cloudDrift;
+              const sy = ny * 2.95 - p * 0.35;
+              const warp = noise2(sx * 1.2 + 3.1, sy * 1.2 - 1.7) * 0.45;
+              const nCloud = fbm(sx + warp, sy - warp * 0.6);
+
+              // Billowing cloud mass strongest in mid-lower sky above hills
+              const altitudeBand = smoothstep(0.02, 0.24, ny) * (1 - smoothstep(0.64, 0.86, ny));
+              let cDens = (nCloud - 0.38) * 1.65 * altitudeBand * cloudScale + wake * 0.28;
+
+              // Subtle upper cirrus wind streaks
+              const cirrus = Math.sin(nx * 14 - t * 0.45 + Math.sin(ny * 8) * 1.4) * 0.14 * (1 - ny);
+              const dithered = cDens + cirrus + (bayer - 0.5) * 0.28;
+
+              if (dithered > 0.54) {
+                // Bright sunlit cumulus tops
+                ch = dithered > 0.72 ? '@' : (dithered > 0.62 ? '#' : '%');
+                bucket = 0;
+              } else if (dithered > 0.30) {
+                // Soft shaded cumulus underbelly
+                ch = dithered > 0.42 ? '+' : ':';
+                bucket = 1;
+              } else if (wake > 0.32) {
+                // Interactive wind swirl in clear sky
+                ch = '~';
+                bucket = 7;
+              } else if ((r + c) % 2 === 0 && bayer > 0.45) {
+                // Delicate atmospheric sky grain
+                ch = '·';
+                bucket = 1;
+              }
+            }
+
+            // Shooting star streak (Howl's falling star at night)
+            if (shootActive) {
+              const du = nx - shootHeadU;
+              const dv = ny - shootHeadV;
+              const along = -(du * 0.85 + dv * 0.52);
+              const perp = Math.abs(du * 0.52 - dv * 0.85);
+              if (along > 0 && along < 0.14 && perp < 0.008) {
+                ch = along < 0.025 ? '✦' : (along < 0.07 ? '*' : '·');
+                bucket = 6;
+              }
+            }
           }
 
-          const glyphs = TIER_GLYPHS[tier];
-          const gIdx = Math.min(
-            glyphs.length - 1,
-            Math.max(0, Math.floor(((bayer * 0.65 + (cloudNoise % 1) * 0.35)) * glyphs.length))
-          );
-
-          const b = buckets[tier];
-          b.ch.push(glyphs[gIdx]);
-          b.x.push(x);
-          b.y.push(y);
+          if (bucket !== -1 && ch) {
+            const b = buckets[bucket];
+            b.ch.push(ch);
+            b.x.push(x);
+            b.y.push(y);
+          }
         }
       }
 
-      // Render background + 5 crisp glyph passes
-      ctx.fillStyle = palette.bg;
-      ctx.fillRect(0, 0, width, height);
+      // 3. Overlay twinkling night stars (bucket 6)
+      if (nightWeight > 0.12) {
+        for (let i = 0; i < STARS.length; i++) {
+          const st = STARS[i];
+          const tw = 0.5 + 0.5 * Math.sin(t * 2.1 + st.phase);
+          if (tw * nightWeight > 0.32) {
+            buckets[6].ch.push(st.bright && tw > 0.72 ? '✦' : (tw > 0.55 ? '*' : '·'));
+            buckets[6].x.push(st.u * width);
+            buckets[6].y.push(st.v * height);
+          }
+        }
+      }
+
+      // 4. Overlay drifting Ghibli wind petals (day) -> glowing golden fireflies / lanterns (sunset & night)
+      for (let i = 0; i < MOTES.length; i++) {
+        const m = MOTES[i];
+        const mx = ((m.u + t * m.speed * (1 - nightWeight * 0.55)) % 1) * width;
+        const my = (m.v + Math.sin(t * 1.15 + m.phase) * 0.035) * height;
+        const isFirefly = sunsetWeight > 0.25 || nightWeight > 0.2;
+        const glyph = isFirefly ? (Math.sin(t * 3 + m.phase) > 0.2 ? '°' : '*') : (i % 2 === 0 ? '·' : '~');
+        buckets[isFirefly ? 6 : 7].ch.push(glyph);
+        buckets[isFirefly ? 6 : 7].x.push(mx);
+        buckets[isFirefly ? 6 : 7].y.push(my);
+      }
+
+      // 5. Render all 8 crisp ASCII color layers over the watercolor bloom
+      ctx.clearRect(0, 0, width, height);
       ctx.font = `500 ${fontSize}px "Roboto Mono", monospace`;
 
-      for (let b = 0; b < 5; b++) {
+      const layerColors = [
+        rgba(pal.cloudHi, isLight ? 0.74 : 0.68),   // 0: Sunlit cumulus cloud tops
+        rgba(pal.cloudLo, isLight ? 0.34 : 0.36),   // 1: Shaded cloud undersides & sky grain
+        rgba(pal.landFar, isLight ? 0.56 : 0.60),   // 2: Sunlit valley hills & grass crests
+        rgba(pal.landNear, isLight ? 0.68 : 0.74),  // 3: Deep emerald foreground meadow
+        rgba(pal.waterHi, isLight ? 0.66 : 0.68),   // 4: Shimmering ocean wave crests
+        rgba(pal.waterLo, isLight ? 0.44 : 0.52),   // 5: Ocean wave troughs
+        rgba(pal.sparkle, isLight ? 0.88 : 0.92),   // 6: Sun/Moon, stars, fireflies, water glint
+        rgba(pal.cloudHi, isLight ? 0.58 : 0.56)    // 7: Wind gusts & drifting petals
+      ];
+
+      for (let b = 0; b < 8; b++) {
         const list = buckets[b];
         const len = list.ch.length;
         if (!len) continue;
-        ctx.fillStyle = palette.tiers[b];
+        ctx.fillStyle = layerColors[b];
         for (let i = 0; i < len; i++) {
           ctx.fillText(list.ch[i], list.x[i], list.y[i]);
         }
@@ -2173,17 +2575,21 @@
 
     function loop(nowMs) {
       if (isHidden) return;
-      const frameInterval = isMobile ? 38 : 24;
-      if (nowMs - lastFrameTime >= frameInterval) {
-        lastFrameTime = nowMs;
-        renderFrame(nowMs);
+      const interval = isMobile ? 38 : 24;
+      if (nowMs - lastFrame >= interval) {
+        lastFrame = nowMs;
+        render(nowMs);
       }
       requestAnimationFrame(loop);
     }
 
     resize(true);
     if (reducedMotion) {
-      renderFrame(performance.now());
+      render(performance.now());
+      window.addEventListener('scroll', () => {
+        smoothProg = scrollProg;
+        render(performance.now());
+      }, { passive: true });
     } else {
       requestAnimationFrame(loop);
     }
