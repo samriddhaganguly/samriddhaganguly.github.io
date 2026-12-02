@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Research & Publications: Samriddha Ganguly</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+  <title>Research &amp; Publications: Samriddha Ganguly</title>
   <meta property="og:title" content="Research & Publications — Samriddha Ganguly">
   <meta property="og:description" content="Research in condensed matter, topology, and quantum systems.">
   <meta property="og:url" content="https://samriddhaganguly.github.io/research/">
@@ -11,405 +11,1226 @@
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/style.css"/>
+  <script src="/script.js"></script>
+  <script src="/site-extras.js" defer></script>
 
   <style>
-    /* ─── PAGE-LEVEL NAV ANCHOR BAR ─── */
-    .section-nav {
-      position: sticky;
-      top: 0;
-      z-index: 90;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
+    /* =========================================================================
+       PINK FLOYD "THE DARK SIDE OF THE MOON" THEME
+       Dark Mode:  Obsidian Void, Optical Glass & Prismatic Dispersion
+       Light Mode: Alabaster Lab Paper, Frosted Crystal & Spectral Refraction
+       ========================================================================= */
+    :root {
+      --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --sans: var(--font-body);
+      --serif: var(--font-display);
+      --mono: var(--font-mono);
+
+      --max-w: 1120px;
+      --pad: clamp(1rem, 3.2vw, 2.4rem);
+      --radius: 20px;
+      --radius-sm: 13px;
+
+      /* Dark Mode: Monochrome Obsidian & Optical Prism Glass */
+      --bg: #050507;
+      --glass-bg: rgba(10, 10, 14, 0.68);
+      --glass-bg-hover: rgba(18, 18, 24, 0.84);
+      --glass-strong: rgba(8, 8, 11, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border-hover: rgba(255, 255, 255, 0.36);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+      --glass-sheen: rgba(255, 255, 255, 0.22);
+      --glass-spot: rgba(255, 255, 255, 0.10);
+
+      --text: #f5f5f7;
+      --text-muted: rgba(232, 232, 238, 0.82);
+      --text-dim: rgba(186, 188, 198, 0.56);
+
+      --accent: #f0f0f4;
+      --accent-soft: rgba(255, 255, 255, 0.09);
+      --accent-border: rgba(255, 255, 255, 0.28);
+      --accent2: #7dd3fc;
+      --accent3: #c4b5fd;
+
+      --prism-grad: linear-gradient(90deg, #ff3b3b, #ff8c2b, #ffe135, #38d968, #33b5ff, #a855f7);
+      --prism-glow: rgba(125, 211, 252, 0.22);
+
+      --btn-solid-bg: rgba(246, 246, 250, 0.92);
+      --btn-solid-hover: #ffffff;
+      --btn-solid-text: #07070a;
+      --btn-solid-border: rgba(255, 255, 255, 0.52);
+      --btn-solid-shadow: 0 12px 32px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+      --nav-pill-bg: rgba(255, 255, 255, 0.12);
+      --nav-pill-border: rgba(255, 255, 255, 0.24);
+      --shadow-glass: 0 16px 42px rgba(0, 0, 0, 0.50);
+      --shadow-hover: 0 24px 58px rgba(0, 0, 0, 0.70);
+      --border: var(--glass-border);
+    }
+
+    body.light {
+      /* Light Mode: Crisp Alabaster & Optical Crystal */
+      --bg: #f4f4f6;
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-bg-hover: rgba(255, 255, 255, 0.94);
+      --glass-strong: rgba(250, 250, 252, 0.96);
+      --glass-border: rgba(18, 18, 24, 0.12);
+      --glass-border-hover: rgba(18, 18, 24, 0.34);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(18, 18, 24, 0.05);
+      --glass-sheen: rgba(255, 255, 255, 0.88);
+      --glass-spot: rgba(18, 18, 24, 0.055);
+
+      --text: #111116;
+      --text-muted: #3d3e4a;
+      --text-dim: #6c6e7e;
+
+      --accent: #14141a;
+      --accent-soft: rgba(20, 20, 26, 0.07);
+      --accent-border: rgba(20, 20, 26, 0.24);
+      --accent2: #0284c7;
+      --accent3: #7c3aed;
+
+      --prism-grad: linear-gradient(90deg, #dc2626, #ea580c, #ca8a04, #16a34a, #0284c7, #7c3aed);
+      --prism-glow: rgba(2, 132, 199, 0.16);
+
+      --btn-solid-bg: #14141a;
+      --btn-solid-hover: #08080b;
+      --btn-solid-text: #f9f9fb;
+      --btn-solid-border: rgba(20, 20, 26, 0.28);
+      --btn-solid-shadow: 0 12px 28px rgba(16, 16, 22, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+      --nav-pill-bg: rgba(20, 20, 26, 0.08);
+      --nav-pill-border: rgba(20, 20, 26, 0.16);
+      --shadow-glass: 0 14px 36px rgba(16, 16, 22, 0.08);
+      --shadow-hover: 0 22px 48px rgba(16, 16, 22, 0.14);
+      --border: var(--glass-border);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body) !important;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    /* HYPER-DENSE DARK SIDE OF THE MOON ASCII CANVAS */
+    #ascii-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100lvh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .ascii-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 84% 76% at 50% 42%, rgba(5, 5, 7, 0.14) 16%, rgba(5, 5, 7, 0.64) 100%);
+      transition: background 0.45s ease;
+    }
+    body.light .ascii-vignette {
+      background:
+        radial-gradient(ellipse 88% 80% at 50% 44%, rgba(244, 244, 246, 0.18) 20%, rgba(228, 228, 234, 0.54) 100%);
+    }
+
+    header, main, section, footer, .section-nav-wrap {
+      position: relative;
+      z-index: 5;
+    }
+
+    /* LUCID GLASS & PRISMATIC REFRACTION BUTTONS */
+    .lucid-glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass), var(--glass-rim);
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.26s ease,
+        border-color 0.26s ease,
+        box-shadow 0.32s ease;
+    }
+
+    .btn-primary,
+    .btn-outline,
+    .filter-btn,
+    .lucid-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border-radius: 999px !important;
+      font-family: var(--font-body) !important;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      overflow: hidden;
+      padding: 0.64rem 1.35rem;
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.24s ease,
+        border-color 0.24s ease,
+        box-shadow 0.26s ease,
+        color 0.22s ease;
+    }
+
+    /* Spectral prism dispersion sheen on hover */
+    .btn-primary::before,
+    .btn-outline::before,
+    .filter-btn::before,
+    .lucid-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 18%,
+        rgba(255, 59, 59, 0.14) 38%,
+        rgba(255, 225, 53, 0.14) 48%,
+        rgba(56, 217, 104, 0.14) 56%,
+        rgba(51, 181, 255, 0.16) 64%,
+        rgba(168, 85, 247, 0.14) 72%,
+        transparent 88%
+      );
+      transform: translateX(-130%);
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .btn-primary:hover::before,
+    .btn-outline:hover::before,
+    .filter-btn:hover::before,
+    .lucid-btn:hover::before {
+      transform: translateX(130%);
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono) !important;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.52rem 1.15rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      box-shadow: var(--glass-rim);
+    }
+    .filter-btn:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+    .filter-btn.active {
+      background: var(--btn-solid-bg);
+      border-color: var(--btn-solid-border);
+      color: var(--btn-solid-text);
+      box-shadow: var(--btn-solid-shadow);
+    }
+
+    /* FLOATING REACTIVE GLASS NAVIGATION */
+    .top-nav-wrap {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: min(calc(100vw - 20px), 1080px);
       display: flex;
-      gap: 0;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    nav.top-nav {
+      pointer-events: auto;
+      position: relative;
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 8px 6px 18px !important;
+      height: auto !important;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--glass-bg) !important;
+      backdrop-filter: blur(26px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(160%) !important;
+      border: 1px solid var(--glass-border) !important;
+      box-shadow: var(--shadow-glass), var(--glass-rim) !important;
+      --hx: 50%;
+      --hy: 50%;
+      --h-op: 0;
+      overflow: hidden;
+    }
+
+    nav.top-nav::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(220px circle at var(--hx) var(--hy), var(--glass-spot), transparent 68%);
+      opacity: var(--h-op);
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav.top-nav > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display) !important;
+      font-weight: 600 !important;
+      font-size: 0.96rem !important;
+      letter-spacing: -0.015em;
+      color: var(--text) !important;
+      text-decoration: none;
+      white-space: nowrap;
+      padding-right: 4px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .nav-logo span { color: var(--accent2); }
+    .nav-logo:hover { opacity: 0.82; transform: translateY(-1px); }
+
+    .nav-links-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links-wrap::-webkit-scrollbar { display: none; }
+
+    .nav-hover-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--nav-pill-bg);
+      border: 1px solid var(--nav-pill-border);
+      box-shadow: var(--glass-rim);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+
+    .nav-links {
+      position: relative !important;
+      z-index: 1;
+      display: flex !important;
+      align-items: center;
+      gap: 1px !important;
+      list-style: none;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: none !important;
+    }
+
+    .nav-links li a {
+      display: inline-block;
+      padding: 6px 10px !important;
+      border-radius: 999px;
+      font-family: var(--font-body) !important;
+      font-size: 0.79rem !important;
+      font-weight: 400;
+      color: var(--text-muted) !important;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .nav-links li a::after { display: none !important; }
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      color: var(--text) !important;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      height: 32px;
+      padding: 0 12px !important;
+      border-radius: 999px !important;
+      font-family: var(--font-mono) !important;
+      font-size: 0.66rem !important;
+      letter-spacing: 0.08em;
+      background: var(--glass-bg) !important;
+      color: var(--text-muted) !important;
+      border: 1px solid var(--glass-border) !important;
+      box-shadow: var(--glass-rim);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .theme-toggle:hover {
+      color: var(--text) !important;
+      border-color: var(--glass-border-hover) !important;
+      background: var(--glass-bg-hover) !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-hamburger {
+      display: none !important;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      box-shadow: var(--glass-rim);
+      cursor: pointer;
+      padding: 0;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 14px;
+      height: 1.5px;
+      background: var(--text);
+      border-radius: 2px;
+    }
+
+    /* Mobile navigation glass sheet */
+    .mobile-nav-sheet {
+      position: fixed;
+      top: calc(66px + env(safe-area-inset-top, 0px));
+      left: 10px;
+      right: 10px;
+      z-index: 58;
+      border-radius: 22px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
+    }
+    .mobile-nav-sheet.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .mobile-nav-sheet a {
+      padding: 11px 14px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .mobile-nav-sheet a:hover,
+    .mobile-nav-sheet a.active {
+      color: var(--text);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border);
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: transparent !important;
+      border-bottom: none !important;
+      padding: calc(104px + env(safe-area-inset-top, 0px)) var(--pad) 2.2rem !important;
+      overflow: visible;
+    }
+    .bg-blob { display: none; }
+
+    .page-header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .header-glass-card {
+      padding: clamp(1.75rem, 4vw, 3rem);
+      border-radius: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header-glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--prism-grad);
+      opacity: 0.85;
+    }
+
+    .page-eyebrow {
+      font-family: var(--font-mono) !important;
+      font-size: 0.67rem !important;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted) !important;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.82rem;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim);
+      margin-bottom: 1.15rem;
+    }
+
+    .page-title {
+      font-family: var(--font-display) !important;
+      font-size: clamp(2.55rem, 5.6vw, 4.4rem) !important;
+      font-weight: 400 !important;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin: 0 0 0.85rem !important;
+      color: var(--text);
+    }
+    .page-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent2);
+    }
+
+    .page-subtitle {
+      font-family: var(--font-body) !important;
+      font-size: clamp(0.94rem, 1.5vw, 1.04rem) !important;
+      font-weight: 300;
+      color: var(--text-muted) !important;
+      line-height: 1.75;
+      max-width: 660px;
+      margin: 0 !important;
+    }
+
+    /* ── STICKY GLASS SECTION ANCHOR PILL BAR ── */
+    .section-nav-wrap {
+      position: sticky;
+      top: calc(68px + env(safe-area-inset-top, 0px));
+      z-index: 40;
+      padding: 0.6rem var(--pad);
+      pointer-events: none;
+    }
+
+    .section-nav {
+      pointer-events: auto;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      width: fit-content;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
       overflow-x: auto;
       scrollbar-width: none;
     }
     .section-nav::-webkit-scrollbar { display: none; }
+
     .section-nav a {
-      font-family: var(--mono);
-      font-size: 0.63rem;
-      letter-spacing: 0.12em;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-muted);
       text-decoration: none;
-      padding: 0.85rem 1.6rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
       white-space: nowrap;
-      border-bottom: 2px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
+      border: 1px solid transparent;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
-    .section-nav a:hover,
-    .section-nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .section-nav a:hover {
+      color: var(--text);
+      background: var(--glass-bg-hover);
+    }
+    .section-nav a.active {
+      color: var(--btn-solid-text);
+      background: var(--btn-solid-bg);
+      border-color: var(--btn-solid-border);
+      box-shadow: var(--btn-solid-shadow);
+    }
 
-    /* ─── SHARED SECTION DIVIDER ─── */
-    .page-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 0;
+    /* ── SECTION SHELLS ── */
+    .section {
+      background: transparent !important;
+      padding: clamp(2.8rem, 6vw, 4.8rem) var(--pad) !important;
+      border: none !important;
+      scroll-margin-top: 128px;
+    }
+    .section-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
     }
 
-    /* ════════════════════════════════
-       RESEARCH STYLES
-    ════════════════════════════════ */
-    .research-areas {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      background: var(--border);
-      margin-bottom: 5rem;
+    .section-header-glass {
+      display: inline-block;
+      margin-bottom: 1.85rem;
     }
-    .ra-item {
-      background: var(--bg);
-      padding: 2.5rem 3rem;
-      display: grid;
-      grid-template-columns: 60px 1fr;
-      gap: 2rem;
-      align-items: start;
-      transition: background 0.3s;
+    .section-label {
+      font-family: var(--font-mono) !important;
+      font-size: 0.67rem !important;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted) !important;
+      margin-bottom: 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.26rem 0.8rem;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--glass-rim);
+    }
+    .section-heading {
+      font-family: var(--font-display) !important;
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem) !important;
+      font-weight: 400 !important;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin: 0.45rem 0 0 !important;
+      color: var(--text);
+    }
+    .section-heading em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent2);
+    }
+
+    /* ── SECTION 1: CURRENT DIRECTION BANNER ── */
+    .direction-banner {
+      border-radius: 22px;
+      padding: clamp(1.6rem, 3.4vw, 2.5rem);
       position: relative;
       overflow: hidden;
     }
-    .ra-item::before {
+    .direction-banner::before {
       content: '';
       position: absolute;
-      left: 0; top: 0; bottom: 0;
+      left: 0;
+      top: 0;
+      bottom: 0;
       width: 3px;
-      background: var(--accent);
-      transform: scaleY(0);
-      transition: transform 0.4s;
+      background: linear-gradient(180deg, #ff3b3b, #ff8c2b, #ffe135, #38d968, #33b5ff, #a855f7);
     }
-    .ra-item:hover { background: var(--bg2); }
-    .ra-item:hover::before { transform: scaleY(1); }
-    .ra-num {
-      font-family: var(--mono);
-      font-size: 2rem;
+    .direction-banner:hover {
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
+    }
+    .direction-banner strong {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent2);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.85rem;
+    }
+    .direction-banner p {
+      font-family: var(--font-body);
+      font-size: 0.94rem;
       font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.82;
+      margin: 0;
+    }
+
+    /* ── SECTION 2: RESEARCH TOPICS ── */
+    .research-areas {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .ra-item {
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 3vw, 2.3rem);
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 1.6rem;
+      align-items: start;
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+    }
+    .ra-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx) var(--my), var(--glass-spot), transparent 68%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .ra-item:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
+    }
+    .ra-item:hover::after { opacity: 1; }
+
+    .ra-num {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 400;
       color: var(--text-dim);
       line-height: 1;
-      padding-top: 4px;
+      padding-top: 3px;
+      transition: color 0.25s ease;
     }
+    .ra-item:hover .ra-num { color: var(--accent2); }
+
     .ra-title {
-      font-family: var(--serif);
-      font-size: 1.5rem;
-      font-weight: 400;
-      margin-bottom: 0.75rem;
-      line-height: 1.2;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.52rem);
+      font-weight: 500;
+      margin: 0 0 0.7rem;
+      line-height: 1.25;
+      color: var(--text);
     }
     .ra-desc {
-      font-size: 0.9rem;
+      font-size: 0.91rem;
+      font-weight: 300;
       color: var(--text-muted);
-      line-height: 1.85;
-      max-width: 700px;
-      margin-bottom: 1rem;
+      line-height: 1.78;
+      max-width: 760px;
+      margin: 0 0 0.75rem;
     }
     .ra-topics {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.75rem;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
     }
-
-    /* Current direction banner */
-    .direction-banner {
-      border: 1px solid rgba(122, 162, 247,0.25);
-      padding: 2rem 2.5rem;
-      background: rgba(122, 162, 247,0.04);
-      margin-bottom: 4rem;
-    }
-    .direction-banner strong {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--accent);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 0.6rem;
-    }
-    .direction-banner p {
-      font-size: 0.93rem;
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      padding: 0.26rem 0.72rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--glass-border);
       color: var(--text-muted);
-      line-height: 1.8;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .ra-item:hover .tag {
+      border-color: var(--accent-border);
+      color: var(--text);
     }
 
-    /* Methods grid */
+    /* ── SECTION 3: METHODS & TOOLS BENTO ── */
     .methods-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1px;
-      background: var(--border);
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.2rem;
     }
+
     .method-card {
-      background: var(--bg2);
-      padding: 1.75rem;
-      transform: translateY(0);
-      box-shadow: 0 0 0 rgba(0,0,0,0);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      cursor: default;
+      border-radius: var(--radius);
+      padding: 1.75rem 1.65rem;
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+    }
+    .method-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--prism-grad);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .method-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mx) var(--my), var(--glass-spot), transparent 68%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
     }
     .method-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.18);
-      border-top: 2px solid var(--accent);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
     }
+    .method-card:hover::before { width: 100%; }
+    .method-card:hover::after { opacity: 1; }
+
     .method-card h4 {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--accent2);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 0.75rem;
+      margin: 0 0 0.95rem;
+      line-height: 1.4;
     }
-    .method-card ul { list-style: none; }
+    .method-card ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
     .method-card li {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
+      font-weight: 300;
       color: var(--text-muted);
-      padding: 0.3rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.03);
+      padding: 0.42rem 0;
+      border-bottom: 1px solid var(--glass-border);
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 0.6rem;
+      line-height: 1.45;
     }
-    .method-card li::before { content: '·'; color: var(--accent); }
+    .method-card li:last-child { border-bottom: none; }
+    .method-card li::before {
+      content: '·';
+      color: var(--accent2);
+      font-weight: 700;
+    }
 
-    /* ════════════════════════════════
-       PUBLICATIONS STYLES
-    ════════════════════════════════ */
+    /* ── SECTION 4: PUBLICATIONS ── */
+    .pub-intro {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 640px;
+      margin: 0 0 2.2rem;
+    }
 
-    /* Stats banner */
     .pub-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-      margin-bottom: 4rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.2rem;
     }
     .stat-box {
-      background: var(--bg2);
-      padding: 1.75rem 2rem;
+      border-radius: var(--radius);
+      padding: 1.5rem 1.25rem;
       text-align: center;
     }
+    .stat-box:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
+    }
     .stat-num {
-      font-family: var(--serif);
-      font-size: 3rem;
+      font-family: var(--font-display);
+      font-size: 2.65rem;
       font-weight: 300;
-      color: var(--accent);
+      color: var(--text);
       line-height: 1;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
     .stat-label {
-      font-family: var(--mono);
-      font-size: 0.63rem;
-      color: var(--text-muted);
-      letter-spacing: 0.12em;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-dim);
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
     .pub-filters {
       display: flex;
-      gap: 0.4rem;
+      gap: 0.55rem;
       flex-wrap: wrap;
-      margin-bottom: 3rem;
-    }
-    .filter-btn {
-      font-family: var(--mono);
-      font-size: 0.63rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.4rem 1rem;
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--bg);
+      margin-bottom: 1.85rem;
     }
 
-    .pub-list { display: flex; flex-direction: column; }
-    .pub-item {
-      display: grid;
-      grid-template-columns: 70px 1fr auto;
-      gap: 1.75rem;
-      align-items: start;
-      padding: 2rem 0;
-      border-bottom: 1px solid var(--border);
-      transition: all 0.2s;
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
     }
-    .pub-item:hover { padding-left: 0.75rem; }
+
+    .pub-item {
+      border-radius: var(--radius);
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 1.4rem;
+      align-items: start;
+      padding: 1.65rem 1.75rem;
+    }
+    .pub-item:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
+    }
     .pub-yr {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--accent);
-      padding-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent2);
+      padding-top: 3px;
     }
     .pub-ti {
-      font-family: var(--serif);
-      font-size: 1.1rem;
-      font-weight: 400;
-      line-height: 1.4;
-      margin-bottom: 0.4rem;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1.38;
+      margin-bottom: 0.42rem;
+      color: var(--text);
     }
     .pub-au {
-      font-size: 0.82rem;
+      font-size: 0.86rem;
+      font-weight: 300;
       color: var(--text-muted);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.28rem;
       line-height: 1.5;
     }
-    .pub-au strong { color: var(--accent); font-weight: 500; }
+    .pub-au strong { color: var(--text); font-weight: 500; }
     .pub-ve {
-      font-family: var(--mono);
-      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-dim);
+      margin-bottom: 0.65rem;
+      line-height: 1.5;
+    }
+    .pub-ve a {
       color: var(--accent2);
-      margin-bottom: 0.6rem;
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent2) 40%, transparent);
     }
-    .pub-abstract {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.75;
-      max-width: 700px;
-      margin-top: 0.75rem;
-      display: none;
-    }
-    .pub-abstract.open { display: block; }
+    .pub-ve a:hover { border-bottom-color: var(--accent2); }
+
     .pub-badges-row {
       display: flex;
-      gap: 0.4rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
     .badge {
-      font-family: var(--mono);
-      font-size: 0.58rem;
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
       letter-spacing: 0.08em;
-      padding: 0.2rem 0.55rem;
-      border: 1px solid;
+      padding: 0.24rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
       text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
     }
-    .badge:hover { opacity: 0.7; }
-    .badge-gold  { border-color: var(--accent);    color: var(--accent); }
-    .badge-blue  { border-color: var(--accent2);   color: var(--accent2); }
-    .badge-purple{ border-color: var(--accent3);   color: var(--accent3); }
-    .badge-dim   { border-color: var(--text-dim);  color: var(--text-muted); }
+    .badge:hover { transform: translateY(-2px); border-color: var(--glass-border-hover); color: var(--text); }
+    .badge-gold { border-color: var(--accent-border); color: var(--text); background: var(--accent-soft); }
+    a.badge-gold:hover { background: var(--text); color: var(--bg); }
+    .badge-blue { border-color: color-mix(in srgb, var(--accent2) 45%, transparent); color: var(--accent2); }
+    .badge-purple { border-color: color-mix(in srgb, var(--accent3) 45%, transparent); color: var(--accent3); }
+    .badge-dim { border-color: var(--glass-border); color: var(--text-dim); }
 
-    .pub-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      min-width: 60px;
-      align-items: flex-end;
+    .pub-abstract {
+      font-size: 0.86rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 720px;
+      margin-top: 0.9rem;
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--glass-border);
+      display: none;
     }
+    .pub-abstract.open {
+      display: block;
+      animation: absFade 0.26s ease;
+    }
+    @keyframes absFade {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .abs-toggle {
-      font-family: var(--mono);
-      font-size: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
       color: var(--text-dim);
       background: none;
       border: none;
       cursor: pointer;
       letter-spacing: 0.08em;
-      padding: 0;
-      transition: color 0.2s;
+      padding: 0.35rem 0 0;
+      margin-top: 0.4rem;
+      transition: color 0.2s ease;
     }
-    .abs-toggle:hover { color: var(--accent); }
+    .abs-toggle:hover { color: var(--text); }
 
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 700px) {
-      .ra-item           { grid-template-columns: 1fr; gap: 0.5rem; padding: 2rem; }
-      .ra-num            { font-size: 1.2rem; }
-      .pub-item          { grid-template-columns: 1fr; gap: 0.75rem; }
-      .pub-links         { flex-direction: row; align-items: center; }
-      .pub-stats         { grid-template-columns: 1fr; }
-      .section-nav a     { padding: 0.85rem 1rem; }
+    .pub-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      align-items: flex-end;
+      min-width: 60px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: transparent !important;
+      border-top: none !important;
+      padding: 1.5rem var(--pad) calc(2.4rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.1rem 1.6rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .footer-logo span { color: var(--accent2); }
+    .footer-links {
+      display: flex;
+      list-style: none;
+      gap: 1.35rem;
+      margin: 0;
+      padding: 0;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      transition: color 0.2s ease;
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--text-dim);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE / MOBILE OPTIMIZATION ── */
+    @media (max-width: 980px) {
+      .nav-links-wrap { display: none; }
+      .nav-hamburger { display: inline-flex !important; }
+    }
+
+    @media (max-width: 720px) {
+      .page-header {
+        padding-top: calc(84px + env(safe-area-inset-top, 0px)) !important;
+      }
+      .header-glass-card {
+        padding: 1.45rem 1.25rem;
+        border-radius: 20px;
+      }
+      .section-nav-wrap {
+        top: calc(60px + env(safe-area-inset-top, 0px));
+      }
+      .section-nav a {
+        padding: 0.45rem 0.85rem;
+        font-size: 0.6rem;
+      }
+      .ra-item {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        padding: 1.35rem 1.25rem;
+      }
+      .ra-num { font-size: 1.15rem; }
+      .methods-grid { grid-template-columns: 1fr; }
+      .pub-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
+      .stat-box { padding: 1.1rem 0.6rem; border-radius: 14px; }
+      .stat-num { font-size: 2rem; }
+      .stat-label { font-size: 0.56rem; }
+      .pub-item {
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+        padding: 1.35rem 1.25rem;
+      }
+      .pub-links {
+        flex-direction: row;
+        align-items: center;
+        margin-top: 0.35rem;
+      }
+      .footer-inner {
+        border-radius: 20px;
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (hover: none) {
+      .ra-item:hover,
+      .method-card:hover,
+      .pub-item:hover,
+      .stat-box:hover {
+        transform: none;
+      }
     }
   </style>
 </head>
-
-<script src="script.js"></script>
-  <script src="/site-extras.js" defer></script>
 <body>
 
-<!-- ══════════════════════════════════════
-     NAV
-══════════════════════════════════════ -->
-<nav>
-  <a href="/" class="nav-logo">S<span>.</span>Ganguly</a>
-  <ul class="nav-links">
-    <li><a href="/home/">Home</a></li>
-    <li><a href="/research/" class="active">Research</a></li>
-    <li><a href="/cv/">About Me</a></li>
-    <li><a href="/blog/">Blog</a></li>
-    <li><a href="/resources/">Resources</a></li>
-    <li><a href="/open_board/">open_board</a></li>
-    <li><a href="/courses/">Courses</a></li>
-    <li><a href="/gallery/">Gallery</a></li>
-    <li><a href="/interests/">Interests</a></li>
-    <li><a href="/contact/">Contact</a></li>
-  </ul>
-  <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
-  <button class="nav-hamburger" id="menuBtn">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+<!-- HYPER-DENSE DARK SIDE OF THE MOON PRISM ASCII CANVAS -->
+<canvas id="ascii-bg" aria-hidden="true"></canvas>
+<div class="ascii-vignette" aria-hidden="true"></div>
 
-<!-- ══════════════════════════════════════
-     PAGE HEADER
-══════════════════════════════════════ -->
+<!-- FLOATING REACTIVE GLASS NAVIGATION -->
+<div class="top-nav-wrap">
+  <nav class="top-nav" id="topNav" aria-label="Primary Navigation">
+    <a href="/" class="nav-logo">S<span>.</span>Ganguly</a>
+
+    <div class="nav-links-wrap" id="navLinksWrap">
+      <div class="nav-hover-pill" id="navHoverPill" aria-hidden="true"></div>
+      <ul class="nav-links" id="desktopNavLinks">
+        <li><a href="/home/">Home</a></li>
+        <li><a href="/research/" class="active">Research</a></li>
+        <li><a href="/cv/">About Me</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/resources/">Resources</a></li>
+        <li><a href="/open_board/">open_board</a></li>
+        <li><a href="/courses/">Courses</a></li>
+        <li><a href="/gallery/">Gallery</a></li>
+        <li><a href="/interests/">Interests</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
+      <button class="nav-hamburger" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- MOBILE NAVIGATION GLASS SHEET -->
+<div class="mobile-nav-sheet" id="mobileNavSheet" aria-label="Mobile Navigation">
+  <a href="/home/">Home</a>
+  <a href="/research/" class="active">Research</a>
+  <a href="/cv/">About Me</a>
+  <a href="/blog/">Blog</a>
+  <a href="/resources/">Resources</a>
+  <a href="/open_board/">open_board</a>
+  <a href="/courses/">Courses</a>
+  <a href="/gallery/">Gallery</a>
+  <a href="/interests/">Interests</a>
+  <a href="/contact/">Contact</a>
+</div>
+
+<!-- PAGE HEADER -->
 <header class="page-header">
-  <div class="bg-blob" style="width:600px;height:600px;background:radial-gradient(circle,rgba(122, 162, 247,0.06) 0%,transparent 70%);top:-100px;right:-100px;"></div>
-  <div class="bg-blob" style="width:400px;height:400px;background:radial-gradient(circle,rgba(160,123,181,0.05) 0%,transparent 70%);bottom:-60px;left:-60px;"></div>
   <div class="page-header-inner">
-    <div class="page-eyebrow">IISER Bhopal · Theoretical Physics</div>
-    <h1 class="page-title">Research & <em>Publications</em></h1>
-    <p class="page-subtitle">Exploring topological phases, unconventional superconductivity, and quantum magnetism and the peer-reviewed work that has come out of it.</p>
+    <div class="header-glass-card lucid-glass">
+      <div class="page-eyebrow">IISER Bhopal &middot; Theoretical Physics</div>
+      <h1 class="page-title kinetic-title">Research &amp; <em>Publications</em></h1>
+      <p class="page-subtitle">Exploring topological phases, unconventional superconductivity, and quantum magnetism and the peer-reviewed work that has come out of it.</p>
+    </div>
   </div>
 </header>
 
-<!-- ══════════════════════════════════════
-     STICKY SECTION NAV
-══════════════════════════════════════ -->
-<nav class="section-nav" id="sectionNav" aria-label="Page sections">
-  <a href="#current"      data-target="current">Current Direction</a>
-  <a href="#topics"       data-target="topics">Research Topics</a>
-  <a href="#methods"      data-target="methods">Methods & Tools</a>
-  <a href="#publications" data-target="publications">Publications</a>
-  <a href="#posters"      data-target="posters">Presentations</a>
-</nav>
+<!-- STICKY GLASS SECTION ANCHOR NAV -->
+<div class="section-nav-wrap">
+  <nav class="section-nav lucid-glass" id="sectionNav" aria-label="Page sections">
+    <a href="#current"      data-target="current" class="active">Current Direction</a>
+    <a href="#topics"       data-target="topics">Research Topics</a>
+    <a href="#methods"      data-target="methods">Methods &amp; Tools</a>
+    <a href="#publications" data-target="publications">Publications</a>
+    <a href="#posters"      data-target="posters">Presentations</a>
+  </nav>
+</div>
 
-<!-- ══════════════════════════════════════
-     SECTION 1 — CURRENT DIRECTION
-══════════════════════════════════════ -->
-<section class="section" id="current" style="background:var(--bg);">
+<!-- SECTION 1: CURRENT DIRECTION -->
+<section class="section" id="current">
   <div class="section-inner">
-
-    <div class="direction-banner reveal">
+    <div class="direction-banner lucid-glass reveal">
       <strong>Current Research Direction</strong>
-      <p>For my MS thesis, co-supervised by Prof. Ravi Prakash Singh (IISER Bhopal) and Profs. Julia Meyer and Manuel Houzet (PHELIQS, CEA-IRIG Grenoble), I am studying quasi-two-dimensional Ising superconductivity in the misfit layered compound (PbS)<sub>1.13</sub>TaS<sub>2</sub>. Experimentally, this involves growing single crystals via two-zone chemical vapor transport and characterizing their superconducting properties through XRD, SQUID magnetometry, specific heat, and angular magnetotransport. Theoretically, I use Lawrence-Doniach functionals with symmetry-allowed Lifshitz invariants alongside microscopic spin-orbit Hamiltonians to resolve the gap structure and investigate field-induced finite-momentum pairing. In a parallel theoretical direction with Profs. Meyer and Houzet at CEA-IRIG, I am using energy-resolved quasiclassical Keldysh theory to study whether a uniformly precessing interfacial exchange field in a superconductor-ferromagnetic insulator bilayer can stimulate spin-singlet superconductivity above its equilibrium <em>T<sub>c</sub></em> purely through spin coupling, establishing the non-equilibrium kinetic conditions where sub-gap quasiparticle pumping overcomes heating and pair breaking.</p> <p style="margin-top:1rem;">On a more personal side, I am trying to learn about K-Theoretic Classification of Topological Phases of Matter, trying to well-define myself on the more mathematical aspects of Physics.</p>
+      <p>For my MS thesis, co-supervised by Prof. Ravi Prakash Singh (IISER Bhopal) and Profs. Julia Meyer and Manuel Houzet (PHELIQS, CEA-IRIG Grenoble), I am studying quasi-two-dimensional Ising superconductivity in the misfit layered compound (PbS)<sub>1.13</sub>TaS<sub>2</sub>. Experimentally, this involves growing single crystals via two-zone chemical vapor transport and characterizing their superconducting properties through XRD, SQUID magnetometry, specific heat, and angular magnetotransport. Theoretically, I use Lawrence-Doniach functionals with symmetry-allowed Lifshitz invariants alongside microscopic spin-orbit Hamiltonians to resolve the gap structure and investigate field-induced finite-momentum pairing. In a parallel theoretical direction with Profs. Meyer and Houzet at CEA-IRIG, I am using energy-resolved quasiclassical Keldysh theory to study whether a uniformly precessing interfacial exchange field in a superconductor-ferromagnetic insulator bilayer can stimulate spin-singlet superconductivity above its equilibrium <em>T<sub>c</sub></em> purely through spin coupling, establishing the non-equilibrium kinetic conditions where sub-gap quasiparticle pumping overcomes heating and pair breaking.</p>
+      <p style="margin-top:1rem;">On a more personal side, I am trying to learn about K-Theoretic Classification of Topological Phases of Matter, trying to well-define myself on the more mathematical aspects of Physics.</p>
     </div>
-
   </div>
 </section>
 
-<div class="page-divider"></div>
-
-<!-- ══════════════════════════════════════
-     SECTION 2 — RESEARCH TOPICS
-══════════════════════════════════════ -->
-<section class="section" id="topics" style="background:var(--bg);">
+<!-- SECTION 2: RESEARCH TOPICS -->
+<section class="section" id="topics">
   <div class="section-inner">
-
-    <div class="section-label">Areas of Focus</div>
-    <h2 class="section-heading">Research <em>Topics</em></h2>
+    <div class="section-header-glass">
+      <div class="section-label">Areas of Focus</div>
+      <h2 class="section-heading kinetic-title">Research <em>Topics</em></h2>
+    </div>
 
     <div class="research-areas">
-
-      <div class="ra-item reveal">
+      <div class="ra-item lucid-glass reveal">
         <div class="ra-num">01</div>
         <div class="ra-content">
-          <h3 class="ra-title">Topological Quantum Matter & Magnetism</h3>
+          <h3 class="ra-title">Topological Quantum Matter &amp; Magnetism</h3>
           <p class="ra-desc">I study topological phases in both electronic and magnetic systems. This includes Chern insulators, symmetry-protected topological phases, and topological magnons. A key focus is on Dirac nodal line (DNL) magnonic phases in layered honeycomb collinear antiferromagnets. I investigate how interlayer spin canting interactions break PT symmetry, induce topological phase transitions, and lead to observable thermal Hall responses.</p>
           <p class="ra-desc">More broadly I am interested in how crystal symmetries and magnetic order combine to produce non-trivial band topology in bosonic and fermionic systems alike.</p>
           <div class="ra-topics">
@@ -423,7 +1244,7 @@
         </div>
       </div>
 
-      <div class="ra-item reveal">
+      <div class="ra-item lucid-glass reveal">
         <div class="ra-num">02</div>
         <div class="ra-content">
           <h3 class="ra-title">Topological Superconductivity</h3>
@@ -439,11 +1260,11 @@
         </div>
       </div>
 
-      <div class="ra-item reveal">
+      <div class="ra-item lucid-glass reveal">
         <div class="ra-num">03</div>
         <div class="ra-content">
           <h3 class="ra-title">Hybrid Superconductor Heterostructures</h3>
-          <p class="ra-desc">Proximity effects at interfaces between superconductors and other quantum materials are a rich playground for emergent physics. I study how superconducting correlations are inherited at SC–semiconductor and SC–magnet interfaces, how Andreev reflection and Crossed Andreev reflection operate in these systems, and what transport signatures can identify topologically non-trivial phases.</p>
+          <p class="ra-desc">Proximity effects at interfaces between superconductors and other quantum materials are a rich playground for emergent physics. I study how superconducting correlations are inherited at SC-semiconductor and SC-magnet interfaces, how Andreev reflection and Crossed Andreev reflection operate in these systems, and what transport signatures can identify topologically non-trivial phases.</p>
           <p class="ra-desc">I am particularly interested in flat-band systems, altermagnets, and van der Waals heterostructures where topology and correlations intersect in unusual ways.</p>
           <div class="ra-topics">
             <span class="tag">Proximity Effect</span>
@@ -455,69 +1276,64 @@
         </div>
       </div>
 
-      <div class="ra-item reveal">
+      <div class="ra-item lucid-glass reveal">
         <div class="ra-num">04</div>
         <div class="ra-content">
-          <h3 class="ra-title">Quantum Materials & Engineered Heterostructures</h3>
+          <h3 class="ra-title">Quantum Materials &amp; Engineered Heterostructures</h3>
           <p class="ra-desc">I am interested in engineered quantum materials where topology and correlations intersect, including flat-band systems, altermagnets, and van der Waals heterostructures. My goal is to connect theoretical models with experimentally realizable systems, making predictions that can guide materials synthesis and spectroscopic measurements.</p>
           <div class="ra-topics">
             <span class="tag">Van der Waals Materials</span>
             <span class="tag">Flat Bands</span>
             <span class="tag">Altermagnets</span>
-            <span class="tag">Moiré Systems</span>
+            <span class="tag">Moir&eacute; Systems</span>
           </div>
         </div>
       </div>
 
-      <div class="ra-item reveal">
+      <div class="ra-item lucid-glass reveal">
         <div class="ra-num">05</div>
-       <div class="ra-content">
-  <h3 class="ra-title">Field-Theoretic & Computational Methods</h3>
-  <p class="ra-desc">My theoretical work combines analytical many-body frameworks with numerical modeling in Python and Mathematica. I use quasiclassical Keldysh Green's functions to solve non-equilibrium kinetic equations in driven superconductors, Lindblad master equations to study decoherence in open quantum systems, and Lawrence-Doniach functionals to model layered superconductors. On the computational side, I have worked with exact lattice diagonalization for topological magnon spectra, Floquet theory for driven topological phase transitions, and Markov Chain Monte Carlo (MCMC) simulations of the 1D Ising model at IISc Bengaluru.</p>
-  <p class="ra-desc">During my fellowship at TCS Research, I also applied convolutional neural networks to acoustic sensing data for industrial pipeline leak detection, resulting in a publication in IEEE Sensors Letters.</p>
-  <div class="ra-topics">
-    <span class="tag">Keldysh Green's Functions</span>
-    <span class="tag">Lindblad Master Equations</span>
-    <span class="tag">Exact Diagonalization</span>
-    <span class="tag">Floquet Theory</span>
-    <span class="tag">Monte Carlo (MCMC)</span>
-    <span class="tag">Lawrence-Doniach Theory</span>
-  </div>
-</div>
+        <div class="ra-content">
+          <h3 class="ra-title">Field-Theoretic &amp; Computational Methods</h3>
+          <p class="ra-desc">My theoretical work combines analytical many-body frameworks with numerical modeling in Python and Mathematica. I use quasiclassical Keldysh Green's functions to solve non-equilibrium kinetic equations in driven superconductors, Lindblad master equations to study decoherence in open quantum systems, and Lawrence-Doniach functionals to model layered superconductors. On the computational side, I have worked with exact lattice diagonalization for topological magnon spectra, Floquet theory for driven topological phase transitions, and Markov Chain Monte Carlo (MCMC) simulations of the 1D Ising model at IISc Bengaluru.</p>
+          <p class="ra-desc">During my fellowship at TCS Research, I also applied convolutional neural networks to acoustic sensing data for industrial pipeline leak detection, resulting in a publication in IEEE Sensors Letters.</p>
+          <div class="ra-topics">
+            <span class="tag">Keldysh Green's Functions</span>
+            <span class="tag">Lindblad Master Equations</span>
+            <span class="tag">Exact Diagonalization</span>
+            <span class="tag">Floquet Theory</span>
+            <span class="tag">Monte Carlo (MCMC)</span>
+            <span class="tag">Lawrence-Doniach Theory</span>
+          </div>
+        </div>
       </div>
-
     </div>
   </div>
 </section>
 
-<div class="page-divider"></div>
-
-<!-- ══════════════════════════════════════
-     SECTION 3 — METHODS & TOOLS
-══════════════════════════════════════ -->
-<section class="section" id="methods" style="background:var(--bg2);">
+<!-- SECTION 3: METHODS & TOOLS -->
+<section class="section" id="methods">
   <div class="section-inner">
-
-<div class="section-label">Toolbox</div>
-    <h2 class="section-heading">Methods &amp; <em>Tools</em></h2>
+    <div class="section-header-glass">
+      <div class="section-label">Toolbox</div>
+      <h2 class="section-heading kinetic-title">Methods &amp; <em>Tools</em></h2>
+    </div>
 
     <div class="methods-grid">
-
-      <div class="method-card reveal">
+      <div class="method-card lucid-glass reveal">
         <h4>Superconductivity &amp; Non-Equilibrium Theory</h4>
         <ul>
           <li>Quasiclassical Keldysh Green's functions</li>
           <li>Eilenberger &amp; Usadel formalisms</li>
-          <li>Lawrence–Doniach &amp; Ginzburg–Landau functionals</li>
-          <li>Ising, Rashba &amp; Elliott–Yafet spin-orbit coupling</li>
+          <li>Lawrence-Doniach &amp; Ginzburg-Landau functionals</li>
+          <li>Ising, Rashba &amp; Elliott-Yafet spin-orbit coupling</li>
           <li>Finite-momentum &amp; unconventional pairing</li>
         </ul>
       </div>
 
-      <div class="method-card reveal">
+      <div class="method-card lucid-glass reveal">
         <h4>Topological Phases &amp; Magnetism</h4>
         <ul>
-          <li>Holstein–Primakoff spin-wave theory</li>
+          <li>Holstein-Primakoff spin-wave theory</li>
           <li>Berry curvature, Chern numbers &amp; edge states</li>
           <li>Symmetry-protected Dirac nodal-line magnons</li>
           <li>Floquet-driven topological phase transitions</li>
@@ -525,18 +1341,18 @@
         </ul>
       </div>
 
-      <div class="method-card reveal">
+      <div class="method-card lucid-glass reveal">
         <h4>Open Quantum Systems</h4>
         <ul>
           <li>Density matrix &amp; quantum regression formalism</li>
-          <li>Born–Markov &amp; Lindblad master equations</li>
+          <li>Born-Markov &amp; Lindblad master equations</li>
           <li>Relaxation, pure dephasing &amp; bath spectral densities</li>
           <li>Gaussian-state covariance &amp; entanglement decay</li>
           <li>Time-dependent correlation &amp; coherence dynamics</li>
         </ul>
       </div>
 
-      <div class="method-card reveal">
+      <div class="method-card lucid-glass reveal">
         <h4>Computational &amp; Scientific Software</h4>
         <ul>
           <li>Exact lattice diagonalization (bulk &amp; ribbon spectra)</li>
@@ -547,7 +1363,7 @@
         </ul>
       </div>
 
-      <div class="method-card reveal">
+      <div class="method-card lucid-glass reveal">
         <h4>Experimental Synthesis &amp; Characterization</h4>
         <ul>
           <li>Two-zone Chemical Vapor Transport (CVT) growth</li>
@@ -557,35 +1373,30 @@
           <li>NV-center magnetometry, EPR &amp; lab electronics</li>
         </ul>
       </div>
-
-    </div>
-
     </div>
   </div>
 </section>
 
-<div class="page-divider"></div>
-
-<!-- ══════════════════════════════════════
-     SECTION 4 — PUBLICATIONS
-══════════════════════════════════════ -->
-<section class="section" id="publications" style="background:var(--bg);">
+<!-- SECTION 4: PUBLICATIONS -->
+<section class="section" id="publications">
   <div class="section-inner">
+    <div class="section-header-glass">
+      <div class="section-label">Peer-Reviewed Work</div>
+      <h2 class="section-heading kinetic-title"><em>Publications</em></h2>
+    </div>
 
-    <div class="section-label">Peer-Reviewed Work</div>
-    <h2 class="section-heading"><em>Publications</em></h2>
-    <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.75;max-width:620px;margin-bottom:3rem;">Peer-reviewed journal articles, conference proceedings, and preprints. Authored and co-authored work in condensed matter physics and quantum sensing.</p>
+    <p class="pub-intro">Peer-reviewed journal articles, conference proceedings, and preprints. Authored and co-authored work in condensed matter physics and quantum sensing.</p>
 
     <div class="pub-stats reveal">
-      <div class="stat-box">
+      <div class="stat-box lucid-glass">
         <div class="stat-num">2</div>
         <div class="stat-label">Publications</div>
       </div>
-      <div class="stat-box">
+      <div class="stat-box lucid-glass">
         <div class="stat-num">2</div>
         <div class="stat-label">Journals</div>
       </div>
-      <div class="stat-box">
+      <div class="stat-box lucid-glass">
         <div class="stat-num">1</div>
         <div class="stat-label">Solo Authored</div>
       </div>
@@ -598,9 +1409,8 @@
     </div>
 
     <div class="pub-list">
-
       <!-- PUB 1 -->
-      <div class="pub-item reveal" data-cat="condensed-matter">
+      <div class="pub-item lucid-glass reveal" data-cat="condensed-matter">
         <div class="pub-yr">2026</div>
         <div>
           <div class="pub-ti">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</div>
@@ -615,7 +1425,7 @@
           <div class="pub-abstract" id="abs1">
             This work studies the decoherence of chiral magnon edge modes in a topological bosonic Chern insulator. The paper appears in the Focus Issue on Topological Physics: From Fundamentals to Applications in the Journal of Physics: Condensed Matter. We analyze how the topologically protected edge modes lose quantum coherence due to environmental coupling, and characterize the timescales and mechanisms of decoherence relevant to quantum magnonic devices.
           </div>
-          <button class="abs-toggle" onclick="toggleAbs('abs1', this)" style="margin-top:0.6rem;">▸ Abstract</button>
+          <button class="abs-toggle" onclick="toggleAbs('abs1', this)">&#9656; Abstract</button>
         </div>
         <div class="pub-links">
           <a class="badge badge-gold" href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank">PDF</a>
@@ -623,12 +1433,12 @@
       </div>
 
       <!-- PUB 2 -->
-      <div class="pub-item reveal" data-cat="ml">
+      <div class="pub-item lucid-glass reveal" data-cat="ml">
         <div class="pub-yr">2025</div>
         <div>
           <div class="pub-ti">A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning</div>
           <div class="pub-au">Mayukh Biswas; Aditya Narayan; Debaudh Ghosh; <strong>Samriddha Ganguly</strong>; Raj Rakshit; Chirabrata Bhaumik</div>
-          <div class="pub-ve">IEEE Sensors Letters, 10(1) (2025) · Publisher: IEEE</div>
+          <div class="pub-ve">IEEE Sensors Letters, 10(1) (2025) &middot; Publisher: IEEE</div>
           <div class="pub-badges-row">
             <a class="badge badge-gold" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank">DOI</a>
             <span class="badge badge-blue">IEEE</span>
@@ -637,102 +1447,150 @@
           <div class="pub-abstract" id="abs2">
             We present a data-driven methodology for pipeline leak identification and severity analysis, combining acoustic sensing with deep learning models. The approach uses time-series acoustic data collected along industrial pipelines, processed through convolutional and recurrent neural network architectures for leak localization and severity classification. Validation on real-world pipeline data demonstrates high accuracy in both tasks. This work arose from the TCS Research and Innovation Fellowship at IIT Kharagpur Research Park.
           </div>
-          <button class="abs-toggle" onclick="toggleAbs('abs2', this)" style="margin-top:0.6rem;">▸ Abstract</button>
+          <button class="abs-toggle" onclick="toggleAbs('abs2', this)">&#9656; Abstract</button>
         </div>
         <div class="pub-links">
           <a class="badge badge-gold" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank">PDF</a>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
-<div class="page-divider"></div>
-
-<!-- ══════════════════════════════════════
-     SECTION 5 — POSTERS / PRESENTATIONS
-══════════════════════════════════════ -->
-<section class="section" id="posters" style="background:var(--bg);">
+<!-- SECTION 5: POSTERS / PRESENTATIONS -->
+<section class="section" id="posters">
   <div class="section-inner">
-<div class="section-label">Conference Activity</div>
-    <h2 class="section-heading">Presentations &amp; <em>Posters</em></h2>
+    <div class="section-header-glass">
+      <div class="section-label">Conference Activity</div>
+      <h2 class="section-heading kinetic-title">Presentations &amp; <em>Posters</em></h2>
+    </div>
 
     <div class="pub-list">
-      <div class="pub-item reveal">
+      <div class="pub-item lucid-glass reveal">
         <div class="pub-yr">2026</div>
         <div>
           <div class="pub-ti">Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</div>
           <div class="pub-au"><strong>Samriddha Ganguly</strong>, Julia S. Meyer, and Manuel Houzet</div>
-          <div class="pub-ve"><a href="https://gdr-meso-ple-26.sciencesconf.org/program?lang=en" target="_blank">GDR 2426 Physique Quantique Mésoscopique</a>, Aussois, France — Poster</div>
+          <div class="pub-ve"><a href="https://gdr-meso-ple-26.sciencesconf.org/program?lang=en" target="_blank">GDR 2426 Physique Quantique M&eacute;soscopique</a>, Aussois, France &middot; Poster</div>
         </div>
       </div>
-      <div class="pub-item reveal">
+      <div class="pub-item lucid-glass reveal">
         <div class="pub-yr">2025</div>
         <div>
           <div class="pub-ti">Topological Dirac Nodal Line Magnonic Phases in Layered Honeycomb Antiferromagnets</div>
           <div class="pub-au"><strong>Samriddha Ganguly</strong>, Shayan Garai and Nirmal Ganguli</div>
-          <div class="pub-ve">International Conference on Quantum Materials and Emerging Concepts (QMEC 2025) — Poster</div>
+          <div class="pub-ve">International Conference on Quantum Materials and Emerging Concepts (QMEC 2025) &middot; Poster</div>
         </div>
       </div>
-      <div class="pub-item reveal">
+      <div class="pub-item lucid-glass reveal">
         <div class="pub-yr">2025</div>
         <div>
           <div class="pub-ti">Topological Dirac Nodal Line Magnonic Phases with Interlayer Spin Canting</div>
           <div class="pub-au"><strong>Samriddha Ganguly</strong></div>
-          <div class="pub-ve">12th National Conference on Recent Trends in Material Science and Technology, IIST Trivandrum — Poster</div>
+          <div class="pub-ve">12th National Conference on Recent Trends in Material Science and Technology, IIST Trivandrum &middot; Poster</div>
         </div>
       </div>
     </div>
-
   </div>
 </section>
 
-<!-- ══════════════════════════════════════
-     FOOTER
-══════════════════════════════════════ -->
+<!-- FOOTER -->
 <footer>
-  <div class="footer-inner">
+  <div class="footer-inner lucid-glass">
     <a href="/" class="footer-logo">S<span>.</span>Ganguly</a>
     <ul class="footer-links">
       <li><a href="/research/">Research</a></li>
       <li><a href="/publications/">Publications</a></li>
       <li><a href="/contact/">Contact</a></li>
     </ul>
-    <span class="footer-copy">© 2026 Samriddha Ganguly</span>
+    <span class="footer-copy">&copy; 2026 Samriddha Ganguly</span>
   </div>
 </footer>
 
-<!-- ══════════════════════════════════════
-     SCRIPTS
-══════════════════════════════════════ -->
 <script>
-  /* ── Hamburger ── */
-  document.getElementById('menuBtn').addEventListener('click', () => {
-    document.querySelector('.nav-links').classList.toggle('open');
+  /* -------------------------------------------------------------------------
+     1. REACTIVE GLASS HEADER + MOBILE SHEET + SCROLL REVEAL + THEME
+     ------------------------------------------------------------------------- */
+  const topNav = document.getElementById('topNav');
+  const navLinksWrap = document.getElementById('navLinksWrap');
+  const navHoverPill = document.getElementById('navHoverPill');
+  const navAnchors = document.querySelectorAll('#desktopNavLinks a');
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNavSheet = document.getElementById('mobileNavSheet');
+
+  topNav.addEventListener('pointermove', e => {
+    const r = topNav.getBoundingClientRect();
+    topNav.style.setProperty('--hx', `${e.clientX - r.left}px`);
+    topNav.style.setProperty('--hy', `${e.clientY - r.top}px`);
+    topNav.style.setProperty('--h-op', '1');
+  }, { passive: true });
+  topNav.addEventListener('pointerleave', () => topNav.style.setProperty('--h-op', '0'), { passive: true });
+
+  function moveNavPill(el) {
+    if (!el || !navLinksWrap || !navHoverPill) {
+      if (navHoverPill) navHoverPill.style.opacity = '0';
+      return;
+    }
+    const wr = navLinksWrap.getBoundingClientRect();
+    const er = el.getBoundingClientRect();
+    navHoverPill.style.width = `${er.width}px`;
+    navHoverPill.style.transform = `translateX(${er.left - wr.left + navLinksWrap.scrollLeft}px)`;
+    navHoverPill.style.opacity = '1';
+  }
+
+  navAnchors.forEach(a => a.addEventListener('pointerenter', () => moveNavPill(a)));
+  navLinksWrap.addEventListener('pointerleave', () => {
+    moveNavPill(document.querySelector('#desktopNavLinks a.active'));
+  });
+  window.addEventListener('load', () => moveNavPill(document.querySelector('#desktopNavLinks a.active')));
+  window.addEventListener('resize', () => moveNavPill(document.querySelector('#desktopNavLinks a.active')));
+
+  function setMobileMenu(open) {
+    mobileNavSheet.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  menuBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    setMobileMenu(!mobileNavSheet.classList.contains('open'));
+  });
+  document.addEventListener('click', e => {
+    if (mobileNavSheet.classList.contains('open') &&
+        !mobileNavSheet.contains(e.target) &&
+        !menuBtn.contains(e.target)) {
+      setMobileMenu(false);
+    }
   });
 
-  /* ── Theme toggle ── */
+  // Theme toggle
   const themeBtn = document.getElementById('themeBtn');
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light') {
-    document.body.classList.add('light');
-    themeBtn.textContent = 'DARK';
-  }
-  themeBtn.addEventListener('click', () => {
-    const isLight = document.body.classList.toggle('light');
+  function applyTheme(isLight) {
+    document.body.classList.toggle('light', isLight);
+    document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
     themeBtn.textContent = isLight ? 'DARK' : 'LIGHT';
     localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  }
+  applyTheme(localStorage.getItem('theme') === 'light');
+
+  themeBtn.addEventListener('click', e => {
+    if (window.SGExtras && typeof window.SGExtras.toggleTheme === 'function') {
+      window.SGExtras.toggleTheme(e);
+    } else {
+      applyTheme(!document.body.classList.contains('light'));
+    }
+  });
+  window.addEventListener('site-theme-changed', e => {
+    const isLight = e.detail && e.detail.theme === 'light';
+    if (document.body.classList.contains('light') !== isLight) applyTheme(isLight);
   });
 
-  /* ── Abstract toggle ── */
+  // Abstract toggle
   function toggleAbs(id, btn) {
     const el = document.getElementById(id);
     el.classList.toggle('open');
     btn.textContent = el.classList.contains('open') ? '▾ Abstract' : '▸ Abstract';
   }
 
-  /* ── Publication filter ── */
+  // Publication filter
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -744,37 +1602,492 @@
     });
   });
 
-  /* ── Scroll reveal ── */
+  // Cursor spotlight on topic and method cards
+  document.querySelectorAll('.ra-item, .method-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    }, { passive: true });
+  });
+
+  // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
   const obs = new IntersectionObserver(entries => {
     entries.forEach((e, i) => {
       if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        setTimeout(() => e.target.classList.add('visible'), i * 50);
         obs.unobserve(e.target);
       }
     });
   }, { threshold: 0.08 });
   reveals.forEach(r => obs.observe(r));
 
-  /* ── Sticky section nav active state ── */
+  // Sticky section nav active state
   const sections = ['current', 'topics', 'methods', 'publications', 'posters'];
-  const navLinks = document.querySelectorAll('.section-nav a');
-
+  const secNavLinks = document.querySelectorAll('.section-nav a');
   const sectionObs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const id = entry.target.id;
-        navLinks.forEach(a => {
-          a.classList.toggle('active', a.dataset.target === id);
-        });
+        secNavLinks.forEach(a => a.classList.toggle('active', a.dataset.target === id));
       }
     });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-
+  }, { rootMargin: '-36% 0px -56% 0px' });
   sections.forEach(id => {
     const el = document.getElementById(id);
     if (el) sectionObs.observe(el);
   });
+
+  /* -------------------------------------------------------------------------
+     2. KINETIC ASCII-DECODE TITLE EFFECT
+     ------------------------------------------------------------------------- */
+  (() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const GLYPHS = '.:-=+*#%@';
+
+    function collectTextNodes(root) {
+      const nodes = [];
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = walker.nextNode())) {
+        if (n.nodeValue && n.nodeValue.trim().length > 0) nodes.push(n);
+      }
+      return nodes;
+    }
+
+    function decodeTitle(el, durationMs = 600) {
+      if (el.dataset.decoding === '1') return;
+      el.dataset.decoding = '1';
+      const textNodes = collectTextNodes(el);
+      const originals = textNodes.map(n => n.nodeValue);
+      const totalChars = originals.reduce((acc, s) => acc + s.length, 0);
+      const start = performance.now();
+
+      function step(now) {
+        const progress = Math.min(1, (now - start) / durationMs);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const revealed = Math.floor(eased * totalChars);
+        let idx = 0;
+
+        for (let i = 0; i < textNodes.length; i++) {
+          const orig = originals[i];
+          let out = '';
+          for (let j = 0; j < orig.length; j++) {
+            const ch = orig[j];
+            if (ch === ' ' || ch === '\n' || ch === '\t') out += ch;
+            else if (idx < revealed) out += ch;
+            else if (idx < revealed + 4) out += GLYPHS[Math.floor((now * 0.04 + idx * 3.7) % GLYPHS.length)];
+            else out += '.';
+            idx++;
+          }
+          textNodes[i].nodeValue = out;
+        }
+        if (progress < 1) requestAnimationFrame(step);
+        else {
+          for (let i = 0; i < textNodes.length; i++) textNodes[i].nodeValue = originals[i];
+          el.dataset.decoding = '0';
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    const titles = document.querySelectorAll('.kinetic-title');
+    const titleObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          decodeTitle(entry.target, entry.target.classList.contains('page-title') ? 680 : 520);
+          titleObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    titles.forEach(t => {
+      titleObs.observe(t);
+      if (window.matchMedia('(hover: hover)').matches) {
+        t.addEventListener('mouseenter', () => decodeTitle(t, 360));
+      }
+    });
+  })();
+
+  /* =========================================================================
+     3. HYPER-DENSE PINK FLOYD "DARK SIDE OF THE MOON" PRISM ASCII ENGINE
+        - Exact equilateral glass prism with optical edge refraction & glow
+        - Incoming crisp white light beam from the left hitting the left face
+        - Internal dispersive triangular light fan inside the glass
+        - 6-band chromatic dispersion spectrum (Red, Orange, Yellow, Green,
+          Cyan-Blue, Violet) fanning smoothly out the right face
+        - Travelling optical photon pulses, gentle scroll parallax, and
+          tight micro-radius cursor refraction
+     ========================================================================= */
+  (() => {
+    const canvas = document.getElementById('ascii-bg');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SQRT3 = 1.73205080757;
+
+    function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+    // Exact Signed Distance Function for an equilateral triangle centered at (0,0)
+    // Upright orientation: top vertex at (0, -r), base at y = +r/2
+    function sdEquilateralTriangle(px, py, r) {
+      // Flip y so classic IQ formula points upward on screen
+      let x = Math.abs(px);
+      let y = -py;
+      const k = SQRT3;
+      x -= r;
+      y += r / k;
+      if (x + k * y > 0.0) {
+        const nx = (x - k * y) * 0.5;
+        const ny = (-k * x - y) * 0.5;
+        x = nx;
+        y = ny;
+      }
+      x -= clamp(x, -2.0 * r, 0.0);
+      return -Math.hypot(x, y) * (y < 0 ? -1 : 1);
+    }
+
+    let width = 0, height = 0, dpr = 1;
+    let cols = 0, rows = 0, cellW = 5.8, cellH = 7.4, fontSize = 7.0;
+    let isMobile = false;
+
+    // 10 batched draw buckets:
+    // 0: Faint optical void / subtle dust grain
+    // 1: Prism interior glass refraction
+    // 2: Prism bright crisp outline & incoming white light beam
+    // 3: Spectrum Red
+    // 4: Spectrum Orange
+    // 5: Spectrum Yellow
+    // 6: Spectrum Green
+    // 7: Spectrum Cyan-Blue
+    // 8: Spectrum Violet
+    // 9: Peak incandescent white core / micro-cursor glint
+    const buckets = Array.from({ length: 10 }, () => ({ ch: [], x: [], y: [] }));
+
+    const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, energy: 0, target: 0 };
+    let scrollProg = 0;
+    let smoothScroll = 0;
+
+    function updateScroll() {
+      const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollProg = clamp((window.scrollY || 0) / maxS, 0, 1);
+    }
+
+    function resize(force) {
+      const nw = window.innerWidth;
+      const nh = window.innerHeight;
+      if (!force && Math.abs(nw - width) < 2 && Math.abs(nh - height) < 90) {
+        updateScroll();
+        return;
+      }
+      width = nw;
+      height = nh;
+      isMobile = width <= 680;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Hyper-dense monospace matrix for crisp prism walls and rainbow bands
+      if (isMobile) {
+        fontSize = 6.2; cellW = 6.2; cellH = 7.6;
+      } else if (width <= 1100) {
+        fontSize = 6.6; cellW = 6.0; cellH = 7.4;
+      } else {
+        fontSize = 6.8; cellW = 5.6; cellH = 7.0;
+      }
+
+      const maxCells = isMobile ? 5200 : 23000;
+      const est = (width / cellW) * (height / cellH);
+      if (est > maxCells) {
+        const s = Math.sqrt(est / maxCells);
+        cellW *= s;
+        cellH *= s;
+      }
+
+      cols = Math.ceil(width / cellW);
+      rows = Math.ceil(height / cellH);
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      updateScroll();
+    }
+
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('pointermove', e => {
+      pointer.tx = e.clientX;
+      pointer.ty = e.clientY;
+      pointer.target = 1;
+    }, { passive: true });
+    window.addEventListener('pointerleave', () => { pointer.target = 0; }, { passive: true });
+
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => resize(false), 120);
+    }, { passive: true });
+
+    let isHidden = document.hidden;
+    document.addEventListener('visibilitychange', () => {
+      isHidden = document.hidden;
+      if (!isHidden && !reducedMotion) {
+        lastFrame = performance.now();
+        requestAnimationFrame(loop);
+      }
+    });
+
+    let lastFrame = 0;
+    function render(nowMs) {
+      const t = nowMs * 0.001;
+      const isLight = document.body.classList.contains('light');
+
+      smoothScroll += (scrollProg - smoothScroll) * 0.08;
+      pointer.x += (pointer.tx - pointer.x) * 0.22;
+      pointer.y += (pointer.ty - pointer.y) * 0.22;
+      pointer.energy += (pointer.target - pointer.energy) * 0.1;
+
+      for (let b = 0; b < 10; b++) {
+        buckets[b].ch.length = 0;
+        buckets[b].x.length = 0;
+        buckets[b].y.length = 0;
+      }
+
+      const minDim = Math.min(width, height);
+      // Prism center with gentle vertical parallax on scroll
+      const cx = width * (isMobile ? 0.46 : 0.45);
+      const cy = height * (0.54 - smoothScroll * 0.10);
+      const prismR = minDim * (isMobile ? 0.21 : 0.22);
+
+      // Left face entry point (midway up the left prism edge)
+      const entryX = -prismR * 0.46;
+      const entryY = -prismR * 0.12;
+      // Right face exit segment (fanned dispersion exit)
+      const exitTopX = prismR * 0.38;
+      const exitTopY = -prismR * 0.26;
+      const exitBotX = prismR * 0.56;
+      const exitBotY = prismR * 0.05;
+
+      // Incoming beam slope (enters from lower-left upward into left face)
+      const slopeIn = -0.24;
+      // Outgoing rainbow fan slopes (top red ray -> bottom violet ray)
+      const slopeTop = 0.10;
+      const slopeBot = 0.34;
+
+      // Tight micro-cursor refraction radius
+      const touchR = isMobile ? 30 : 46;
+      const touchR2 = touchR * touchR;
+      const hasPointer = pointer.energy > 0.02;
+
+      for (let r = 0; r < rows; r++) {
+        const y = (r + 0.5) * cellH;
+        const dy = y - cy;
+
+        for (let c = 0; c < cols; c++) {
+          const x = (c + 0.5) * cellW;
+          const dx = x - cx;
+
+          // Tight cursor micro-refraction
+          let wake = 0;
+          if (hasPointer) {
+            const pdx = x - pointer.x;
+            const pdy = y - pointer.y;
+            const pd2 = pdx * pdx + pdy * pdy;
+            if (pd2 < touchR2) {
+              const f = 1 - pd2 / touchR2;
+              wake = f * f * pointer.energy;
+            }
+          }
+
+          const sd = sdEquilateralTriangle(dx, dy, prismR);
+          let ch = '';
+          let bucket = -1;
+
+          // ── 1. EQUILATERAL GLASS PRISM WALLS & INTERIOR ──
+          if (sd <= 4.5) {
+            const absSd = Math.abs(sd);
+            if (absSd < 4.5) {
+              // Crisp double-bevel optical prism wall
+              const glint = 0.5 + 0.5 * Math.sin(dx * 0.04 + dy * 0.04 - t * 2.2);
+              if (absSd < 2.1) {
+                ch = dy > prismR * 0.42 ? '=' : (dx < 0 ? '/' : '\\');
+                bucket = glint > 0.72 ? 9 : 2;
+              } else {
+                ch = ':';
+                bucket = 1;
+              }
+            } else {
+              // Inside the prism: check internal expanding dispersion fan
+              const fracX = clamp((dx - entryX) / Math.max(1, exitBotX - entryX), 0, 1);
+              const fanTop = entryY + (exitTopY - entryY) * fracX;
+              const fanBot = entryY + (exitBotY - entryY) * fracX;
+
+              if (dx >= entryX - 2 && dy >= fanTop - 3 && dy <= fanBot + 3) {
+                const bandT = clamp((dy - fanTop) / Math.max(1, fanBot - fanTop), 0, 1);
+                const pulse = 0.5 + 0.5 * Math.sin(dx * 0.08 - t * 4.2);
+                ch = pulse > 0.65 ? '+' : (bandT > 0.2 && bandT < 0.8 ? ':' : '.');
+                bucket = fracX > 0.62 ? (3 + Math.min(5, Math.floor(bandT * 6))) : 2;
+              } else {
+                // Subtle translucent glass body with faint diagonal reflections
+                const refl = Math.sin((dx - dy) * 0.055 - t * 0.6);
+                if (refl > 0.68 && (r + c) % 2 === 0) {
+                  ch = '·';
+                  bucket = 1;
+                }
+              }
+            }
+          }
+          // ── 2. INCOMING WHITE LIGHT BEAM (LEFT OF PRISM) ──
+          else if (dx < entryX + 2) {
+            const beamY = entryY + (dx - entryX) * slopeIn;
+            const distBeam = Math.abs(dy - beamY);
+            const beamHalfW = isMobile ? 4.8 : 6.2;
+
+            if (distBeam < beamHalfW * 2.1) {
+              const photon = 0.5 + 0.5 * Math.sin(dx * 0.055 - t * 5.2);
+              if (distBeam < beamHalfW * 0.55) {
+                ch = photon > 0.68 ? '#' : '=';
+                bucket = 9; // Incandescent core
+              } else if (distBeam < beamHalfW * 1.15) {
+                ch = '-';
+                bucket = 2; // Beam body
+              } else if ((r + c) % 2 === 0) {
+                ch = '·';
+                bucket = 1; // Soft optical halo
+              }
+            }
+          }
+          // ── 3. OUTGOING 6-BAND CHROMATIC SPECTRUM (RIGHT OF PRISM) ──
+          else if (dx > exitTopX - 2) {
+            const distOut = dx - exitTopX;
+            // Subtle harmonic wave rippling smoothly along the spectrum
+            const waveOffset = Math.sin(distOut * 0.014 - t * 1.8) * (isMobile ? 2.5 : 4.0);
+            const yTop = exitTopY + distOut * slopeTop + waveOffset;
+            const yBot = exitBotY + (dx - exitBotX) * slopeBot + waveOffset;
+
+            if (dy >= yTop - 4 && dy <= yBot + 4) {
+              const span = Math.max(1, yBot - yTop);
+              const uBand = (dy - yTop) / span;
+
+              if (uBand >= 0 && uBand <= 1) {
+                const bandIdx = Math.min(5, Math.floor(uBand * 6));
+                const localBand = (uBand * 6) - bandIdx;
+                // Travelling chromatic photon shimmer along each band
+                const shimmer = 0.5 + 0.5 * Math.sin(distOut * 0.045 - t * 3.8 - bandIdx * 0.55);
+                const edgeFade = Math.sin(localBand * Math.PI);
+
+                if (edgeFade > 0.55 && shimmer > 0.52) {
+                  ch = shimmer > 0.82 ? '#' : '=';
+                } else if (edgeFade > 0.22) {
+                  ch = '-';
+                } else {
+                  ch = ':';
+                }
+                bucket = 3 + bandIdx;
+              } else if ((r + c) % 2 === 0) {
+                // Soft chromatic edge feather
+                ch = '·';
+                bucket = uBand < 0 ? 3 : 8;
+              }
+            }
+          }
+
+          // Subtle background starfield / dust grain in deep void
+          if (bucket === -1) {
+            const hashVal = Math.sin(c * 12.9898 + r * 78.233) * 43758.5453;
+            const frac = hashVal - Math.floor(hashVal);
+            if (frac > 0.992) {
+              const tw = 0.5 + 0.5 * Math.sin(t * 1.8 + frac * 100);
+              if (tw > 0.45) {
+                ch = tw > 0.8 ? '+' : '·';
+                bucket = 0;
+              }
+            }
+          }
+
+          // Tight localized cursor micro-glint
+          if (wake > 0.34) {
+            if (!ch) ch = (r + c) % 2 === 0 ? '+' : '·';
+            bucket = 9;
+          }
+
+          if (bucket !== -1 && ch) {
+            const b = buckets[bucket];
+            b.ch.push(ch);
+            b.x.push(x);
+            b.y.push(y);
+          }
+        }
+      }
+
+      // Draw background + 10 crisp batched optical passes
+      ctx.fillStyle = isLight ? '#f4f4f6' : '#050507';
+      ctx.fillRect(0, 0, width, height);
+      ctx.font = `500 ${fontSize}px "Roboto Mono", monospace`;
+
+      const palette = isLight
+        ? [
+            'rgba(90, 94, 110, 0.22)',   // 0: Faint optical dust
+            'rgba(62, 66, 82, 0.28)',    // 1: Prism glass body
+            'rgba(24, 24, 34, 0.72)',    // 2: Prism outline & incoming beam
+            'rgba(220, 38, 38, 0.68)',   // 3: Red
+            'rgba(234, 88, 12, 0.68)',   // 4: Orange
+            'rgba(202, 138, 4, 0.66)',   // 5: Yellow
+            'rgba(22, 163, 74, 0.66)',   // 6: Green
+            'rgba(2, 132, 199, 0.68)',   // 7: Cyan-Blue
+            'rgba(124, 58, 237, 0.66)',  // 8: Violet
+            'rgba(18, 18, 26, 0.92)'     // 9: Crisp core / cursor glint
+          ]
+        : [
+            'rgba(150, 156, 174, 0.26)', // 0: Faint optical dust
+            'rgba(176, 184, 204, 0.32)', // 1: Prism glass body
+            'rgba(232, 236, 244, 0.80)', // 2: Prism outline & incoming beam
+            'rgba(255, 62, 62, 0.86)',   // 3: Red
+            'rgba(255, 142, 46, 0.86)',  // 4: Orange
+            'rgba(255, 224, 64, 0.86)',  // 5: Yellow
+            'rgba(58, 220, 108, 0.84)',  // 6: Green
+            'rgba(54, 182, 255, 0.86)',  // 7: Cyan-Blue
+            'rgba(172, 92, 252, 0.84)',  // 8: Violet
+            'rgba(255, 255, 255, 0.98)'  // 9: Incandescent core / cursor glint
+          ];
+
+      for (let b = 0; b < 10; b++) {
+        const list = buckets[b];
+        const len = list.ch.length;
+        if (!len) continue;
+        ctx.fillStyle = palette[b];
+        for (let i = 0; i < len; i++) {
+          ctx.fillText(list.ch[i], list.x[i], list.y[i]);
+        }
+      }
+    }
+
+    function loop(nowMs) {
+      if (isHidden) return;
+      const interval = isMobile ? 42 : 28;
+      if (nowMs - lastFrame >= interval) {
+        lastFrame = nowMs;
+        render(nowMs);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    resize(true);
+    if (reducedMotion) {
+      render(performance.now());
+      window.addEventListener('scroll', () => {
+        smoothScroll = scrollProg;
+        render(performance.now());
+      }, { passive: true });
+    } else {
+      requestAnimationFrame(loop);
+    }
+  })();
 </script>
 </body>
 </html>
