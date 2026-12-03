@@ -1,52 +1,787 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Resources: Samriddha Ganguly</title>
-  <meta property="og:title" content="Samriddha Ganguly">
-  <meta property="og:description" content="Curated physics textbooks, review articles, and lecture notes in condensed matter, topology, superconductivity, and open quantum systems.">
-  <meta property="og:url" content="https://samriddhaganguly.github.io/resources/">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/style.css"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Resources | Samriddha Ganguly</title>
+  <meta name="description" content="Curated physics textbooks, review articles, and lecture notes in condensed matter, topology, superconductivity, and open quantum systems." />
+  <meta property="og:title" content="Resources | Samriddha Ganguly" />
+  <meta property="og:description" content="Curated physics textbooks, review articles, and lecture notes in condensed matter, topology, superconductivity, and open quantum systems." />
+  <meta property="og:url" content="https://samriddhaganguly.github.io/resources/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
+
+  <!-- Instant pre-paint theme sync -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Formal Physics Literature Typography (STIX Two Text + IBM Plex Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Site-wide Search, Keyboard Shortcuts & Radial Theme Controller -->
+  <script src="/site-extras.js" defer></script>
+
   <style>
-    /* ───────── HEADER & LAYOUT TIGHTENING ───────── */
-    .res-page-header {
-      padding-bottom: 1.75rem !important;
+    /* =========================================================================
+       MATERIAL OBSERVATORY PALETTE
+       Dark Mode  = Cobalt Glass (#020A24, #0A297E, #1F68FF, #BAD6FF)
+       Light Mode = Terracotta   (#3B160C, #9C4126, #DD8259, #F6D2BA)
+       ========================================================================= */
+    :root {
+      --serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --bg: #020a24;
+      --bg-intermediary: #020a24;
+      --bg-intermediary-glow: rgba(10, 41, 126, 0.34);
+      --intermediary-ink: #bad6ff;
+      --intermediary-sub: rgba(237, 243, 255, 0.74);
+      --intermediary-track: rgba(186, 214, 255, 0.16);
+      --intermediary-bar: #bad6ff;
+      --intermediary-rule: rgba(186, 214, 255, 0.12);
+
+      --bg-nav: rgba(2, 10, 34, 0.82);
+      --bg-panel: rgba(3, 12, 40, 0.88);
+      --bg-well: rgba(1, 6, 22, 0.85);
+      --bg-well-hover: rgba(8, 28, 88, 0.82);
+      --bg-well-active: rgba(16, 56, 168, 0.48);
+      --bg-chip: rgba(10, 41, 126, 0.36);
+
+      --accent: #6da3ff;
+      --accent-vivid: #1f68ff;
+      --accent-ice: #bad6ff;
+      --accent-rgb: 31, 104, 255;
+      --accent-ice-rgb: 186, 214, 255;
+      --accent2: #8aaee6;
+
+      --spine-book: #bad6ff;
+      --spine-paper: #1f68ff;
+      --spine-notes: #7f95d1;
+
+      --text: #edf3ff;
+      --text-muted: #a6bce2;
+      --text-dim: #6f88b8;
+
+      --border: rgba(186, 214, 255, 0.18);
+      --border-hover: rgba(109, 163, 255, 0.68);
+      --border-subtle: rgba(186, 214, 255, 0.09);
+
+      --well-shadow:
+        inset 0 2px 5px rgba(0, 3, 12, 0.92),
+        inset 0 1px 1px rgba(0, 3, 12, 0.96),
+        inset 0 -1px 0 rgba(186, 214, 255, 0.14),
+        0 1px 0 rgba(186, 214, 255, 0.05);
+      --well-shadow-hover:
+        inset 0 2px 6px rgba(0, 4, 16, 0.88),
+        inset 0 -1px 0 rgba(186, 214, 255, 0.26),
+        0 0 0 1px rgba(31, 104, 255, 0.24),
+        0 6px 18px -8px rgba(31, 104, 255, 0.36);
+      --well-shadow-active:
+        inset 0 3px 8px rgba(0, 4, 18, 0.95),
+        inset 0 0 0 1px rgba(109, 163, 255, 0.36),
+        0 1px 0 rgba(186, 214, 255, 0.1);
+      --panel-shadow:
+        0 24px 60px -18px rgba(0, 4, 18, 0.72),
+        inset 0 1px 0 rgba(186, 214, 255, 0.14),
+        0 0 0 1px rgba(31, 104, 255, 0.14);
+      --panel-top-rule: linear-gradient(90deg, transparent, #0a297e 18%, #1f68ff 50%, #bad6ff 82%, transparent);
+      --vignette-edge: rgba(1, 5, 20, 0.72);
+      --modal-backdrop: rgba(1, 6, 22, 0.78);
+      --swatch-next: #dd8259;
+
+      --max-w: 1120px;
+      --nav-h: 64px;
     }
 
-    .res-main-section {
-      background: var(--bg);
-      padding-top: 1.5rem !important;
-      padding-bottom: 4.5rem !important;
+    [data-theme="light"] {
+      --bg: #dd8259;
+      --bg-intermediary: #f6d2ba;
+      --bg-intermediary-glow: rgba(221, 130, 89, 0.36);
+      --intermediary-ink: #3b160c;
+      --intermediary-sub: rgba(59, 22, 12, 0.78);
+      --intermediary-track: rgba(59, 22, 12, 0.16);
+      --intermediary-bar: #9c4126;
+      --intermediary-rule: rgba(59, 22, 12, 0.14);
+
+      --bg-nav: rgba(251, 234, 222, 0.88);
+      --bg-panel: rgba(252, 238, 228, 0.91);
+      --bg-well: rgba(242, 207, 184, 0.84);
+      --bg-well-hover: rgba(235, 190, 161, 0.94);
+      --bg-well-active: rgba(156, 65, 38, 0.22);
+      --bg-chip: rgba(156, 65, 38, 0.12);
+
+      --accent: #9c4126;
+      --accent-vivid: #9c4126;
+      --accent-ice: #f6d2ba;
+      --accent-rgb: 156, 65, 38;
+      --accent-ice-rgb: 246, 210, 186;
+      --accent2: #6d2a17;
+
+      --spine-book: #3b160c;
+      --spine-paper: #9c4126;
+      --spine-notes: #b9603e;
+
+      --text: #3b160c;
+      --text-muted: #5f2918;
+      --text-dim: #7f412d;
+
+      --border: rgba(59, 22, 12, 0.24);
+      --border-hover: rgba(59, 22, 12, 0.62);
+      --border-subtle: rgba(59, 22, 12, 0.13);
+
+      --well-shadow:
+        inset 0 2px 4px rgba(59, 22, 12, 0.22),
+        inset 0 1px 1px rgba(59, 22, 12, 0.16),
+        inset 0 -1px 0 rgba(255, 245, 238, 0.86),
+        0 1px 0 rgba(255, 245, 238, 0.5);
+      --well-shadow-hover:
+        inset 0 2px 5px rgba(59, 22, 12, 0.26),
+        inset 0 -1px 0 rgba(255, 245, 238, 0.92),
+        0 0 0 1px rgba(156, 65, 38, 0.22),
+        0 6px 16px -8px rgba(59, 22, 12, 0.3);
+      --well-shadow-active:
+        inset 0 3px 7px rgba(59, 22, 12, 0.32),
+        inset 0 0 0 1px rgba(156, 65, 38, 0.4),
+        0 1px 0 rgba(255, 245, 238, 0.78);
+      --panel-shadow:
+        0 24px 56px -18px rgba(59, 22, 12, 0.32),
+        inset 0 1px 0 rgba(255, 245, 238, 0.88),
+        0 0 0 1px rgba(59, 22, 12, 0.18);
+      --panel-top-rule: linear-gradient(90deg, transparent, #3b160c 16%, #9c4126 48%, #dd8259 78%, #f6d2ba 94%, transparent);
+      --vignette-edge: rgba(59, 22, 12, 0.32);
+      --modal-backdrop: rgba(42, 16, 9, 0.72);
+      --swatch-next: #1f68ff;
     }
 
-    /* ───────── INTERACTIVE COMMAND DOCK ───────── */
-    .library-dock {
-      background: rgba(255, 255, 255, 0.02);
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.65;
+      font-variant-numeric: lining-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    body.scroll-locked {
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       RADIAL IRIS THEME TRANSITION (VIEW TRANSITIONS API)
+       ========================================================================= */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-new(root) {
+      animation: themeIrisReveal 0.54s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes themeIrisReveal {
+      from { clip-path: circle(0px at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
+      to { clip-path: circle(150vmax at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
+    }
+
+    /* =========================================================================
+       FIXED TEXTURED BACKDROP CANVAS & VIGNETTE
+       ========================================================================= */
+    #texture-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .atmosphere-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 35%, transparent 52%, var(--vignette-edge) 100%);
+      transition: background 0.45s ease;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 95;
+      background: var(--accent-vivid);
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================================================
+       OUTBOUND-ONLY INTERMEDIARY PHYSICS PAGE
+       ========================================================================= */
+    #page-stage {
+      position: relative;
+      z-index: 2;
+      opacity: 1;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #page-stage.stage-hidden {
+      opacity: 0;
+      transform: scale(0.992);
+      pointer-events: none;
+    }
+
+    #physics-transition-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-intermediary);
+      background-image: radial-gradient(circle at 50% 45%, var(--bg-intermediary-glow) 0%, var(--bg-intermediary) 66%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s ease;
+    }
+    #physics-transition-veil.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #physics-transition-veil::before {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border: 1px solid var(--intermediary-rule);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      #physics-transition-veil::before { inset: 28px; }
+    }
+
+    .loader-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 24px;
+      transform: translateY(8px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+    #physics-transition-veil.visible .loader-inner {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    #physics-glyph-canvas {
+      width: 144px;
+      height: 144px;
+      display: block;
+    }
+    @media (min-width: 640px) {
+      #physics-glyph-canvas {
+        width: 172px;
+        height: 172px;
+      }
+    }
+
+    .loader-track {
+      width: 138px;
+      height: 2px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--intermediary-track);
+      position: relative;
+    }
+    @media (min-width: 640px) {
+      .loader-track { width: 162px; }
+    }
+    .loader-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: 2px;
+      background: var(--intermediary-bar);
+      will-change: width;
+    }
+    .loader-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--intermediary-ink);
+      text-align: center;
+    }
+    .loader-sub {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--intermediary-sub);
+      letter-spacing: 0.02em;
+      margin-top: -8px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       INDENTED MAGNETIC BUTTONS & ARCHITECTURAL SURFACES
+       ========================================================================= */
+    .ui-btn,
+    .ui-pill {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      overflow: hidden;
+      border-radius: 5px;
+      background: var(--bg-well);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.15rem 1.25rem;
-      margin-bottom: 1.75rem;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-muted);
+      box-shadow: var(--well-shadow);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 0.56rem 1.02rem;
+      will-change: transform;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition:
+        color 0.2s ease,
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+
+    .ui-btn::after,
+    .ui-pill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.26), transparent 72%);
+      transition: opacity 0.25s ease;
+    }
+    .ui-btn:hover::after,
+    .ui-pill:hover::after { opacity: 1; }
+
+    .ui-btn:hover,
+    .ui-pill:hover {
+      color: var(--text);
+      background: var(--bg-well-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+
+    .ui-btn:active,
+    .ui-pill:active {
+      box-shadow: var(--well-shadow-active);
+      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.975);
+    }
+
+    .ui-btn.is-primary,
+    .ui-btn.is-active,
+    .ui-pill.is-active {
+      color: var(--text);
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
+    }
+    .ui-btn.is-primary::before,
+    .ui-btn.is-active::before,
+    .ui-pill.is-active::before {
+      content: '';
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent-vivid);
+      pointer-events: none;
+    }
+
+    .ui-icon-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+    }
+
+    .theme-swatch {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--swatch-next);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.45);
+      transition: background-color 0.35s ease;
+    }
+
+    .glass-sheet {
+      position: relative;
+      background: var(--bg-panel);
+      backdrop-filter: blur(22px) saturate(128%);
+      -webkit-backdrop-filter: blur(22px) saturate(128%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--panel-shadow);
+      overflow: hidden;
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-sheet::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: var(--panel-top-rule);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       TOP NAVIGATION & MOBILE DRAWER
+       ========================================================================= */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--nav-h);
+      background: var(--bg-nav);
+      backdrop-filter: blur(22px) saturate(130%);
+      -webkit-backdrop-filter: blur(22px) saturate(130%);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 3vw, 2rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.2s ease;
+    }
+    .nav-logo span {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .nav-logo:hover { color: var(--accent); }
+
+    .nav-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-links a {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.62rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--bg-well);
+      border-color: var(--border-subtle);
+      box-shadow: var(--well-shadow);
+    }
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
+    }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent-vivid);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .nav-theme-btn {
+      padding: 0.44rem 0.8rem;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-menu-btn span {
+      display: block;
+      width: 15px;
+      height: 1.5px;
+      background: currentColor;
+      border-radius: 1px;
+      transition: transform 0.26s ease, opacity 0.2s ease;
+    }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .nav-menu-btn { display: inline-flex; }
+    }
+
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(1, 5, 18, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      z-index: 75;
+      background: var(--bg-panel);
+      backdrop-filter: blur(26px) saturate(135%);
+      -webkit-backdrop-filter: blur(26px) saturate(135%);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--panel-shadow);
+      padding: calc(1.1rem + env(safe-area-inset-top, 0px)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .drawer-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .drawer-nav {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+    .drawer-nav a {
+      justify-content: space-between;
+      padding: 0.72rem 0.95rem;
+      font-size: 10.5px;
+    }
+
+    /* =========================================================================
+       PAGE SHELL & HEADERS
+       ========================================================================= */
+    .page-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(1.35rem, 3.2vw, 2.5rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 4.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.35rem, 2.6vw, 2rem);
+    }
+
+    .sheet-pad {
+      padding: clamp(1.35rem, 3.2vw, 2.5rem);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.6rem;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      margin: 0 0 0.7rem;
+      font-family: var(--serif);
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.018em;
+      color: var(--text);
+    }
+    .page-title em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+      line-height: 1.72;
+      color: var(--text-muted);
+      max-width: 66ch;
+    }
+
+    .header-metrics {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .metric-well {
+      padding: 0.6rem 0.95rem;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+    }
+    .metric-val {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .metric-lbl {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* =========================================================================
+       INTERACTIVE COMMAND DOCK
+       ========================================================================= */
+    .library-dock {
       display: flex;
       flex-direction: column;
       gap: 1rem;
-    }
-
-    body.light .library-dock {
-      background: rgba(255, 255, 255, 0.72);
+      padding-bottom: 1.35rem;
+      margin-bottom: 1.45rem;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .dock-top {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       flex-wrap: wrap;
     }
 
@@ -55,7 +790,6 @@
       flex: 1 1 260px;
       min-width: 0;
     }
-
     .search-box svg {
       position: absolute;
       left: 0.9rem;
@@ -64,41 +798,39 @@
       color: var(--text-dim);
       pointer-events: none;
     }
-
     .search-input {
       width: 100%;
-      box-sizing: border-box;
-      padding: 0.68rem 2.4rem 0.68rem 2.5rem;
-      background: var(--bg2);
+      padding: 0.65rem 2.35rem 0.65rem 2.45rem;
+      border-radius: 5px;
+      background: var(--bg-well);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      box-shadow: var(--well-shadow);
       color: var(--text);
-      font-family: var(--sans, 'DM Sans', sans-serif);
-      font-size: 0.84rem;
+      font-family: var(--serif);
+      font-size: 0.98rem;
       outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
     }
-
     .search-input::placeholder {
       color: var(--text-dim);
+      font-style: italic;
     }
-
     .search-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(122, 162, 247, 0.14);
+      border-color: var(--border-hover);
+      background: var(--bg-well-hover);
+      box-shadow: var(--well-shadow-hover);
     }
-
     .search-kbd {
       position: absolute;
       right: 0.7rem;
       top: 50%;
       transform: translateY(-50%);
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 9.5px;
       color: var(--text-dim);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.12rem 0.4rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      padding: 0.12rem 0.38rem;
       pointer-events: none;
     }
 
@@ -108,220 +840,128 @@
       gap: 0.5rem;
       flex-wrap: wrap;
     }
-
     .dock-btn {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.62rem 0.9rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg2);
-      color: var(--text-muted);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: all 0.22s ease;
+      padding: 0.56rem 0.9rem;
+      font-size: 9.5px;
       white-space: nowrap;
-    }
-
-    .dock-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .dock-btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(122, 162, 247, 0.1);
     }
 
     .view-switch {
       display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--bg2);
+      gap: 0.25rem;
+      padding: 0.2rem;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
     }
-
     .view-btn {
-      font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.62rem 0.8rem;
-      border: none;
+      padding: 0.38rem 0.72rem;
+      font-size: 9px;
+      border-color: transparent;
       background: transparent;
-      color: var(--text-dim);
-      cursor: pointer;
-      transition: all 0.2s;
+      box-shadow: none;
+    }
+    .view-btn:hover {
+      border-color: var(--border-subtle);
     }
 
-    .view-btn.active {
-      background: rgba(122, 162, 247, 0.14);
-      color: var(--accent);
-    }
-
-    /* ───────── CATEGORY PILLS ───────── */
+    /* Subject Category Strip */
     .cat-strip {
       display: flex;
       gap: 0.45rem;
       overflow-x: auto;
-      padding-bottom: 0.2rem;
+      padding: 2px 1px 4px;
       scrollbar-width: none;
     }
-
     .cat-strip::-webkit-scrollbar { display: none; }
 
     .cat-pill {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.48rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
+      padding: 0.44rem 0.85rem;
+      font-size: 9.5px;
       white-space: nowrap;
       flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: all 0.24s ease;
+    }
+    .pill-count {
+      opacity: 0.62;
+      font-size: 8.5px;
     }
 
-    .cat-pill .pill-count {
-      font-size: 0.55rem;
-      opacity: 0.65;
-    }
-
-    .cat-pill:hover {
-      border-color: rgba(122, 162, 247, 0.45);
-      color: var(--text);
-    }
-
-    .cat-pill.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(122, 162, 247, 0.11);
-      box-shadow: 0 4px 16px rgba(122, 162, 247, 0.12);
-    }
-
-    /* ───────── SUB-FILTERS & STATUS BAR ───────── */
+    /* Sub-filters & Result Counter */
     .dock-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
     }
-
     .type-filters {
       display: flex;
-      gap: 0.35rem;
+      gap: 0.4rem;
       flex-wrap: wrap;
     }
-
     .type-chip {
-      font-family: var(--mono);
-      font-size: 0.56rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.68rem;
-      border-radius: 6px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-dim);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .type-chip:hover {
-      color: var(--text-muted);
-      border-color: var(--border);
-    }
-
-    .type-chip.active {
-      color: var(--accent2);
-      border-color: rgba(123, 158, 168, 0.4);
-      background: rgba(123, 158, 168, 0.08);
+      padding: 0.36rem 0.72rem;
+      font-size: 9px;
     }
 
     .status-meta {
       font-family: var(--mono);
-      font-size: 0.6rem;
+      font-size: 10px;
       letter-spacing: 0.12em;
-      color: var(--text-dim);
       text-transform: uppercase;
+      color: var(--text-dim);
     }
-
     .status-meta strong {
       color: var(--accent);
       font-weight: 500;
     }
 
-    /* ───────── SHELF CARD GRID ───────── */
+    /* =========================================================================
+       SHELF CARD GRID
+       ========================================================================= */
     .shelf-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 0.95rem;
     }
 
     .res-card {
       position: relative;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.4rem 1.45rem 1.2rem;
+      padding: 1.35rem 1.4rem 1.15rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       cursor: pointer;
-      transition:
-        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.28s ease,
-        box-shadow 0.32s ease,
-        background 0.25s ease;
+      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
     }
-
-    /* Colored book-spine left accent */
     .res-card::before {
       content: '';
       position: absolute;
       left: 0;
       top: 0;
       bottom: 0;
-      width: 3px;
+      width: 2.5px;
       background: var(--spine-color, var(--accent));
-      opacity: 0.55;
-      transition: opacity 0.25s, width 0.25s;
+      opacity: 0.62;
+      transition: opacity 0.22s ease, width 0.22s ease;
     }
-
-    .res-card[data-type="book"]   { --spine-color: var(--accent2); }
-    .res-card[data-type="paper"]  { --spine-color: var(--accent); }
-    .res-card[data-type="notes"]  { --spine-color: var(--accent3, #a07bb5); }
+    .res-card[data-type="book"]  { --spine-color: var(--spine-book); }
+    .res-card[data-type="paper"] { --spine-color: var(--spine-paper); }
+    .res-card[data-type="notes"] { --spine-color: var(--spine-notes); }
 
     .res-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(122, 162, 247, 0.34);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
-      background: var(--bg3);
+      border-color: var(--border-hover);
+      background: var(--bg-well-hover);
+      box-shadow: var(--well-shadow-hover);
     }
-
-    body.light .res-card:hover {
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
-    }
-
     .res-card:hover::before {
       opacity: 1;
-      width: 4px;
+      width: 3.5px;
     }
 
     .card-top {
@@ -329,94 +969,72 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
-
     .card-badges {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.38rem;
       flex-wrap: wrap;
     }
 
-    .type-badge {
+    .tag-chip {
       font-family: var(--mono);
-      font-size: 0.54rem;
-      letter-spacing: 0.12em;
+      font-size: 9px;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 0.18rem 0.52rem;
+      padding: 0.2rem 0.52rem;
       border-radius: 4px;
-      border: 1px solid var(--border);
+      background: var(--bg-chip);
+      border: 1px solid var(--border-subtle);
       color: var(--text-muted);
     }
-
-    .type-badge.book  { border-color: rgba(123, 158, 168, 0.4); color: var(--accent2); }
-    .type-badge.paper { border-color: rgba(122, 162, 247, 0.4); color: var(--accent); }
-    .type-badge.notes { border-color: rgba(160, 123, 181, 0.4); color: var(--accent3, #a07bb5); }
-
-    .level-badge {
-      font-family: var(--mono);
-      font-size: 0.54rem;
-      letter-spacing: 0.08em;
+    .tag-chip.is-highlight {
+      border-color: var(--border-hover);
+      color: var(--accent);
+    }
+    .tag-chip.is-dim {
+      background: transparent;
       color: var(--text-dim);
-      padding: 0.18rem 0.48rem;
-      border-radius: 4px;
-      border: 1px solid var(--border);
     }
 
     .save-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-dim);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 30px;
+      height: 30px;
+      padding: 0;
       flex-shrink: 0;
-      transition: all 0.2s;
     }
-
-    .save-btn:hover {
-      border-color: var(--border);
-      color: var(--accent);
-    }
-
     .save-btn.saved {
       color: var(--accent);
-      background: rgba(122, 162, 247, 0.12);
-      border-color: rgba(122, 162, 247, 0.35);
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
     }
 
     .card-title {
+      margin: 0 0 0.3rem;
       font-family: var(--serif);
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       font-weight: 500;
-      line-height: 1.32;
+      line-height: 1.3;
       color: var(--text);
-      margin-bottom: 0.3rem;
     }
-
     .card-author {
-      font-size: 0.78rem;
+      font-size: 0.9rem;
       color: var(--accent2);
       margin-bottom: 0.55rem;
       line-height: 1.45;
     }
-
     .card-note {
-      font-size: 0.81rem;
+      margin: 0 0 0.95rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      line-height: 1.68;
-      margin-bottom: 1rem;
+      line-height: 1.66;
       flex: 1;
     }
-
     .card-id-line {
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 9.5px;
       color: var(--text-dim);
       letter-spacing: 0.04em;
       margin-bottom: 0.85rem;
@@ -430,1316 +1048,2066 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .card-mini-btn {
+      padding: 0.3rem 0.68rem;
+      font-size: 9px;
     }
 
-    .card-link {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: gap 0.2s;
-    }
-
-    .card-link:hover {
-      gap: 0.55rem;
-    }
-
-    .cite-mini-btn {
-      font-family: var(--mono);
-      font-size: 0.56rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.25rem 0.55rem;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-dim);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .cite-mini-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* ───────── COMPACT INDEX VIEW ───────── */
+    /* =========================================================================
+       COMPACT INDEX VIEW
+       ========================================================================= */
     .index-list {
       display: flex;
       flex-direction: column;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
       overflow: hidden;
-      background: var(--bg2);
     }
-
     .index-row {
       display: grid;
-      grid-template-columns: 74px 1fr auto auto;
+      grid-template-columns: 98px minmax(0, 1fr) minmax(0, 210px) auto;
       align-items: center;
-      gap: 1.1rem;
-      padding: 0.95rem 1.25rem;
-      border-bottom: 1px solid var(--border);
+      gap: 1rem;
+      padding: 0.9rem 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background-color 0.2s ease;
     }
-
-    .index-row:last-child {
-      border-bottom: none;
-    }
-
-    .index-row:hover {
-      background: var(--bg3);
-    }
+    .index-row:last-child { border-bottom: none; }
+    .index-row:hover { background: var(--bg-well-hover); }
 
     .index-title {
       font-family: var(--serif);
-      font-size: 1.05rem;
+      font-size: 1.06rem;
+      font-weight: 500;
       color: var(--text);
       line-height: 1.3;
     }
-
     .index-sub {
-      font-size: 0.76rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
-      margin-top: 0.18rem;
+      margin-top: 0.16rem;
+      line-height: 1.4;
     }
-
     .index-id {
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 9.5px;
       color: var(--text-dim);
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
-
     .index-actions {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.4rem;
     }
 
-    /* ───────── EMPTY STATE ───────── */
+    /* =========================================================================
+       EMPTY STATE
+       ========================================================================= */
     .empty-state {
       text-align: center;
-      padding: 3.5rem 1.5rem;
+      padding: 3rem 1.5rem;
+      border-radius: 6px;
+      background: var(--bg-well);
       border: 1px dashed var(--border);
-      border-radius: 12px;
       color: var(--text-muted);
     }
-
     .empty-state h3 {
+      margin: 0 0 0.4rem;
       font-family: var(--serif);
       font-size: 1.35rem;
-      font-weight: 400;
-      margin-bottom: 0.45rem;
+      font-weight: 500;
       color: var(--text);
     }
-
     .empty-state p {
-      font-size: 0.84rem;
-      margin-bottom: 1.1rem;
+      margin: 0 0 1.15rem;
+      font-size: 0.94rem;
     }
 
-    /* ───────── DETAIL MODAL ───────── */
+    /* =========================================================================
+       DETAIL MODAL (MATCHING MATERIAL THEME)
+       ========================================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: rgba(8, 10, 16, 0.78);
+      background: var(--modal-backdrop);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.25rem;
+      padding: 1rem;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.26s ease;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
     }
-
     .modal-backdrop.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
     .modal-card {
-      width: min(600px, 100%);
-      max-height: 88vh;
+      width: min(620px, 100%);
+      max-height: 88dvh;
       overflow-y: auto;
-      background: var(--bg2);
-      border: 1px solid rgba(122, 162, 247, 0.3);
-      border-radius: 16px;
-      padding: 1.85rem 2rem;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
-      transform: translateY(12px) scale(0.98);
+      padding: clamp(1.35rem, 3vw, 2rem);
+      transform: translateY(10px) scale(0.98);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      position: relative;
     }
-
     .modal-backdrop.open .modal-card {
       transform: translateY(0) scale(1);
     }
 
-    .modal-close {
-      position: absolute;
-      top: 1.15rem;
-      right: 1.15rem;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 1.15rem;
-      cursor: pointer;
+    .modal-head {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.65rem;
     }
-
-    .modal-close:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
     .modal-eyebrow {
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 9.5px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
-
     .modal-title {
+      margin: 0;
       font-family: var(--serif);
-      font-size: 1.6rem;
-      font-weight: 400;
+      font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+      font-weight: 500;
       line-height: 1.25;
-      margin-bottom: 0.4rem;
-      padding-right: 2rem;
+      color: var(--text);
     }
-
     .modal-author {
-      font-size: 0.85rem;
+      font-size: 0.96rem;
       color: var(--accent2);
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
     }
-
     .modal-desc {
-      font-size: 0.86rem;
+      margin: 0 0 1.2rem;
+      font-size: 0.97rem;
       color: var(--text-muted);
-      line-height: 1.75;
-      margin-bottom: 1.25rem;
+      line-height: 1.74;
     }
-
     .modal-meta-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.9rem 1rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
       font-family: var(--mono);
-      font-size: 0.64rem;
+      font-size: 10.5px;
       color: var(--text-muted);
       line-height: 1.7;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.3rem;
       word-break: break-word;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
     }
-
+    .modal-meta-box strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
     .modal-footer {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
     }
 
-    .modal-primary-btn {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.68rem 1.2rem;
-      border-radius: 8px;
-      border: 1px solid var(--accent);
-      background: rgba(122, 162, 247, 0.14);
-      color: var(--accent);
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .modal-primary-btn:hover {
-      background: rgba(122, 162, 247, 0.24);
-    }
-
-    /* ───────── TOAST ───────── */
+    /* =========================================================================
+       THEMED TOAST NOTIFICATION
+       ========================================================================= */
     .toast {
       position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      z-index: 1200;
+      bottom: calc(1.35rem + env(safe-area-inset-bottom, 0px));
+      right: 1.35rem;
+      z-index: 1250;
       font-family: var(--mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.1em;
-      padding: 0.7rem 1.1rem;
-      border-radius: 8px;
-      background: var(--bg2);
-      color: var(--accent);
-      border: 1px solid rgba(122, 162, 247, 0.45);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.68rem 1.05rem;
+      border-radius: 5px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--text);
+      border: 1px solid var(--border-hover);
+      box-shadow: var(--panel-shadow);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
-      transition: all 0.25s ease;
+      transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
     .toast.show {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* ───────── RESPONSIVE ───────── */
-    @media (max-width: 760px) {
-      .shelf-grid {
-        grid-template-columns: 1fr;
-      }
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    .site-footer {
+      margin-top: 0.25rem;
+      padding: 1.35rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      padding: 0.38rem 0.72rem;
+      font-size: 9.5px;
+    }
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
 
+    /* =========================================================================
+       RESPONSIVE REFINEMENTS
+       ========================================================================= */
+    @media (max-width: 820px) {
       .index-row {
         grid-template-columns: 1fr auto;
-        gap: 0.6rem;
+        gap: 0.75rem;
       }
-
-      .index-row .type-badge,
+      .index-row .tag-chip,
       .index-row .index-id {
         display: none;
       }
+    }
 
+    @media (max-width: 640px) {
+      .shelf-grid {
+        grid-template-columns: 1fr;
+      }
       .search-kbd {
         display: none;
       }
-
-      .modal-card {
-        padding: 1.4rem 1.35rem;
+      .dock-actions {
+        width: 100%;
+        justify-content: space-between;
       }
+      .dock-btn {
+        flex: 1 1 auto;
+      }
+      .modal-footer .ui-btn {
+        flex: 1 1 auto;
+      }
+      .toast {
+        left: 1rem;
+        right: 1rem;
+        text-align: center;
+      }
+    }
 
-      .modal-title {
-        font-size: 1.35rem;
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      ::view-transition-old(root),
+      ::view-transition-new(root),
+      #physics-transition-veil,
+      #page-stage {
+        animation: none !important;
+        transition: opacity 0.2s ease !important;
       }
     }
   </style>
 </head>
-<script src="/site-extras.js" defer></script>
 <body>
+  <!-- Fixed Procedural Material Backdrop: Cobalt Glass (Dark) / Dense Terracotta (Light) -->
+  <canvas id="texture-backdrop" aria-hidden="true"></canvas>
+  <div class="atmosphere-vignette" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-<nav>
-  <a href="/" class="nav-logo">S<span>.</span>Ganguly</a>
-  <ul class="nav-links">
-    <li><a href="/home/">Home</a></li>
-    <li><a href="/research/">Research</a></li>
-    <li><a href="/cv/">About Me</a></li>
-    <li><a href="/blog/">Blog</a></li>
-    <li><a href="/resources/" class="active">Resources</a></li>
-    <li><a href="/open_board/">open_board</a></li>
-    <li><a href="/courses/">Courses</a></li>
-    <li><a href="/gallery/">Gallery</a></li>
-    <li><a href="/interests/">Interests</a></li>
-    <li><a href="/contact/">Contact</a></li>
-  </ul>
-  <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
-  <button class="nav-hamburger" id="menuBtn" aria-label="Toggle navigation">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<header class="page-header res-page-header">
-  <div class="page-header-inner">
-    <div class="page-eyebrow">Reading Shelf &amp; References</div>
-    <h1 class="page-title">Physics <em>Resources</em></h1>
-    <p class="page-subtitle">Textbooks, review articles, and lecture notes I actually keep coming back to across condensed matter, superconductivity, topology, open quantum systems, and mathematical physics.</p>
+  <!-- Outbound-Only Intermediary Physics Page (activates only when navigating to another page) -->
+  <div id="physics-transition-veil" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <canvas id="physics-glyph-canvas" width="344" height="344" aria-hidden="true"></canvas>
+      <div class="loader-track" aria-hidden="true">
+        <div class="loader-bar" id="loader-bar"></div>
+      </div>
+      <div class="loader-label" id="loader-label">TRANSITIONING</div>
+      <div class="loader-sub" id="loader-sub">Samriddha Ganguly</div>
+    </div>
   </div>
-</header>
 
-<section class="section res-main-section">
-  <div class="section-inner">
+  <!-- Mobile Navigation Drawer -->
+  <div id="drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title">Navigation</span>
+      <button id="drawer-close" type="button" class="ui-btn ui-icon-btn mag-target" data-mag="3.5" aria-label="Close navigation">&times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="/home/" class="ui-btn"><span>Home</span><span>&rarr;</span></a>
+      <a href="/research/" class="ui-btn"><span>Research</span><span>&rarr;</span></a>
+      <a href="/cv/" class="ui-btn"><span>About Me</span><span>&rarr;</span></a>
+      <a href="/blog/" class="ui-btn"><span>Blog</span><span>&rarr;</span></a>
+      <a href="/resources/" class="ui-btn is-active"><span>Resources</span><span>&rarr;</span></a>
+      <a href="/open_board/" class="ui-btn"><span>open_board</span><span>&rarr;</span></a>
+      <a href="/courses/" class="ui-btn"><span>Courses</span><span>&rarr;</span></a>
+      <a href="/gallery/" class="ui-btn"><span>Gallery</span><span>&rarr;</span></a>
+      <a href="/interests/" class="ui-btn"><span>Interests</span><span>&rarr;</span></a>
+      <a href="/contact/" class="ui-btn"><span>Contact</span><span>&rarr;</span></a>
+      <a href="/" class="ui-btn" data-transition-label="ENTERING 3D OBSERVATORY"><span>3D Observatory</span><span>&rarr;</span></a>
+    </nav>
+  </aside>
 
-    <!-- INTERACTIVE COMMAND DOCK -->
-    <div class="library-dock">
-      <div class="dock-top">
-        <div class="search-box">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="searchInput" class="search-input" placeholder="Search by title, author, topic, ISBN, or arXiv..."/>
-          <span class="search-kbd">/</span>
+  <!-- Main Page Stage -->
+  <div id="page-stage">
+    <!-- TOP NAVIGATION -->
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo" data-transition-label="ENTERING 3D OBSERVATORY">S<span>.</span>Ganguly</a>
+
+        <ul class="nav-links" aria-label="Primary Navigation">
+          <li><a href="/home/" class="mag-target" data-mag="3">Home</a></li>
+          <li><a href="/research/" class="mag-target" data-mag="3">Research</a></li>
+          <li><a href="/cv/" class="mag-target" data-mag="3">About Me</a></li>
+          <li><a href="/blog/" class="mag-target" data-mag="3">Blog</a></li>
+          <li><a href="/resources/" class="active mag-target" data-mag="3">Resources</a></li>
+          <li><a href="/open_board/" class="mag-target" data-mag="3">open_board</a></li>
+          <li><a href="/courses/" class="mag-target" data-mag="3">Courses</a></li>
+          <li><a href="/gallery/" class="mag-target" data-mag="3">Gallery</a></li>
+          <li><a href="/interests/" class="mag-target" data-mag="3">Interests</a></li>
+          <li><a href="/contact/" class="mag-target" data-mag="3">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button id="theme-btn" type="button" class="ui-pill nav-theme-btn mag-target" data-mag="4.5" aria-label="Switch Light or Dark Theme">
+            <span class="theme-swatch" aria-hidden="true"></span>
+            <span id="theme-label">LIGHT</span>
+          </button>
+          <button id="menu-btn" type="button" class="ui-pill nav-menu-btn mag-target" data-mag="4" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <span></span><span></span><span></span>
+          </button>
         </div>
+      </div>
+    </header>
 
-        <div class="dock-actions">
-          <button class="dock-btn" id="randomBtn" title="Pick a random resource from current view">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-            Random Pick
-          </button>
-
-          <button class="dock-btn" id="savedToggleBtn" title="View your bookmarked reading list">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-            Saved (<span id="savedCount">0</span>)
-          </button>
-
-          <div class="view-switch" role="group" aria-label="View mode">
-            <button class="view-btn active" data-view="cards">Shelf</button>
-            <button class="view-btn" data-view="index">Index</button>
+    <main class="page-shell">
+      <!-- HEADER SHEET -->
+      <header class="glass-sheet sheet-pad">
+        <div class="header-row">
+          <div>
+            <div class="eyebrow">Reading Shelf &amp; References</div>
+            <h1 class="page-title">Physics <em>Resources</em></h1>
+            <p class="page-subtitle">
+              Textbooks, review articles, and lecture notes I keep coming back to across condensed matter, superconductivity, topology, open quantum systems, and mathematical physics.
+            </p>
+          </div>
+          <div class="header-metrics" aria-label="Library overview">
+            <div class="metric-well">
+              <span class="metric-val" id="totalCountVal">30</span>
+              <span class="metric-lbl">Entries</span>
+            </div>
+            <div class="metric-well">
+              <span class="metric-val">7</span>
+              <span class="metric-lbl">Fields</span>
+            </div>
           </div>
         </div>
-      </div>
+      </header>
 
-      <!-- CATEGORY PILLS -->
-      <div class="cat-strip" id="catStrip"></div>
+      <!-- LIBRARY COMMAND DOCK & SHELF SHEET -->
+      <section class="glass-sheet sheet-pad" aria-label="Curated Physics Library">
+        <div class="library-dock">
+          <div class="dock-top">
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="searchInput" class="search-input" placeholder="Search by title, author, topic, ISBN, or arXiv..." aria-label="Search physics resources" />
+              <span class="search-kbd">/</span>
+            </div>
 
-      <!-- TYPE FILTERS & COUNT -->
-      <div class="dock-bottom">
-        <div class="type-filters" id="typeFilters">
-          <button class="type-chip active" data-type="all">All Formats</button>
-          <button class="type-chip" data-type="book">Textbooks &amp; Books</button>
-          <button class="type-chip" data-type="paper">Papers &amp; Reviews</button>
-          <button class="type-chip" data-type="notes">Lecture Notes &amp; Docs</button>
+            <div class="dock-actions">
+              <button type="button" class="ui-btn dock-btn mag-target" data-mag="3.5" id="randomBtn" title="Pick a random resource from current view">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                Random Pick
+              </button>
+
+              <button type="button" class="ui-btn dock-btn mag-target" data-mag="3.5" id="savedToggleBtn" title="View your bookmarked reading list">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                Saved (<span id="savedCount">0</span>)
+              </button>
+
+              <div class="view-switch" role="group" aria-label="View mode">
+                <button type="button" class="ui-btn view-btn is-active mag-target" data-mag="3" data-view="cards">Shelf</button>
+                <button type="button" class="ui-btn view-btn mag-target" data-mag="3" data-view="index">Index</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CATEGORY PILLS -->
+          <div class="cat-strip" id="catStrip" role="group" aria-label="Filter by subject"></div>
+
+          <!-- TYPE FILTERS & COUNT -->
+          <div class="dock-bottom">
+            <div class="type-filters" id="typeFilters" role="group" aria-label="Filter by format">
+              <button type="button" class="ui-btn type-chip is-active mag-target" data-mag="3" data-type="all">All Formats</button>
+              <button type="button" class="ui-btn type-chip mag-target" data-mag="3" data-type="book">Textbooks &amp; Books</button>
+              <button type="button" class="ui-btn type-chip mag-target" data-mag="3" data-type="paper">Papers &amp; Reviews</button>
+              <button type="button" class="ui-btn type-chip mag-target" data-mag="3" data-type="notes">Lecture Notes &amp; Docs</button>
+            </div>
+            <div class="status-meta" id="statusMeta">Showing <strong>0</strong> items</div>
+          </div>
         </div>
-        <div class="status-meta" id="statusMeta">Showing <strong>0</strong> items</div>
+
+        <!-- DYNAMIC SHELF / INDEX CONTAINER -->
+        <div id="libraryContainer"></div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="glass-sheet site-footer">
+        <a href="/" class="nav-logo" data-transition-label="ENTERING 3D OBSERVATORY">S<span>.</span>Ganguly</a>
+        <ul class="footer-links">
+          <li><a href="/research/" class="ui-btn mag-target" data-mag="3">Research</a></li>
+          <li><a href="/publications/" class="ui-btn mag-target" data-mag="3">Publications</a></li>
+          <li><a href="/contact/" class="ui-btn mag-target" data-mag="3">Contact</a></li>
+        </ul>
+        <span class="footer-copy">&copy; 2026 Samriddha Ganguly</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="glass-sheet modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-eyebrow" id="modalEyebrow"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+        </div>
+        <button type="button" class="ui-btn ui-icon-btn mag-target" data-mag="3.5" id="modalClose" aria-label="Close details">&times;</button>
+      </div>
+      <div class="modal-author" id="modalAuthor"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-meta-box" id="modalMeta"></div>
+      <div class="modal-footer">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="ui-btn is-primary mag-target" data-mag="4" id="modalLink">Open Resource &nearr;</a>
+        <button type="button" class="ui-btn mag-target" data-mag="4" id="modalCopyBtn">Copy Citation</button>
+        <button type="button" class="ui-btn mag-target" data-mag="4" id="modalSaveBtn">Save to List</button>
       </div>
     </div>
-
-    <!-- DYNAMIC CONTENT CONTAINER -->
-    <div id="libraryContainer"></div>
-
   </div>
-</section>
 
-<!-- DETAIL MODAL -->
-<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-label="Resource details">
-  <div class="modal-card">
-    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
-    <div class="modal-eyebrow" id="modalEyebrow"></div>
-    <h2 class="modal-title" id="modalTitle"></h2>
-    <div class="modal-author" id="modalAuthor"></div>
-    <p class="modal-desc" id="modalDesc"></p>
-    <div class="modal-meta-box" id="modalMeta"></div>
-    <div class="modal-footer">
-      <a href="#" target="_blank" rel="noopener" class="modal-primary-btn" id="modalLink">Open Resource ↗</a>
-      <button class="dock-btn" id="modalCopyBtn">Copy Citation</button>
-      <button class="dock-btn" id="modalSaveBtn">Save to List</button>
-    </div>
-  </div>
-</div>
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Citation copied to clipboard</div>
 
-<!-- TOAST -->
-<div class="toast" id="toast">Citation copied to clipboard</div>
+  <!-- =========================================================================
+       MATERIAL TEXTURES, MAGNETICS, LIBRARY ENGINE & OUTBOUND INTERMEDIARY
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
 
-<footer>
-  <div class="footer-inner">
-    <a href="/" class="footer-logo">S<span>.</span>Ganguly</a>
-    <ul class="footer-links">
-      <li><a href="/research/">Research</a></li>
-      <li><a href="/publications/">Publications</a></li>
-      <li><a href="/contact/">Contact</a></li>
-    </ul>
-    <span class="footer-copy">© 2026 Samriddha Ganguly</span>
-  </div>
-</footer>
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-<script>
-  const CATEGORIES = [
-    { id: 'all',   label: 'All Topics' },
-    { id: 'sc',    label: 'Superconductivity' },
-    { id: 'topo',  label: 'Topological Matter' },
-    { id: 'openq', label: 'Open Quantum Systems' },
-    { id: 'math',  label: 'Mathematical Physics' },
-    { id: 'qft',   label: 'Quantum Field Theory' },
-    { id: 'comp',  label: 'Computational' },
-    { id: 'pop',   label: 'Popular Science & Essays' }
-  ];
+      let currentThemeKey = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', currentThemeKey);
+      document.body.classList.toggle('light', currentThemeKey === 'light');
 
-  const RESOURCES = [
-    // ── SUPERCONDUCTIVITY ──
-    {
-      id: 'tinkham-sc',
-      category: 'sc',
-      categoryLabel: 'Superconductivity',
-      type: 'book',
-      typeLabel: 'Textbook',
-      level: 'Graduate',
-      title: 'Introduction to Superconductivity (2nd ed.)',
-      author: 'Michael Tinkham',
-      venue: 'Dover Publications (2004)',
-      identifier: 'ISBN 978-0-486-43503-9',
-      url: 'https://search.worldcat.org/search?q=bn:9780486435039',
-      note: 'Standard reference covering London equations, Ginzburg-Landau theory, BCS pairing, vortices, and Josephson junctions. Reliable for both experimentalists and theorists.',
-      citation: 'M. Tinkham, Introduction to Superconductivity, 2nd ed. (Dover Publications, 2004), ISBN 978-0-486-43503-9.'
-    },
-    {
-      id: 'degennes-sc',
-      category: 'sc',
-      categoryLabel: 'Superconductivity',
-      type: 'book',
-      typeLabel: 'Textbook',
-      level: 'Graduate',
-      title: 'Superconductivity of Metals and Alloys',
-      author: 'Pierre-Gilles de Gennes',
-      venue: 'CRC Press / Westview (1999)',
-      identifier: 'ISBN 978-0-7382-0101-6',
-      url: 'https://search.worldcat.org/search?q=bn:9780738201016',
-      note: 'Direct, physical derivation of the Bogoliubov-de Gennes equations, dirty superconductors, and proximity effects without unnecessary formalism.',
-      citation: 'P. G. de Gennes, Superconductivity of Metals and Alloys (Westview Press, 1999), ISBN 978-0-7382-0101-6.'
-    },
-    {
-      id: 'kopnin-noneq',
-      category: 'sc',
-      categoryLabel: 'Superconductivity',
-      type: 'book',
-      typeLabel: 'Textbook',
-      level: 'Research',
-      title: 'Theory of Nonequilibrium Superconductivity',
-      author: 'Nikolai B. Kopnin',
-      venue: 'Oxford University Press (2001)',
-      identifier: 'ISBN 978-0-19-850788-8',
-      url: 'https://search.worldcat.org/search?q=bn:9780198507888',
-      note: 'Comprehensive treatment of quasiclassical Keldysh Green\'s functions, Eilenberger and Usadel equations, stimulated superconductivity, and vortex dynamics.',
-      citation: 'N. B. Kopnin, Theory of Nonequilibrium Superconductivity (Oxford University Press, 2001), ISBN 978-0-19-850788-8.'
-    },
-    {
-      id: 'bergeret-rmp',
-      category: 'sc',
-      categoryLabel: 'Superconductivity',
-      type: 'paper',
-      typeLabel: 'Review',
-      level: 'Research',
-      title: 'Colloquium: Nonequilibrium effects in superconductors with a spin-splitting field',
-      author: 'F. S. Bergeret, M. Silaev, P. Virtanen, and T. T. Heikkilä',
-      venue: 'Rev. Mod. Phys. 90, 041001 (2018)',
-      identifier: 'DOI: 10.1103/RevModPhys.90.041001 · arXiv:1706.08268',
-      url: 'https://doi.org/10.1103/RevModPhys.90.041001',
-      note: 'Modern review of spin-split superconductors, S/FI interfaces, spin accumulation, and spin-dependent thermoelectric and kinetic effects.',
-      citation: 'F. S. Bergeret, M. Silaev, P. Virtanen, and T. T. Heikkilä, Rev. Mod. Phys. 90, 041001 (2018).'
-    },
-    {
-      id: 'alicea-majorana',
-      category: 'sc',
-      categoryLabel: 'Superconductivity',
-      type: 'paper',
-      typeLabel: 'Review',
-      level: 'Research',
-      title: 'New directions in the pursuit of Majorana fermions in solid state systems',
-      author: 'Jason Alicea',
-      venue: 'Rep. Prog. Phys. 75, 076501 (2012)',
-      identifier: 'DOI: 10.1088/0034-4885/75/7/076501 · arXiv:1202.1293',
-      url: 'https://arxiv.org/abs/1202.1293',
-      note: 'Clear introduction to the Kitaev chain, proximity-induced p-wave pairing in nanowires, and experimental signatures of Majorana zero modes.',
-      citation: 'J. Alicea, Rep. Prog. Phys. 75, 076501 (2012), arXiv:1202.1293.'
-    },
+      /* -----------------------------------------------------------------------
+         1. PROCEDURAL TEXTURE BACKDROP
+            DARK  = COBALT GLASS LED MATRIX
+            LIGHT = VERY SMALL, DENSE MICRO-TERRACOTTA TRUCHET WEAVE
+         ----------------------------------------------------------------------- */
+      const textureCanvas = document.getElementById('texture-backdrop');
 
-    // ── TOPOLOGICAL MATTER ──
-    {
-      id: 'bernevig-hughes',
-      category: 'topo',
-      categoryLabel: 'Topological Matter',
-      type: 'book',
-      typeLabel: 'Textbook',
-      level: 'Graduate',
-      title: 'Topological Insulators and Topological Superconductors',
-      author: 'B. Andrei Bernevig with Taylor L. Hughes',
-      venue: 'Princeton University Press (2013)',
-      identifier: 'ISBN 978-0-691-15175-5',
-      url: 'https://search.worldcat.org/search?q=bn:9780691151755',
-      note: 'Model-driven introduction to topological band theory, starting from the SSH and Haldane models and building up to Chern insulators, Z2 invariants, and topological superconductors.',
-      citation: 'B. A. Bernevig and T. L. Hughes, Topological Insulators and Topological Superconductors (Princeton University Press, 2013), ISBN 978-0-691-15175-5.'
-    },
-    {
-      id: 'vanderbilt-berry',
-      category: 'topo',
-      categoryLabel: 'Topological Matter',
-      type: 'book',
-      typeLabel: 'Textbook',
-      level: 'Graduate',
-      title: 'Berry Phases in Electronic Structure Theory',
-      author: 'David Vanderbilt',
-      venue: 'Cambridge University Press (2018)',
-      identifier: 'ISBN 978-1-107-15765-1',
-      url: 'https://search.worldcat.org/search?q=bn:9781107157651',
-      note: 'Thorough treatment of Berry phases, Wannier functions, electric polarization, and numerical computation of topological invariants on discrete k-meshes.',
-      citation: 'D. Vanderbilt, Berry Phases in Electronic Structure Theory (Cambridge University Press, 2018), ISBN 978-1-107-15765-1.'
-    },
-    {
-      id: 'xiao-berry-rmp',
-      category: 'topo',
-      categoryLabel: 'Topological Matter',
-      type: 'paper',
-      typeLabel: 'Review',
-      level: 'Advanced UG',
-      title: 'Berry phase effects on electronic properties',
-      author: 'Di Xiao, Ming-Che Chang, and Qian Niu',
-      venue: 'Rev. Mod. Phys. 82, 1959 (2010)',
-      identifier: 'DOI: 10.1103/RevModPhys.82.1959 · arXiv:0907.2021',
-      url: 'https://doi.org/10.1103/RevModPhys.82.1959',
-      note: 'Self-contained review linking Berry curvature to semiclassical wavepacket dynamics, anomalous velocity, orbital magnetization, and Hall transport.',
-      citation: 'D. Xiao, M.-C. Chang, and Q. Niu, Rev. Mod. Phys. 82, 1959 (2010).'
-    },
-    {
-      id: 'hasan-kane',
-      category: 'topo',
-      categoryLabel: 'Topological Matter',
-      type: 'paper',
-      typeLabel: 'Review',
-      level: 'Graduate',
-      title: 'Colloquium: Topological insulators',
-      author: 'M. Z. Hasan and C. L. Kane',
-      venue: 'Rev. Mod. Phys. 82, 3045 (2010)',
-      identifier: 'DOI: 10.1103/RevModPhys.82.3045 · arXiv:1002.3895',
-      url: 'https://doi.org/10.1103/RevModPhys.82.3045',
-      note: 'Classic overview of 2D and 3D time-reversal invariant topological insulators, helical surface states, and early ARPES and transport experiments.',
-      citation: 'M. Z. Hasan and C. L. Kane, Rev. Mod. Phys. 82, 3045 (2010).'
-    },
-    {
-      id: 'chiu-classification',
-      category: 'topo',
-      categoryLabel: 'Topological Matter',
-      type: 'paper',
-      typeLabel: 'Review',
-      level: 'Research',
-      title: 'Classification of topological quantum matter with symmetries',
-      author: 'Ching-Kai Chiu, Jeffrey C. Y. Teo, Andreas P. Schnyder, and Shinsei Ryu',
-      venue: 'Rev. Mod. Phys. 88, 035005 (2016)',
-      identifier: 'DOI: 10.1103/RevModPhys.88.035005 · arXiv:1505.03535',
-      url: 'https://doi.org/10.1103/RevModPhys.88.035005',
-      note: 'Systematic guide to the tenfold Altland-Zirnbauer symmetry classification, crystalline symmetries, and topological defects.',
-      citation: 'C.-K. Chiu, J. C. Y. Teo, A. P. Schnyder, and S. Ryu, Rev. Mod. Phys. 88, 035005 (2016).'
-    },
-    {
-      id: 'mcclarty-magnons',
-      category: 'topo',
-      categoryLabel: 'Topological Matter',
-      type: 'paper',
-      typeLabel: 'Review',
-      level: 'Research',
-      title: 'Topological Magnons: A Review',
-      author: 'Paul A. McClarty',
-      venue: 'Annu. Rev. Condens. Matter Phys. 13, 171 (2022)',
-      identifier: 'DOI: 10.1146/annurev-conmatphys-031620-104715 · arXiv:2106.01430',
-      url: 'https://arxiv.org/abs/2106.01430',
-      note: 'Very clear review of bosonic topological band theory in magnets, covering magnon Chern insulators, Dirac and Weyl magnons, and thermal Hall signatures.',
-      citation: 'P. A. McClarty, Annu. Rev. Condens. Matter Phys. 13, 171 (2022), arXiv:2106.01430.'
-    },
-
-    // ── OPEN QUANTUM SYSTEMS ──
-    {
-      id: 'breuer-petruccione',
-      category: 'openq',
-      categoryLabel: 'Open Quantum Systems',
-      type: 'book',
-      typeLabel: 'Textbook',
-      level: 'Graduate',
-      title: 'The Theory of Open Quantum Systems',
-      author: 'Heinz-Peter Breuer and Francesco Petruccione',
-      venue: 'Oxford University Press (2002)',
-      identifier: 'ISBN 978-0-19-852063-4',
-      url: 'https://search.worldcat.org/search?q=bn:9780198520634',
-      note: 'Primary textbook for quantum dynamical semigroups, microscopic derivations of Lindblad master equations, quantum regression theorem, and non-Markovian dynamics.',
-      citation: 'H.-P. Breuer and F. Petruccione, The Theory of Open Quantum Systems (Oxford University Press, 2002), ISBN 978-0-19-852063-4.'
-    },
-    {
-      id: 'zurek-decoherence',
-      category: 'openq',
-      categoryLabel: 'Open Quantum Systems',
-      type: 'paper',
-      typeLabel: 'Review',
-      level: 'Graduate',
-      title: 'Decoherence, einselection, and the quantum origins of the classical',
-      author: 'Wojciech Hubert Zurek',
-      venue: 'Rev. Mod. Phys. 75, 715 (2003)',
-      identifier: 'DOI: 10.1103/RevModPhys.75.715 · arXiv:quant-ph/0105127',
-      url: 'https://doi.org/10.1103/RevModPhys.75.715',
-      note: 'Foundational review explaining environment-induced superselection, pointer states, and how environmental entanglement suppresses coherence.',
-      citation: 'W. H. Zurek, Rev. Mod. Phys. 75, 715 (2003).'
-    },
-    {
-      id: 'manzano-lindblad',
-      category: 'openq',
-      categoryLabel: 'Open Quantum Systems',
-      type: 'paper',
-      typeLabel: 'Tutorial',
-      level: 'Advanced UG',
-      title: 'A short introduction to the Lindblad master equation',
-      author: 'Daniel Manzano',
-      venue: 'AIP Advances 10, 025106 (2020)',
-      identifier: 'DOI: 10.1063/1.5115323 · arXiv:1906.04478',
-      url: 'https://arxiv.org/abs/1906.04478',
-      note: 'Concise, practical walkthrough of the Born-Markov and secular approximations, jump operators, and steady-state solutions.',
-      citation: 'D. Manzano, AIP Advances 10, 025106 (2020), arXiv:1906.04478.'
-    },
-
-    // ── MATHEMATICAL PHYSICS ──
-    {
-      id: 'nakahara-gtp',
-      category: 'math',
-      categoryLabel: 'Mathematical Physics',
-      type: 'book',
-      typeLabel: 'Textbook',
-      level: 'Graduate',
-      title: 'Geometry, Topology and Physics (2nd ed.)',
-      author: 'Mikio Nakahara',
-      venue: 'CRC Press / Taylor & Francis (2003)',
-      identifier: 'ISBN 978-0-7503-0606-5',
-      url: 'https://www.taylorfrancis.com/books/mono/10.1201/9781315275826/geometry-topology-physics-mikio-nakahara',
-      note: 'Best single-volume reference for manifolds, homology, de Rham cohomology, fiber bundles, connections, and characteristic classes aimed at physicists.',
-      citation: 'M. Nakahara, Geometry, Topology and Physics, 2nd ed. (CRC Press, 2003), ISBN 978-0-7503-0606-5.'
-    },
-    {
-      id: 'bott-tu',
-      category: 'math',
-      categoryLabel: 'Mathematical Physics',
-      type: 'book',
-      typeLabel: 'Textbook',
-      level: 'Graduate',
-      title: 'Differential Forms in Algebraic Topology',
-      author: 'Raoul Bott and Loring W. Tu',
-      venue: 'Springer GTM 82 (1982)',
-      identifier: 'ISBN 978-0-387-90613-3 · DOI: 10.1007/978-1-4757-3951-0',
-      url: 'https://doi.org/10.1007/978-1-4757-3951-0',
-      note: 'Rigorous yet readable treatment of de Rham cohomology, Mayer-Vietoris sequences, spectral sequences, and characteristic classes.',
-      citation: 'R. Bott and L. W. Tu, Differential Forms in Algebraic Topology (Springer, 1982), ISBN 978-0-387-90613-3.'
-    },
-    {
-      id: 'tung-groups',
-      category: 'math',
-      categoryLabel: 'Mathematical Physics',
-      type: 'book',
-      typeLabel: 'Textbook',
-      level: 'Advanced UG',
-      title: 'Group Theory in Physics',
-      author: 'Wu-Ki Tung',
-      venue: 'World Scientific (1985)',
-      identifier: 'ISBN 978-9971-966-57-7 · DOI: 10.1142/0097',
-      url: 'https://doi.org/10.1142/0097',
-      note: 'Clean treatment of finite groups, Lie groups, and representation theory written directly for physics applications.',
-      citation: 'W.-K. Tung, Group Theory in Physics (World Scientific, 1985), ISBN 978-9971-966-57-7.'
-    },
-    {
-      id: 'etingof-lie',
-      category: 'math',
-      categoryLabel: 'Mathematical Physics',
-      type: 'notes',
-      typeLabel: 'Lecture Notes',
-      level: 'Graduate',
-      title: 'Lie Groups and Lie Algebras I (MIT 18.745)',
-      author: 'Pavel Etingof',
-      venue: 'MIT OpenCourseWare (Fall 2020)',
-      identifier: 'Open PDF · MIT OCW 18.745',
-      url: 'https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec_full.pdf',
-      note: 'Complete lecture notes covering Lie algebras, root systems, Dynkin diagrams, and representations of semisimple Lie groups.',
-      citation: 'P. Etingof, Lie Groups and Lie Algebras I, MIT OpenCourseWare 18.745 (2020).'
-    },
-    {
-      id: 'arnold-mech',
-      category: 'math',
-      categoryLabel: 'Mathematical Physics',
-      type: 'book',
-      typeLabel: 'Textbook',
-      level: 'Graduate',
-      title: 'Mathematical Methods of Classical Mechanics (2nd ed.)',
-      author: 'V. I. Arnold',
-      venue: 'Springer GTM 60 (1989)',
-      identifier: 'ISBN 978-0-387-96890-2 · DOI: 10.1007/978-1-4757-2063-1',
-      url: 'https://doi.org/10.1007/978-1-4757-2063-1',
-      note: 'Symplectic geometry, Hamiltonian flows, and integrable systems presented with geometric clarity.',
-      citation: 'V. I. Arnold, Mathematical Methods of Classical Mechanics, 2nd ed. (Springer, 1989), ISBN 978-0-387-96890-2.'
-    },
-
-    // ── QUANTUM FIELD THEORY ──
-    {
-      id: 'altland-simons',
-      category: 'qft',
-      categoryLabel: 'Quantum Field Theory',
-      type: 'book',
-      typeLabel: 'Textbook',
-      level: 'Graduate',
-      title: 'Condensed Matter Field Theory (2nd ed.)',
-      author: 'Alexander Altland and Ben Simons',
-      venue: 'Cambridge University Press (2010)',
-      identifier: 'ISBN 978-0-521-76975-4',
-      url: 'https://search.worldcat.org/search?q=bn:9780521769754',
-      note: 'Essential field theory reference for condensed matter: coherent-state path integrals, Hubbard-Stratonovich decoupling, renormalization group, and Keldysh methods.',
-      citation: 'A. Altland and B. Simons, Condensed Matter Field Theory, 2nd ed. (Cambridge University Press, 2010), ISBN 978-0-521-76975-4.'
-    },
-    {
-      id: 'peskin-schroeder',
-      category: 'qft',
-      categoryLabel: 'Quantum Field Theory',
-      type: 'book',
-      typeLabel: 'Textbook',
-      level: 'Graduate',
-      title: 'An Introduction to Quantum Field Theory',
-      author: 'Michael E. Peskin and Daniel V. Schroeder',
-      venue: 'CRC Press / Westview (1995)',
-      identifier: 'ISBN 978-0-201-50397-5',
-      url: 'https://search.worldcat.org/search?q=bn:9780201503975',
-      note: 'Standard first graduate text for canonical quantization, Feynman diagrams, QED, renormalization, and non-Abelian gauge theory.',
-      citation: 'M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Westview Press, 1995), ISBN 978-0-201-50397-5.'
-    },
-    {
-      id: 'tong-qft',
-      category: 'qft',
-      categoryLabel: 'Quantum Field Theory',
-      type: 'notes',
-      typeLabel: 'Lecture Notes',
-      level: 'Graduate',
-      title: 'Lectures on Quantum Field Theory',
-      author: 'David Tong',
-      venue: 'University of Cambridge (DAMTP)',
-      identifier: 'Open PDF · DAMTP Cambridge',
-      url: 'https://www.damtp.cam.ac.uk/user/tong/qft.html',
-      note: 'Clear, well-paced lecture notes on classical fields, canonical quantization, Dirac spinors, and interacting field theories.',
-      citation: 'D. Tong, Lectures on Quantum Field Theory, University of Cambridge (DAMTP).'
-    },
-    {
-      id: 'shankar-rg',
-      category: 'qft',
-      categoryLabel: 'Quantum Field Theory',
-      type: 'paper',
-      typeLabel: 'Review',
-      level: 'Graduate',
-      title: 'Renormalization-group approach to interacting fermions',
-      author: 'R. Shankar',
-      venue: 'Rev. Mod. Phys. 66, 129 (1994)',
-      identifier: 'DOI: 10.1103/RevModPhys.66.129',
-      url: 'https://doi.org/10.1103/RevModPhys.66.129',
-      note: 'Pedagogical derivation of Wilsonian RG for Fermi liquids, showing directly why BCS pairing appears as a marginal instability.',
-      citation: 'R. Shankar, Rev. Mod. Phys. 66, 129 (1994).'
-    },
-    {
-      id: 'kardar-fields',
-      category: 'qft',
-      categoryLabel: 'Quantum Field Theory',
-      type: 'book',
-      typeLabel: 'Textbook',
-      level: 'Graduate',
-      title: 'Statistical Physics of Fields',
-      author: 'Mehran Kardar',
-      venue: 'Cambridge University Press (2007)',
-      identifier: 'ISBN 978-0-521-87341-3',
-      url: 'https://search.worldcat.org/search?q=bn:9780521873413',
-      note: 'Concise, well-structured treatment of Landau-Ginzburg theory, fluctuations, scaling, and the epsilon expansion.',
-      citation: 'M. Kardar, Statistical Physics of Fields (Cambridge University Press, 2007), ISBN 978-0-521-87341-3.'
-    },
-
-    // ── COMPUTATIONAL PHYSICS ──
-    {
-      id: 'sandvik-spin',
-      category: 'comp',
-      categoryLabel: 'Computational',
-      type: 'paper',
-      typeLabel: 'Lecture Notes',
-      level: 'Graduate',
-      title: 'Computational Studies of Quantum Spin Systems',
-      author: 'Anders W. Sandvik',
-      venue: 'AIP Conf. Proc. 1297, 135 (2010)',
-      identifier: 'DOI: 10.1063/1.3518900 · arXiv:1101.3281',
-      url: 'https://arxiv.org/abs/1101.3281',
-      note: 'Practical guide to exact diagonalization with lattice symmetries, Lanczos methods, and quantum Monte Carlo for spin Hamiltonians.',
-      citation: 'A. W. Sandvik, AIP Conf. Proc. 1297, 135 (2010), arXiv:1101.3281.'
-    },
-    {
-      id: 'schollwock-dmrg',
-      category: 'comp',
-      categoryLabel: 'Computational',
-      type: 'paper',
-      typeLabel: 'Review',
-      level: 'Research',
-      title: 'The density-matrix renormalization group in the age of matrix product states',
-      author: 'Ulrich Schollwöck',
-      venue: 'Annals of Physics 326, 96 (2011)',
-      identifier: 'DOI: 10.1016/j.aop.2010.09.012 · arXiv:1008.3477',
-      url: 'https://arxiv.org/abs/1008.3477',
-      note: 'Standard reference connecting DMRG algorithms to the Matrix Product State formalism and time-evolution methods.',
-      citation: 'U. Schollwöck, Ann. Phys. 326, 96 (2011), arXiv:1008.3477.'
-    },
-    {
-      id: 'orus-tensor',
-      category: 'comp',
-      categoryLabel: 'Computational',
-      type: 'paper',
-      typeLabel: 'Review',
-      level: 'Research',
-      title: 'A practical introduction to tensor networks: Matrix product states and projected entangled pair states',
-      author: 'Román Orús',
-      venue: 'Annals of Physics 349, 117 (2014)',
-      identifier: 'DOI: 10.1016/j.aop.2014.06.013 · arXiv:1306.2164',
-      url: 'https://arxiv.org/abs/1306.2164',
-      note: 'Accessible introduction to tensor network diagrams, area laws, MPS, and PEPS for correlated lattice models.',
-      citation: 'R. Orús, Ann. Phys. 349, 117 (2014), arXiv:1306.2164.'
-    },
-    {
-      id: 'pythtb-docs',
-      category: 'comp',
-      categoryLabel: 'Computational',
-      type: 'notes',
-      typeLabel: 'Documentation',
-      level: 'Advanced UG',
-      title: 'PythTB: Python Tight Binding Package & Examples',
-      author: 'Sinisa Coh and David Vanderbilt',
-      venue: 'Rutgers University',
-      identifier: 'Open Docs · Python Package',
-      url: 'https://www.physics.rutgers.edu/pythtb/',
-      note: 'Clean Python toolkit for building tight-binding models, computing ribbon edge spectra, Berry phases, and Chern numbers.',
-      citation: 'S. Coh and D. Vanderbilt, Python Tight Binding (PythTB), Rutgers University.'
-    },
-    {
-      id: 'carrasquilla-ml',
-      category: 'comp',
-      categoryLabel: 'Computational',
-      type: 'paper',
-      typeLabel: 'Paper',
-      level: 'Research',
-      title: 'Machine learning phases of matter',
-      author: 'Juan Carrasquilla and Roger G. Melko',
-      venue: 'Nature Physics 13, 431 (2017)',
-      identifier: 'DOI: 10.1038/nphys4035 · arXiv:1605.01735',
-      url: 'https://arxiv.org/abs/1605.01735',
-      note: 'Early demonstration of using neural networks to classify ordered and topological phases directly from Monte Carlo spin configurations.',
-      citation: 'J. Carrasquilla and R. G. Melko, Nature Physics 13, 431 (2017), arXiv:1605.01735.'
-    },
-
-    // ── POPULAR SCIENCE & ESSAYS ──
-    {
-      id: 'anderson-more',
-      category: 'pop',
-      categoryLabel: 'Popular Science & Essays',
-      type: 'paper',
-      typeLabel: 'Essay',
-      level: 'General',
-      title: 'More Is Different',
-      author: 'Philip W. Anderson',
-      venue: 'Science 177, 393 (1972)',
-      identifier: 'DOI: 10.1126/science.177.4047.393',
-      url: 'https://doi.org/10.1126/science.177.4047.393',
-      note: 'The classic four-page essay on symmetry breaking and emergence, explaining why condensed matter physics has its own fundamental laws.',
-      citation: 'P. W. Anderson, Science 177, 393 (1972).'
-    },
-    {
-      id: 'feynman-character',
-      category: 'pop',
-      categoryLabel: 'Popular Science & Essays',
-      type: 'book',
-      typeLabel: 'Book',
-      level: 'General',
-      title: 'The Character of Physical Law',
-      author: 'Richard P. Feynman',
-      venue: 'MIT Press (2017 ed.)',
-      identifier: 'ISBN 978-0-262-53341-6',
-      url: 'https://search.worldcat.org/search?q=bn:9780262533416',
-      note: 'Seven Messenger Lectures from 1964 on symmetry, conservation laws, irreversibility, and how physicists actually search for new laws.',
-      citation: 'R. P. Feynman, The Character of Physical Law (MIT Press, 2017), ISBN 978-0-262-53341-6.'
-    },
-    {
-      id: 'feynman-qed',
-      category: 'pop',
-      categoryLabel: 'Popular Science & Essays',
-      type: 'book',
-      typeLabel: 'Book',
-      level: 'General',
-      title: 'QED: The Strange Theory of Light and Matter',
-      author: 'Richard P. Feynman',
-      venue: 'Princeton University Press (2006 ed.)',
-      identifier: 'ISBN 978-0-691-12575-6',
-      url: 'https://search.worldcat.org/search?q=bn:9780691125756',
-      note: 'Explains path integrals, probability amplitudes, and quantum electrodynamics using rotating arrows instead of equations.',
-      citation: 'R. P. Feynman, QED: The Strange Theory of Light and Matter (Princeton University Press, 2006), ISBN 978-0-691-12575-6.'
-    },
-    {
-      id: 'laughlin-universe',
-      category: 'pop',
-      categoryLabel: 'Popular Science & Essays',
-      type: 'book',
-      typeLabel: 'Book',
-      level: 'General',
-      title: 'A Different Universe: Reinventing Physics from the Bottom Down',
-      author: 'Robert B. Laughlin',
-      venue: 'Basic Books (2005)',
-      identifier: 'ISBN 978-0-465-03828-2',
-      url: 'https://search.worldcat.org/search?q=bn:9780465038282',
-      note: 'Sharp, opinionated case for emergence in modern physics from a condensed matter theorist.',
-      citation: 'R. B. Laughlin, A Different Universe (Basic Books, 2005), ISBN 978-0-465-03828-2.'
-    },
-    {
-      id: 'farmelo-dirac',
-      category: 'pop',
-      categoryLabel: 'Popular Science & Essays',
-      type: 'book',
-      typeLabel: 'Book',
-      level: 'General',
-      title: 'The Strangest Man: The Hidden Life of Paul Dirac',
-      author: 'Graham Farmelo',
-      venue: 'Basic Books (2009)',
-      identifier: 'ISBN 978-0-465-02210-6',
-      url: 'https://search.worldcat.org/search?q=bn:9780465022106',
-      note: 'Detailed, well-researched biography of Paul Dirac that takes his mathematics and personality equally seriously.',
-      citation: 'G. Farmelo, The Strangest Man: The Hidden Life of Paul Dirac (Basic Books, 2009), ISBN 978-0-465-02210-6.'
-    },
-    {
-      id: 'weinberg-dreams',
-      category: 'pop',
-      categoryLabel: 'Popular Science & Essays',
-      type: 'book',
-      typeLabel: 'Book',
-      level: 'General',
-      title: 'Dreams of a Final Theory',
-      author: 'Steven Weinberg',
-      venue: 'Vintage Books (1994)',
-      identifier: 'ISBN 978-0-679-74408-5',
-      url: 'https://search.worldcat.org/search?q=bn:9780679744085',
-      note: 'Thoughtful defense of reductionism and symmetry principles in fundamental physics, making a great counterweight to Anderson and Laughlin.',
-      citation: 'S. Weinberg, Dreams of a Final Theory (Vintage Books, 1994), ISBN 978-0-679-74408-5.'
-    }
-  ];
-
-  // ───────── STATE ─────────
-  let activeCategory = 'all';
-  let activeType = 'all';
-  let searchQuery = '';
-  let viewMode = 'cards';
-  let onlySaved = false;
-  let savedIds = new Set(JSON.parse(localStorage.getItem('sg_saved_resources') || '[]'));
-  let activeModalItem = null;
-
-  const catStrip = document.getElementById('catStrip');
-  const typeFilters = document.getElementById('typeFilters');
-  const searchInput = document.getElementById('searchInput');
-  const libraryContainer = document.getElementById('libraryContainer');
-  const statusMeta = document.getElementById('statusMeta');
-  const savedCountEl = document.getElementById('savedCount');
-  const savedToggleBtn = document.getElementById('savedToggleBtn');
-  const randomBtn = document.getElementById('randomBtn');
-
-  const detailModal = document.getElementById('detailModal');
-  const modalClose = document.getElementById('modalClose');
-  const modalEyebrow = document.getElementById('modalEyebrow');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalAuthor = document.getElementById('modalAuthor');
-  const modalDesc = document.getElementById('modalDesc');
-  const modalMeta = document.getElementById('modalMeta');
-  const modalLink = document.getElementById('modalLink');
-  const modalCopyBtn = document.getElementById('modalCopyBtn');
-  const modalSaveBtn = document.getElementById('modalSaveBtn');
-  const toastEl = document.getElementById('toast');
-
-  function persistSaved() {
-    localStorage.setItem('sg_saved_resources', JSON.stringify([...savedIds]));
-    savedCountEl.textContent = savedIds.size;
-  }
-
-  let toastTimer = null;
-  function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
-  }
-
-  function copyText(text, msg = 'Citation copied to clipboard') {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast(msg));
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast(msg);
-    }
-  }
-
-  function toggleSave(id) {
-    if (savedIds.has(id)) {
-      savedIds.delete(id);
-      showToast('Removed from saved list');
-    } else {
-      savedIds.add(id);
-      showToast('Saved to reading list');
-    }
-    persistSaved();
-    renderLibrary();
-    if (activeModalItem && activeModalItem.id === id) {
-      modalSaveBtn.textContent = savedIds.has(id) ? 'Saved ✓' : 'Save to List';
-      modalSaveBtn.classList.toggle('active', savedIds.has(id));
-    }
-  }
-
-  function getFilteredItems() {
-    const q = searchQuery.trim().toLowerCase();
-    return RESOURCES.filter(item => {
-      if (onlySaved && !savedIds.has(item.id)) return false;
-      if (activeCategory !== 'all' && item.category !== activeCategory) return false;
-      if (activeType !== 'all' && item.type !== activeType) return false;
-      if (q) {
-        const hay = `${item.title} ${item.author} ${item.venue} ${item.identifier} ${item.note} ${item.categoryLabel}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+      function lerpVal(a, b, t) {
+        return a + (b - a) * t;
       }
-      return true;
-    });
-  }
 
-  function renderCategories() {
-    catStrip.innerHTML = '';
-    CATEGORIES.forEach(cat => {
-      const count = cat.id === 'all'
-        ? RESOURCES.length
-        : RESOURCES.filter(r => r.category === cat.id).length;
-      const btn = document.createElement('button');
-      btn.className = 'cat-pill' + (cat.id === activeCategory ? ' active' : '');
-      btn.innerHTML = `${cat.label} <span class="pill-count">${count}</span>`;
-      btn.addEventListener('click', () => {
-        activeCategory = cat.id;
+      function samplePalette(stops, t) {
+        const clamped = Math.max(0, Math.min(1, t));
+        for (let i = 0; i < stops.length - 1; i++) {
+          const s0 = stops[i];
+          const s1 = stops[i + 1];
+          if (clamped >= s0.p && clamped <= s1.p) {
+            const localT = (clamped - s0.p) / (s1.p - s0.p || 1);
+            return [
+              Math.round(lerpVal(s0.c[0], s1.c[0], localT)),
+              Math.round(lerpVal(s0.c[1], s1.c[1], localT)),
+              Math.round(lerpVal(s0.c[2], s1.c[2], localT))
+            ];
+          }
+        }
+        return stops[stops.length - 1].c;
+      }
+
+      function hash2D(ix, iy) {
+        const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
+        return n - Math.floor(n);
+      }
+
+      function renderBackdropTexture(themeKey) {
+        const ctx = textureCanvas.getContext('2d');
+        if (!ctx) return;
+
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const pxW = Math.floor(w * ratio);
+        const pxH = Math.floor(h * ratio);
+        textureCanvas.width = pxW;
+        textureCanvas.height = pxH;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        if (themeKey === 'dark') {
+          const baseGrad = ctx.createLinearGradient(0, 0, 0, h);
+          baseGrad.addColorStop(0.0, '#020a24');
+          baseGrad.addColorStop(0.45, '#030e30');
+          baseGrad.addColorStop(0.82, '#071d5c');
+          baseGrad.addColorStop(1.0, '#0a297e');
+          ctx.fillStyle = baseGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const cobaltStops = [
+            { p: 0.0,  c: [2, 10, 36] },
+            { p: 0.34, c: [10, 41, 126] },
+            { p: 0.68, c: [31, 104, 255] },
+            { p: 1.0,  c: [186, 214, 255] }
+          ];
+
+          const cell = w < 768 ? 14 : 16;
+          const dotR = w < 768 ? 2.3 : 2.8;
+          const cx = w * 0.5;
+          const cy = h * 0.45;
+          const maxDist = Math.hypot(cx, cy);
+
+          for (let y = cell * 0.5; y < h + cell; y += cell) {
+            const yn = y / h;
+            const [r, g, b] = samplePalette(cobaltStops, Math.pow(yn, 1.12));
+            const rowAlpha = 0.08 + Math.pow(yn, 1.5) * 0.28;
+
+            for (let x = cell * 0.5; x < w + cell; x += cell) {
+              const distNorm = Math.hypot(x - cx, y - cy) / maxDist;
+              const centerDamp = 0.45 + 0.55 * Math.min(1, distNorm * 1.12);
+              const alpha = rowAlpha * centerDamp;
+
+              ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(x, y, dotR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          const lowerWash = ctx.createRadialGradient(w * 0.5, h * 1.08, 20, w * 0.5, h * 1.08, Math.max(w, h) * 0.68);
+          lowerWash.addColorStop(0, 'rgba(31, 104, 255, 0.18)');
+          lowerWash.addColorStop(0.55, 'rgba(10, 41, 126, 0.08)');
+          lowerWash.addColorStop(1, 'rgba(2, 10, 36, 0)');
+          ctx.fillStyle = lowerWash;
+          ctx.fillRect(0, 0, w, h);
+        } else {
+          const groundGrad = ctx.createLinearGradient(0, 0, 0, h);
+          groundGrad.addColorStop(0.0,  '#ebb190');
+          groundGrad.addColorStop(0.32, '#dd8259');
+          groundGrad.addColorStop(0.72, '#b65434');
+          groundGrad.addColorStop(1.0,  '#9c4126');
+          ctx.fillStyle = groundGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const tile = w < 768 ? 10 : 12;
+          const r = tile * 0.5;
+          const strokeW = w < 768 ? 1.35 : 1.6;
+          const period = 28;
+          const patPx = Math.round(period * tile * ratio);
+
+          function tracePeriodicTruchet(pctx, offsetX, offsetY) {
+            pctx.beginPath();
+            for (let row = -1; row <= period; row++) {
+              const wr = ((row % period) + period) % period;
+              const y = row * tile + offsetY;
+              for (let col = -1; col <= period; col++) {
+                const wc = ((col % period) + period) % period;
+                const x = col * tile + offsetX;
+                const flip = hash2D(wc * 1.37 + 17.3, wr * 2.13 + 9.1) < 0.5;
+                if (flip) {
+                  pctx.moveTo(x + r, y);
+                  pctx.arc(x, y, r, 0, Math.PI * 0.5, false);
+                  pctx.moveTo(x + r, y + tile);
+                  pctx.arc(x + tile, y + tile, r, Math.PI, Math.PI * 1.5, false);
+                } else {
+                  pctx.moveTo(x + tile, y + r);
+                  pctx.arc(x + tile, y, r, Math.PI * 0.5, Math.PI, false);
+                  pctx.moveTo(x, y + r);
+                  pctx.arc(x, y + tile, r, -Math.PI * 0.5, 0, false);
+                }
+              }
+            }
+          }
+
+          function buildPatternCanvas(offsetX, offsetY, strokeStyle, lineWidth) {
+            const pc = document.createElement('canvas');
+            pc.width = patPx;
+            pc.height = patPx;
+            const pctx = pc.getContext('2d');
+            pctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            pctx.lineCap = 'round';
+            pctx.lineJoin = 'round';
+            tracePeriodicTruchet(pctx, offsetX, offsetY);
+            pctx.strokeStyle = strokeStyle;
+            pctx.lineWidth = lineWidth;
+            pctx.stroke();
+            return pc;
+          }
+
+          const shadowTile = buildPatternCanvas(0, 0.75, 'rgba(59, 22, 12, 0.28)', strokeW + 0.35);
+          const ribbonMaskTile = buildPatternCanvas(0, 0, '#ffffff', strokeW);
+          const specularTile = buildPatternCanvas(0, -0.35, 'rgba(255, 245, 236, 0.22)', 0.55);
+
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+          const shadowPat = ctx.createPattern(shadowTile, 'repeat');
+          if (shadowPat) {
+            ctx.fillStyle = shadowPat;
+            ctx.fillRect(0, 0, pxW, pxH);
+          }
+
+          const ribbonLayer = document.createElement('canvas');
+          ribbonLayer.width = pxW;
+          ribbonLayer.height = pxH;
+          const rctx = ribbonLayer.getContext('2d');
+          const maskPat = rctx.createPattern(ribbonMaskTile, 'repeat');
+          if (maskPat) {
+            rctx.fillStyle = maskPat;
+            rctx.fillRect(0, 0, pxW, pxH);
+            rctx.globalCompositeOperation = 'source-in';
+            const arcGrad = rctx.createLinearGradient(0, 0, 0, pxH);
+            arcGrad.addColorStop(0.0,  '#fbe4d4');
+            arcGrad.addColorStop(0.32, '#f6d2ba');
+            arcGrad.addColorStop(0.72, '#e8a280');
+            arcGrad.addColorStop(1.0,  '#dd8259');
+            rctx.fillStyle = arcGrad;
+            rctx.fillRect(0, 0, pxW, pxH);
+
+            ctx.globalAlpha = 0.76;
+            ctx.drawImage(ribbonLayer, 0, 0);
+            ctx.globalAlpha = 1;
+          }
+
+          const specPat = ctx.createPattern(specularTile, 'repeat');
+          if (specPat) {
+            ctx.fillStyle = specPat;
+            ctx.fillRect(0, 0, pxW, pxH);
+          }
+
+          ctx.restore();
+
+          const kilnGlaze = ctx.createRadialGradient(w * 0.2, h * 0.14, 24, w * 0.3, h * 0.26, Math.max(w, h) * 0.78);
+          kilnGlaze.addColorStop(0, 'rgba(252, 231, 216, 0.26)');
+          kilnGlaze.addColorStop(0.5, 'rgba(246, 210, 186, 0.05)');
+          kilnGlaze.addColorStop(1, 'rgba(59, 22, 12, 0.16)');
+          ctx.fillStyle = kilnGlaze;
+          ctx.fillRect(0, 0, w, h);
+        }
+      }
+
+      renderBackdropTexture(currentThemeKey);
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => renderBackdropTexture(currentThemeKey), 90);
+      });
+
+      /* -----------------------------------------------------------------------
+         2. LIVE THEME SWITCHER (LIGHT <-> DARK) + SITE-EXTRAS SYNC
+         ----------------------------------------------------------------------- */
+      const themeBtn = document.getElementById('theme-btn');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(key) {
+        currentThemeKey = key === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', currentThemeKey);
+        document.body.classList.toggle('light', currentThemeKey === 'light');
+        localStorage.setItem('theme', currentThemeKey);
+        themeLabel.textContent = currentThemeKey === 'dark' ? 'LIGHT' : 'DARK';
+        renderBackdropTexture(currentThemeKey);
+      }
+
+      themeLabel.textContent = currentThemeKey === 'dark' ? 'LIGHT' : 'DARK';
+
+      themeBtn.addEventListener('click', (e) => {
+        if (window.SGExtras && typeof window.SGExtras.toggleTheme === 'function') {
+          window.SGExtras.toggleTheme(e);
+        } else {
+          const nextKey = currentThemeKey === 'dark' ? 'light' : 'dark';
+          document.documentElement.style.setProperty('--sg-tx', `${e.clientX || window.innerWidth / 2}px`);
+          document.documentElement.style.setProperty('--sg-ty', `${e.clientY || window.innerHeight / 2}px`);
+          if (document.startViewTransition && !prefersReducedMotion()) {
+            document.startViewTransition(() => applyTheme(nextKey));
+          } else {
+            applyTheme(nextKey);
+          }
+        }
+      });
+
+      window.addEventListener('site-theme-changed', (e) => {
+        const nextKey = e.detail && e.detail.theme === 'light' ? 'light' : 'dark';
+        if (nextKey !== currentThemeKey) {
+          applyTheme(nextKey);
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         3. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER (DELEGATED)
+         ----------------------------------------------------------------------- */
+      const magneticStates = new Map();
+      const canMagnet = () =>
+        window.matchMedia &&
+        window.matchMedia('(pointer: fine)').matches &&
+        !prefersReducedMotion();
+
+      let activeMagnetEl = null;
+      let magRafId = null;
+      let magLastTime = 0;
+
+      function ensureMagLoop() {
+        if (magRafId) return;
+        magLastTime = performance.now();
+        magRafId = requestAnimationFrame(stepMagneticButtons);
+      }
+
+      function stepMagneticButtons(now) {
+        const dt = Math.min((now - magLastTime) / 1000, 0.05);
+        magLastTime = now;
+
+        const factor = 1 - Math.exp(-13 * dt);
+        magneticStates.forEach((st, el) => {
+          if (!el.isConnected) {
+            magneticStates.delete(el);
+            return;
+          }
+          st.cx += (st.tx - st.cx) * factor;
+          st.cy += (st.ty - st.cy) * factor;
+          if (Math.abs(st.cx) < 0.04 && Math.abs(st.cy) < 0.04 && st.tx === 0 && st.ty === 0) {
+            el.style.setProperty('--mag-x', '0px');
+            el.style.setProperty('--mag-y', '0px');
+            magneticStates.delete(el);
+          } else {
+            el.style.setProperty('--mag-x', `${st.cx.toFixed(2)}px`);
+            el.style.setProperty('--mag-y', `${st.cy.toFixed(2)}px`);
+          }
+        });
+
+        if (magneticStates.size > 0) {
+          magRafId = requestAnimationFrame(stepMagneticButtons);
+        } else {
+          magRafId = null;
+        }
+      }
+
+      document.addEventListener('pointermove', (e) => {
+        if (!canMagnet()) return;
+        const target = e.target.closest('.mag-target');
+
+        if (activeMagnetEl && activeMagnetEl !== target) {
+          const prev = magneticStates.get(activeMagnetEl);
+          if (prev) { prev.tx = 0; prev.ty = 0; }
+          activeMagnetEl = null;
+        }
+
+        if (target) {
+          activeMagnetEl = target;
+          const rect = target.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const relX = (e.clientX - rect.left) / rect.width;
+            const relY = (e.clientY - rect.top) / rect.height;
+            const nx = Math.max(-1, Math.min(1, (relX - 0.5) * 2));
+            const ny = Math.max(-1, Math.min(1, (relY - 0.5) * 2));
+            const strength = parseFloat(target.dataset.mag || '4');
+
+            target.style.setProperty('--mx', `${(relX * 100).toFixed(1)}%`);
+            target.style.setProperty('--my', `${(relY * 100).toFixed(1)}%`);
+
+            let st = magneticStates.get(target);
+            if (!st) {
+              st = { cx: 0, cy: 0, tx: 0, ty: 0 };
+              magneticStates.set(target, st);
+            }
+            st.tx = nx * strength;
+            st.ty = ny * (strength * 0.78);
+            ensureMagLoop();
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', () => {
+        magneticStates.forEach((st) => { st.tx = 0; st.ty = 0; });
+        activeMagnetEl = null;
+        if (magneticStates.size > 0) ensureMagLoop();
+      });
+
+      /* -----------------------------------------------------------------------
+         4. MOBILE DRAWER NAVIGATION & SHARED SCROLL LOCK
+         ----------------------------------------------------------------------- */
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const drawerClose = document.getElementById('drawer-close');
+      const detailModal = document.getElementById('detailModal');
+
+      function syncScrollLock() {
+        const locked = mobileDrawer.classList.contains('open') || detailModal.classList.contains('open');
+        document.body.classList.toggle('scroll-locked', locked);
+      }
+
+      function setDrawer(open) {
+        mobileDrawer.classList.toggle('open', open);
+        drawerBackdrop.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        drawerBackdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+        syncScrollLock();
+      }
+
+      menuBtn.addEventListener('click', () => setDrawer(!mobileDrawer.classList.contains('open')));
+      drawerClose.addEventListener('click', () => setDrawer(false));
+      drawerBackdrop.addEventListener('click', () => setDrawer(false));
+
+      /* -----------------------------------------------------------------------
+         5. CURATED PHYSICS RESOURCES DATASET
+         ----------------------------------------------------------------------- */
+      const CATEGORIES = [
+        { id: 'all',   label: 'All Topics' },
+        { id: 'sc',    label: 'Superconductivity' },
+        { id: 'topo',  label: 'Topological Matter' },
+        { id: 'openq', label: 'Open Quantum Systems' },
+        { id: 'math',  label: 'Mathematical Physics' },
+        { id: 'qft',   label: 'Quantum Field Theory' },
+        { id: 'comp',  label: 'Computational' },
+        { id: 'pop',   label: 'Popular Science & Essays' }
+      ];
+
+      const RESOURCES = [
+        // SUPERCONDUCTIVITY
+        {
+          id: 'tinkham-sc',
+          category: 'sc',
+          categoryLabel: 'Superconductivity',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Graduate',
+          title: 'Introduction to Superconductivity (2nd ed.)',
+          author: 'Michael Tinkham',
+          venue: 'Dover Publications (2004)',
+          identifier: 'ISBN 978-0-486-43503-9',
+          url: 'https://search.worldcat.org/search?q=bn:9780486435039',
+          note: 'Standard reference covering London equations, Ginzburg-Landau theory, BCS pairing, vortices, and Josephson junctions. Reliable for both experimentalists and theorists.',
+          citation: 'M. Tinkham, Introduction to Superconductivity, 2nd ed. (Dover Publications, 2004), ISBN 978-0-486-43503-9.'
+        },
+        {
+          id: 'degennes-sc',
+          category: 'sc',
+          categoryLabel: 'Superconductivity',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Graduate',
+          title: 'Superconductivity of Metals and Alloys',
+          author: 'Pierre-Gilles de Gennes',
+          venue: 'CRC Press / Westview (1999)',
+          identifier: 'ISBN 978-0-7382-0101-6',
+          url: 'https://search.worldcat.org/search?q=bn:9780738201016',
+          note: 'Direct, physical derivation of the Bogoliubov-de Gennes equations, dirty superconductors, and proximity effects without unnecessary formalism.',
+          citation: 'P. G. de Gennes, Superconductivity of Metals and Alloys (Westview Press, 1999), ISBN 978-0-7382-0101-6.'
+        },
+        {
+          id: 'kopnin-noneq',
+          category: 'sc',
+          categoryLabel: 'Superconductivity',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Research',
+          title: 'Theory of Nonequilibrium Superconductivity',
+          author: 'Nikolai B. Kopnin',
+          venue: 'Oxford University Press (2001)',
+          identifier: 'ISBN 978-0-19-850788-8',
+          url: 'https://search.worldcat.org/search?q=bn:9780198507888',
+          note: 'Comprehensive treatment of quasiclassical Keldysh Green\'s functions, Eilenberger and Usadel equations, stimulated superconductivity, and vortex dynamics.',
+          citation: 'N. B. Kopnin, Theory of Nonequilibrium Superconductivity (Oxford University Press, 2001), ISBN 978-0-19-850788-8.'
+        },
+        {
+          id: 'bergeret-rmp',
+          category: 'sc',
+          categoryLabel: 'Superconductivity',
+          type: 'paper',
+          typeLabel: 'Review',
+          level: 'Research',
+          title: 'Colloquium: Nonequilibrium effects in superconductors with a spin-splitting field',
+          author: 'F. S. Bergeret, M. Silaev, P. Virtanen, and T. T. Heikkilä',
+          venue: 'Rev. Mod. Phys. 90, 041001 (2018)',
+          identifier: 'DOI: 10.1103/RevModPhys.90.041001 · arXiv:1706.08268',
+          url: 'https://doi.org/10.1103/RevModPhys.90.041001',
+          note: 'Modern review of spin-split superconductors, S/FI interfaces, spin accumulation, and spin-dependent thermoelectric and kinetic effects.',
+          citation: 'F. S. Bergeret, M. Silaev, P. Virtanen, and T. T. Heikkilä, Rev. Mod. Phys. 90, 041001 (2018).'
+        },
+        {
+          id: 'alicea-majorana',
+          category: 'sc',
+          categoryLabel: 'Superconductivity',
+          type: 'paper',
+          typeLabel: 'Review',
+          level: 'Research',
+          title: 'New directions in the pursuit of Majorana fermions in solid state systems',
+          author: 'Jason Alicea',
+          venue: 'Rep. Prog. Phys. 75, 076501 (2012)',
+          identifier: 'DOI: 10.1088/0034-4885/75/7/076501 · arXiv:1202.1293',
+          url: 'https://arxiv.org/abs/1202.1293',
+          note: 'Clear introduction to the Kitaev chain, proximity-induced p-wave pairing in nanowires, and experimental signatures of Majorana zero modes.',
+          citation: 'J. Alicea, Rep. Prog. Phys. 75, 076501 (2012), arXiv:1202.1293.'
+        },
+
+        // TOPOLOGICAL MATTER
+        {
+          id: 'bernevig-hughes',
+          category: 'topo',
+          categoryLabel: 'Topological Matter',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Graduate',
+          title: 'Topological Insulators and Topological Superconductors',
+          author: 'B. Andrei Bernevig with Taylor L. Hughes',
+          venue: 'Princeton University Press (2013)',
+          identifier: 'ISBN 978-0-691-15175-5',
+          url: 'https://search.worldcat.org/search?q=bn:9780691151755',
+          note: 'Model-driven introduction to topological band theory, starting from the SSH and Haldane models and building up to Chern insulators, Z2 invariants, and topological superconductors.',
+          citation: 'B. A. Bernevig and T. L. Hughes, Topological Insulators and Topological Superconductors (Princeton University Press, 2013), ISBN 978-0-691-15175-5.'
+        },
+        {
+          id: 'vanderbilt-berry',
+          category: 'topo',
+          categoryLabel: 'Topological Matter',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Graduate',
+          title: 'Berry Phases in Electronic Structure Theory',
+          author: 'David Vanderbilt',
+          venue: 'Cambridge University Press (2018)',
+          identifier: 'ISBN 978-1-107-15765-1',
+          url: 'https://search.worldcat.org/search?q=bn:9781107157651',
+          note: 'Thorough treatment of Berry phases, Wannier functions, electric polarization, and numerical computation of topological invariants on discrete k-meshes.',
+          citation: 'D. Vanderbilt, Berry Phases in Electronic Structure Theory (Cambridge University Press, 2018), ISBN 978-1-107-15765-1.'
+        },
+        {
+          id: 'xiao-berry-rmp',
+          category: 'topo',
+          categoryLabel: 'Topological Matter',
+          type: 'paper',
+          typeLabel: 'Review',
+          level: 'Advanced UG',
+          title: 'Berry phase effects on electronic properties',
+          author: 'Di Xiao, Ming-Che Chang, and Qian Niu',
+          venue: 'Rev. Mod. Phys. 82, 1959 (2010)',
+          identifier: 'DOI: 10.1103/RevModPhys.82.1959 · arXiv:0907.2021',
+          url: 'https://doi.org/10.1103/RevModPhys.82.1959',
+          note: 'Self-contained review linking Berry curvature to semiclassical wavepacket dynamics, anomalous velocity, orbital magnetization, and Hall transport.',
+          citation: 'D. Xiao, M.-C. Chang, and Q. Niu, Rev. Mod. Phys. 82, 1959 (2010).'
+        },
+        {
+          id: 'hasan-kane',
+          category: 'topo',
+          categoryLabel: 'Topological Matter',
+          type: 'paper',
+          typeLabel: 'Review',
+          level: 'Graduate',
+          title: 'Colloquium: Topological insulators',
+          author: 'M. Z. Hasan and C. L. Kane',
+          venue: 'Rev. Mod. Phys. 82, 3045 (2010)',
+          identifier: 'DOI: 10.1103/RevModPhys.82.3045 · arXiv:1002.3895',
+          url: 'https://doi.org/10.1103/RevModPhys.82.3045',
+          note: 'Classic overview of 2D and 3D time-reversal invariant topological insulators, helical surface states, and early ARPES and transport experiments.',
+          citation: 'M. Z. Hasan and C. L. Kane, Rev. Mod. Phys. 82, 3045 (2010).'
+        },
+        {
+          id: 'chiu-classification',
+          category: 'topo',
+          categoryLabel: 'Topological Matter',
+          type: 'paper',
+          typeLabel: 'Review',
+          level: 'Research',
+          title: 'Classification of topological quantum matter with symmetries',
+          author: 'Ching-Kai Chiu, Jeffrey C. Y. Teo, Andreas P. Schnyder, and Shinsei Ryu',
+          venue: 'Rev. Mod. Phys. 88, 035005 (2016)',
+          identifier: 'DOI: 10.1103/RevModPhys.88.035005 · arXiv:1505.03535',
+          url: 'https://doi.org/10.1103/RevModPhys.88.035005',
+          note: 'Systematic guide to the tenfold Altland-Zirnbauer symmetry classification, crystalline symmetries, and topological defects.',
+          citation: 'C.-K. Chiu, J. C. Y. Teo, A. P. Schnyder, and S. Ryu, Rev. Mod. Phys. 88, 035005 (2016).'
+        },
+        {
+          id: 'mcclarty-magnons',
+          category: 'topo',
+          categoryLabel: 'Topological Matter',
+          type: 'paper',
+          typeLabel: 'Review',
+          level: 'Research',
+          title: 'Topological Magnons: A Review',
+          author: 'Paul A. McClarty',
+          venue: 'Annu. Rev. Condens. Matter Phys. 13, 171 (2022)',
+          identifier: 'DOI: 10.1146/annurev-conmatphys-031620-104715 · arXiv:2106.01430',
+          url: 'https://arxiv.org/abs/2106.01430',
+          note: 'Very clear review of bosonic topological band theory in magnets, covering magnon Chern insulators, Dirac and Weyl magnons, and thermal Hall signatures.',
+          citation: 'P. A. McClarty, Annu. Rev. Condens. Matter Phys. 13, 171 (2022), arXiv:2106.01430.'
+        },
+
+        // OPEN QUANTUM SYSTEMS
+        {
+          id: 'breuer-petruccione',
+          category: 'openq',
+          categoryLabel: 'Open Quantum Systems',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Graduate',
+          title: 'The Theory of Open Quantum Systems',
+          author: 'Heinz-Peter Breuer and Francesco Petruccione',
+          venue: 'Oxford University Press (2002)',
+          identifier: 'ISBN 978-0-19-852063-4',
+          url: 'https://search.worldcat.org/search?q=bn:9780198520634',
+          note: 'Primary textbook for quantum dynamical semigroups, microscopic derivations of Lindblad master equations, quantum regression theorem, and non-Markovian dynamics.',
+          citation: 'H.-P. Breuer and F. Petruccione, The Theory of Open Quantum Systems (Oxford University Press, 2002), ISBN 978-0-19-852063-4.'
+        },
+        {
+          id: 'zurek-decoherence',
+          category: 'openq',
+          categoryLabel: 'Open Quantum Systems',
+          type: 'paper',
+          typeLabel: 'Review',
+          level: 'Graduate',
+          title: 'Decoherence, einselection, and the quantum origins of the classical',
+          author: 'Wojciech Hubert Zurek',
+          venue: 'Rev. Mod. Phys. 75, 715 (2003)',
+          identifier: 'DOI: 10.1103/RevModPhys.75.715 · arXiv:quant-ph/0105127',
+          url: 'https://doi.org/10.1103/RevModPhys.75.715',
+          note: 'Foundational review explaining environment-induced superselection, pointer states, and how environmental entanglement suppresses coherence.',
+          citation: 'W. H. Zurek, Rev. Mod. Phys. 75, 715 (2003).'
+        },
+        {
+          id: 'manzano-lindblad',
+          category: 'openq',
+          categoryLabel: 'Open Quantum Systems',
+          type: 'paper',
+          typeLabel: 'Tutorial',
+          level: 'Advanced UG',
+          title: 'A short introduction to the Lindblad master equation',
+          author: 'Daniel Manzano',
+          venue: 'AIP Advances 10, 025106 (2020)',
+          identifier: 'DOI: 10.1063/1.5115323 · arXiv:1906.04478',
+          url: 'https://arxiv.org/abs/1906.04478',
+          note: 'Concise, practical walkthrough of the Born-Markov and secular approximations, jump operators, and steady-state solutions.',
+          citation: 'D. Manzano, AIP Advances 10, 025106 (2020), arXiv:1906.04478.'
+        },
+
+        // MATHEMATICAL PHYSICS
+        {
+          id: 'nakahara-gtp',
+          category: 'math',
+          categoryLabel: 'Mathematical Physics',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Graduate',
+          title: 'Geometry, Topology and Physics (2nd ed.)',
+          author: 'Mikio Nakahara',
+          venue: 'CRC Press / Taylor & Francis (2003)',
+          identifier: 'ISBN 978-0-7503-0606-5',
+          url: 'https://www.taylorfrancis.com/books/mono/10.1201/9781315275826/geometry-topology-physics-mikio-nakahara',
+          note: 'Best single-volume reference for manifolds, homology, de Rham cohomology, fiber bundles, connections, and characteristic classes aimed at physicists.',
+          citation: 'M. Nakahara, Geometry, Topology and Physics, 2nd ed. (CRC Press, 2003), ISBN 978-0-7503-0606-5.'
+        },
+        {
+          id: 'bott-tu',
+          category: 'math',
+          categoryLabel: 'Mathematical Physics',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Graduate',
+          title: 'Differential Forms in Algebraic Topology',
+          author: 'Raoul Bott and Loring W. Tu',
+          venue: 'Springer GTM 82 (1982)',
+          identifier: 'ISBN 978-0-387-90613-3 · DOI: 10.1007/978-1-4757-3951-0',
+          url: 'https://doi.org/10.1007/978-1-4757-3951-0',
+          note: 'Rigorous yet readable treatment of de Rham cohomology, Mayer-Vietoris sequences, spectral sequences, and characteristic classes.',
+          citation: 'R. Bott and L. W. Tu, Differential Forms in Algebraic Topology (Springer, 1982), ISBN 978-0-387-90613-3.'
+        },
+        {
+          id: 'tung-groups',
+          category: 'math',
+          categoryLabel: 'Mathematical Physics',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Advanced UG',
+          title: 'Group Theory in Physics',
+          author: 'Wu-Ki Tung',
+          venue: 'World Scientific (1985)',
+          identifier: 'ISBN 978-9971-966-57-7 · DOI: 10.1142/0097',
+          url: 'https://doi.org/10.1142/0097',
+          note: 'Clean treatment of finite groups, Lie groups, and representation theory written directly for physics applications.',
+          citation: 'W.-K. Tung, Group Theory in Physics (World Scientific, 1985), ISBN 978-9971-966-57-7.'
+        },
+        {
+          id: 'etingof-lie',
+          category: 'math',
+          categoryLabel: 'Mathematical Physics',
+          type: 'notes',
+          typeLabel: 'Lecture Notes',
+          level: 'Graduate',
+          title: 'Lie Groups and Lie Algebras I (MIT 18.745)',
+          author: 'Pavel Etingof',
+          venue: 'MIT OpenCourseWare (Fall 2020)',
+          identifier: 'Open PDF · MIT OCW 18.745',
+          url: 'https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec_full.pdf',
+          note: 'Complete lecture notes covering Lie algebras, root systems, Dynkin diagrams, and representations of semisimple Lie groups.',
+          citation: 'P. Etingof, Lie Groups and Lie Algebras I, MIT OpenCourseWare 18.745 (2020).'
+        },
+        {
+          id: 'arnold-mech',
+          category: 'math',
+          categoryLabel: 'Mathematical Physics',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Graduate',
+          title: 'Mathematical Methods of Classical Mechanics (2nd ed.)',
+          author: 'V. I. Arnold',
+          venue: 'Springer GTM 60 (1989)',
+          identifier: 'ISBN 978-0-387-96890-2 · DOI: 10.1007/978-1-4757-2063-1',
+          url: 'https://doi.org/10.1007/978-1-4757-2063-1',
+          note: 'Symplectic geometry, Hamiltonian flows, and integrable systems presented with geometric clarity.',
+          citation: 'V. I. Arnold, Mathematical Methods of Classical Mechanics, 2nd ed. (Springer, 1989), ISBN 978-0-387-96890-2.'
+        },
+
+        // QUANTUM FIELD THEORY
+        {
+          id: 'altland-simons',
+          category: 'qft',
+          categoryLabel: 'Quantum Field Theory',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Graduate',
+          title: 'Condensed Matter Field Theory (2nd ed.)',
+          author: 'Alexander Altland and Ben Simons',
+          venue: 'Cambridge University Press (2010)',
+          identifier: 'ISBN 978-0-521-76975-4',
+          url: 'https://search.worldcat.org/search?q=bn:9780521769754',
+          note: 'Essential field theory reference for condensed matter: coherent-state path integrals, Hubbard-Stratonovich decoupling, renormalization group, and Keldysh methods.',
+          citation: 'A. Altland and B. Simons, Condensed Matter Field Theory, 2nd ed. (Cambridge University Press, 2010), ISBN 978-0-521-76975-4.'
+        },
+        {
+          id: 'peskin-schroeder',
+          category: 'qft',
+          categoryLabel: 'Quantum Field Theory',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Graduate',
+          title: 'An Introduction to Quantum Field Theory',
+          author: 'Michael E. Peskin and Daniel V. Schroeder',
+          venue: 'CRC Press / Westview (1995)',
+          identifier: 'ISBN 978-0-201-50397-5',
+          url: 'https://search.worldcat.org/search?q=bn:9780201503975',
+          note: 'Standard first graduate text for canonical quantization, Feynman diagrams, QED, renormalization, and non-Abelian gauge theory.',
+          citation: 'M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Westview Press, 1995), ISBN 978-0-201-50397-5.'
+        },
+        {
+          id: 'tong-qft',
+          category: 'qft',
+          categoryLabel: 'Quantum Field Theory',
+          type: 'notes',
+          typeLabel: 'Lecture Notes',
+          level: 'Graduate',
+          title: 'Lectures on Quantum Field Theory',
+          author: 'David Tong',
+          venue: 'University of Cambridge (DAMTP)',
+          identifier: 'Open PDF · DAMTP Cambridge',
+          url: 'https://www.damtp.cam.ac.uk/user/tong/qft.html',
+          note: 'Clear, well-paced lecture notes on classical fields, canonical quantization, Dirac spinors, and interacting field theories.',
+          citation: 'D. Tong, Lectures on Quantum Field Theory, University of Cambridge (DAMTP).'
+        },
+        {
+          id: 'shankar-rg',
+          category: 'qft',
+          categoryLabel: 'Quantum Field Theory',
+          type: 'paper',
+          typeLabel: 'Review',
+          level: 'Graduate',
+          title: 'Renormalization-group approach to interacting fermions',
+          author: 'R. Shankar',
+          venue: 'Rev. Mod. Phys. 66, 129 (1994)',
+          identifier: 'DOI: 10.1103/RevModPhys.66.129',
+          url: 'https://doi.org/10.1103/RevModPhys.66.129',
+          note: 'Pedagogical derivation of Wilsonian RG for Fermi liquids, showing directly why BCS pairing appears as a marginal instability.',
+          citation: 'R. Shankar, Rev. Mod. Phys. 66, 129 (1994).'
+        },
+        {
+          id: 'kardar-fields',
+          category: 'qft',
+          categoryLabel: 'Quantum Field Theory',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Graduate',
+          title: 'Statistical Physics of Fields',
+          author: 'Mehran Kardar',
+          venue: 'Cambridge University Press (2007)',
+          identifier: 'ISBN 978-0-521-87341-3',
+          url: 'https://search.worldcat.org/search?q=bn:9780521873413',
+          note: 'Concise, well-structured treatment of Landau-Ginzburg theory, fluctuations, scaling, and the epsilon expansion.',
+          citation: 'M. Kardar, Statistical Physics of Fields (Cambridge University Press, 2007), ISBN 978-0-521-87341-3.'
+        },
+
+        // COMPUTATIONAL PHYSICS
+        {
+          id: 'sandvik-spin',
+          category: 'comp',
+          categoryLabel: 'Computational',
+          type: 'paper',
+          typeLabel: 'Lecture Notes',
+          level: 'Graduate',
+          title: 'Computational Studies of Quantum Spin Systems',
+          author: 'Anders W. Sandvik',
+          venue: 'AIP Conf. Proc. 1297, 135 (2010)',
+          identifier: 'DOI: 10.1063/1.3518900 · arXiv:1101.3281',
+          url: 'https://arxiv.org/abs/1101.3281',
+          note: 'Practical guide to exact diagonalization with lattice symmetries, Lanczos methods, and quantum Monte Carlo for spin Hamiltonians.',
+          citation: 'A. W. Sandvik, AIP Conf. Proc. 1297, 135 (2010), arXiv:1101.3281.'
+        },
+        {
+          id: 'schollwock-dmrg',
+          category: 'comp',
+          categoryLabel: 'Computational',
+          type: 'paper',
+          typeLabel: 'Review',
+          level: 'Research',
+          title: 'The density-matrix renormalization group in the age of matrix product states',
+          author: 'Ulrich Schollwöck',
+          venue: 'Annals of Physics 326, 96 (2011)',
+          identifier: 'DOI: 10.1016/j.aop.2010.09.012 · arXiv:1008.3477',
+          url: 'https://arxiv.org/abs/1008.3477',
+          note: 'Standard reference connecting DMRG algorithms to the Matrix Product State formalism and time-evolution methods.',
+          citation: 'U. Schollwöck, Ann. Phys. 326, 96 (2011), arXiv:1008.3477.'
+        },
+        {
+          id: 'orus-tensor',
+          category: 'comp',
+          categoryLabel: 'Computational',
+          type: 'paper',
+          typeLabel: 'Review',
+          level: 'Research',
+          title: 'A practical introduction to tensor networks: Matrix product states and projected entangled pair states',
+          author: 'Román Orús',
+          venue: 'Annals of Physics 349, 117 (2014)',
+          identifier: 'DOI: 10.1016/j.aop.2014.06.013 · arXiv:1306.2164',
+          url: 'https://arxiv.org/abs/1306.2164',
+          note: 'Accessible introduction to tensor network diagrams, area laws, MPS, and PEPS for correlated lattice models.',
+          citation: 'R. Orús, Ann. Phys. 349, 117 (2014), arXiv:1306.2164.'
+        },
+        {
+          id: 'pythtb-docs',
+          category: 'comp',
+          categoryLabel: 'Computational',
+          type: 'notes',
+          typeLabel: 'Documentation',
+          level: 'Advanced UG',
+          title: 'PythTB: Python Tight Binding Package & Examples',
+          author: 'Sinisa Coh and David Vanderbilt',
+          venue: 'Rutgers University',
+          identifier: 'Open Docs · Python Package',
+          url: 'https://www.physics.rutgers.edu/pythtb/',
+          note: 'Clean Python toolkit for building tight-binding models, computing ribbon edge spectra, Berry phases, and Chern numbers.',
+          citation: 'S. Coh and D. Vanderbilt, Python Tight Binding (PythTB), Rutgers University.'
+        },
+        {
+          id: 'carrasquilla-ml',
+          category: 'comp',
+          categoryLabel: 'Computational',
+          type: 'paper',
+          typeLabel: 'Paper',
+          level: 'Research',
+          title: 'Machine learning phases of matter',
+          author: 'Juan Carrasquilla and Roger G. Melko',
+          venue: 'Nature Physics 13, 431 (2017)',
+          identifier: 'DOI: 10.1038/nphys4035 · arXiv:1605.01735',
+          url: 'https://arxiv.org/abs/1605.01735',
+          note: 'Early demonstration of using neural networks to classify ordered and topological phases directly from Monte Carlo spin configurations.',
+          citation: 'J. Carrasquilla and R. G. Melko, Nature Physics 13, 431 (2017), arXiv:1605.01735.'
+        },
+
+        // POPULAR SCIENCE & ESSAYS
+        {
+          id: 'anderson-more',
+          category: 'pop',
+          categoryLabel: 'Popular Science & Essays',
+          type: 'paper',
+          typeLabel: 'Essay',
+          level: 'General',
+          title: 'More Is Different',
+          author: 'Philip W. Anderson',
+          venue: 'Science 177, 393 (1972)',
+          identifier: 'DOI: 10.1126/science.177.4047.393',
+          url: 'https://doi.org/10.1126/science.177.4047.393',
+          note: 'The classic four-page essay on symmetry breaking and emergence, explaining why condensed matter physics has its own fundamental laws.',
+          citation: 'P. W. Anderson, Science 177, 393 (1972).'
+        },
+        {
+          id: 'feynman-character',
+          category: 'pop',
+          categoryLabel: 'Popular Science & Essays',
+          type: 'book',
+          typeLabel: 'Book',
+          level: 'General',
+          title: 'The Character of Physical Law',
+          author: 'Richard P. Feynman',
+          venue: 'MIT Press (2017 ed.)',
+          identifier: 'ISBN 978-0-262-53341-6',
+          url: 'https://search.worldcat.org/search?q=bn:9780262533416',
+          note: 'Seven Messenger Lectures from 1964 on symmetry, conservation laws, irreversibility, and how physicists actually search for new laws.',
+          citation: 'R. P. Feynman, The Character of Physical Law (MIT Press, 2017), ISBN 978-0-262-53341-6.'
+        },
+        {
+          id: 'feynman-qed',
+          category: 'pop',
+          categoryLabel: 'Popular Science & Essays',
+          type: 'book',
+          typeLabel: 'Book',
+          level: 'General',
+          title: 'QED: The Strange Theory of Light and Matter',
+          author: 'Richard P. Feynman',
+          venue: 'Princeton University Press (2006 ed.)',
+          identifier: 'ISBN 978-0-691-12575-6',
+          url: 'https://search.worldcat.org/search?q=bn:9780691125756',
+          note: 'Explains path integrals, probability amplitudes, and quantum electrodynamics using rotating arrows instead of equations.',
+          citation: 'R. P. Feynman, QED: The Strange Theory of Light and Matter (Princeton University Press, 2006), ISBN 978-0-691-12575-6.'
+        },
+        {
+          id: 'laughlin-universe',
+          category: 'pop',
+          categoryLabel: 'Popular Science & Essays',
+          type: 'book',
+          typeLabel: 'Book',
+          level: 'General',
+          title: 'A Different Universe: Reinventing Physics from the Bottom Down',
+          author: 'Robert B. Laughlin',
+          venue: 'Basic Books (2005)',
+          identifier: 'ISBN 978-0-465-03828-2',
+          url: 'https://search.worldcat.org/search?q=bn:9780465038282',
+          note: 'Sharp, opinionated case for emergence in modern physics from a condensed matter theorist.',
+          citation: 'R. B. Laughlin, A Different Universe (Basic Books, 2005), ISBN 978-0-465-03828-2.'
+        },
+        {
+          id: 'farmelo-dirac',
+          category: 'pop',
+          categoryLabel: 'Popular Science & Essays',
+          type: 'book',
+          typeLabel: 'Book',
+          level: 'General',
+          title: 'The Strangest Man: The Hidden Life of Paul Dirac',
+          author: 'Graham Farmelo',
+          venue: 'Basic Books (2009)',
+          identifier: 'ISBN 978-0-465-02210-6',
+          url: 'https://search.worldcat.org/search?q=bn:9780465022106',
+          note: 'Detailed, well-researched biography of Paul Dirac that takes his mathematics and personality equally seriously.',
+          citation: 'G. Farmelo, The Strangest Man: The Hidden Life of Paul Dirac (Basic Books, 2009), ISBN 978-0-465-02210-6.'
+        },
+        {
+          id: 'weinberg-dreams',
+          category: 'pop',
+          categoryLabel: 'Popular Science & Essays',
+          type: 'book',
+          typeLabel: 'Book',
+          level: 'General',
+          title: 'Dreams of a Final Theory',
+          author: 'Steven Weinberg',
+          venue: 'Vintage Books (1994)',
+          identifier: 'ISBN 978-0-679-74408-5',
+          url: 'https://search.worldcat.org/search?q=bn:9780679744085',
+          note: 'Thoughtful defense of reductionism and symmetry principles in fundamental physics, making a great counterweight to Anderson and Laughlin.',
+          citation: 'S. Weinberg, Dreams of a Final Theory (Vintage Books, 1994), ISBN 978-0-679-74408-5.'
+        }
+      ];
+
+      /* -----------------------------------------------------------------------
+         6. LIBRARY STATE, FILTERING, BOOKMARKS & DETAIL MODAL
+         ----------------------------------------------------------------------- */
+      let activeCategory = 'all';
+      let activeType = 'all';
+      let searchQuery = '';
+      let viewMode = 'cards';
+      let onlySaved = false;
+      let savedIds = new Set();
+      try {
+        savedIds = new Set(JSON.parse(localStorage.getItem('sg_saved_resources') || '[]'));
+      } catch (e) {}
+      let activeModalItem = null;
+
+      const totalCountVal = document.getElementById('totalCountVal');
+      const catStrip = document.getElementById('catStrip');
+      const typeFilters = document.getElementById('typeFilters');
+      const searchInput = document.getElementById('searchInput');
+      const libraryContainer = document.getElementById('libraryContainer');
+      const statusMeta = document.getElementById('statusMeta');
+      const savedCountEl = document.getElementById('savedCount');
+      const savedToggleBtn = document.getElementById('savedToggleBtn');
+      const randomBtn = document.getElementById('randomBtn');
+
+      const modalClose = document.getElementById('modalClose');
+      const modalEyebrow = document.getElementById('modalEyebrow');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalAuthor = document.getElementById('modalAuthor');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalMeta = document.getElementById('modalMeta');
+      const modalLink = document.getElementById('modalLink');
+      const modalCopyBtn = document.getElementById('modalCopyBtn');
+      const modalSaveBtn = document.getElementById('modalSaveBtn');
+      const toastEl = document.getElementById('toast');
+
+      totalCountVal.textContent = String(RESOURCES.length);
+
+      function persistSaved() {
+        try {
+          localStorage.setItem('sg_saved_resources', JSON.stringify([...savedIds]));
+        } catch (e) {}
+        savedCountEl.textContent = String(savedIds.size);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, msg = 'Citation copied to clipboard') {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => {
+            fallbackCopy(text, msg);
+          });
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+
+      function toggleSave(id) {
+        if (savedIds.has(id)) {
+          savedIds.delete(id);
+          showToast('Removed from saved list');
+        } else {
+          savedIds.add(id);
+          showToast('Saved to reading list');
+        }
+        persistSaved();
+        renderLibrary();
+        if (activeModalItem && activeModalItem.id === id) {
+          const isSaved = savedIds.has(id);
+          modalSaveBtn.textContent = isSaved ? 'Saved' : 'Save to List';
+          modalSaveBtn.classList.toggle('is-active', isSaved);
+        }
+      }
+
+      function getFilteredItems() {
+        const q = searchQuery.trim().toLowerCase();
+        return RESOURCES.filter((item) => {
+          if (onlySaved && !savedIds.has(item.id)) return false;
+          if (activeCategory !== 'all' && item.category !== activeCategory) return false;
+          if (activeType !== 'all' && item.type !== activeType) return false;
+          if (q) {
+            const hay = `${item.title} ${item.author} ${item.venue} ${item.identifier} ${item.note} ${item.categoryLabel}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderCategories() {
+        catStrip.innerHTML = '';
+        CATEGORIES.forEach((cat) => {
+          const count = cat.id === 'all'
+            ? RESOURCES.length
+            : RESOURCES.filter((r) => r.category === cat.id).length;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ui-btn cat-pill mag-target' + (cat.id === activeCategory ? ' is-active' : '');
+          btn.dataset.mag = '3';
+          btn.innerHTML = `${cat.label} <span class="pill-count">${count}</span>`;
+          btn.addEventListener('click', () => {
+            activeCategory = cat.id;
+            renderCategories();
+            renderLibrary();
+          });
+          catStrip.appendChild(btn);
+        });
+      }
+
+      function bookmarkSvg(filled) {
+        return `<svg width="13" height="13" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
+      }
+
+      function renderLibrary() {
+        const items = getFilteredItems();
+        statusMeta.innerHTML = `Showing <strong>${items.length}</strong> of ${RESOURCES.length} items`;
+
+        if (items.length === 0) {
+          libraryContainer.innerHTML = `
+            <div class="empty-state">
+              <h3>No matching resources</h3>
+              <p>Try clearing a filter or broadening your search query.</p>
+              <button type="button" class="ui-btn is-primary mag-target" data-mag="3.5" id="resetFiltersBtn">Reset All Filters</button>
+            </div>
+          `;
+          document.getElementById('resetFiltersBtn').addEventListener('click', resetAll);
+          updateScrollProgress();
+          return;
+        }
+
+        if (viewMode === 'cards') {
+          const grid = document.createElement('div');
+          grid.className = 'shelf-grid';
+
+          items.forEach((item) => {
+            const isSaved = savedIds.has(item.id);
+            const card = document.createElement('article');
+            card.className = 'res-card';
+            card.dataset.type = item.type;
+
+            card.innerHTML = `
+              <div class="card-top">
+                <div class="card-badges">
+                  <span class="tag-chip is-highlight">${item.typeLabel}</span>
+                  <span class="tag-chip is-dim">${item.level}</span>
+                </div>
+                <button type="button" class="ui-btn save-btn mag-target ${isSaved ? 'saved' : ''}" data-mag="3" aria-label="Bookmark resource" title="Save to reading list">
+                  ${bookmarkSvg(isSaved)}
+                </button>
+              </div>
+              <h3 class="card-title">${item.title}</h3>
+              <div class="card-author">${item.author}</div>
+              <p class="card-note">${item.note}</p>
+              <div class="card-id-line" title="${item.venue} · ${item.identifier}">${item.venue} &middot; ${item.identifier}</div>
+              <div class="card-footer">
+                <a class="ui-btn is-primary card-mini-btn mag-target" data-mag="3" href="${item.url}" target="_blank" rel="noopener noreferrer">Open &nearr;</a>
+                <button type="button" class="ui-btn card-mini-btn cite-mini-btn mag-target" data-mag="3">Copy Cite</button>
+              </div>
+            `;
+
+            card.addEventListener('click', (e) => {
+              if (e.target.closest('a') || e.target.closest('.save-btn') || e.target.closest('.cite-mini-btn')) return;
+              openModal(item);
+            });
+
+            card.querySelector('.save-btn').addEventListener('click', (e) => {
+              e.stopPropagation();
+              toggleSave(item.id);
+            });
+
+            card.querySelector('.cite-mini-btn').addEventListener('click', (e) => {
+              e.stopPropagation();
+              copyText(item.citation);
+            });
+
+            grid.appendChild(card);
+          });
+
+          libraryContainer.innerHTML = '';
+          libraryContainer.appendChild(grid);
+        } else {
+          const list = document.createElement('div');
+          list.className = 'index-list';
+
+          items.forEach((item) => {
+            const isSaved = savedIds.has(item.id);
+            const row = document.createElement('div');
+            row.className = 'index-row';
+            row.innerHTML = `
+              <span class="tag-chip is-highlight">${item.typeLabel}</span>
+              <div>
+                <div class="index-title">${item.title}</div>
+                <div class="index-sub">${item.author} &middot; ${item.venue}</div>
+              </div>
+              <span class="index-id" title="${item.identifier}">${item.identifier}</span>
+              <div class="index-actions">
+                <button type="button" class="ui-btn card-mini-btn cite-mini-btn mag-target" data-mag="3">Cite</button>
+                <a class="ui-btn is-primary card-mini-btn mag-target" data-mag="3" href="${item.url}" target="_blank" rel="noopener noreferrer">&nearr;</a>
+                <button type="button" class="ui-btn save-btn mag-target ${isSaved ? 'saved' : ''}" data-mag="3" aria-label="Bookmark resource">${bookmarkSvg(isSaved)}</button>
+              </div>
+            `;
+
+            row.addEventListener('click', (e) => {
+              if (e.target.closest('a') || e.target.closest('.save-btn') || e.target.closest('.cite-mini-btn')) return;
+              openModal(item);
+            });
+
+            row.querySelector('.cite-mini-btn').addEventListener('click', (e) => {
+              e.stopPropagation();
+              copyText(item.citation);
+            });
+
+            row.querySelector('.save-btn').addEventListener('click', (e) => {
+              e.stopPropagation();
+              toggleSave(item.id);
+            });
+
+            list.appendChild(row);
+          });
+
+          libraryContainer.innerHTML = '';
+          libraryContainer.appendChild(list);
+        }
+
+        updateScrollProgress();
+      }
+
+      function resetAll() {
+        activeCategory = 'all';
+        activeType = 'all';
+        searchQuery = '';
+        onlySaved = false;
+        searchInput.value = '';
+        savedToggleBtn.classList.remove('is-active');
+        typeFilters.querySelectorAll('.type-chip').forEach((c) => c.classList.toggle('is-active', c.dataset.type === 'all'));
         renderCategories();
         renderLibrary();
-      });
-      catStrip.appendChild(btn);
-    });
-  }
+      }
 
-  function bookmarkSvg(filled) {
-    return `<svg width="14" height="14" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
-  }
-
-  function renderLibrary() {
-    const items = getFilteredItems();
-    statusMeta.innerHTML = `Showing <strong>${items.length}</strong> of ${RESOURCES.length} items`;
-
-    if (items.length === 0) {
-      libraryContainer.innerHTML = `
-        <div class="empty-state">
-          <h3>No matching resources</h3>
-          <p>Try clearing a filter or broadening your search query.</p>
-          <button class="dock-btn" id="resetFiltersBtn">Reset All Filters</button>
-        </div>
-      `;
-      document.getElementById('resetFiltersBtn').addEventListener('click', resetAll);
-      return;
-    }
-
-    if (viewMode === 'cards') {
-      const grid = document.createElement('div');
-      grid.className = 'shelf-grid';
-
-      items.forEach(item => {
+      function openModal(item) {
+        activeModalItem = item;
         const isSaved = savedIds.has(item.id);
-        const card = document.createElement('article');
-        card.className = 'res-card';
-        card.dataset.type = item.type;
-
-        card.innerHTML = `
-          <div class="card-top">
-            <div class="card-badges">
-              <span class="type-badge ${item.type}">${item.typeLabel}</span>
-              <span class="level-badge">${item.level}</span>
-            </div>
-            <button class="save-btn ${isSaved ? 'saved' : ''}" aria-label="Bookmark resource" title="Save to reading list">
-              ${bookmarkSvg(isSaved)}
-            </button>
-          </div>
-          <h3 class="card-title">${item.title}</h3>
-          <div class="card-author">${item.author}</div>
-          <p class="card-note">${item.note}</p>
-          <div class="card-id-line" title="${item.venue} · ${item.identifier}">${item.venue} · ${item.identifier}</div>
-          <div class="card-footer">
-            <a class="card-link" href="${item.url}" target="_blank" rel="noopener">Open <span>↗</span></a>
-            <button class="cite-mini-btn">Copy Cite</button>
-          </div>
+        modalEyebrow.textContent = `${item.categoryLabel} · ${item.typeLabel} · ${item.level}`;
+        modalTitle.textContent = item.title;
+        modalAuthor.textContent = item.author;
+        modalDesc.textContent = item.note;
+        modalMeta.innerHTML = `
+          <div><strong>Publication:</strong> ${item.venue}</div>
+          <div><strong>Identifier:</strong> ${item.identifier}</div>
+          <div><strong>Citation:</strong> ${item.citation}</div>
         `;
+        modalLink.href = item.url;
+        modalSaveBtn.textContent = isSaved ? 'Saved' : 'Save to List';
+        modalSaveBtn.classList.toggle('is-active', isSaved);
+        detailModal.classList.add('open');
+        syncScrollLock();
+      }
 
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('.card-link') || e.target.closest('.save-btn') || e.target.closest('.cite-mini-btn')) return;
-          openModal(item);
-        });
+      function closeModal() {
+        detailModal.classList.remove('open');
+        activeModalItem = null;
+        syncScrollLock();
+      }
 
-        card.querySelector('.save-btn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          toggleSave(item.id);
-        });
-
-        card.querySelector('.cite-mini-btn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          copyText(item.citation);
-        });
-
-        grid.appendChild(card);
+      modalClose.addEventListener('click', closeModal);
+      detailModal.addEventListener('click', (e) => {
+        if (e.target === detailModal) closeModal();
+      });
+      modalCopyBtn.addEventListener('click', () => {
+        if (activeModalItem) copyText(activeModalItem.citation);
+      });
+      modalSaveBtn.addEventListener('click', () => {
+        if (activeModalItem) toggleSave(activeModalItem.id);
       });
 
-      libraryContainer.innerHTML = '';
-      libraryContainer.appendChild(grid);
-    } else {
-      const list = document.createElement('div');
-      list.className = 'index-list';
-
-      items.forEach(item => {
-        const isSaved = savedIds.has(item.id);
-        const row = document.createElement('div');
-        row.className = 'index-row';
-        row.innerHTML = `
-          <span class="type-badge ${item.type}">${item.typeLabel}</span>
-          <div>
-            <div class="index-title">${item.title}</div>
-            <div class="index-sub">${item.author} · ${item.venue}</div>
-          </div>
-          <span class="index-id">${item.identifier}</span>
-          <div class="index-actions">
-            <button class="cite-mini-btn">Cite</button>
-            <a class="card-link" href="${item.url}" target="_blank" rel="noopener">↗</a>
-            <button class="save-btn ${isSaved ? 'saved' : ''}" aria-label="Bookmark">${bookmarkSvg(isSaved)}</button>
-          </div>
-        `;
-
-        row.addEventListener('click', (e) => {
-          if (e.target.closest('.card-link') || e.target.closest('.save-btn') || e.target.closest('.cite-mini-btn')) return;
-          openModal(item);
-        });
-
-        row.querySelector('.cite-mini-btn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          copyText(item.citation);
-        });
-
-        row.querySelector('.save-btn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          toggleSave(item.id);
-        });
-
-        list.appendChild(row);
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderLibrary();
       });
 
-      libraryContainer.innerHTML = '';
-      libraryContainer.appendChild(list);
-    }
-  }
+      typeFilters.querySelectorAll('.type-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          typeFilters.querySelectorAll('.type-chip').forEach((c) => c.classList.remove('is-active'));
+          chip.classList.add('is-active');
+          activeType = chip.dataset.type;
+          renderLibrary();
+        });
+      });
 
-  function resetAll() {
-    activeCategory = 'all';
-    activeType = 'all';
-    searchQuery = '';
-    onlySaved = false;
-    searchInput.value = '';
-    savedToggleBtn.classList.remove('active');
-    typeFilters.querySelectorAll('.type-chip').forEach(c => c.classList.toggle('active', c.dataset.type === 'all'));
-    renderCategories();
-    renderLibrary();
-  }
+      document.querySelectorAll('.view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.view-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          viewMode = btn.dataset.view;
+          renderLibrary();
+        });
+      });
 
-  // ───────── MODAL ─────────
-  function openModal(item) {
-    activeModalItem = item;
-    const isSaved = savedIds.has(item.id);
-    modalEyebrow.textContent = `${item.categoryLabel} · ${item.typeLabel} · ${item.level}`;
-    modalTitle.textContent = item.title;
-    modalAuthor.textContent = item.author;
-    modalDesc.textContent = item.note;
-    modalMeta.innerHTML = `<div><strong>Publication:</strong> ${item.venue}</div><div><strong>Identifier:</strong> ${item.identifier}</div><div><strong>Citation:</strong> ${item.citation}</div>`;
-    modalLink.href = item.url;
-    modalSaveBtn.textContent = isSaved ? 'Saved ✓' : 'Save to List';
-    modalSaveBtn.classList.toggle('active', isSaved);
-    detailModal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
+      savedToggleBtn.addEventListener('click', () => {
+        onlySaved = !onlySaved;
+        savedToggleBtn.classList.toggle('is-active', onlySaved);
+        renderLibrary();
+      });
 
-  function closeModal() {
-    detailModal.classList.remove('open');
-    document.body.style.overflow = '';
-    activeModalItem = null;
-  }
+      randomBtn.addEventListener('click', () => {
+        const items = getFilteredItems();
+        if (!items.length) {
+          showToast('No items in current filter');
+          return;
+        }
+        const pick = items[Math.floor(Math.random() * items.length)];
+        openModal(pick);
+      });
 
-  modalClose.addEventListener('click', closeModal);
-  detailModal.addEventListener('click', (e) => {
-    if (e.target === detailModal) closeModal();
-  });
-  modalCopyBtn.addEventListener('click', () => {
-    if (activeModalItem) copyText(activeModalItem.citation);
-  });
-  modalSaveBtn.addEventListener('click', () => {
-    if (activeModalItem) toggleSave(activeModalItem.id);
-  });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (detailModal.classList.contains('open')) {
+            closeModal();
+            return;
+          }
+          if (mobileDrawer.classList.contains('open')) {
+            setDrawer(false);
+            return;
+          }
+        }
+        if (
+          e.key === '/' &&
+          document.activeElement !== searchInput &&
+          document.activeElement.tagName !== 'INPUT' &&
+          document.activeElement.tagName !== 'TEXTAREA' &&
+          !detailModal.classList.contains('open')
+        ) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
 
-  // ───────── EVENT BINDINGS ─────────
-  searchInput.addEventListener('input', (e) => {
-    searchQuery = e.target.value;
-    renderLibrary();
-  });
+      /* -----------------------------------------------------------------------
+         7. OUTBOUND-ONLY INTERMEDIARY PHYSICS PAGE (OTHER-PAGE LINKS ONLY)
+         ----------------------------------------------------------------------- */
+      const pageStage = document.getElementById('page-stage');
+      const transitionVeil = document.getElementById('physics-transition-veil');
+      const glyphCanvas = document.getElementById('physics-glyph-canvas');
+      const loaderBar = document.getElementById('loader-bar');
+      const loaderLabel = document.getElementById('loader-label');
+      const loaderSub = document.getElementById('loader-sub');
 
-  typeFilters.querySelectorAll('.type-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      typeFilters.querySelectorAll('.type-chip').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      activeType = chip.dataset.type;
+      let glyphRafId = null;
+      let glyphRunning = false;
+      let isNavigatingOut = false;
+      let navTimer = null;
+      let progressStartTime = 0;
+      let progressDuration = 1220;
+
+      function startPhysicsGlyph(durationMs) {
+        progressStartTime = performance.now();
+        progressDuration = durationMs || 1220;
+        if (loaderBar) loaderBar.style.width = '0%';
+        if (glyphRunning || !glyphCanvas) return;
+
+        const ctx = glyphCanvas.getContext('2d');
+        if (!ctx) return;
+        glyphRunning = true;
+
+        function drawFrame(now) {
+          if (!glyphRunning) return;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const cssSize = window.innerWidth >= 640 ? 172 : 144;
+          const targetPx = Math.floor(cssSize * dpr);
+          if (glyphCanvas.width !== targetPx || glyphCanvas.height !== targetPx) {
+            glyphCanvas.width = targetPx;
+            glyphCanvas.height = targetPx;
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
+          const easedP = 1 - Math.pow(1 - rawP, 2.4);
+          if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+
+          const t = now * 0.001;
+          const isLight = currentThemeKey === 'light';
+
+          const primary = isLight ? '#3b160c' : '#bad6ff';
+          const vivid = isLight ? '#9c4126' : '#1f68ff';
+          const mid = isLight ? '#dd8259' : '#6da3ff';
+          const dim = isLight ? 'rgba(59, 22, 12, 0.24)' : 'rgba(186, 214, 255, 0.22)';
+          const faint = isLight ? 'rgba(59, 22, 12, 0.12)' : 'rgba(186, 214, 255, 0.11)';
+
+          const cx = cssSize * 0.5;
+          const cy = cssSize * 0.5;
+          const R = cssSize * 0.34;
+
+          ctx.clearRect(0, 0, cssSize, cssSize);
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R + 9, 0, Math.PI * 2);
+          ctx.strokeStyle = faint;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          for (let k = 0; k < 12; k++) {
+            const ang = (k / 12) * Math.PI * 2;
+            const r0 = R + 6.5;
+            const r1 = k % 3 === 0 ? R + 12.5 : R + 9.5;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+            ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+            ctx.strokeStyle = k % 3 === 0 ? dim : faint;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.strokeStyle = dim;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - R);
+          ctx.lineTo(cx, cy + R);
+          ctx.strokeStyle = faint;
+          ctx.setLineDash([2.5, 3.5]);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, R, R * 0.27, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = faint;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          const tiltA = 0.44 + Math.sin(t * 0.85) * 0.08;
+          const tiltB = -0.44 + Math.sin(t * 0.85 + Math.PI) * 0.08;
+
+          [
+            { tilt: tiltA, col: primary, alpha: 0.62, ry: 0.36 },
+            { tilt: tiltB, col: vivid,   alpha: 0.82, ry: 0.36 }
+          ].forEach((orb) => {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(orb.tilt);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, R, R * orb.ry, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = orb.col;
+            ctx.globalAlpha = orb.alpha;
+            ctx.lineWidth = 1.25;
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          ctx.beginPath();
+          const samples = 64;
+          for (let i = 0; i <= samples; i++) {
+            const u = (i / samples) * 2 - 1;
+            const x = cx + u * (R * 0.88);
+            const env = Math.exp(-u * u * 3.2);
+            const y = cy + Math.sin(u * 11.5 - t * 5.0) * (R * 0.17) * env;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = mid;
+          ctx.globalAlpha = 0.92;
+          ctx.lineWidth = 1.45;
+          ctx.stroke();
+
+          const phi1 = t * 2.35;
+          const px1 = Math.cos(phi1) * R;
+          const py1 = Math.sin(phi1) * R * 0.36;
+          const rx1 = cx + px1 * Math.cos(tiltA) - py1 * Math.sin(tiltA);
+          const ry1 = cy + px1 * Math.sin(tiltA) + py1 * Math.cos(tiltA);
+
+          const phi2 = -t * 1.9 + Math.PI * 0.7;
+          const px2 = Math.cos(phi2) * R;
+          const py2 = Math.sin(phi2) * R * 0.36;
+          const rx2 = cx + px2 * Math.cos(tiltB) - py2 * Math.sin(tiltB);
+          const ry2 = cy + px2 * Math.sin(tiltB) + py2 * Math.cos(tiltB);
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(rx1, ry1);
+          ctx.strokeStyle = primary;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, 3.0, 0, Math.PI * 2);
+          ctx.fillStyle = primary;
+          ctx.globalAlpha = 0.95;
+          ctx.fill();
+
+          [
+            { x: rx1, y: ry1, col: primary, r: 3.6 },
+            { x: rx2, y: ry2, col: vivid,   r: 3.1 }
+          ].forEach((pt) => {
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r * 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = pt.col;
+            ctx.globalAlpha = 0.16;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r * 1.55, 0, Math.PI * 2);
+            ctx.strokeStyle = pt.col;
+            ctx.globalAlpha = 0.45;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fillStyle = pt.col;
+            ctx.globalAlpha = 1;
+            ctx.fill();
+          });
+
+          ctx.globalAlpha = 1;
+          glyphRafId = requestAnimationFrame(drawFrame);
+        }
+
+        glyphRafId = requestAnimationFrame(drawFrame);
+      }
+
+      function stopPhysicsGlyph() {
+        glyphRunning = false;
+        if (glyphRafId) {
+          cancelAnimationFrame(glyphRafId);
+          glyphRafId = null;
+        }
+      }
+
+      function inferRouteLabel(urlStr, explicitLabel) {
+        if (explicitLabel) return explicitLabel.toUpperCase();
+        try {
+          const parsed = new URL(urlStr, window.location.origin);
+          const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
+          if (!clean) return 'ENTERING 3D OBSERVATORY';
+          const map = {
+            home: 'OPENING HOME',
+            cv: 'OPENING CURRICULUM VITAE',
+            research: 'OPENING RESEARCH',
+            publications: 'OPENING PUBLICATIONS',
+            open_board: 'OPENING OPEN_BOARD',
+            resources: 'OPENING PHYSICS LIBRARY',
+            courses: 'OPENING COURSEWORK',
+            blog: 'OPENING ESSAYS',
+            gallery: 'OPENING GALLERY',
+            reading: 'OPENING READING SHELF',
+            interests: 'OPENING INTERESTS',
+            contact: 'OPENING CORRESPONDENCE'
+          };
+          const firstSeg = clean.split('/')[0].toLowerCase();
+          return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
+        } catch (e) {
+          return 'TRANSITIONING';
+        }
+      }
+
+      function normalizePath(pathname) {
+        return pathname.replace(/\/+$/, '') || '/';
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (link.target && link.target !== '_self') return;
+        if (link.hasAttribute('download')) return;
+
+        const rawHref = link.getAttribute('href') || '';
+        if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+          return;
+        }
+
+        try {
+          const dest = new URL(link.href, window.location.origin);
+          if (dest.origin === window.location.origin && normalizePath(dest.pathname) === normalizePath(window.location.pathname)) {
+            if (mobileDrawer.classList.contains('open')) setDrawer(false);
+            return;
+          }
+        } catch (err) {}
+
+        e.preventDefault();
+        if (isNavigatingOut) return;
+        isNavigatingOut = true;
+        if (mobileDrawer.classList.contains('open')) setDrawer(false);
+
+        const dwell = prefersReducedMotion() ? 300 : 1220;
+        const customLabel = link.getAttribute('data-transition-label') || '';
+        const textHint = (link.textContent || '').replace(/[→\s]+/g, ' ').trim();
+
+        loaderLabel.textContent = inferRouteLabel(link.href, customLabel);
+        loaderSub.textContent = textHint && textHint.length < 34 ? textHint : 'Samriddha Ganguly';
+
+        pageStage.classList.add('stage-hidden');
+        transitionVeil.classList.add('visible');
+        startPhysicsGlyph(dwell);
+
+        navTimer = setTimeout(() => {
+          window.location.href = link.href;
+        }, dwell);
+      });
+
+      window.addEventListener('pageshow', () => {
+        isNavigatingOut = false;
+        if (navTimer) {
+          clearTimeout(navTimer);
+          navTimer = null;
+        }
+        transitionVeil.classList.remove('visible');
+        pageStage.classList.remove('stage-hidden');
+        stopPhysicsGlyph();
+      });
+
+      /* -----------------------------------------------------------------------
+         8. SCROLL PROGRESS & INIT
+         ----------------------------------------------------------------------- */
+      const scrollProgress = document.getElementById('scroll-progress');
+      let scrollTicking = false;
+
+      function updateScrollProgress() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        scrollProgress.style.width = `${pct.toFixed(2)}%`;
+        scrollTicking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollProgress);
+        }
+      }, { passive: true });
+
+      persistSaved();
+      renderCategories();
       renderLibrary();
-    });
-  });
-
-  document.querySelectorAll('.view-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      viewMode = btn.dataset.view;
-      renderLibrary();
-    });
-  });
-
-  savedToggleBtn.addEventListener('click', () => {
-    onlySaved = !onlySaved;
-    savedToggleBtn.classList.toggle('active', onlySaved);
-    renderLibrary();
-  });
-
-  randomBtn.addEventListener('click', () => {
-    const items = getFilteredItems();
-    if (!items.length) {
-      showToast('No items in current filter');
-      return;
-    }
-    const pick = items[Math.floor(Math.random() * items.length)];
-    openModal(pick);
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && detailModal.classList.contains('open')) {
-      closeModal();
-      return;
-    }
-    if (e.key === '/' && document.activeElement !== searchInput && !detailModal.classList.contains('open')) {
-      e.preventDefault();
-      searchInput.focus();
-    }
-  });
-
-  // ───────── NAV & THEME TOGGLE ─────────
-  document.getElementById('menuBtn').addEventListener('click', () => {
-    document.querySelector('.nav-links').classList.toggle('open');
-  });
-
-  const themeBtn = document.getElementById('themeBtn');
-  const savedTheme = localStorage.getItem('theme');
-  if (savedTheme === 'light') {
-    document.body.classList.add('light');
-    themeBtn.textContent = 'DARK';
-  }
-  themeBtn.addEventListener('click', () => {
-    const isLight = document.body.classList.toggle('light');
-    themeBtn.textContent = isLight ? 'DARK' : 'LIGHT';
-    localStorage.setItem('theme', isLight ? 'light' : 'dark');
-  });
-
-  // ───────── INIT ─────────
-  persistSaved();
-  renderCategories();
-  renderLibrary();
-</script>
+      updateScrollProgress();
+    })();
+  </script>
 </body>
 </html>
