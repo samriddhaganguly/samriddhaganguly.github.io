@@ -21,7 +21,7 @@
   <style>
     /* =========================================================================
        DARK MODE:  BASALT ERROR DIFFUSION (#ABA8B6 -> #5A5866 -> #242530 -> #0A0A0C)
-       LIGHT MODE: ALABASTER BASALT       (#7E7C8C -> #CBC9D6 -> #ECEBF0 -> #F4F3F7)
+       LIGHT MODE: ALABASTER BASALT       (#5A5866 -> #A8A6B4 -> #DFDEE6 -> #F4F3F7)
        ========================================================================= */
     :root {
       --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -34,13 +34,17 @@
 
       --bg: #0a0a0c;
       --text: #f1f0f5;
-      --text-muted: rgba(224, 222, 234, 0.78);
-      --text-dim: rgba(171, 168, 182, 0.66);
+      --text-muted: rgba(224, 222, 234, 0.8);
+      --text-dim: rgba(171, 168, 182, 0.68);
 
       --primary-ink: #0a0a0c;
       --accent: #cbc8d8;
       --accent-soft: rgba(171, 168, 182, 0.14);
       --accent-border: rgba(171, 168, 182, 0.42);
+
+      --loader-bg: rgba(10, 10, 14, 0.88);
+      --loader-track: rgba(171, 168, 182, 0.16);
+      --loader-fill: #cbc8d8;
 
       --drawer-bg: rgba(12, 12, 16, 0.92);
       --card-bg: rgba(24, 24, 34, 0.68);
@@ -55,13 +59,17 @@
     [data-theme="light"] {
       --bg: #f4f3f7;
       --text: #12121a;
-      --text-muted: rgba(24, 24, 36, 0.78);
-      --text-dim: rgba(68, 66, 82, 0.66);
+      --text-muted: rgba(24, 24, 36, 0.8);
+      --text-dim: rgba(68, 66, 82, 0.68);
 
       --primary-ink: #f4f3f7;
       --accent: #38364a;
       --accent-soft: rgba(36, 37, 48, 0.08);
       --accent-border: rgba(36, 37, 48, 0.34);
+
+      --loader-bg: rgba(244, 243, 247, 0.9);
+      --loader-track: rgba(36, 37, 48, 0.14);
+      --loader-fill: #242530;
 
       --drawer-bg: rgba(246, 245, 249, 0.94);
       --card-bg: rgba(232, 230, 238, 0.66);
@@ -93,6 +101,100 @@
       transition: background-color 0.45s ease, color 0.35s ease;
     }
 
+    /* ── LUCID KNOT + ORBITS PRELOADER ── */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background: var(--loader-bg);
+      backdrop-filter: blur(22px) saturate(130%);
+      -webkit-backdrop-filter: blur(22px) saturate(130%);
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.72s ease;
+    }
+    #preloader.is-done {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-visual {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #loader-knot {
+      width: 156px;
+      height: 156px;
+      display: block;
+    }
+
+    .loader-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: min(260px, calc(100vw - 48px));
+    }
+
+    .loader-row {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+    }
+
+    .loader-status {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .loader-pct {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .loader-track {
+      width: 100%;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--loader-track);
+      overflow: hidden;
+    }
+
+    .loader-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--loader-fill);
+      transition: width 0.12s linear;
+    }
+
     /* ── LIVE FLOYD-STEINBERG BASALT ERROR-DIFFUSION CANVAS ── */
     #basalt-canvas {
       position: fixed;
@@ -117,12 +219,9 @@
       flex-direction: column;
       justify-content: space-between;
       padding: calc(22px + env(safe-area-inset-top, 0px)) clamp(18px, 4.5vw, 48px) calc(22px + env(safe-area-inset-bottom, 0px));
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    body.is-entering .stage {
-      opacity: 0;
-      transform: translateY(6px);
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     body.is-dissolving .stage,
@@ -172,7 +271,6 @@
       transform: translateY(1px) scale(0.98);
     }
 
-    /* Top controls sit as carved dark obsidian tablets inside the light upper Basalt mist */
     .top-tablet {
       padding: 10px 20px;
       font-size: 0.84rem;
@@ -236,7 +334,6 @@
       color: var(--text-muted);
     }
 
-    /* Primary Portal: Inverted Basalt tablet manifested as solid pale pewter in dark mode / dark basalt in light mode */
     .primary-wrap {
       margin-bottom: clamp(26px, 4.6vh, 42px);
     }
@@ -262,7 +359,6 @@
       transform: translateX(4px);
     }
 
-    /* 5 Section Pills manifested out of the dark lower Basalt field */
     .section-row {
       width: 100%;
       display: flex;
@@ -598,6 +694,10 @@
 
     /* ── MOBILE RESPONSIVE ── */
     @media (max-width: 720px) {
+      .loader-visual, #loader-knot {
+        width: 132px;
+        height: 132px;
+      }
       .top-tablet {
         padding: 9px 15px;
         font-size: 0.78rem;
@@ -658,7 +758,23 @@
     }
   </style>
 </head>
-<body class="is-entering">
+<body>
+  <!-- Lucid 3D-Projected Knot & Orbits Preloader -->
+  <div id="preloader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="loader-visual">
+      <canvas id="loader-knot" width="312" height="312" aria-hidden="true"></canvas>
+    </div>
+    <div class="loader-meta">
+      <div class="loader-row">
+        <span class="loader-status" id="loaderStatus">Initializing field</span>
+        <span class="loader-pct" id="loaderPct">00%</span>
+      </div>
+      <div class="loader-track">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Live Floyd-Steinberg Basalt Error-Diffusion Canvas -->
   <canvas id="basalt-canvas" aria-hidden="true"></canvas>
 
@@ -749,6 +865,30 @@
   <script>
     (function () {
       'use strict';
+
+      /* ---------------------------------------------------------------------
+         0. CORE ENVIRONMENT & SAFE STORAGE (DECLARED FIRST TO AVOID TDZ)
+         --------------------------------------------------------------------- */
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function getSavedTheme() {
+        try {
+          return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        } catch (err) {
+          return 'dark';
+        }
+      }
+
+      function saveTheme(val) {
+        try {
+          localStorage.setItem('theme', val);
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+      }
+
+      let currentTheme = getSavedTheme();
+      let basaltReady = false;
 
       /* ---------------------------------------------------------------------
          1. EXACT PORTFOLIO CONTENT MODULES
@@ -1031,7 +1171,6 @@
       /* ---------------------------------------------------------------------
          2. THEME CONTROLLER (DARK BASALT / LIGHT ALABASTER BASALT)
          --------------------------------------------------------------------- */
-      let currentTheme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
       const themeBtn = document.getElementById('themeBtn');
       const themeLabel = document.getElementById('themeLabel');
 
@@ -1039,9 +1178,9 @@
         currentTheme = next === 'light' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', currentTheme);
         document.body.classList.toggle('light', currentTheme === 'light');
-        localStorage.setItem('theme', currentTheme);
+        saveTheme(currentTheme);
         themeLabel.textContent = currentTheme === 'light' ? 'Dark' : 'Light';
-        if (typeof renderBasalt === 'function' && reducedMotion) {
+        if (basaltReady && reducedMotion) {
           renderBasalt(performance.now());
         }
       }
@@ -1062,7 +1201,225 @@
       });
 
       /* ---------------------------------------------------------------------
-         3. DRAWER CONTROLLER
+         3. LUCID 3D KNOT + ORBITS PRELOADER & LOADING TIMER
+         --------------------------------------------------------------------- */
+      const preloader = document.getElementById('preloader');
+      const loaderCanvas = document.getElementById('loader-knot');
+      const loaderCtx = loaderCanvas.getContext('2d');
+      const loaderStatus = document.getElementById('loaderStatus');
+      const loaderPct = document.getElementById('loaderPct');
+      const loaderBar = document.getElementById('loaderBar');
+
+      const loaderState = {
+        active: true,
+        startTime: performance.now(),
+        minDuration: reducedMotion ? 320 : 1250,
+        fontsLoaded: false,
+        windowLoaded: document.readyState === 'complete',
+        progress: 0
+      };
+
+      const STATUS_STEPS = [
+        'Initializing field',
+        'Diffusing basalt grain',
+        'Aligning surface geometry',
+        'Ready'
+      ];
+
+      function project3D(x, y, z, rotY, rotX, cx, cy, scale) {
+        // Rotate Y
+        const cy1 = Math.cos(rotY), sy1 = Math.sin(rotY);
+        const x1 = x * cy1 + z * sy1;
+        const z1 = -x * sy1 + z * cy1;
+        // Rotate X
+        const cx1 = Math.cos(rotX), sx1 = Math.sin(rotX);
+        const y2 = y * cx1 - z1 * sx1;
+        const z2 = y * sx1 + z1 * cx1;
+        // Perspective projection
+        const persp = 4.6 / (4.6 - z2);
+        return {
+          x: cx + x1 * scale * persp,
+          y: cy + y2 * scale * persp,
+          z: z2,
+          persp
+        };
+      }
+
+      function renderLoaderKnot(nowMs) {
+        if (!loaderState.active || !loaderCtx) return;
+
+        const t = (nowMs - loaderState.startTime) * 0.001;
+        const w = loaderCanvas.width;
+        const h = loaderCanvas.height;
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const isLight = currentTheme === 'light';
+
+        loaderCtx.clearRect(0, 0, w, h);
+
+        const rotY = t * 0.95;
+        const rotX = 0.48 + Math.sin(t * 0.7) * 0.16;
+
+        // 1. Draw two tilted translucent 3D orbital rings
+        const orbits = [
+          { rx: 1.72, ry: 0.78, tiltZ: 0.42, tiltX: 0.95, speed: 1.8, phase: 0.4 },
+          { rx: 1.56, ry: 0.72, tiltZ: -0.68, tiltX: -0.78, speed: -1.45, phase: 2.8 }
+        ];
+
+        orbits.forEach((orb) => {
+          const cz = Math.cos(orb.tiltZ), sz = Math.sin(orb.tiltZ);
+          const ctx2 = Math.cos(orb.tiltX), stx2 = Math.sin(orb.tiltX);
+          const segs = 96;
+
+          loaderCtx.beginPath();
+          for (let i = 0; i <= segs; i++) {
+            const a = (i / segs) * Math.PI * 2;
+            const lx = Math.cos(a) * orb.rx;
+            const ly = Math.sin(a) * orb.ry;
+            // Tilt in 3D
+            const tx = lx * cz - ly * sz;
+            const ty0 = lx * sz + ly * cz;
+            const ty = ty0 * ctx2;
+            const tz = ty0 * stx2;
+
+            const p = project3D(tx, ty, tz, rotY * 0.45, rotX * 0.6, cx, cy, 62);
+            if (i === 0) loaderCtx.moveTo(p.x, p.y);
+            else loaderCtx.lineTo(p.x, p.y);
+          }
+          loaderCtx.strokeStyle = isLight ? 'rgba(36, 37, 48, 0.24)' : 'rgba(171, 168, 182, 0.28)';
+          loaderCtx.lineWidth = 1.6;
+          loaderCtx.stroke();
+
+          // Orbiting luminous bead
+          const ba = t * orb.speed + orb.phase;
+          const bx = Math.cos(ba) * orb.rx;
+          const by = Math.sin(ba) * orb.ry;
+          const btx = bx * cz - by * sz;
+          const bty0 = bx * sz + by * cz;
+          const bp = project3D(btx, bty0 * ctx2, bty0 * stx2, rotY * 0.45, rotX * 0.6, cx, cy, 62);
+
+          loaderCtx.beginPath();
+          loaderCtx.arc(bp.x, bp.y, 4.4 * bp.persp, 0, Math.PI * 2);
+          loaderCtx.fillStyle = isLight ? '#242530' : '#f1f0f5';
+          loaderCtx.fill();
+
+          loaderCtx.beginPath();
+          loaderCtx.arc(bp.x, bp.y, 9.5 * bp.persp, 0, Math.PI * 2);
+          loaderCtx.fillStyle = isLight ? 'rgba(36, 37, 48, 0.16)' : 'rgba(203, 200, 216, 0.22)';
+          loaderCtx.fill();
+        });
+
+        // 2. Depth-sorted 3D trefoil knot ribbon segments
+        const knotSegs = 130;
+        const segments = [];
+        for (let i = 0; i < knotSegs; i++) {
+          const u0 = (i / knotSegs) * Math.PI * 2;
+          const u1 = ((i + 1) / knotSegs) * Math.PI * 2;
+
+          const r0 = 0.82 + 0.36 * Math.cos(3 * u0);
+          const p0 = project3D(
+            r0 * Math.cos(2 * u0),
+            r0 * Math.sin(2 * u0),
+            0.46 * Math.sin(3 * u0),
+            rotY, rotX, cx, cy, 62
+          );
+
+          const r1 = 0.82 + 0.36 * Math.cos(3 * u1);
+          const p1 = project3D(
+            r1 * Math.cos(2 * u1),
+            r1 * Math.sin(2 * u1),
+            0.46 * Math.sin(3 * u1),
+            rotY, rotX, cx, cy, 62
+          );
+
+          segments.push({ p0, p1, z: (p0.z + p1.z) * 0.5 });
+        }
+
+        segments.sort((a, b) => a.z - b.z);
+
+        loaderCtx.lineCap = 'round';
+        for (let i = 0; i < segments.length; i++) {
+          const s = segments[i];
+          const depth = Math.max(0, Math.min(1, (s.z + 1.35) / 2.7));
+
+          // Soft outer ribbon body
+          loaderCtx.beginPath();
+          loaderCtx.moveTo(s.p0.x, s.p0.y);
+          loaderCtx.lineTo(s.p1.x, s.p1.y);
+          loaderCtx.lineWidth = 7.5 + depth * 5.0;
+          if (isLight) {
+            const shade = Math.round(135 - depth * 105);
+            loaderCtx.strokeStyle = `rgba(${shade}, ${shade}, ${shade + 12}, ${(0.38 + depth * 0.56).toFixed(2)})`;
+          } else {
+            const shade = Math.round(78 + depth * 150);
+            loaderCtx.strokeStyle = `rgba(${shade}, ${shade - 2}, ${shade + 14}, ${(0.32 + depth * 0.62).toFixed(2)})`;
+          }
+          loaderCtx.stroke();
+
+          // Fine specular core highlight
+          loaderCtx.beginPath();
+          loaderCtx.moveTo(s.p0.x, s.p0.y);
+          loaderCtx.lineTo(s.p1.x, s.p1.y);
+          loaderCtx.lineWidth = 1.6 + depth * 1.4;
+          loaderCtx.strokeStyle = isLight
+            ? `rgba(244, 243, 247, ${(0.18 + depth * 0.45).toFixed(2)})`
+            : `rgba(245, 244, 252, ${(0.12 + depth * 0.55).toFixed(2)})`;
+          loaderCtx.stroke();
+        }
+      }
+
+      function updateLoaderProgress(nowMs) {
+        if (!loaderState.active) return;
+
+        const elapsed = nowMs - loaderState.startTime;
+        const timeRatio = Math.min(1, elapsed / loaderState.minDuration);
+        const readyToFinish = (loaderState.fontsLoaded && loaderState.windowLoaded && basaltReady) || elapsed > 2200;
+
+        // Smooth asymptotic progression up to 92% until ready, then glide cleanly to 100%
+        const target = readyToFinish ? 1 : Math.min(0.92, timeRatio * 0.92);
+        loaderState.progress += (target - loaderState.progress) * (readyToFinish ? 0.16 : 0.08);
+        if (readyToFinish && loaderState.progress > 0.992) {
+          loaderState.progress = 1;
+        }
+
+        const pct = Math.round(loaderState.progress * 100);
+        loaderPct.textContent = `${String(pct).padStart(2, '0')}%`;
+        loaderBar.style.width = `${pct}%`;
+
+        const stepIdx = pct >= 98 ? 3 : (pct >= 68 ? 2 : (pct >= 34 ? 1 : 0));
+        loaderStatus.textContent = STATUS_STEPS[stepIdx];
+
+        renderLoaderKnot(nowMs);
+
+        if (loaderState.progress >= 1 && elapsed >= loaderState.minDuration) {
+          loaderState.active = false;
+          preloader.classList.add('is-done');
+          setTimeout(() => {
+            if (preloader && preloader.parentNode) {
+              preloader.style.display = 'none';
+            }
+          }, 760);
+        }
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          loaderState.fontsLoaded = true;
+          rebuildHeroFields();
+          measureControls();
+        });
+      } else {
+        loaderState.fontsLoaded = true;
+      }
+
+      window.addEventListener('load', () => {
+        loaderState.windowLoaded = true;
+        rebuildHeroFields();
+        measureControls();
+      });
+
+      /* ---------------------------------------------------------------------
+         4. DRAWER CONTROLLER
          --------------------------------------------------------------------- */
       const drawerBackdrop = document.getElementById('drawerBackdrop');
       const drawerPanel = document.getElementById('drawerPanel');
@@ -1139,17 +1496,15 @@
       });
 
       /* ---------------------------------------------------------------------
-         4. REAL-TIME FLOYD-STEINBERG BASALT ERROR-DIFFUSION ENGINE
+         5. REAL-TIME FLOYD-STEINBERG BASALT ERROR-DIFFUSION ENGINE
             Exact Basalt 4-tone palette: #0A0A0C, #242530, #5A5866, #ABA8B6
-            Manifests hero aura, primary tablet, and button outlines from pixel grain
          --------------------------------------------------------------------- */
       const canvas = document.getElementById('basalt-canvas');
       const ctx = canvas.getContext('2d', { alpha: false });
       const heroBlock = document.getElementById('heroBlock');
       const heroTitle = document.getElementById('heroTitle');
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Exact Basalt 4-color swatch from reference (Dark Mode)
+      // Exact Basalt 4-color swatch (Dark Mode)
       const DARK_R = new Uint8Array([10, 36, 90, 171]);
       const DARK_G = new Uint8Array([10, 37, 88, 168]);
       const DARK_B = new Uint8Array([12, 48, 102, 182]);
@@ -1159,17 +1514,15 @@
       const LIGHT_G = new Uint8Array([37, 124, 201, 243]);
       const LIGHT_B = new Uint8Array([48, 140, 214, 247]);
 
-      // Quantization luminance levels & midpoints matching Basalt tonal stops
       const Q_VALS = [0.0, 0.23, 0.56, 1.0];
       const T0 = 0.115;
       const T1 = 0.395;
       const T2 = 0.78;
 
-      // Registered DOM controls manifested directly inside the dither field
       const ditherEls = Array.from(document.querySelectorAll('[data-dither]'));
       const controls = ditherEls.map((el) => ({
         el,
-        kind: el.dataset.dither, // 'tablet', 'primary', 'outline'
+        kind: el.dataset.dither,
         cx: 0,
         cy: 0,
         bx: 0,
@@ -1206,7 +1559,6 @@
       let heroClearing = new Float32Array(0);
       let heroGlyphAura = new Float32Array(0);
 
-      // Smooth pointer light & expanding error-diffusion ripples
       const ptr = { x: -9999, y: -9999, tx: -9999, ty: -9999, energy: 0, target: 0 };
       const ripples = [];
 
@@ -1220,9 +1572,7 @@
         if (ripples.length > 5) ripples.shift();
       }
 
-      // Entrance crystallization & navigation dissolve states
-      const birthTime = performance.now();
-      const exitState = { active: false, startTime: 0, duration: 640, url: '' };
+      const exitState = { active: false, startTime: 0, duration: 600, url: '' };
 
       function navigateWithBasaltDissolve(url) {
         if (exitState.active) return;
@@ -1254,7 +1604,6 @@
         document.body.classList.remove('is-dissolving');
       });
 
-      // Signed distance to rounded pill in grid coordinates
       function sdPill(px, py, bx, by, r) {
         const qx = (px < 0 ? -px : px) - bx + r;
         const qy = (py < 0 ? -py : py) - by + r;
@@ -1264,7 +1613,6 @@
         return Math.hypot(ox, oy) + (inner < 0 ? inner : 0) - r;
       }
 
-      // Pre-rasterize hero text silhouette & clearing ellipse into grid-resolution Float32Arrays
       function rebuildHeroFields() {
         if (!gw || !gh) return;
         heroClearing.fill(0);
@@ -1292,7 +1640,6 @@
           }
         }
 
-        // Rasterize the hero name into an offscreen mask so Basalt pixels wrap the letterforms
         const off = document.createElement('canvas');
         off.width = gw;
         off.height = gh;
@@ -1314,7 +1661,6 @@
           tmp[i] = raw[p] / 255;
         }
 
-        // Fast 2-pass separable box blur (radius 4) creates a soft organic dither halo around the letters
         const rad = 4;
         const horiz = new Float32Array(gw * gh);
         for (let y = 0; y < gh; y++) {
@@ -1378,7 +1724,6 @@
         vh = nh;
         isMobile = vw <= 720;
 
-        // Crisp 2-3px dither pixel pitch matching the Basalt reference grain while guaranteeing 60fps
         let pitch = isMobile ? 2.4 : (vw <= 1180 ? 2.5 : 2.6);
         const est = (vw / pitch) * (vh / pitch);
         const maxPx = isMobile ? 56000 : 128000;
@@ -1402,8 +1747,6 @@
         heroClearing = new Float32Array(gw * gh);
         heroGlyphAura = new Float32Array(gw * gh);
 
-        // Exact vertical Basalt gradient profile from IMG_6677.jpg:
-        // Pale pewter (#ABA8B6) at top -> smooth S-taper -> deep obsidian (#0A0A0C) at bottom
         for (let y = 0; y < gh; y++) {
           const ny = y / Math.max(1, gh - 1);
           const shaped = Math.pow(1 - ny, 1.32);
@@ -1412,6 +1755,7 @@
 
         rebuildHeroFields();
         measureControls();
+        basaltReady = true;
       }
 
       window.addEventListener('pointermove', (e) => {
@@ -1453,17 +1797,12 @@
         const palG = isLight ? LIGHT_G : DARK_G;
         const palB = isLight ? LIGHT_B : DARK_B;
 
-        // Smooth entrance emergence (0 -> 1 over 1.15s)
-        const rawEmerge = Math.min(1, (nowMs - birthTime) / 1150);
-        const emerge = 1 - Math.pow(1 - rawEmerge, 3);
-
-        // Smooth exit dissolve (1 -> 0 over 600ms)
         let dissolve = 0;
         if (exitState.active) {
           const ep = Math.min(1, (nowMs - exitState.startTime) / exitState.duration);
           dissolve = ep * ep * (3 - 2 * ep);
         }
-        const uiPresence = emerge * (1 - dissolve);
+        const uiPresence = 1 - dissolve;
 
         ptr.x += (ptr.tx - ptr.x) * 0.14;
         ptr.y += (ptr.ty - ptr.y) * 0.14;
@@ -1480,7 +1819,6 @@
           if (t - ripples[i].t0 > 2.4) ripples.splice(i, 1);
         }
 
-        // 1. SYNTHESIZE CONTINUOUS SCALAR BASALT LUMINANCE FIELD
         const flowT = reducedMotion ? 0 : t;
         const hasPtr = ptr.energy > 0.015;
         const pRad = isMobile ? 42 : 68;
@@ -1489,34 +1827,30 @@
         const hasRip = ripples.length > 0;
         const total = gw * gh;
 
-        // Subtle soothing wave swell drifting lazily across the Basalt gradient
+        // 1. Continuous scalar Basalt luminance field
         for (let y = 0; y < gh; y++) {
           const rowOff = y * gw;
           const ny = y / gh;
-          const gBase = isLight ? (1.0 - baseGrad[y] * 0.72) : baseGrad[y];
+          const gBase = isLight ? (1.0 - baseGrad[y] * 0.68) : baseGrad[y];
           const waveY = Math.sin(ny * 4.2 - flowT * 0.34);
 
           for (let x = 0; x < gw; x++) {
             const idx = rowOff + x;
             const nx = x / gw;
 
-            // Soothing mineral breath (gentle +-0.032 luminance tide)
             const tide = (waveY * Math.cos(nx * 3.1 + flowT * 0.22) + Math.sin((nx - ny) * 5.0 + flowT * 0.18) * 0.5) * 0.028;
             let v = gBase + tide;
 
-            // Sculpt seamless organic clearing behind hero typography & subtle glyph echo
             const clear = heroClearing[idx] * uiPresence;
             if (clear > 0.002) {
-              const targetClear = isLight ? 0.94 : 0.04;
+              const targetClear = isLight ? 0.95 : 0.04;
               v = v + (targetClear - v) * clear * 0.86;
             }
             const gAura = heroGlyphAura[idx] * uiPresence;
             if (gAura > 0.01) {
-              // Subtle luminance resonance hugging the exact letterforms of "Samriddha Ganguly"
               v += (isLight ? -0.14 : 0.16) * gAura;
             }
 
-            // Soft pointer light aura shifting dither density locally
             if (hasPtr) {
               const dx = x - ptr.x;
               const dy = y - ptr.y;
@@ -1527,7 +1861,6 @@
               }
             }
 
-            // Expanding soothing circular ripples on tap / click
             if (hasRip) {
               for (let k = 0; k < ripples.length; k++) {
                 const rp = ripples[k];
@@ -1547,7 +1880,7 @@
           }
         }
 
-        // 2. MANIFEST EVERY BUTTON OUTLINE & CAVITY DIRECTLY INTO THE SCALAR FIELD
+        // 2. Sculpt button cavities & outlines directly into the luminance field
         if (uiPresence > 0.01) {
           for (let k = 0; k < controls.length; k++) {
             const c = controls[k];
@@ -1567,9 +1900,7 @@
                 let v = buf[idx];
 
                 if (kind === 'primary') {
-                  // Primary "Enter Home": Solid inverted Basalt tablet (luminous #ABA8B6 in dark / deep #242530 in light)
-                  // surrounded by a crisp dark-to-light dithered interference collar
-                  const fillTarget = isLight ? 0.08 : (0.93 + h * 0.06);
+                  const fillTarget = isLight ? 0.07 : (0.93 + h * 0.06);
                   const collarTarget = isLight ? 0.96 : 0.02;
                   const outerRimTarget = isLight ? 0.22 : (0.64 + h * 0.28);
 
@@ -1578,19 +1909,15 @@
                     const subtleGrain = Math.sin(dx * 0.14 - flowT * 1.1) * 0.035;
                     v = v + (fillTarget + subtleGrain - v) * edgeSoft * uiPresence;
                   } else if (d < 4.0) {
-                    // Tight contrasting shadow moat separating tablet from field
                     const env = 1 - Math.abs(d - 2.0) / 2.2;
                     if (env > 0) v = v + (collarTarget - v) * env * 0.85 * uiPresence;
                   } else if (d < 14.0 + h * 8.0) {
-                    // Expanding dithered outer halo
                     const span = 10.0 + h * 8.0;
                     const f = 1 - (d - 4.0) / span;
                     const wave = 0.65 + 0.35 * Math.cos(d * 0.65 - flowT * (1.8 + h * 2.2));
                     v = v + (outerRimTarget - v) * f * f * wave * (0.48 + h * 0.34) * uiPresence;
                   }
                 } else if (kind === 'tablet') {
-                  // Top bar controls sitting inside the pale upper Basalt mist:
-                  // Carved deep obsidian basalt pockets (dark) or crisp alabaster pockets (light)
                   const pocketTarget = isLight ? 0.96 : 0.03;
                   const rimTarget = isLight ? 0.14 : (0.46 + h * 0.42);
 
@@ -1605,7 +1932,6 @@
                     v += (isLight ? -0.18 : -0.22) * f * f * (0.45 + h * 0.4) * uiPresence;
                   }
                 } else {
-                  // 5 Section buttons: Outline manifested purely by error-diffused pixel condensation
                   const pocketTarget = isLight ? 0.95 : (0.025 + h * 0.06);
                   const rimTarget = isLight ? (0.12 - h * 0.08) : (0.76 + h * 0.24);
                   const rimThick = 2.6 + h * 1.6;
@@ -1613,13 +1939,11 @@
                   if (d < -1.2) {
                     v = v + (pocketTarget - v) * 0.9 * uiPresence;
                   } else if (d < rimThick + 1.2) {
-                    // Crisp dithered outline ring
                     const distFromEdge = Math.abs(d - 0.6);
                     const f = Math.max(0, 1 - distFromEdge / (rimThick + 0.6));
                     const angular = 0.84 + 0.16 * Math.cos(Math.atan2(dy, dx) * 4.0 - flowT * (1.2 + h * 2.4));
                     v = v + (rimTarget - v) * Math.pow(f, 0.9) * angular * (0.86 + h * 0.14) * uiPresence;
                   } else if (d < 13.0 + h * 8.0) {
-                    // Soft error-diffusion ripple tapering into the stone
                     const span = 10.0 + h * 8.0;
                     const f = 1 - (d - (rimThick + 1.2)) / span;
                     if (f > 0) {
@@ -1635,7 +1959,6 @@
           }
         }
 
-        // During page exit dissolve, smoothly drain the luminance field into raw Basalt obsidian/alabaster
         if (dissolve > 0.001) {
           const endVal = isLight ? 1.0 : 0.0;
           for (let i = 0; i < total; i++) {
@@ -1643,7 +1966,7 @@
           }
         }
 
-        // 3. SERPENTINE FLOYD-STEINBERG ERROR DIFFUSION PASS (4-TONE BASALT)
+        // 3. Serpentine Floyd-Steinberg error diffusion pass
         const data = imgData.data;
 
         for (let y = 0; y < gh; y++) {
@@ -1715,27 +2038,37 @@
       }
 
       /* ---------------------------------------------------------------------
-         5. ANIMATION LOOP & RESPONSIVE LIFECYCLE
+         6. MAIN ANIMATION LOOP & LIFECYCLE
          --------------------------------------------------------------------- */
       let isHidden = document.hidden;
-      let lastFrame = 0;
+      let lastBasaltFrame = 0;
 
       document.addEventListener('visibilitychange', () => {
         isHidden = document.hidden;
-        if (!isHidden && !reducedMotion) {
-          lastFrame = performance.now();
+        if (!isHidden) {
+          lastBasaltFrame = performance.now();
           requestAnimationFrame(loop);
         }
       });
 
       function loop(nowMs) {
         if (isHidden) return;
-        const interval = isMobile ? 33 : 20;
-        if (nowMs - lastFrame >= interval) {
-          lastFrame = nowMs;
-          renderBasalt(nowMs);
+
+        if (loaderState.active) {
+          updateLoaderProgress(nowMs);
         }
-        requestAnimationFrame(loop);
+
+        if (!reducedMotion) {
+          const interval = isMobile ? 33 : 20;
+          if (nowMs - lastBasaltFrame >= interval) {
+            lastBasaltFrame = nowMs;
+            renderBasalt(nowMs);
+          }
+        }
+
+        if (loaderState.active || !reducedMotion) {
+          requestAnimationFrame(loop);
+        }
       }
 
       let resizeTimer = 0;
@@ -1754,29 +2087,10 @@
         }, 200);
       }, { passive: true });
 
-      // Initialize & release smooth entrance
+      // Initialize immediately and paint first Basalt frame beneath the preloader
       resizeBasalt(true);
-      requestAnimationFrame(() => {
-        document.body.classList.remove('is-entering');
-      });
-
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-          rebuildHeroFields();
-          measureControls();
-          if (reducedMotion) renderBasalt(performance.now());
-        });
-      }
-      window.addEventListener('load', () => {
-        rebuildHeroFields();
-        measureControls();
-      });
-
-      if (reducedMotion) {
-        renderBasalt(performance.now());
-      } else {
-        requestAnimationFrame(loop);
-      }
+      renderBasalt(performance.now());
+      requestAnimationFrame(loop);
     })();
   </script>
 </body>
