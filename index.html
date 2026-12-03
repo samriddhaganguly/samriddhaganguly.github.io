@@ -12,10 +12,10 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
 
-  <!-- Editorial Typography -->
+  <!-- Formal Physics Literature Typography (STIX Two Text + IBM Plex Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -28,50 +28,114 @@
 
   <style>
     /* =========================================================================
-       MINIMALIST ARCHITECTURAL PALETTE
-       Dark Mode  = Midnight Slate & Soft Sapphire
-       Light Mode = Warm Alabaster & Fountain-Pen Sapphire
+       MATERIAL OBSERVATORY PALETTE
+       Dark Mode  = Cobalt Glass (#020A24, #0A297E, #1F68FF, #BAD6FF)
+       Light Mode = Malachite    (#062821, #0D5C43, #1F9466, #9FDDBB)
        ========================================================================= */
     :root {
-      --bg: #0c1017;
-      --bg-surface: rgba(16, 21, 31, 0.78);
-      --bg-surface-strong: rgba(17, 23, 34, 0.92);
-      --bg-card: rgba(25, 33, 48, 0.62);
-      --blur-tint: rgba(12, 16, 23, 0.56);
-      --accent: #7aa2f7;
-      --accent-rgb: 122, 162, 247;
-      --accent2: #8fa6bf;
-      --accent2-rgb: 143, 166, 191;
-      --text: #eceff4;
-      --text-muted: #9aa5b6;
-      --text-dim: #6b7688;
-      --border: rgba(122, 162, 247, 0.2);
-      --border-hover: rgba(122, 162, 247, 0.52);
-      --border-subtle: rgba(236, 239, 244, 0.08);
-      --shadow-panel: 0 24px 60px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(122, 162, 247, 0.12);
-      --shadow-pill: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
-      --vignette-edge: rgba(7, 10, 15, 0.74);
+      --bg: #020a24;
+      --bg-surface: rgba(3, 13, 44, 0.78);
+      --bg-surface-strong: rgba(3, 11, 38, 0.91);
+      --bg-well: rgba(1, 6, 22, 0.84);
+      --bg-well-hover: rgba(8, 28, 88, 0.76);
+      --bg-well-active: rgba(16, 56, 168, 0.44);
+      --bg-card: rgba(5, 18, 58, 0.62);
+      --blur-tint: rgba(2, 10, 36, 0.62);
+
+      --accent: #6da3ff;
+      --accent-vivid: #1f68ff;
+      --accent-ice: #bad6ff;
+      --accent-rgb: 31, 104, 255;
+      --accent-ice-rgb: 186, 214, 255;
+      --accent2: #8aaee6;
+      --accent2-rgb: 138, 174, 230;
+
+      --text: #edf3ff;
+      --text-muted: #9eb6df;
+      --text-dim: #6179ab;
+
+      --border: rgba(186, 214, 255, 0.17);
+      --border-hover: rgba(109, 163, 255, 0.64);
+      --border-subtle: rgba(186, 214, 255, 0.09);
+
+      --well-shadow:
+        inset 0 2px 5px rgba(0, 3, 12, 0.92),
+        inset 0 1px 1px rgba(0, 3, 12, 0.96),
+        inset 0 -1px 0 rgba(186, 214, 255, 0.14),
+        0 1px 0 rgba(186, 214, 255, 0.05);
+      --well-shadow-hover:
+        inset 0 2px 6px rgba(0, 4, 16, 0.88),
+        inset 0 -1px 0 rgba(186, 214, 255, 0.24),
+        0 0 0 1px rgba(31, 104, 255, 0.22),
+        0 6px 18px -8px rgba(31, 104, 255, 0.35);
+      --well-shadow-active:
+        inset 0 3px 8px rgba(0, 4, 18, 0.95),
+        inset 0 0 0 1px rgba(109, 163, 255, 0.35),
+        0 1px 0 rgba(186, 214, 255, 0.1);
+      --dock-shadow:
+        inset 0 2px 6px rgba(0, 3, 14, 0.88),
+        inset 0 -1px 0 rgba(186, 214, 255, 0.12),
+        0 18px 44px -12px rgba(0, 3, 14, 0.72);
+      --shadow-panel:
+        0 26px 64px -16px rgba(0, 4, 18, 0.76),
+        inset 0 1px 0 rgba(186, 214, 255, 0.16),
+        0 0 0 1px rgba(31, 104, 255, 0.16);
+      --panel-top-rule: linear-gradient(90deg, transparent, #0a297e 18%, #1f68ff 50%, #bad6ff 82%, transparent);
+      --vignette-edge: rgba(1, 5, 20, 0.78);
+      --swatch-next: #1f9466;
     }
 
     [data-theme="light"] {
-      --bg: #f6f4ef;
-      --bg-surface: rgba(252, 251, 248, 0.82);
-      --bg-surface-strong: rgba(253, 252, 250, 0.94);
-      --bg-card: rgba(242, 239, 232, 0.76);
-      --blur-tint: rgba(246, 244, 239, 0.52);
-      --accent: #2b4ea8;
-      --accent-rgb: 43, 78, 168;
-      --accent2: #4a728c;
-      --accent2-rgb: 74, 114, 140;
-      --text: #181715;
-      --text-muted: #524e48;
-      --text-dim: #7d776e;
-      --border: rgba(43, 78, 168, 0.18);
-      --border-hover: rgba(43, 78, 168, 0.48);
-      --border-subtle: rgba(24, 23, 21, 0.08);
-      --shadow-panel: 0 24px 56px -14px rgba(24, 28, 42, 0.14), 0 0 0 1px rgba(43, 78, 168, 0.1);
-      --shadow-pill: 0 8px 24px -6px rgba(24, 28, 42, 0.1);
-      --vignette-edge: rgba(226, 221, 212, 0.66);
+      --bg: #eaf4ef;
+      --bg-surface: rgba(236, 246, 241, 0.82);
+      --bg-surface-strong: rgba(242, 249, 245, 0.93);
+      --bg-well: rgba(6, 40, 33, 0.06);
+      --bg-well-hover: rgba(13, 92, 67, 0.11);
+      --bg-well-active: rgba(13, 92, 67, 0.17);
+      --bg-card: rgba(159, 221, 187, 0.18);
+      --blur-tint: rgba(234, 244, 239, 0.58);
+
+      --accent: #0d5c43;
+      --accent-vivid: #1f9466;
+      --accent-ice: #9fddbb;
+      --accent-rgb: 13, 92, 67;
+      --accent-ice-rgb: 159, 221, 187;
+      --accent2: #246853;
+      --accent2-rgb: 36, 104, 83;
+
+      --text: #062821;
+      --text-muted: #244e41;
+      --text-dim: #52786b;
+
+      --border: rgba(6, 40, 33, 0.18);
+      --border-hover: rgba(13, 92, 67, 0.56);
+      --border-subtle: rgba(6, 40, 33, 0.09);
+
+      --well-shadow:
+        inset 0 2px 4px rgba(6, 40, 33, 0.17),
+        inset 0 1px 1px rgba(6, 40, 33, 0.12),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.88),
+        0 1px 0 rgba(255, 255, 255, 0.72);
+      --well-shadow-hover:
+        inset 0 2px 5px rgba(6, 40, 33, 0.2),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.92),
+        0 0 0 1px rgba(13, 92, 67, 0.16),
+        0 6px 16px -8px rgba(6, 40, 33, 0.18);
+      --well-shadow-active:
+        inset 0 3px 7px rgba(6, 40, 33, 0.26),
+        inset 0 0 0 1px rgba(13, 92, 67, 0.3),
+        0 1px 0 rgba(255, 255, 255, 0.85);
+      --dock-shadow:
+        inset 0 2px 5px rgba(6, 40, 33, 0.14),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.9),
+        0 14px 36px -12px rgba(6, 40, 33, 0.15);
+      --shadow-panel:
+        0 24px 54px -16px rgba(6, 40, 33, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 0 0 1px rgba(13, 92, 67, 0.14);
+      --panel-top-rule: linear-gradient(90deg, transparent, #062821 15%, #0d5c43 45%, #1f9466 75%, #9fddbb 92%, transparent);
+      --vignette-edge: rgba(159, 221, 187, 0.28);
+      --swatch-next: #1f68ff;
     }
 
     *, *::before, *::after {
@@ -88,16 +152,17 @@
       overflow: hidden;
       background-color: var(--bg);
       color: var(--text);
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'STIX Two Text', 'Times New Roman', Georgia, serif;
       font-weight: 400;
+      font-variant-numeric: lining-nums;
       -webkit-font-smoothing: antialiased;
       user-select: none;
       transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
     }
 
-    .font-serif-ed { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .font-mono-ed { font-family: 'DM Mono', monospace; }
-    .font-sans-ed { font-family: 'DM Sans', sans-serif; }
+    .font-serif-ed { font-family: 'STIX Two Text', 'Times New Roman', Georgia, serif; }
+    .font-sans-ed  { font-family: 'STIX Two Text', 'Times New Roman', Georgia, serif; }
+    .font-mono-ed  { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
 
     /* =========================================================================
        RADIAL IRIS THEME TRANSITION (VIEW TRANSITIONS API)
@@ -116,8 +181,18 @@
     }
 
     /* =========================================================================
-       DUAL-LAYER 3D STAGE WITH OPTICAL BACKGROUND BLUR ISOLATION
+       PROCEDURAL MATERIAL TEXTURE LAYER + DUAL-LAYER 3D STAGE
        ========================================================================= */
+    #texture-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
     #webgl-bg {
       position: fixed;
       inset: 0;
@@ -133,20 +208,19 @@
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 48%, rgba(var(--accent-rgb), 0.045) 0%, transparent 52%),
-        radial-gradient(circle at 50% 50%, transparent 58%, var(--vignette-edge) 100%);
+        radial-gradient(circle at 50% 48%, rgba(var(--accent-rgb), 0.04) 0%, transparent 56%),
+        radial-gradient(circle at 50% 50%, transparent 56%, var(--vignette-edge) 100%);
       transition: background 0.45s ease;
     }
 
-    /* Full Background Blur Veil: sits ABOVE background 3D scene and BELOW focused 3D sculpture */
     #focus-blur-veil {
       position: fixed;
       inset: 0;
       z-index: 4;
       pointer-events: none;
       background: var(--blur-tint);
-      backdrop-filter: blur(18px) saturate(110%);
-      -webkit-backdrop-filter: blur(18px) saturate(110%);
+      backdrop-filter: blur(18px) saturate(112%);
+      -webkit-backdrop-filter: blur(18px) saturate(112%);
       opacity: 0;
       transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.45s ease;
     }
@@ -154,7 +228,6 @@
       opacity: 1;
     }
 
-    /* Foreground Isolated 3D Canvas (renders ONLY the selected structure sharply above the blur) */
     #webgl-fg {
       position: fixed;
       inset: 0;
@@ -164,7 +237,6 @@
       pointer-events: none;
     }
 
-    /* Unified Pointer Interaction Layer */
     #interaction-stage {
       position: fixed;
       inset: 0;
@@ -176,7 +248,6 @@
     }
     #interaction-stage:active { cursor: grabbing; }
 
-    /* SVG Leader Lines */
     #tether-svg {
       position: fixed;
       inset: 0;
@@ -187,7 +258,7 @@
     }
 
     /* =========================================================================
-       CENTRAL HOME PORTAL TRANSITION OVERLAY (FLUID STARRY-SWIRL CANVAS)
+       CENTRAL HOME PORTAL TRANSITION OVERLAY
        ========================================================================= */
     #portal-transition-veil {
       position: fixed;
@@ -218,9 +289,9 @@
     .portal-caption {
       position: relative;
       z-index: 2;
-      font-family: 'DM Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--accent);
       opacity: 0;
@@ -238,162 +309,245 @@
     }
 
     /* =========================================================================
-       FLUID GLASS SURFACES & TACTILE BUTTONS
+       MINIMALIST ARCHITECTURAL SURFACES & INDENTED MAGNETIC BUTTONS
        ========================================================================= */
     .glass-surface {
+      position: relative;
       background: var(--bg-surface);
-      backdrop-filter: blur(22px) saturate(130%);
-      -webkit-backdrop-filter: blur(22px) saturate(130%);
+      backdrop-filter: blur(20px) saturate(125%);
+      -webkit-backdrop-filter: blur(20px) saturate(125%);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-pill);
+      border-radius: 7px;
+      box-shadow: var(--dock-shadow);
       transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
     .glass-panel {
+      position: relative;
       background: var(--bg-surface-strong);
-      backdrop-filter: blur(26px) saturate(135%);
-      -webkit-backdrop-filter: blur(26px) saturate(135%);
+      backdrop-filter: blur(24px) saturate(130%);
+      -webkit-backdrop-filter: blur(24px) saturate(130%);
       border: 1px solid var(--border);
+      border-radius: 8px;
       box-shadow: var(--shadow-panel);
       transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
+    .glass-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: var(--panel-top-rule);
+      opacity: 0.9;
+      pointer-events: none;
+    }
 
-    .ui-btn {
+    /* Indented Magnetic Button Base */
+    .ui-btn,
+    .ui-pill {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
-      background: transparent;
-      border: 1px solid transparent;
+      gap: 0.4rem;
+      overflow: hidden;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      border-radius: 9999px;
+      box-shadow: var(--well-shadow);
       cursor: pointer;
+      will-change: transform;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
       transition:
-        color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .ui-btn:hover {
-      color: var(--text);
-      background: rgba(var(--accent-rgb), 0.1);
-      border-color: var(--border);
-    }
-    .ui-btn:active {
-      transform: scale(0.95);
-    }
-    .ui-btn.is-active {
-      color: var(--accent);
-      background: rgba(var(--accent-rgb), 0.14);
-      border-color: var(--border-hover);
-      box-shadow: 0 2px 12px rgba(var(--accent-rgb), 0.12);
+        color 0.2s ease,
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
     }
 
     .ui-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      background: var(--bg-surface);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      border-radius: 9999px;
-      box-shadow: var(--shadow-pill);
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .ui-pill:hover {
-      color: var(--text);
-      border-color: var(--border-hover);
-      transform: translateY(-1px);
-    }
-    .ui-pill:active {
-      transform: scale(0.95);
-    }
-    .ui-pill.is-active {
-      color: var(--accent);
-      border-color: var(--accent);
-      background: rgba(var(--accent-rgb), 0.14);
+      border-color: var(--border);
     }
 
+    /* Recessed cursor-following optical sheen */
+    .ui-btn::after,
+    .ui-pill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(72px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.22), transparent 72%);
+      transition: opacity 0.25s ease;
+    }
+    .ui-btn:hover::after,
+    .ui-pill:hover::after {
+      opacity: 1;
+    }
+
+    .ui-btn:hover,
+    .ui-pill:hover {
+      color: var(--text);
+      background: var(--bg-well-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+
+    .ui-btn:active,
+    .ui-pill:active {
+      box-shadow: var(--well-shadow-active);
+      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.975);
+    }
+
+    .ui-btn.is-active,
+    .ui-pill.is-active {
+      color: var(--text);
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
+    }
+    .ui-btn.is-active::before,
+    .ui-pill.is-active::before {
+      content: '';
+      position: absolute;
+      left: 20%;
+      right: 20%;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent-vivid);
+      pointer-events: none;
+    }
+
+    /* Side Navigation Arrows (preserve vertical centering with magnetic offsets) */
+    .nav-arrow-btn {
+      top: 50%;
+      transform: translate3d(var(--mag-x), calc(-50% + var(--mag-y)), 0);
+    }
+    .nav-arrow-btn:active {
+      transform: translate3d(var(--mag-x), calc(-50% + var(--mag-y) + 1px), 0) scale(0.96);
+    }
+
+    /* Recessed Swatch Indicator */
+    .theme-swatch {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--swatch-next);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.45);
+      transition: background-color 0.35s ease;
+    }
+
+    /* Recessed Minimalist Cards */
     .card-link {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
       display: block;
+      overflow: hidden;
       text-decoration: none;
-      background: var(--bg-card);
+      background: var(--bg-well);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+      border-radius: 6px;
+      box-shadow: var(--well-shadow);
+      will-change: transform;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
       transition:
-        border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+    .card-link::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(120px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.14), transparent 72%);
+      transition: opacity 0.25s ease;
+    }
+    .card-link:hover::after {
+      opacity: 1;
     }
     .card-link:hover {
       border-color: var(--border-hover);
-      background: rgba(var(--accent-rgb), 0.08);
-      transform: translateY(-1px);
+      background: var(--bg-well-hover);
+      box-shadow: var(--well-shadow-hover);
     }
     .card-link:active {
-      transform: scale(0.985);
+      box-shadow: var(--well-shadow-active);
+      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.99);
     }
 
     /* =========================================================================
        3D PROJECTED NODE TAGS, CENTRAL HOME PORTAL TAG & HOVER CALLOUT
        ========================================================================= */
     .projected-tag {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
       position: fixed;
       z-index: 15;
-      transform: translate(-50%, -100%);
+      transform: translate(calc(-50% + var(--mag-x)), calc(-100% + var(--mag-y)));
       pointer-events: auto;
       cursor: pointer;
-      padding: 5px 11px;
-      border-radius: 9999px;
-      background: var(--bg-surface);
+      padding: 4px 11px;
+      border-radius: 4px;
+      background: var(--bg-well);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-pill);
+      box-shadow: var(--well-shadow);
       transition:
         opacity 0.26s ease,
-        transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
         border-color 0.2s ease,
         background-color 0.2s ease,
-        box-shadow 0.24s ease;
+        box-shadow 0.22s ease;
       white-space: nowrap;
     }
     .projected-tag.is-hovered {
-      border-color: var(--accent);
-      background: rgba(var(--accent-rgb), 0.14);
-      transform: translate(-50%, -118%) scale(1.06);
+      border-color: var(--border-hover);
+      background: var(--bg-well-hover);
+      box-shadow: var(--well-shadow-hover);
+      transform: translate(calc(-50% + var(--mag-x)), calc(-114% + var(--mag-y))) scale(1.04);
     }
 
     .core-home-tag {
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-color: var(--border-hover);
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
     }
     .core-home-tag.is-hovered {
-      border-color: var(--accent);
-      background: rgba(var(--accent-rgb), 0.18);
-      box-shadow: 0 8px 28px rgba(var(--accent-rgb), 0.24);
-      transform: translate(-50%, -116%) scale(1.07);
+      border-color: var(--accent-vivid);
+      background: var(--bg-well-active);
+      box-shadow: var(--well-shadow-hover);
+      transform: translate(calc(-50% + var(--mag-x)), calc(-114% + var(--mag-y))) scale(1.05);
     }
     .core-pulse-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 9999px;
-      background: var(--accent);
-      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.8);
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      background: var(--accent-vivid);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.85);
       animation: coreDotPulse 2.4s ease-in-out infinite;
     }
     @keyframes coreDotPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.75); }
+      50% { opacity: 0.42; transform: scale(0.75); }
     }
 
     #hover-callout {
@@ -401,7 +555,7 @@
       z-index: 16;
       pointer-events: none;
       opacity: 0;
-      transform: translate(14px, -50%) scale(0.96);
+      transform: translate(14px, -50%) scale(0.97);
       transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
     #hover-callout.visible {
@@ -410,13 +564,13 @@
     }
 
     /* =========================================================================
-       FLOATING TITLE OVERLAY (NO HEADER BAR)
+       FLOATING TITLE OVERLAY
        ========================================================================= */
     #title-block {
       transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
     }
     #title-block.compact {
-      opacity: 0.72;
+      opacity: 0.76;
       transform: scale(0.94);
       transform-origin: top left;
     }
@@ -429,7 +583,7 @@
     }
 
     /* =========================================================================
-       DETAIL INSPECTION PANEL (SIDE CARD ON DESKTOP, NATIVE BOTTOM SHEET ON MOBILE)
+       DETAIL INSPECTION PANEL (SIDE CARD ON DESKTOP, BOTTOM SHEET ON MOBILE)
        ========================================================================= */
     #detail-wrap {
       position: fixed;
@@ -441,7 +595,7 @@
       pointer-events: auto;
       opacity: 0;
       visibility: hidden;
-      transform: translateX(30px) scale(0.97);
+      transform: translateX(30px) scale(0.98);
       transition:
         transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
         opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
@@ -454,7 +608,6 @@
       transform: translateX(0) scale(1);
     }
 
-    /* Native Mobile Bottom Sheet Layout */
     @media (max-width: 1023px) {
       #detail-wrap {
         left: 0;
@@ -464,11 +617,11 @@
         padding: 0;
       }
       #detail-panel {
-        border-radius: 22px 22px 0 0;
+        border-radius: 14px 14px 0 0;
         border-left: none;
         border-right: none;
         border-bottom: none;
-        max-height: 50dvh;
+        max-height: 52dvh;
         transform: translateY(100%);
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }
@@ -477,7 +630,6 @@
       }
     }
 
-    /* Bottom Dock smoothly hides on mobile when inspecting so sheet has full room */
     #bottom-dock-wrap {
       transition: opacity 0.3s ease, transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -489,13 +641,12 @@
       }
     }
 
-    /* Tab Content Cross-fade */
     @keyframes tabFadeIn {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .tab-animate {
-      animation: tabFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: tabFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* Scrollbars */
@@ -503,9 +654,9 @@
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
     }
-    .ed-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
+    .ed-scroll::-webkit-scrollbar { width: 3px; height: 3px; }
     .ed-scroll::-webkit-scrollbar-track { background: transparent; }
-    .ed-scroll::-webkit-scrollbar-thumb { background: rgba(var(--accent-rgb), 0.36); border-radius: 99px; }
+    .ed-scroll::-webkit-scrollbar-thumb { background: rgba(var(--accent-rgb), 0.42); border-radius: 2px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -519,17 +670,20 @@
       }
     }
 
-    .text-accent { color: var(--accent); }
+    .text-accent  { color: var(--accent); }
     .text-accent2 { color: var(--accent2); }
-    .text-main { color: var(--text); }
-    .text-muted { color: var(--text-muted); }
-    .text-dim { color: var(--text-dim); }
-    .border-soft { border-color: var(--border-subtle); }
+    .text-main    { color: var(--text); }
+    .text-muted   { color: var(--text-muted); }
+    .text-dim     { color: var(--text-dim); }
+    .border-soft  { border-color: var(--border-subtle); }
     .border-accent { border-color: var(--border); }
-    .bg-card { background: var(--bg-card); }
+    .bg-card      { background: var(--bg-card); }
   </style>
 </head>
 <body>
+  <!-- Layer 0: Procedural Cobalt Glass (Dark) / Malachite (Light) Texture Canvas -->
+  <canvas id="texture-backdrop" aria-hidden="true"></canvas>
+
   <!-- Layer 1: Background 3D Stage (floor, core, non-focused structures) -->
   <div id="webgl-bg" aria-hidden="true"></div>
 
@@ -548,16 +702,16 @@
   <!-- Layer 6: Architectural Hairline Leader Lines -->
   <svg id="tether-svg" aria-hidden="true">
     <polyline id="hover-tether-line" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3" opacity="0" />
-    <circle id="hover-tether-dot" r="2.8" fill="var(--accent)" opacity="0" />
+    <circle id="hover-tether-dot" r="2.6" fill="var(--accent)" opacity="0" />
 
-    <polyline id="detail-tether-line" fill="none" stroke="var(--accent)" stroke-width="1.1" opacity="0" />
-    <circle id="detail-tether-dot" r="3.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5" opacity="0" />
+    <polyline id="detail-tether-line" fill="none" stroke="var(--accent)" stroke-width="1" opacity="0" />
+    <circle id="detail-tether-dot" r="3.2" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4" opacity="0" />
   </svg>
 
   <!-- 3D Projected Floating Labels (Overview Mode) -->
   <div id="projected-labels-layer">
     <!-- Central Core Home Portal Tag -->
-    <button id="core-home-tag" type="button" class="projected-tag core-home-tag" aria-label="Enter Classic Home Page">
+    <button id="core-home-tag" type="button" class="projected-tag core-home-tag mag-target" data-mag="4.5" aria-label="Enter Classic Home Page">
       <span class="core-pulse-dot" aria-hidden="true"></span>
       <span class="font-mono-ed text-[10px] tracking-[0.16em] uppercase text-accent">Home</span>
       <span class="font-mono-ed text-[10px] text-main">&rarr;</span>
@@ -565,10 +719,10 @@
   </div>
 
   <!-- Desktop Hover Summary Callout -->
-  <div id="hover-callout" class="glass-panel rounded-xl px-4 py-3 max-w-[245px]">
-    <div class="font-mono-ed text-[10px] tracking-[0.16em] text-accent" id="hc-code">01 / PROFILE</div>
-    <div class="font-serif-ed text-lg font-medium text-main mt-0.5 leading-tight" id="hc-title">Samriddha Ganguly</div>
-    <div class="font-sans-ed text-xs text-muted mt-1 leading-snug" id="hc-desc">BS-MS Physics at IISER Bhopal and CEA Grenoble.</div>
+  <div id="hover-callout" class="glass-panel px-4 py-3 max-w-[250px]">
+    <div class="font-mono-ed text-[9.5px] tracking-[0.16em] text-accent" id="hc-code">01 / PROFILE</div>
+    <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5 leading-tight" id="hc-title">Samriddha Ganguly</div>
+    <div class="font-serif-ed text-[13px] text-muted mt-1 leading-snug" id="hc-desc">BS-MS Physics at IISER Bhopal and CEA Grenoble.</div>
     <div class="font-mono-ed text-[9px] text-dim mt-2 uppercase tracking-widest" id="hc-cta">Click to inspect</div>
   </div>
 
@@ -583,80 +737,81 @@
        ========================================================================= -->
   <div id="title-block" class="fixed top-4 left-4 sm:top-7 sm:left-8 z-30 pointer-events-none" style="padding-top: env(safe-area-inset-top, 0px);">
     <div class="pointer-events-auto">
-      <div class="font-mono-ed text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-accent flex items-center gap-2">
+      <div class="font-mono-ed text-[9px] sm:text-[9.5px] tracking-[0.22em] uppercase text-accent flex items-center gap-2">
         <span class="w-4 h-px bg-[var(--accent)]"></span>
         Quantum Condensed Matter
       </div>
       <a href="https://samriddhaganguly.github.io/" class="block no-underline text-main group">
-        <h1 class="font-serif-ed text-2xl sm:text-4xl font-normal tracking-tight text-main group-hover:text-accent transition-colors leading-none mt-1">
+        <h1 class="font-serif-ed text-[26px] sm:text-[38px] font-normal tracking-[-0.015em] text-main group-hover:text-accent transition-colors leading-[1.08] mt-1">
           Samriddha <em class="italic text-accent font-normal">Ganguly</em>
         </h1>
       </a>
-      <p class="font-mono-ed text-[10px] sm:text-[11px] text-accent2 tracking-wider mt-1.5">
+      <p class="font-mono-ed text-[10px] sm:text-[10.5px] text-accent2 tracking-[0.12em] mt-1">
         IISER Bhopal &middot; CEA Grenoble
       </p>
     </div>
   </div>
 
   <!-- =========================================================================
-       MINIMAL FLOATING CONTROLS (TOP-RIGHT)
+       MINIMAL FLOATING INDENTED MAGNETIC CONTROLS (TOP-RIGHT)
        ========================================================================= -->
   <div class="fixed top-4 right-4 sm:top-7 sm:right-8 z-30 flex items-center gap-2" style="padding-top: env(safe-area-inset-top, 0px);">
-    <button id="audio-btn" type="button" aria-label="Toggle subtle sound effects" class="ui-pill px-3 py-1.5 sm:px-3.5 sm:py-2 font-mono-ed text-[10px] tracking-[0.14em] uppercase">
-      <span id="audio-dot" class="w-1.5 h-1.5 rounded-full bg-[var(--text-dim)] transition-colors"></span>
+    <button id="audio-btn" type="button" aria-label="Toggle subtle sound effects" class="ui-pill mag-target px-3 py-1.5 sm:px-3.5 sm:py-1.5 font-mono-ed text-[9.5px] tracking-[0.15em] uppercase" data-mag="5">
+      <span id="audio-dot" class="w-1.5 h-1.5 rounded-[1px] bg-[var(--text-dim)] transition-colors"></span>
       <span class="hidden sm:inline">SFX</span>
       <span id="audio-label">OFF</span>
     </button>
 
-    <button id="theme-btn" type="button" aria-label="Switch Light or Dark Theme" class="ui-pill px-3 py-1.5 sm:px-3.5 sm:py-2 font-mono-ed text-[10px] tracking-[0.14em] uppercase">
-      <span id="theme-label">LIGHT</span>
+    <button id="theme-btn" type="button" aria-label="Switch Cobalt Glass or Malachite Theme" class="ui-pill mag-target px-3 py-1.5 sm:px-3.5 sm:py-1.5 font-mono-ed text-[9.5px] tracking-[0.15em] uppercase" data-mag="5">
+      <span class="theme-swatch" aria-hidden="true"></span>
+      <span id="theme-label">MALACHITE</span>
     </button>
   </div>
 
   <!-- Mobile Top-Left Back Pill (Appears only on mobile when inspecting a structure) -->
-  <button id="mobile-back-btn" type="button" class="lg:hidden fixed top-4 left-4 z-30 hidden ui-pill px-3 py-1.5 font-mono-ed text-[10px] tracking-[0.14em] uppercase" style="margin-top: env(safe-area-inset-top, 0px);">
+  <button id="mobile-back-btn" type="button" class="lg:hidden fixed top-4 left-4 z-30 hidden ui-pill mag-target px-3 py-1.5 font-mono-ed text-[9.5px] tracking-[0.14em] uppercase" data-mag="4" style="margin-top: env(safe-area-inset-top, 0px);">
     &larr; Overview
   </button>
 
   <!-- Subtle Hint (Desktop Overview Only) -->
-  <div id="overview-hint" class="hidden lg:block fixed bottom-[4.8rem] left-1/2 -translate-x-1/2 z-20 pointer-events-none font-mono-ed text-[10px] tracking-[0.18em] uppercase text-dim transition-opacity duration-300">
+  <div id="overview-hint" class="hidden lg:block fixed bottom-[4.75rem] left-1/2 -translate-x-1/2 z-20 pointer-events-none font-mono-ed text-[9.5px] tracking-[0.2em] uppercase text-dim transition-opacity duration-300">
     Drag to Orbit &middot; Center Core for Home &middot; Click Any Structure
   </div>
 
-  <!-- Desktop Prev / Next Floating Arrows (Hidden on Mobile; Mobile uses sheet header controls) -->
-  <button id="nav-prev" type="button" aria-label="Previous Section" class="hidden fixed left-6 top-1/2 -translate-y-1/2 z-25 ui-pill w-10 h-10 font-mono-ed text-sm">
+  <!-- Desktop Prev / Next Indented Magnetic Arrows -->
+  <button id="nav-prev" type="button" aria-label="Previous Section" class="hidden fixed left-6 z-25 ui-pill nav-arrow-btn mag-target w-10 h-10 font-mono-ed text-sm" data-mag="6">
     &larr;
   </button>
-  <button id="nav-next" type="button" aria-label="Next Section" class="hidden fixed right-6 top-1/2 -translate-y-1/2 z-25 ui-pill w-10 h-10 font-mono-ed text-sm">
+  <button id="nav-next" type="button" aria-label="Next Section" class="hidden fixed right-6 z-25 ui-pill nav-arrow-btn mag-target w-10 h-10 font-mono-ed text-sm" data-mag="6">
     &rarr;
   </button>
 
   <!-- =========================================================================
        DETAIL INSPECTION PANEL (SIDE CARD ON DESKTOP, BOTTOM SHEET ON MOBILE)
        ========================================================================= -->
-  <div id="detail-wrap" class="lg:right-16 lg:top-20 lg:bottom-24 lg:w-[415px] xl:w-[448px] flex items-end lg:items-center justify-center">
-    <section id="detail-panel" class="glass-panel relative w-full lg:max-h-[78dvh] lg:rounded-2xl flex flex-col overflow-hidden" aria-live="polite">
+  <div id="detail-wrap" class="lg:right-16 lg:top-20 lg:bottom-24 lg:w-[420px] xl:w-[452px] flex items-end lg:items-center justify-center">
+    <section id="detail-panel" class="glass-panel relative w-full lg:max-h-[78dvh] flex flex-col overflow-hidden" aria-live="polite">
       <!-- Subtle Mobile Sheet Handle -->
       <div class="lg:hidden w-full flex justify-center pt-2.5 pb-1 shrink-0">
-        <span class="w-9 h-1 rounded-full" style="background: var(--border-hover);"></span>
+        <span class="w-9 h-[3px] rounded-sm" style="background: var(--border-hover);"></span>
       </div>
 
       <!-- Panel Header -->
       <div class="px-4 sm:px-5 py-3 sm:py-4 border-b border-soft flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
-          <div class="font-mono-ed text-[10px] tracking-[0.18em] uppercase text-accent" id="dp-code">01 / PROFILE</div>
-          <h2 class="font-serif-ed text-xl sm:text-2xl font-medium text-main truncate leading-tight mt-0.5" id="dp-title">Samriddha Ganguly</h2>
+          <div class="font-mono-ed text-[9.5px] tracking-[0.18em] uppercase text-accent" id="dp-code">01 / PROFILE</div>
+          <h2 class="font-serif-ed text-[22px] sm:text-[25px] font-medium text-main truncate leading-tight mt-0.5" id="dp-title">Samriddha Ganguly</h2>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
           <!-- Mobile Inline Prev/Next Steppers -->
-          <button id="m-prev-btn" type="button" aria-label="Previous Section" class="lg:hidden ui-btn w-8 h-8 font-mono-ed text-xs border border-soft">&larr;</button>
-          <button id="m-next-btn" type="button" aria-label="Next Section" class="lg:hidden ui-btn w-8 h-8 font-mono-ed text-xs border border-soft">&rarr;</button>
+          <button id="m-prev-btn" type="button" aria-label="Previous Section" class="lg:hidden ui-btn mag-target w-8 h-8 font-mono-ed text-xs" data-mag="3.5">&larr;</button>
+          <button id="m-next-btn" type="button" aria-label="Next Section" class="lg:hidden ui-btn mag-target w-8 h-8 font-mono-ed text-xs" data-mag="3.5">&rarr;</button>
 
-          <button id="explode-btn" type="button" class="ui-btn px-2.5 sm:px-3 py-1.5 font-mono-ed text-[10px] tracking-[0.12em] uppercase border border-accent">
+          <button id="explode-btn" type="button" class="ui-btn mag-target px-2.5 sm:px-3 py-1.5 font-mono-ed text-[9.5px] tracking-[0.14em] uppercase" data-mag="4">
             Explode
           </button>
-          <button id="close-detail-btn" type="button" aria-label="Close panel" class="hidden lg:inline-flex ui-btn w-8 h-8 font-mono-ed text-xs border border-soft">
+          <button id="close-detail-btn" type="button" aria-label="Close panel" class="hidden lg:inline-flex ui-btn mag-target w-8 h-8 font-mono-ed text-sm" data-mag="4">
             &times;
           </button>
         </div>
@@ -668,12 +823,12 @@
       </div>
 
       <!-- Scrollable Body -->
-      <div id="dp-body" class="ed-scroll p-4 sm:p-5 overflow-y-auto space-y-3 text-[13px] sm:text-[13.5px] leading-relaxed flex-1 text-main">
+      <div id="dp-body" class="ed-scroll p-4 sm:p-5 overflow-y-auto space-y-3 text-[14.5px] sm:text-[15px] leading-[1.6] flex-1 text-main">
         <!-- Populated dynamically -->
       </div>
 
       <!-- Footer with Direct Full-Page Link -->
-      <div class="px-4 sm:px-5 py-2.5 border-t border-soft flex items-center justify-between gap-2 font-mono-ed text-[10px] tracking-wider shrink-0">
+      <div class="px-4 sm:px-5 py-2.5 border-t border-soft flex items-center justify-between gap-2 font-mono-ed text-[9.5px] tracking-wider shrink-0">
         <span class="text-dim truncate" id="dp-telemetry">DRAG MODEL TO ROTATE</span>
         <a id="dp-full-link" href="/cv/" class="text-accent hover:underline no-underline uppercase tracking-[0.14em] shrink-0">
           Full Page &rarr;
@@ -683,51 +838,51 @@
   </div>
 
   <!-- =========================================================================
-       FLUID FLOATING BOTTOM DOCK (RESPONSIVE FOR MOBILE & DESKTOP)
+       MINIMALIST INDENTED BOTTOM DOCK (RESPONSIVE FOR MOBILE & DESKTOP)
        ========================================================================= -->
   <nav id="bottom-dock-wrap" aria-label="Observatory Sections" class="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 w-[calc(100vw-1.25rem)] sm:w-auto max-w-3xl" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
-    <div class="glass-surface rounded-full p-1 sm:p-1.5 flex items-center justify-between sm:justify-center gap-0.5 sm:gap-1 overflow-x-auto no-scrollbar">
-      <button id="dock-overview" type="button" class="ui-btn is-active px-2.5 sm:px-4 py-2 font-mono-ed text-[10px] sm:text-[11px] tracking-[0.1em] uppercase shrink-0">
+    <div class="glass-surface p-1 sm:p-1.5 flex items-center justify-between sm:justify-center gap-1 overflow-x-auto no-scrollbar">
+      <button id="dock-overview" type="button" class="ui-btn mag-target is-active px-2.5 sm:px-4 py-1.5 sm:py-2 font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.12em] uppercase shrink-0" data-mag="4">
         <span class="hidden sm:inline">Overview</span>
         <span class="sm:hidden">All</span>
       </button>
       <div class="w-px h-4 shrink-0" style="background: var(--border);"></div>
-      <div id="dock-nodes" class="flex items-center justify-between sm:justify-start gap-0.5 sm:gap-1 flex-1 sm:flex-initial">
+      <div id="dock-nodes" class="flex items-center justify-between sm:justify-start gap-1 flex-1 sm:flex-initial">
         <!-- 5 Module Pills populated by JS -->
       </div>
     </div>
   </nav>
 
   <!-- =========================================================================
-       DUAL-STAGE THREE.JS ENGINE & FLUID INTERACTION CONTROLLER
+       DUAL-STAGE THREE.JS ENGINE, MATERIAL TEXTURES & MAGNETIC UI CONTROLLER
        ========================================================================= -->
   <script>
     (function () {
       'use strict';
 
       /* -----------------------------------------------------------------------
-1. MINIMALIST DUAL-THEME PALETTES (MIDNIGHT SLATE-SAPPHIRE / ALABASTER-SAPPHIRE)
+         1. DUAL MATERIAL PALETTES: COBALT GLASS (DARK) & MALACHITE (LIGHT)
          ----------------------------------------------------------------------- */
       const THEMES = {
         dark: {
-          label: 'LIGHT',
-          primaryHex: 0x7aa2f7,   // Soft Luminous Sapphire
-          secondaryHex: 0x8fa6bf, // Cool Silver-Slate
-          accentHex: 0xc2d0e6,    // Mist Platinum Highlight
-          gridHex: 0x4c5d7a,
-          bgHex: 0x0c1017,
-          gridOpacity: 0.14,
-          particleOpacity: 0.45
+          label: 'MALACHITE',
+          primaryHex: 0x1f68ff,   // Cobalt Glass Vivid
+          secondaryHex: 0x5c96ff, // Mid Luminous Cobalt
+          accentHex: 0xbad6ff,    // Ice Cobalt Specular
+          gridHex: 0x0a297e,      // Deep Cobalt Matrix Grid
+          bgHex: 0x020a24,        // Midnight Cobalt Base
+          gridOpacity: 0.24,
+          particleOpacity: 0.56
         },
         light: {
-          label: 'DARK',
-          primaryHex: 0x2b4ea8,   // Fountain-Pen Sapphire
-          secondaryHex: 0x4a728c, // Slate Blue-Grey
-          accentHex: 0x1d3575,    // Deep Ink Indigo
-          gridHex: 0x8b99ad,
-          bgHex: 0xf6f4ef,
+          label: 'COBALT',
+          primaryHex: 0x0d5c43,   // Rich Malachite Emerald
+          secondaryHex: 0x1f9466, // Banded Jade Malachite
+          accentHex: 0x062821,    // Deep Malachite Ink
+          gridHex: 0x1f9466,      // Mineral Lattice Grid
+          bgHex: 0xeaf4ef,        // Archival Pale Malachite
           gridOpacity: 0.16,
-          particleOpacity: 0.4
+          particleOpacity: 0.44
         }
       };
 
@@ -735,7 +890,237 @@
       document.documentElement.setAttribute('data-theme', currentThemeKey);
 
       /* -----------------------------------------------------------------------
-2. SUBTLE HARMONIC WEB AUDIO (OFF BY DEFAULT)
+         2. PROCEDURAL TEXTURE BACKDROP (COBALT GLASS MATRIX & MALACHITE BANDS)
+         ----------------------------------------------------------------------- */
+      const textureCanvas = document.getElementById('texture-backdrop');
+
+      function lerpChannel(a, b, t) {
+        return Math.round(a + (b - a) * t);
+      }
+
+      function samplePalette(stops, t) {
+        const clamped = Math.max(0, Math.min(1, t));
+        for (let i = 0; i < stops.length - 1; i++) {
+          const s0 = stops[i];
+          const s1 = stops[i + 1];
+          if (clamped >= s0.p && clamped <= s1.p) {
+            const localT = (clamped - s0.p) / (s1.p - s0.p || 1);
+            return [
+              lerpChannel(s0.c[0], s1.c[0], localT),
+              lerpChannel(s0.c[1], s1.c[1], localT),
+              lerpChannel(s0.c[2], s1.c[2], localT)
+            ];
+          }
+        }
+        return stops[stops.length - 1].c;
+      }
+
+      function renderBackdropTexture(themeKey) {
+        const ctx = textureCanvas.getContext('2d');
+        if (!ctx) return;
+
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        textureCanvas.width = Math.floor(w * ratio);
+        textureCanvas.height = Math.floor(h * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        if (themeKey === 'dark') {
+          // COBALT GLASS: Deep cobalt gradient + LED matrix dot array
+          const baseGrad = ctx.createLinearGradient(0, 0, 0, h);
+          baseGrad.addColorStop(0.0, '#020a24');
+          baseGrad.addColorStop(0.45, '#030d2d');
+          baseGrad.addColorStop(0.82, '#071b54');
+          baseGrad.addColorStop(1.0, '#0a297e');
+          ctx.fillStyle = baseGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          // Exact Cobalt Glass stops: #020A24 (0%), #0A297E (34%), #1F68FF (68%), #BAD6FF (100%)
+          const cobaltStops = [
+            { p: 0.0,  c: [2, 10, 36] },
+            { p: 0.34, c: [10, 41, 126] },
+            { p: 0.68, c: [31, 104, 255] },
+            { p: 1.0,  c: [186, 214, 255] }
+          ];
+
+          const cell = w < 768 ? 14 : 16;
+          const dotR = w < 768 ? 2.4 : 2.9;
+          const cx = w * 0.5;
+          const cy = h * 0.48;
+          const maxDist = Math.hypot(cx, cy);
+
+          for (let y = cell * 0.5; y < h + cell; y += cell) {
+            const yn = y / h;
+            const [r, g, b] = samplePalette(cobaltStops, Math.pow(yn, 1.12));
+            // Keep the optical matrix restrained so 3D sculptures and serif text remain crisp
+            const rowAlpha = 0.07 + Math.pow(yn, 1.55) * 0.25;
+
+            for (let x = cell * 0.5; x < w + cell; x += cell) {
+              const distNorm = Math.hypot(x - cx, y - cy) / maxDist;
+              const centerDamp = 0.42 + 0.58 * Math.min(1, distNorm * 1.15);
+              const alpha = rowAlpha * centerDamp;
+
+              ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(x, y, dotR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Subtle lower cobalt horizon glow
+          const lowerWash = ctx.createRadialGradient(w * 0.5, h * 1.08, 20, w * 0.5, h * 1.08, Math.max(w, h) * 0.68);
+          lowerWash.addColorStop(0, 'rgba(31, 104, 255, 0.16)');
+          lowerWash.addColorStop(0.55, 'rgba(10, 41, 126, 0.07)');
+          lowerWash.addColorStop(1, 'rgba(2, 10, 36, 0)');
+          ctx.fillStyle = lowerWash;
+          ctx.fillRect(0, 0, w, h);
+        } else {
+          // MALACHITE: Archival light mineral ground + 30 warped agate contour bands
+          const baseGrad = ctx.createLinearGradient(0, 0, 0, h);
+          baseGrad.addColorStop(0.0, '#f1f8f4');
+          baseGrad.addColorStop(0.42, '#e6f3ec');
+          baseGrad.addColorStop(0.76, '#cdeada');
+          baseGrad.addColorStop(1.0, '#9fddbb');
+          ctx.fillStyle = baseGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          // Exact Malachite stops calibrated for archival light-mode legibility
+          const malachiteStops = [
+            { p: 0.0,  c: [159, 221, 187] },
+            { p: 0.34, c: [31, 148, 102] },
+            { p: 0.68, c: [13, 92, 67] },
+            { p: 1.0,  c: [6, 40, 33] }
+          ];
+
+          const bandCount = 30;
+          const stepX = w < 768 ? 14 : 18;
+
+          function bandY(bandIdx, x) {
+            const base = (bandIdx / bandCount) * h;
+            const nx = x / Math.max(w, 1);
+            const ph = bandIdx * 0.42;
+            const w1 = Math.sin(nx * Math.PI * 2.2 + ph) * 18;
+            const w2 = Math.cos(nx * Math.PI * 5.4 - ph * 1.35) * 9.5;
+            const w3 = Math.sin(nx * Math.PI * 11.2 + bandIdx * 1.1) * 4.2;
+            const w4 = Math.cos(nx * Math.PI * 19.0 + bandIdx * 2.3) * 1.8;
+            return base + w1 + w2 + w3 + w4;
+          }
+
+          for (let b = 0; b < bandCount; b++) {
+            const tBand = b / (bandCount - 1);
+            const [r, g, bCol] = samplePalette(malachiteStops, tBand * 0.72);
+            const fillAlpha = 0.045 + Math.pow(tBand, 1.35) * 0.14;
+
+            ctx.beginPath();
+            ctx.moveTo(0, bandY(b, 0));
+            for (let x = stepX; x <= w + stepX; x += stepX) {
+              ctx.lineTo(x, bandY(b, x));
+            }
+            for (let x = w + stepX; x >= 0; x -= stepX) {
+              ctx.lineTo(x, bandY(b + 1, x));
+            }
+            ctx.closePath();
+            ctx.fillStyle = `rgba(${r}, ${g}, ${bCol}, ${fillAlpha.toFixed(3)})`;
+            ctx.fill();
+
+            // Crisp geological agate vein contour line
+            const lineAlpha = 0.075 + tBand * 0.13;
+            ctx.beginPath();
+            ctx.moveTo(0, bandY(b, 0));
+            for (let x = stepX; x <= w + stepX; x += stepX) {
+              ctx.lineTo(x, bandY(b, x));
+            }
+            ctx.strokeStyle = `rgba(6, 40, 33, ${lineAlpha.toFixed(3)})`;
+            ctx.lineWidth = b % 4 === 0 ? 1.15 : 0.7;
+            ctx.stroke();
+          }
+
+          // Gentle bright veil over the upper-center to keep typography and 3D models crystal sharp
+          const centerClearing = ctx.createRadialGradient(w * 0.5, h * 0.42, 40, w * 0.5, h * 0.45, Math.max(w, h) * 0.62);
+          centerClearing.addColorStop(0, 'rgba(241, 248, 244, 0.52)');
+          centerClearing.addColorStop(0.68, 'rgba(234, 244, 239, 0.22)');
+          centerClearing.addColorStop(1, 'rgba(234, 244, 239, 0)');
+          ctx.fillStyle = centerClearing;
+          ctx.fillRect(0, 0, w, h);
+        }
+      }
+
+      renderBackdropTexture(currentThemeKey);
+
+      /* -----------------------------------------------------------------------
+         3. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER
+         ----------------------------------------------------------------------- */
+      const magneticStates = new Map();
+      const canMagnet = () =>
+        window.matchMedia &&
+        window.matchMedia('(pointer: fine)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let activeMagnetEl = null;
+
+      document.addEventListener('pointermove', (e) => {
+        if (!canMagnet()) return;
+        const target = e.target.closest('.mag-target');
+
+        if (activeMagnetEl && activeMagnetEl !== target) {
+          const prev = magneticStates.get(activeMagnetEl);
+          if (prev) { prev.tx = 0; prev.ty = 0; }
+          activeMagnetEl = null;
+        }
+
+        if (target) {
+          activeMagnetEl = target;
+          const rect = target.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const relX = (e.clientX - rect.left) / rect.width;
+            const relY = (e.clientY - rect.top) / rect.height;
+            const nx = Math.max(-1, Math.min(1, (relX - 0.5) * 2));
+            const ny = Math.max(-1, Math.min(1, (relY - 0.5) * 2));
+            const strength = parseFloat(target.dataset.mag || '4.5');
+
+            target.style.setProperty('--mx', `${(relX * 100).toFixed(1)}%`);
+            target.style.setProperty('--my', `${(relY * 100).toFixed(1)}%`);
+
+            let st = magneticStates.get(target);
+            if (!st) {
+              st = { cx: 0, cy: 0, tx: 0, ty: 0 };
+              magneticStates.set(target, st);
+            }
+            st.tx = nx * strength;
+            st.ty = ny * (strength * 0.78);
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', () => {
+        magneticStates.forEach((st) => { st.tx = 0; st.ty = 0; });
+        activeMagnetEl = null;
+      });
+
+      function stepMagneticButtons(dt) {
+        if (magneticStates.size === 0) return;
+        const factor = 1 - Math.exp(-13 * dt);
+        magneticStates.forEach((st, el) => {
+          if (!el.isConnected) {
+            magneticStates.delete(el);
+            return;
+          }
+          st.cx += (st.tx - st.cx) * factor;
+          st.cy += (st.ty - st.cy) * factor;
+          if (Math.abs(st.cx) < 0.04 && Math.abs(st.cy) < 0.04 && st.tx === 0 && st.ty === 0) {
+            el.style.setProperty('--mag-x', '0px');
+            el.style.setProperty('--mag-y', '0px');
+            magneticStates.delete(el);
+          } else {
+            el.style.setProperty('--mag-x', `${st.cx.toFixed(2)}px`);
+            el.style.setProperty('--mag-y', `${st.cy.toFixed(2)}px`);
+          }
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         4. SUBTLE HARMONIC WEB AUDIO (OFF BY DEFAULT)
          ----------------------------------------------------------------------- */
       const SoundFX = {
         ctx: null,
@@ -786,7 +1171,7 @@
       };
 
       /* -----------------------------------------------------------------------
-3. PORTFOLIO MODULES (CONNECTED TO REAL SITE ROUTES)
+         5. PORTFOLIO MODULES (CONNECTED TO REAL SITE ROUTES)
          ----------------------------------------------------------------------- */
       const MODULES = [
         {
@@ -803,25 +1188,25 @@
               label: 'Overview',
               html: `
                 <div class="flex items-start gap-3.5">
-                  <img src="assets/photo.jpg" alt="Samriddha Ganguly" onerror="this.style.display='none'" class="w-14 h-18 sm:w-16 sm:h-20 object-cover object-top rounded-lg border border-accent shrink-0" />
+                  <img src="assets/photo.jpg" alt="Samriddha Ganguly" onerror="this.style.display='none'" class="w-14 h-18 sm:w-16 sm:h-20 object-cover object-top rounded-[4px] border border-accent shrink-0" />
                   <p class="text-main">
-                    Final-year BS-MS Physics student at <strong class="text-accent font-medium">IISER Bhopal</strong> (2022-2027, CGPA 3.8/4.0, CPI 9.48/10), working at the intersection of topology, quantum geometry, and unconventional superconductivity.
+                    Final-year BS-MS Physics student at <strong class="text-accent font-semibold">IISER Bhopal</strong> (2022-2027, CGPA 3.8/4.0, CPI 9.48/10), working at the intersection of topology, quantum geometry, and unconventional superconductivity.
                   </p>
                 </div>
                 <div class="grid grid-cols-2 gap-2 font-mono-ed text-[11px]">
-                  <div class="p-2.5 rounded-lg bg-card border border-soft">
+                  <div class="p-2.5 rounded-[5px] bg-card border border-soft">
                     <div class="text-[9px] text-dim uppercase tracking-wider">Institution</div>
                     <div class="text-main mt-0.5">IISER Bhopal</div>
                   </div>
-                  <div class="p-2.5 rounded-lg bg-card border border-soft">
+                  <div class="p-2.5 rounded-[5px] bg-card border border-soft">
                     <div class="text-[9px] text-dim uppercase tracking-wider">Collaboration</div>
                     <div class="text-main mt-0.5">CEA Grenoble</div>
                   </div>
-                  <div class="p-2.5 rounded-lg bg-card border border-soft">
+                  <div class="p-2.5 rounded-[5px] bg-card border border-soft">
                     <div class="text-[9px] text-dim uppercase tracking-wider">Standing</div>
                     <div class="text-accent mt-0.5">9.48 / 10 CPI</div>
                   </div>
-                  <div class="p-2.5 rounded-lg bg-card border border-soft">
+                  <div class="p-2.5 rounded-[5px] bg-card border border-soft">
                     <div class="text-[9px] text-dim uppercase tracking-wider">CV Document</div>
                     <a href="/assets/Samriddha_Ganguly_CV.pdf" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline no-underline mt-0.5 block">Download PDF &rarr;</a>
                   </div>
@@ -831,17 +1216,17 @@
             {
               label: 'News',
               html: `
-                <div class="space-y-2 text-[12.5px]">
-                  <div class="p-3 rounded-lg bg-card border border-soft">
-                    <div class="font-mono-ed text-[10px] text-accent">DEC 2026</div>
+                <div class="space-y-2 text-[14px]">
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="font-mono-ed text-[9.5px] text-accent">DEC 2026</div>
                     <p class="text-muted mt-1">Presenting a poster on <em class="text-main">Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</em> at GDR 2426 Physique Quantique Mésoscopique in Aussois, France.</p>
                   </div>
-                  <div class="p-3 rounded-lg bg-card border border-soft">
-                    <div class="font-mono-ed text-[10px] text-accent">MAY 2026</div>
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="font-mono-ed text-[9.5px] text-accent">MAY 2026</div>
                     <p class="text-muted mt-1">MS thesis with Prof. Ravi Prakash Singh (IISER Bhopal) and Profs. Julia Meyer and Manuel Houzet (CEA-IRIG Grenoble) on quasi-2D Ising superconductivity in (PbS)<sub>1.13</sub>TaS<sub>2</sub> and Keldysh theory of driven S/FI bilayers.</p>
                   </div>
-                  <div class="p-3 rounded-lg bg-card border border-soft">
-                    <div class="font-mono-ed text-[10px] text-accent">FEB 2026</div>
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="font-mono-ed text-[9.5px] text-accent">FEB 2026</div>
                     <p class="text-muted mt-1">Working with Dr. Nirmal Ganguli on Floquet-induced topological phase transitions, with a manuscript currently in preparation.</p>
                   </div>
                 </div>
@@ -852,15 +1237,15 @@
               html: `
                 <div class="space-y-3">
                   <div>
-                    <div class="font-mono-ed text-[10px] text-accent uppercase tracking-widest mb-1.5">Experimental</div>
+                    <div class="font-mono-ed text-[9.5px] text-accent uppercase tracking-widest mb-1.5">Experimental</div>
                     <div class="flex flex-wrap gap-1.5">
-                      ${['CVT Growth', 'SQUID / MPMS3', 'PPMS', 'AFM', 'XRD Rietveld', 'Raman'].map(s => `<span class="px-2.5 py-1 rounded-full bg-card border border-soft text-[11.5px] text-main">${s}</span>`).join('')}
+                      ${['CVT Growth', 'SQUID / MPMS3', 'PPMS', 'AFM', 'XRD Rietveld', 'Raman'].map(s => `<span class="px-2.5 py-1 rounded-[4px] bg-card border border-soft text-[12.5px] text-main">${s}</span>`).join('')}
                     </div>
                   </div>
                   <div>
-                    <div class="font-mono-ed text-[10px] text-accent uppercase tracking-widest mb-1.5">Theory &amp; Compute</div>
+                    <div class="font-mono-ed text-[9.5px] text-accent uppercase tracking-widest mb-1.5">Theory &amp; Compute</div>
                     <div class="flex flex-wrap gap-1.5">
-                      ${['Eilenberger-Usadel', 'Lawrence-Doniach', 'Exact Diag.', 'Monte Carlo', 'Python / QuTiP', 'Mathematica', 'SystemVerilog'].map(s => `<span class="px-2.5 py-1 rounded-full bg-card border border-soft text-[11.5px] text-main">${s}</span>`).join('')}
+                      ${['Eilenberger-Usadel', 'Lawrence-Doniach', 'Exact Diag.', 'Monte Carlo', 'Python / QuTiP', 'Mathematica', 'SystemVerilog'].map(s => `<span class="px-2.5 py-1 rounded-[4px] bg-card border border-soft text-[12.5px] text-main">${s}</span>`).join('')}
                     </div>
                   </div>
                 </div>
@@ -882,15 +1267,15 @@
               label: 'Superconductivity',
               html: `
                 <div class="space-y-2.5">
-                  <div class="p-3 rounded-lg bg-card border border-soft">
-                    <div class="font-mono-ed text-[10px] text-accent">MISFIT HETEROSTRUCTURE</div>
-                    <div class="font-serif-ed text-lg font-medium text-main mt-0.5">(PbS)<sub>1.13</sub>TaS<sub>2</sub></div>
-                    <p class="text-xs text-muted mt-1">Charge transfer, anisotropic upper critical fields, and weak interlayer Josephson coupling between PbS and TaS<sub>2</sub> sheets.</p>
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="font-mono-ed text-[9.5px] text-accent">MISFIT HETEROSTRUCTURE</div>
+                    <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">(PbS)<sub>1.13</sub>TaS<sub>2</sub></div>
+                    <p class="text-[13.5px] text-muted mt-1">Charge transfer, anisotropic upper critical fields, and weak interlayer Josephson coupling between PbS and TaS<sub>2</sub> sheets.</p>
                   </div>
-                  <div class="p-3 rounded-lg bg-card border border-soft">
-                    <div class="font-mono-ed text-[10px] text-accent">CHIRAL MULTILAYER TMD</div>
-                    <div class="font-serif-ed text-lg font-medium text-main mt-0.5">4Hb-TaS<sub>2</sub> &amp; Multilayer Models</div>
-                    <p class="text-xs text-muted mt-1">Intertwined charge density waves, triplet correlations, Lawrence-Doniach modeling, and nonequilibrium stimulated superconductivity.</p>
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="font-mono-ed text-[9.5px] text-accent">CHIRAL MULTILAYER TMD</div>
+                    <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">4Hb-TaS<sub>2</sub> &amp; Multilayer Models</div>
+                    <p class="text-[13.5px] text-muted mt-1">Intertwined charge density waves, triplet correlations, Lawrence-Doniach modeling, and nonequilibrium stimulated superconductivity.</p>
                   </div>
                 </div>
               `
@@ -899,15 +1284,15 @@
               label: 'Topology',
               html: `
                 <div class="space-y-2.5">
-                  <div class="p-3 rounded-lg bg-card border border-soft">
-                    <div class="font-mono-ed text-[10px] text-accent">QUANTUM GEOMETRY</div>
-                    <div class="font-serif-ed text-lg font-medium text-main mt-0.5">Dirac Nodal-Line Magnons</div>
-                    <p class="text-xs text-muted mt-1">Symmetry-protected nodal-line magnon crossings and nontrivial topological band structures in layered quantum magnets.</p>
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="font-mono-ed text-[9.5px] text-accent">QUANTUM GEOMETRY</div>
+                    <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">Dirac Nodal-Line Magnons</div>
+                    <p class="text-[13.5px] text-muted mt-1">Symmetry-protected nodal-line magnon crossings and nontrivial topological band structures in layered quantum magnets.</p>
                   </div>
-                  <div class="p-3 rounded-lg bg-card border border-soft">
-                    <div class="font-mono-ed text-[10px] text-accent">OPEN QUANTUM SYSTEMS</div>
-                    <div class="font-serif-ed text-lg font-medium text-main mt-0.5">Floquet &amp; Dissipative Regimes</div>
-                    <p class="text-xs text-muted mt-1">Environmental bath coupling, decoherence of chiral edge modes, and Floquet-induced topological phase transitions.</p>
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="font-mono-ed text-[9.5px] text-accent">OPEN QUANTUM SYSTEMS</div>
+                    <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">Floquet &amp; Dissipative Regimes</div>
+                    <p class="text-[13.5px] text-muted mt-1">Environmental bath coupling, decoherence of chiral edge modes, and Floquet-induced topological phase transitions.</p>
                   </div>
                 </div>
               `
@@ -915,10 +1300,10 @@
             {
               label: 'Numerics',
               html: `
-                <div class="p-3.5 rounded-lg bg-card border border-soft">
-                  <div class="font-mono-ed text-[10px] text-accent">COMPUTATIONAL PHYSICS</div>
-                  <div class="font-serif-ed text-lg font-medium text-main mt-0.5">Data-Driven &amp; Many-Body Methods</div>
-                  <p class="text-xs text-muted mt-1.5">Exact diagonalization, Monte Carlo sampling, quasiclassical Green's function solvers, and machine learning for phase identification.</p>
+                <div class="p-3.5 rounded-[5px] bg-card border border-soft">
+                  <div class="font-mono-ed text-[9.5px] text-accent">COMPUTATIONAL PHYSICS</div>
+                  <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">Data-Driven &amp; Many-Body Methods</div>
+                  <p class="text-[13.5px] text-muted mt-1.5">Exact diagonalization, Monte Carlo sampling, quasiclassical Green's function solvers, and machine learning for phase identification.</p>
                 </div>
               `
             }
@@ -937,18 +1322,18 @@
             {
               label: 'JPCM (2026)',
               html: `
-                <div class="p-3.5 rounded-lg bg-card border border-soft space-y-2">
-                  <div class="flex items-center justify-between font-mono-ed text-[10px] text-accent">
+                <div class="p-3.5 rounded-[5px] bg-card border border-soft space-y-2">
+                  <div class="flex items-center justify-between font-mono-ed text-[9.5px] text-accent">
                     <span>J. PHYS.: CONDENS. MATTER 38, 075801</span>
                     <span>2026</span>
                   </div>
-                  <h3 class="font-serif-ed text-lg sm:text-xl font-medium text-main leading-snug">
+                  <h3 class="font-serif-ed text-[19px] sm:text-[20px] font-medium text-main leading-snug">
                     Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator
                   </h3>
-                  <div class="text-xs text-muted"><strong class="text-main font-medium">Samriddha Ganguly</strong></div>
-                  <p class="text-xs text-muted">Focus Issue on Topological Physics. Studies environmental decoherence and robustness of chiral magnon edge transport.</p>
+                  <div class="text-[13.5px] text-muted"><strong class="text-main font-semibold">Samriddha Ganguly</strong></div>
+                  <p class="text-[13.5px] text-muted">Focus Issue on Topological Physics. Studies environmental decoherence and robustness of chiral magnon edge transport.</p>
                   <div class="pt-1">
-                    <a href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer" class="ui-btn is-active px-3 py-1 font-mono-ed text-[10px] tracking-wider uppercase no-underline">
+                    <a href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer" class="ui-btn mag-target is-active px-3 py-1.5 font-mono-ed text-[9.5px] tracking-wider uppercase no-underline" data-mag="3.5">
                       DOI: 10.1088/1361-648X/ae44df &rarr;
                     </a>
                   </div>
@@ -958,17 +1343,17 @@
             {
               label: 'IEEE (2025)',
               html: `
-                <div class="p-3.5 rounded-lg bg-card border border-soft space-y-2">
-                  <div class="flex items-center justify-between font-mono-ed text-[10px] text-accent">
+                <div class="p-3.5 rounded-[5px] bg-card border border-soft space-y-2">
+                  <div class="flex items-center justify-between font-mono-ed text-[9.5px] text-accent">
                     <span>IEEE SENSORS LETTERS, 10(1)</span>
                     <span>2025</span>
                   </div>
-                  <h3 class="font-serif-ed text-lg sm:text-xl font-medium text-main leading-snug">
+                  <h3 class="font-serif-ed text-[19px] sm:text-[20px] font-medium text-main leading-snug">
                     A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning
                   </h3>
-                  <div class="text-xs text-muted">M. Biswas, A. Narayan, D. Ghosh, <strong class="text-main font-medium">S. Ganguly</strong>, R. Rakshit, C. Bhaumik</div>
+                  <div class="text-[13.5px] text-muted">M. Biswas, A. Narayan, D. Ghosh, <strong class="text-main font-semibold">S. Ganguly</strong>, R. Rakshit, C. Bhaumik</div>
                   <div class="pt-1">
-                    <a href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank" rel="noopener noreferrer" class="ui-btn is-active px-3 py-1 font-mono-ed text-[10px] tracking-wider uppercase no-underline">
+                    <a href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank" rel="noopener noreferrer" class="ui-btn mag-target is-active px-3 py-1.5 font-mono-ed text-[9.5px] tracking-wider uppercase no-underline" data-mag="3.5">
                       DOI: 10.1109/LSENS.2025.3638602 &rarr;
                     </a>
                   </div>
@@ -991,26 +1376,26 @@
               label: 'Academic',
               html: `
                 <div class="space-y-2">
-                  <a href="/open_board/" class="card-link p-3">
+                  <a href="/open_board/" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="flex items-center justify-between">
-                      <span class="font-serif-ed text-base font-medium text-main">open_board</span>
-                      <span class="font-mono-ed text-[10px] text-accent">SEMINARS &rarr;</span>
+                      <span class="font-serif-ed text-[17px] font-medium text-main">open_board</span>
+                      <span class="font-mono-ed text-[9.5px] text-accent">SEMINARS &rarr;</span>
                     </div>
-                    <p class="text-xs text-muted mt-0.5">Peer-to-peer student talk series and archive at IISER Bhopal.</p>
+                    <p class="text-[13px] text-muted mt-0.5">Peer-to-peer student talk series and archive at IISER Bhopal.</p>
                   </a>
-                  <a href="/resources/" class="card-link p-3">
+                  <a href="/resources/" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="flex items-center justify-between">
-                      <span class="font-serif-ed text-base font-medium text-main">Physics Resources</span>
-                      <span class="font-mono-ed text-[10px] text-accent">LIBRARY &rarr;</span>
+                      <span class="font-serif-ed text-[17px] font-medium text-main">Physics Resources</span>
+                      <span class="font-mono-ed text-[9.5px] text-accent">LIBRARY &rarr;</span>
                     </div>
-                    <p class="text-xs text-muted mt-0.5">Curated notes, reference guides, and study material.</p>
+                    <p class="text-[13px] text-muted mt-0.5">Curated notes, reference guides, and study material.</p>
                   </a>
-                  <a href="/courses/" class="card-link p-3">
+                  <a href="/courses/" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="flex items-center justify-between">
-                      <span class="font-serif-ed text-base font-medium text-main">Coursework</span>
-                      <span class="font-mono-ed text-[10px] text-accent">SYLLABI &rarr;</span>
+                      <span class="font-serif-ed text-[17px] font-medium text-main">Coursework</span>
+                      <span class="font-mono-ed text-[9.5px] text-accent">SYLLABI &rarr;</span>
                     </div>
-                    <p class="text-xs text-muted mt-0.5">Graduate and undergraduate physics and mathematics courses.</p>
+                    <p class="text-[13px] text-muted mt-0.5">Graduate and undergraduate physics and mathematics courses.</p>
                   </a>
                 </div>
               `
@@ -1019,20 +1404,20 @@
               label: 'Writing & Media',
               html: `
                 <div class="grid grid-cols-2 gap-2">
-                  <a href="/blog/" class="card-link p-3 col-span-2">
+                  <a href="/blog/" class="card-link mag-target p-3 col-span-2" data-mag="2.5">
                     <div class="font-mono-ed text-[9px] text-accent">ESSAYS</div>
-                    <div class="font-serif-ed text-base font-medium text-main mt-0.5">Blog &rarr;</div>
-                    <p class="text-[11px] text-muted mt-0.5">Condensed matter, Nambu formalism, and quantum systems.</p>
+                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Blog &rarr;</div>
+                    <p class="text-[12.5px] text-muted mt-0.5">Condensed matter, Nambu formalism, and quantum systems.</p>
                   </a>
-                  <a href="/gallery/" class="card-link p-3">
+                  <a href="/gallery/" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="font-mono-ed text-[9px] text-accent">PHOTOS</div>
-                    <div class="font-serif-ed text-base font-medium text-main mt-0.5">Gallery &rarr;</div>
-                    <p class="text-[11px] text-muted mt-0.5">Visits, talks, and campus life.</p>
+                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Gallery &rarr;</div>
+                    <p class="text-[12.5px] text-muted mt-0.5">Visits, talks, and campus life.</p>
                   </a>
-                  <a href="/reading/" class="card-link p-3">
+                  <a href="/reading/" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="font-mono-ed text-[9px] text-accent">SHELF</div>
-                    <div class="font-serif-ed text-base font-medium text-main mt-0.5">Reading &rarr;</div>
-                    <p class="text-[11px] text-muted mt-0.5">Literature and interests.</p>
+                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Reading &rarr;</div>
+                    <p class="text-[12.5px] text-muted mt-0.5">Literature and interests.</p>
                   </a>
                 </div>
               `
@@ -1052,23 +1437,23 @@
             {
               label: 'Channels',
               html: `
-                <p class="text-xs text-muted">Open to discussions on research in condensed matter physics, collaborations, and invited talks.</p>
+                <p class="text-[13.5px] text-muted">Open to discussions on research in condensed matter physics, collaborations, and invited talks.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <a href="mailto:samriddha22@iiserb.ac.in" class="card-link p-3">
+                  <a href="mailto:samriddha22@iiserb.ac.in" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="font-mono-ed text-[9px] text-accent">EMAIL</div>
-                    <div class="font-mono-ed text-[11px] text-main mt-1 truncate">samriddha22@iiserb.ac.in</div>
+                    <div class="font-mono-ed text-[10.5px] text-main mt-1 truncate">samriddha22@iiserb.ac.in</div>
                   </a>
-                  <a href="https://scholar.google.com/citations?user=A7Ec0RYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="card-link p-3">
+                  <a href="https://scholar.google.com/citations?user=A7Ec0RYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="font-mono-ed text-[9px] text-accent">GOOGLE SCHOLAR</div>
-                    <div class="font-serif-ed text-base font-medium text-main mt-0.5">Citations &rarr;</div>
+                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Citations &rarr;</div>
                   </a>
-                  <a href="https://github.com/samriddhaganguly" target="_blank" rel="noopener noreferrer" class="card-link p-3">
+                  <a href="https://github.com/samriddhaganguly" target="_blank" rel="noopener noreferrer" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="font-mono-ed text-[9px] text-accent">GITHUB</div>
-                    <div class="font-mono-ed text-[11px] text-main mt-1">@samriddhaganguly</div>
+                    <div class="font-mono-ed text-[10.5px] text-main mt-1">@samriddhaganguly</div>
                   </a>
-                  <a href="https://www.linkedin.com/in/samriddha-ganguly-3360bb16a/" target="_blank" rel="noopener noreferrer" class="card-link p-3">
+                  <a href="https://www.linkedin.com/in/samriddha-ganguly-3360bb16a/" target="_blank" rel="noopener noreferrer" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="font-mono-ed text-[9px] text-accent">LINKEDIN</div>
-                    <div class="font-serif-ed text-base font-medium text-main mt-0.5">Profile &rarr;</div>
+                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Profile &rarr;</div>
                   </a>
                 </div>
               `
@@ -1077,19 +1462,19 @@
               label: 'Coordinates',
               html: `
                 <div class="grid grid-cols-2 gap-2 font-mono-ed text-[11px]">
-                  <div class="p-3 rounded-lg bg-card border border-soft">
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
                     <div class="text-[9px] text-dim uppercase">Bhopal, India</div>
                     <div class="text-main mt-1">IISER Bhopal</div>
                     <div class="text-accent text-[10px] mt-1">23.26&deg; N, 77.41&deg; E</div>
                   </div>
-                  <div class="p-3 rounded-lg bg-card border border-soft">
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
                     <div class="text-[9px] text-dim uppercase">Grenoble, France</div>
                     <div class="text-main mt-1">CEA Grenoble</div>
                     <div class="text-accent text-[10px] mt-1">45.19&deg; N, 5.72&deg; E</div>
                   </div>
                 </div>
                 <div class="pt-1">
-                  <a href="/assets/Samriddha_Ganguly_CV.pdf" target="_blank" rel="noopener noreferrer" class="ui-btn is-active px-3.5 py-1.5 font-mono-ed text-[10px] tracking-widest uppercase no-underline">
+                  <a href="/assets/Samriddha_Ganguly_CV.pdf" target="_blank" rel="noopener noreferrer" class="ui-btn mag-target is-active px-3.5 py-1.5 font-mono-ed text-[9.5px] tracking-widest uppercase no-underline" data-mag="3.5">
                     Download Full CV (PDF) &rarr;
                   </a>
                 </div>
@@ -1100,7 +1485,7 @@
       ];
 
       /* -----------------------------------------------------------------------
-4. DUAL THREE.JS SCENES (BACKGROUND + SHARP ISOLATED FOREGROUND)
+         6. DUAL THREE.JS SCENES (BACKGROUND + SHARP ISOLATED FOREGROUND)
          ----------------------------------------------------------------------- */
       const bgContainer = document.getElementById('webgl-bg');
       const fgContainer = document.getElementById('webgl-fg');
@@ -1110,7 +1495,7 @@
       const portalCanvas = document.getElementById('portal-canvas');
 
       const bgScene = new THREE.Scene();
-      bgScene.fog = new THREE.FogExp2(THEMES[currentThemeKey].bgHex, 0.019);
+      bgScene.fog = new THREE.FogExp2(THEMES[currentThemeKey].bgHex, 0.017);
 
       const fgScene = new THREE.Scene();
 
@@ -1122,6 +1507,7 @@
       const bgRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
       bgRenderer.setPixelRatio(dpr);
       bgRenderer.setSize(window.innerWidth, window.innerHeight);
+      bgRenderer.setClearColor(0x000000, 0);
       bgContainer.appendChild(bgRenderer.domElement);
 
       const fgRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -1134,21 +1520,21 @@
 
       // Identical Studio Lighting in Both Scenes for Seamless Reparenting
       function addStudioLights(targetScene) {
-        const hemi = new THREE.HemisphereLight(0xf4f8ff, 0x162238, 1.05);
-        const key = new THREE.DirectionalLight(0xffffff, 1.0);
+        const hemi = new THREE.HemisphereLight(0xf4faff, 0x061530, 1.08);
+        const key = new THREE.DirectionalLight(0xffffff, 1.02);
         key.position.set(11, 18, 15);
-        const fill = new THREE.DirectionalLight(0xb8cfff, 0.42);
+        const fill = new THREE.DirectionalLight(THEMES[currentThemeKey].accentHex, 0.48);
         fill.position.set(-12, -8, 10);
-        const rim = new THREE.DirectionalLight(THEMES[currentThemeKey].primaryHex, 0.85);
+        const rim = new THREE.DirectionalLight(THEMES[currentThemeKey].primaryHex, 0.9);
         rim.position.set(-13, 8, -14);
         targetScene.add(hemi, key, fill, rim);
-        return rim;
+        return { fill, rim };
       }
 
-      const bgRimLight = addStudioLights(bgScene);
-      const fgRimLight = addStudioLights(fgScene);
+      const bgLights = addStudioLights(bgScene);
+      const fgLights = addStudioLights(fgScene);
 
-      // Material Registry for live Light/Dark switching
+      // Material Registry for live Cobalt Glass / Malachite switching
       const materialRegistry = [];
 
       function getRoleColor(role, theme = THEMES[currentThemeKey]) {
@@ -1158,7 +1544,7 @@
         return theme.gridHex;
       }
 
-      function makeLineMat(role = 'primary', opacity = 0.72) {
+      function makeLineMat(role = 'primary', opacity = 0.76) {
         const mat = new THREE.LineBasicMaterial({
           color: getRoleColor(role),
           transparent: true,
@@ -1169,13 +1555,13 @@
         return mat;
       }
 
-      function makeGlassMat(role = 'primary', opacity = 0.2) {
+      function makeGlassMat(role = 'primary', opacity = 0.22) {
         const mat = new THREE.MeshPhysicalMaterial({
           color: getRoleColor(role),
-          roughness: 0.18,
-          metalness: 0.12,
-          clearcoat: 0.85,
-          clearcoatRoughness: 0.14,
+          roughness: 0.16,
+          metalness: 0.14,
+          clearcoat: 0.9,
+          clearcoatRoughness: 0.12,
           transparent: true,
           opacity,
           side: THREE.DoubleSide,
@@ -1188,10 +1574,10 @@
       function makeSolidMat(role = 'primary', opacity = 0.95) {
         const mat = new THREE.MeshPhysicalMaterial({
           color: getRoleColor(role),
-          roughness: 0.22,
-          metalness: 0.55,
-          clearcoat: 0.7,
-          clearcoatRoughness: 0.18,
+          roughness: 0.2,
+          metalness: 0.52,
+          clearcoat: 0.78,
+          clearcoatRoughness: 0.16,
           transparent: opacity < 1,
           opacity
         });
@@ -1225,7 +1611,7 @@
       }
 
       /* -----------------------------------------------------------------------
-5. ARCHITECTURAL FLOOR GRID, ASTROLABE RINGS & PARTICLES (BG SCENE)
+         7. ARCHITECTURAL FLOOR GRID, ASTROLABE RINGS & PARTICLES (BG SCENE)
          ----------------------------------------------------------------------- */
       const floorY = -2.5;
 
@@ -1246,11 +1632,11 @@
 
       const calibRings = [];
       [1.9, 3.6, 5.8, 7.6].forEach((r, idx) => {
-        pedestalGroup.add(makeCircleLoop(r, 96, idx === 2 ? 'primary' : 'secondary', idx === 2 ? 0.4 : 0.2));
+        pedestalGroup.add(makeCircleLoop(r, 96, idx === 2 ? 'primary' : 'secondary', idx === 2 ? 0.42 : 0.22));
 
         const arcGeo = new THREE.RingGeometry(r + 0.12, r + 0.16, 64, 1, 0, Math.PI * 0.85);
         arcGeo.rotateX(-Math.PI / 2);
-        const arc = new THREE.Mesh(arcGeo, makeGlassMat(idx % 2 === 0 ? 'primary' : 'secondary', 0.2));
+        const arc = new THREE.Mesh(arcGeo, makeGlassMat(idx % 2 === 0 ? 'primary' : 'secondary', 0.22));
         arc.userData.speed = (idx % 2 === 0 ? 0.09 : -0.07) * (idx + 1) * 0.35;
         pedestalGroup.add(arc);
         calibRings.push(arc);
@@ -1268,18 +1654,18 @@
       const particleGeo = new THREE.BufferGeometry();
       particleGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
       const particleMat = new THREE.PointsMaterial({
-        color: THEMES[currentThemeKey].primaryHex,
-        size: 0.058,
+        color: THEMES[currentThemeKey].accentHex,
+        size: 0.056,
         transparent: true,
         opacity: THEMES[currentThemeKey].particleOpacity,
         depthWrite: false
       });
-      materialRegistry.push({ mat: particleMat, role: 'primary', kind: 'points' });
+      materialRegistry.push({ mat: particleMat, role: 'accent', kind: 'points' });
       const particleField = new THREE.Points(particleGeo, particleMat);
       bgScene.add(particleField);
 
       /* -----------------------------------------------------------------------
-6. CENTRAL GIMBAL CORE — INTERACTIVE HOME PORTAL (/home/)
+         8. CENTRAL GIMBAL CORE: INTERACTIVE HOME PORTAL (/home/)
          ----------------------------------------------------------------------- */
       const raycastTargets = [];
 
@@ -1289,21 +1675,20 @@
 
       const corePearl = new THREE.Mesh(new THREE.SphereGeometry(0.36, 32, 32), makeSolidMat('accent', 0.98));
       const coreOctGeo = new THREE.OctahedronGeometry(0.76, 0);
-      const coreOctFill = new THREE.Mesh(coreOctGeo, makeGlassMat('primary', 0.24));
-      const coreOctEdges = new THREE.LineSegments(new THREE.EdgesGeometry(coreOctGeo), makeLineMat('primary', 0.92));
+      const coreOctFill = new THREE.Mesh(coreOctGeo, makeGlassMat('primary', 0.26));
+      const coreOctEdges = new THREE.LineSegments(new THREE.EdgesGeometry(coreOctGeo), makeLineMat('accent', 0.92));
       coreGroup.add(corePearl, coreOctFill, coreOctEdges);
 
-      const gRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.02, 14, 112), makeSolidMat('primary', 0.88));
+      const gRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.02, 14, 112), makeSolidMat('primary', 0.9));
       gRing1.rotation.x = Math.PI / 2.4;
 
-      const gRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.016, 14, 112), makeSolidMat('secondary', 0.78));
+      const gRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.016, 14, 112), makeSolidMat('secondary', 0.8));
       gRing2.rotation.y = Math.PI / 3;
       gRing2.rotation.x = -Math.PI / 4;
 
-      const gRing3 = new THREE.Mesh(new THREE.TorusGeometry(2.04, 0.012, 12, 112), makeSolidMat('primary', 0.52));
+      const gRing3 = new THREE.Mesh(new THREE.TorusGeometry(2.04, 0.012, 12, 112), makeSolidMat('accent', 0.54));
       gRing3.rotation.z = Math.PI / 6;
 
-      // Invisible clickable hit sphere for the central Home portal
       const coreHitMesh = new THREE.Mesh(
         new THREE.SphereGeometry(1.85, 14, 14),
         new THREE.MeshBasicMaterial({ visible: false })
@@ -1313,7 +1698,7 @@
       raycastTargets.push(coreHitMesh);
 
       /* -----------------------------------------------------------------------
-7. 5 ARCHITECTURAL 3D SCULPTURES (CLEAN PARAMETRIC & SOLID MESHES)
+         9. FIVE ARCHITECTURAL 3D SCULPTURES
          ----------------------------------------------------------------------- */
       const ORBIT_RADIUS = 5.8;
       const moduleObjects = [];
@@ -1333,9 +1718,9 @@
         const parts = [];
 
         if (index === 0) {
-          // 01 PROFILE: High-resolution Sculpted Torus-Knot + Solid Tubular Spine + Machined Gyro Hoops
+          // 01 PROFILE: Sculpted Torus-Knot + Solid Tubular Spine + Machined Gyro Hoops
           const knotGeo = new THREE.TorusKnotGeometry(0.62, 0.145, 220, 32, 2, 3);
-          const knotMesh = new THREE.Mesh(knotGeo, makeGlassMat('primary', 0.34));
+          const knotMesh = new THREE.Mesh(knotGeo, makeGlassMat('primary', 0.36));
           parts.push(registerPart(container, knotMesh, { hover: [0, 0.08, 0] }));
 
           class KnotCurve extends THREE.Curve {
@@ -1362,7 +1747,7 @@
           hoop1Group.add(satA, satB);
           parts.push(registerPart(container, hoop1Group, { hover: [0, 0.18, 0], focus: [0, 0.12, 0], explode: [0, 0.66, 0.14] }));
 
-          const hoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.014, 12, 112), makeSolidMat('primary', 0.68));
+          const hoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.014, 12, 112), makeSolidMat('primary', 0.7));
           hoop2.rotation.set(-Math.PI / 3, Math.PI / 4, 0);
           parts.push(registerPart(container, hoop2, { hover: [0, -0.16, 0], focus: [0, -0.12, 0], explode: [0, -0.66, -0.14] }));
 
@@ -1375,10 +1760,10 @@
             const role = li === 1 ? 'secondary' : 'primary';
 
             const hexGeo = new THREE.CylinderGeometry(0.98, 0.98, 0.048, 6, 1);
-            layerGroup.add(new THREE.Mesh(hexGeo, makeGlassMat(role, 0.24)));
+            layerGroup.add(new THREE.Mesh(hexGeo, makeGlassMat(role, 0.25)));
             layerGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(hexGeo), makeLineMat(role, 0.9)));
 
-            const innerHex = makeCircleLoop(0.48, 6, role, 0.55);
+            const innerHex = makeCircleLoop(0.48, 6, role, 0.56);
             innerHex.rotation.y = Math.PI / 6;
             layerGroup.add(innerHex);
 
@@ -1393,7 +1778,7 @@
               const atom = new THREE.Mesh(atomGeo, atomMat);
               atom.position.set(vx, 0, vz);
               layerGroup.add(atom);
-              layerGroup.add(makeStrut(new THREE.Vector3(0, 0, 0), new THREE.Vector3(vx, 0, vz), 0.011, role, 0.52));
+              layerGroup.add(makeStrut(new THREE.Vector3(0, 0, 0), new THREE.Vector3(vx, 0, vz), 0.011, role, 0.54));
             }
 
             const dir = li - 1;
@@ -1413,25 +1798,25 @@
               new THREE.Vector3(vx, 0.62, vz),
               0.012,
               'secondary',
-              0.45
+              0.48
             )));
           }
 
         } else if (index === 2) {
-          // 03 PUBLICATIONS: Precision Topological Dirac Dispersion Cones (Tubular Contours + Struts)
+          // 03 PUBLICATIONS: Precision Topological Dirac Dispersion Cones
           const buildDiracHalf = (sign, role) => {
             const halfGroup = new THREE.Group();
             const maxH = 0.96;
             const maxR = 0.84;
 
-            const veil = new THREE.Mesh(new THREE.ConeGeometry(maxR, maxH, 72, 1, true), makeGlassMat(role, 0.16));
+            const veil = new THREE.Mesh(new THREE.ConeGeometry(maxR, maxH, 72, 1, true), makeGlassMat(role, 0.18));
             if (sign > 0) veil.rotation.x = Math.PI;
             veil.position.y = sign * (maxH * 0.5);
             halfGroup.add(veil);
 
             [0.28, 0.52, 0.76, 1.0].forEach((f, fi) => {
               const tubeR = fi === 3 ? 0.018 : 0.011;
-              const ring = makeTubeRing(maxR * f, tubeR, 12, 96, role, fi === 3 ? 0.92 : 0.65);
+              const ring = makeTubeRing(maxR * f, tubeR, 12, 96, role, fi === 3 ? 0.92 : 0.66);
               ring.position.y = sign * (maxH * f);
               halfGroup.add(ring);
             });
@@ -1443,7 +1828,7 @@
                 new THREE.Vector3(Math.cos(a) * maxR, sign * maxH, Math.sin(a) * maxR),
                 0.01,
                 role,
-                0.55
+                0.56
               ));
             }
             return halfGroup;
@@ -1454,17 +1839,17 @@
 
           parts.push(registerPart(container, new THREE.Mesh(new THREE.SphereGeometry(0.115, 28, 28), makeSolidMat('accent', 0.98))));
 
-          const fermiRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.017, 14, 112), makeSolidMat('primary', 0.82));
+          const fermiRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.017, 14, 112), makeSolidMat('primary', 0.84));
           fermiRing.rotation.x = Math.PI / 2;
           parts.push(registerPart(container, fermiRing, { explode: [0, 0, 0.45] }));
 
         } else if (index === 3) {
-          // 04 ARCHIVE: Faceted Brillouin-Zone Polyhedron + Solid Tubular Struts & Orbital Nodes
+          // 04 ARCHIVE: Faceted Brillouin-Zone Polyhedron + Orbital Nodes
           const dodecaGeo = new THREE.DodecahedronGeometry(0.84, 0);
           const hullGroup = new THREE.Group();
-          hullGroup.add(new THREE.Mesh(dodecaGeo, makeGlassMat('primary', 0.2)));
-          hullGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(dodecaGeo), makeLineMat('primary', 0.88)));
-          hullGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), makeSolidMat('secondary', 0.72)));
+          hullGroup.add(new THREE.Mesh(dodecaGeo, makeGlassMat('primary', 0.22)));
+          hullGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(dodecaGeo), makeLineMat('primary', 0.9)));
+          hullGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), makeSolidMat('secondary', 0.74)));
           parts.push(registerPart(container, hullGroup));
 
           const coords = [
@@ -1479,7 +1864,7 @@
             nodeGroup.position.set(...c);
             const role = ni % 2 === 0 ? 'primary' : 'secondary';
             nodeGroup.add(new THREE.Mesh(nodeGeo, makeSolidMat(role, 0.98)));
-            const collar = new THREE.Mesh(ringGeo, makeSolidMat('accent', 0.75));
+            const collar = new THREE.Mesh(ringGeo, makeSolidMat('accent', 0.78));
             collar.lookAt(0, 0, 0);
             nodeGroup.add(collar);
 
@@ -1495,32 +1880,32 @@
               new THREE.Vector3(...c),
               0.012,
               'secondary',
-              0.5
+              0.52
             )));
           });
 
         } else {
-          // 05 CONTACT: High-Craft Geodesic Armillary Globe + Tubular Bhopal-to-Grenoble Signal Arc
+          // 05 CONTACT: Geodesic Armillary Globe + Bhopal-to-Grenoble Signal Arc
           const globeGroup = new THREE.Group();
           const R = 0.88;
-          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.96, 48, 36), makeGlassMat('primary', 0.16)));
+          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.96, 48, 36), makeGlassMat('primary', 0.17)));
 
           [-0.58, -0.29, 0, 0.29, 0.58].forEach((latY, li) => {
             const rLat = Math.sqrt(Math.max(0.01, R * R - latY * latY));
             const isEq = li === 2;
-            const latTube = makeTubeRing(rLat, isEq ? 0.015 : 0.009, 10, 96, isEq ? 'primary' : 'secondary', isEq ? 0.82 : 0.45);
+            const latTube = makeTubeRing(rLat, isEq ? 0.015 : 0.009, 10, 96, isEq ? 'primary' : 'secondary', isEq ? 0.84 : 0.48);
             latTube.position.y = latY;
             globeGroup.add(latTube);
           });
 
           for (let m = 0; m < 6; m++) {
-            const mer = new THREE.Mesh(new THREE.TorusGeometry(R, 0.009, 10, 96), makeSolidMat('primary', 0.46));
+            const mer = new THREE.Mesh(new THREE.TorusGeometry(R, 0.009, 10, 96), makeSolidMat('primary', 0.48));
             mer.rotation.y = (m / 6) * Math.PI;
             globeGroup.add(mer);
           }
           parts.push(registerPart(container, globeGroup));
 
-          const eqOrbit = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.015, 12, 112), makeSolidMat('secondary', 0.72));
+          const eqOrbit = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.015, 12, 112), makeSolidMat('secondary', 0.74));
           eqOrbit.rotation.x = Math.PI / 2.25;
           parts.push(registerPart(container, eqOrbit, { hover: [0, 0.15, 0], explode: [0, 0.62, 0] }));
 
@@ -1538,7 +1923,7 @@
             const bGroup = new THREE.Group();
             bGroup.position.copy(pos);
             bGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.088, 24, 24), makeSolidMat(role, 0.98)));
-            const halo = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.01, 10, 48), makeSolidMat('accent', 0.8));
+            const halo = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.01, 10, 48), makeSolidMat('accent', 0.82));
             halo.lookAt(pos.clone().multiplyScalar(2));
             bGroup.add(halo);
             parts.push(registerPart(container, bGroup, { explode: explodeVec }));
@@ -1563,7 +1948,7 @@
         root.position.set(x, 0, z);
         bgScene.add(root);
 
-        const floorRing = makeCircleLoop(0.95, 56, 'primary', 0.3);
+        const floorRing = makeCircleLoop(0.95, 56, 'primary', 0.34);
         floorRing.position.y = floorY + 0.04;
         root.add(floorRing);
 
@@ -1612,7 +1997,7 @@
       });
 
       /* -----------------------------------------------------------------------
-8. PROJECTED LABELS, CENTRAL HOME TAG & RESPONSIVE DOCK
+         10. PROJECTED LABELS, CENTRAL HOME TAG & INDENTED MAGNETIC DOCK
          ----------------------------------------------------------------------- */
       const projectedLabelsLayer = document.getElementById('projected-labels-layer');
       const coreHomeTag = document.getElementById('core-home-tag');
@@ -1623,8 +2008,9 @@
       MODULES.forEach((mod, idx) => {
         const tag = document.createElement('button');
         tag.type = 'button';
-        tag.className = 'projected-tag text-left';
-        tag.innerHTML = `<span class="font-mono-ed text-[10px] text-accent mr-1.5">${mod.code}</span><span class="font-serif-ed text-[13px] font-medium tracking-wide text-main">${mod.name}</span>`;
+        tag.className = 'projected-tag mag-target text-left';
+        tag.dataset.mag = '4';
+        tag.innerHTML = `<span class="font-mono-ed text-[9.5px] text-accent mr-1.5">${mod.code}</span><span class="font-serif-ed text-[14px] font-medium tracking-wide text-main">${mod.name}</span>`;
         tag.addEventListener('mouseenter', () => setHovered(idx));
         tag.addEventListener('mouseleave', () => setHovered(-1));
         tag.addEventListener('click', () => focusModule(idx));
@@ -1633,7 +2019,8 @@
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'ui-btn px-2.5 sm:px-3.5 py-2 font-mono-ed text-[10px] sm:text-[11px] tracking-[0.08em] uppercase shrink-0 flex-1 sm:flex-initial';
+        btn.className = 'ui-btn mag-target px-2.5 sm:px-3.5 py-1.5 sm:py-2 font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.1em] uppercase shrink-0 flex-1 sm:flex-initial';
+        btn.dataset.mag = '4';
         btn.innerHTML = `<span class="text-accent sm:mr-1">${mod.code}</span><span class="hidden sm:inline">${mod.name}</span>`;
         btn.setAttribute('aria-label', `${mod.code} ${mod.name}`);
         btn.addEventListener('mouseenter', () => setHovered(idx));
@@ -1648,7 +2035,7 @@
       coreHomeTag.addEventListener('click', () => enterHomePortal());
 
       /* -----------------------------------------------------------------------
-9. FOREGROUND ISOLATION, FLUID STARRY-NIGHT HOME PORTAL & CAMERA FRAMING
+         11. FOREGROUND ISOLATION, SWIRL PORTAL & CAMERA FRAMING
          ----------------------------------------------------------------------- */
       let hoveredIndex = -1;
       let isCoreHovered = false;
@@ -1731,7 +2118,7 @@
         updateCursor();
       }
 
-      // Silky 60fps Starry-Night Swirling Streamline Canvas Transition
+      // Smooth 60fps Portal Streamline Canvas Transition (Cobalt Glass / Malachite palettes)
       function startStarryPortalAnimation(originX, originY) {
         if (portalRafId) cancelAnimationFrame(portalRafId);
         const ctx = portalCanvas.getContext('2d', { alpha: false });
@@ -1745,13 +2132,12 @@
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
         const isLight = currentThemeKey === 'light';
-        const bgColor = isLight ? '#f6f4ef' : '#0c1017';
-        const fadeFill = isLight ? 'rgba(246, 244, 239, 0.14)' : 'rgba(12, 16, 23, 0.14)';
+        const bgColor = isLight ? '#eaf4ef' : '#020a24';
+        const fadeFill = isLight ? 'rgba(234, 244, 239, 0.14)' : 'rgba(2, 10, 36, 0.14)';
         const strokePalette = isLight
-          ? ['#2b4ea8', '#4a728c', '#1d3575', '#6c87b5']
-          : ['#7aa2f7', '#8fa6bf', '#c2d0e6', '#5678c8'];
+          ? ['#062821', '#0d5c43', '#1f9466', '#9fddbb']
+          : ['#1f68ff', '#bad6ff', '#0a297e', '#6da3ff'];
 
-        // Seed painting-like swirling filaments and luminous stars around two Van Gogh eddies
         const cx = originX || w * 0.5;
         const cy = originY || h * 0.5;
         const maxR = Math.hypot(w, h) * 0.65;
@@ -1785,7 +2171,7 @@
             y: Math.random() * h,
             r: 1.4 + Math.random() * 2.6,
             phase: Math.random() * Math.PI * 2,
-            color: strokePalette[i % 2 === 0 ? 0 : 2]
+            color: strokePalette[i % 2 === 0 ? 0 : 1]
           });
         }
 
@@ -1800,14 +2186,11 @@
           const elapsed = now - startTime;
           const progress = Math.min(1, elapsed / totalDuration);
 
-          // Pause underlying WebGL once veil has reached full opacity for 100% smooth 60fps
           if (elapsed > 360) portalCoversWebGL = true;
 
-          // Soft trail decay for painterly brushstroke continuity
           ctx.fillStyle = fadeFill;
           ctx.fillRect(0, 0, w, h);
 
-          // Draw swirling Van Gogh style luminous eddies
           ctx.lineCap = 'round';
           for (let i = 0; i < streams.length; i++) {
             const s = streams[i];
@@ -1822,13 +2205,11 @@
               const dy = s.y - ed.y;
               const d2 = dx * dx + dy * dy + 2400;
               const d = Math.sqrt(d2);
-              // Tangential swirl + gentle inward pull
               const falloff = (ed.strength * 260) / (d + 110);
               vx += (-dy / d * ed.dir - dx / d * 0.14) * falloff;
               vy += (dx / d * ed.dir - dy / d * 0.14) * falloff;
             }
 
-            // Gentle harmonic undulation
             const wave = Math.sin(s.x * 0.008 + elapsed * 0.002) * 0.35;
             vx += Math.cos(wave) * 0.45;
             vy += Math.sin(wave) * 0.45;
@@ -1838,7 +2219,6 @@
             s.x += (vx / vLen) * s.speed * boost;
             s.y += (vy / vLen) * s.speed * boost;
 
-            // Wrap particles that drift too close to center or offscreen
             if (Math.hypot(s.x - cx, s.y - cy) < 14 || s.x < -40 || s.x > w + 40 || s.y < -40 || s.y > h + 40) {
               const a = Math.random() * Math.PI * 2;
               const r = maxR * (0.55 + Math.random() * 0.45);
@@ -1856,7 +2236,6 @@
             ctx.stroke();
           }
 
-          // Subtle luminous star halos
           const starFade = 1 - Math.max(0, (progress - 0.72) / 0.28);
           for (let i = 0; i < stars.length; i++) {
             const st = stars[i];
@@ -1877,13 +2256,12 @@
 
           ctx.globalAlpha = 1;
 
-          // Smooth final settle to clean background color right before page navigation
           if (progress > 0.76) {
             portalVeil.classList.add('settling');
             const settleAlpha = Math.min(1, (progress - 0.76) / 0.22);
             ctx.fillStyle = isLight
-              ? `rgba(246, 244, 239, ${(settleAlpha * 0.45).toFixed(3)})`
-              : `rgba(12, 16, 23, ${(settleAlpha * 0.45).toFixed(3)})`;
+              ? `rgba(234, 244, 239, ${(settleAlpha * 0.45).toFixed(3)})`
+              : `rgba(2, 10, 36, ${(settleAlpha * 0.45).toFixed(3)})`;
             ctx.fillRect(0, 0, w, h);
           }
 
@@ -1895,7 +2273,6 @@
         portalRafId = requestAnimationFrame(renderFrame);
       }
 
-      // Smooth dive + fluid Starry-Night transition into /home/
       function enterHomePortal() {
         if (isEnteringHome) return;
         isEnteringHome = true;
@@ -1904,8 +2281,6 @@
         setCoreHovered(false);
 
         const corePt = projectToScreen(coreGroup.getWorldPosition(new THREE.Vector3()));
-
-        // Dive camera smoothly toward the central astrolabe core
         const diveDir = currentCamPos.clone().sub(coreGroup.position).normalize();
         targetCamPos.copy(coreGroup.position).add(diveDir.multiplyScalar(2.6));
         targetLookAt.copy(coreGroup.position);
@@ -1928,7 +2303,6 @@
         }
       }
 
-      // Reset portal state cleanly if visitor navigates back via browser bfcache
       window.addEventListener('pageshow', () => {
         isEnteringHome = false;
         portalCoversWebGL = false;
@@ -2018,7 +2392,8 @@
         mod.tabs.forEach((t, ti) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `ui-btn px-3 py-1 font-mono-ed text-[10px] tracking-[0.12em] uppercase shrink-0 ${ti === tabIdx ? 'is-active' : ''}`;
+          btn.className = `ui-btn mag-target px-3 py-1 font-mono-ed text-[9.5px] tracking-[0.12em] uppercase shrink-0 ${ti === tabIdx ? 'is-active' : ''}`;
+          btn.dataset.mag = '3.5';
           btn.textContent = t.label;
           btn.addEventListener('click', () => {
             SoundFX.tab();
@@ -2208,7 +2583,7 @@
       });
 
       /* -----------------------------------------------------------------------
-10. LIVE THEME (WITH RADIAL IRIS + SITE-EXTRAS SYNC) & AUDIO CONTROLS
+         12. LIVE MATERIAL THEME SWITCHER (COBALT GLASS <-> MALACHITE) & AUDIO
          ----------------------------------------------------------------------- */
       const themeBtn = document.getElementById('theme-btn');
       const themeLabel = document.getElementById('theme-label');
@@ -2224,9 +2599,13 @@
         localStorage.setItem('theme', key);
         themeLabel.textContent = t.label;
 
+        renderBackdropTexture(key);
+
         bgScene.fog.color.setHex(t.bgHex);
-        bgRimLight.color.setHex(t.primaryHex);
-        fgRimLight.color.setHex(t.primaryHex);
+        bgLights.rim.color.setHex(t.primaryHex);
+        fgLights.rim.color.setHex(t.primaryHex);
+        bgLights.fill.color.setHex(t.accentHex);
+        fgLights.fill.color.setHex(t.accentHex);
 
         materialRegistry.forEach(entry => {
           entry.mat.color.setHex(getRoleColor(entry.role, t));
@@ -2260,7 +2639,6 @@
         }
       });
 
-      // Stay in sync when toggled via keyboard shortcut 'T' in site-extras.js
       window.addEventListener('site-theme-changed', (e) => {
         const nextKey = e.detail && e.detail.theme === 'light' ? 'light' : 'dark';
         if (nextKey !== currentThemeKey) {
@@ -2272,7 +2650,7 @@
         SoundFX.enabled = !SoundFX.enabled;
         audioLabel.textContent = SoundFX.enabled ? 'ON' : 'OFF';
         audioBtn.classList.toggle('is-active', SoundFX.enabled);
-        audioDot.style.backgroundColor = SoundFX.enabled ? 'var(--accent)' : 'var(--text-dim)';
+        audioDot.style.backgroundColor = SoundFX.enabled ? 'var(--accent-vivid)' : 'var(--text-dim)';
         if (SoundFX.enabled) {
           SoundFX.unlock();
           SoundFX.tab();
@@ -2280,7 +2658,7 @@
       });
 
       /* -----------------------------------------------------------------------
-11. 3D-TO-SCREEN PROJECTION & ARCHITECTURAL LEADER LINES
+         13. 3D-TO-SCREEN PROJECTION & ARCHITECTURAL LEADER LINES
          ----------------------------------------------------------------------- */
       const hoverCalloutEl = document.getElementById('hover-callout');
       const hcCode = document.getElementById('hc-code');
@@ -2310,7 +2688,7 @@
         const safeTop = w < 768 ? 112 : 76;
         const safeBottom = h - 78;
 
-        // 1. Update Central Home Portal Tag
+        // 1. Central Home Portal Tag
         if (focusedIndex === -1 && !isEnteringHome) {
           const corePos = coreGroup.getWorldPosition(new THREE.Vector3());
           corePos.y += 2.25;
@@ -2329,7 +2707,7 @@
           coreHomeTag.style.pointerEvents = 'none';
         }
 
-        // 2. Update 5 Orbiting Module Tags
+        // 2. Five Orbiting Module Tags
         moduleObjects.forEach((modObj, i) => {
           const el = projectedLabelEls[i];
           if (focusedIndex !== -1 || isEnteringHome) {
@@ -2352,7 +2730,7 @@
           }
         });
 
-        // 3. Desktop Overview Hover Callout (for either Central Core or Orbiting Modules)
+        // 3. Desktop Overview Hover Callout
         if (focusedIndex === -1 && !isEnteringHome && w >= 768 && (isCoreHovered || hoveredIndex !== -1)) {
           let anchor, codeStr, titleStr, descStr, ctaStr;
           if (isCoreHovered) {
@@ -2379,7 +2757,7 @@
           hcDesc.textContent = descStr;
           hcCta.textContent = ctaStr;
 
-          hoverCalloutEl.style.left = side > 0 ? `${cardX}px` : `${cardX - 245}px`;
+          hoverCalloutEl.style.left = side > 0 ? `${cardX}px` : `${cardX - 250}px`;
           hoverCalloutEl.style.top = `${cardY}px`;
           hoverCalloutEl.classList.add('visible');
 
@@ -2422,7 +2800,7 @@
       }
 
       /* -----------------------------------------------------------------------
-12. FLUID FRAME-RATE-INDEPENDENT RENDER LOOP (DUAL PASS)
+         14. FLUID FRAME-RATE-INDEPENDENT RENDER LOOP (DUAL PASS + MAGNETICS)
          ----------------------------------------------------------------------- */
       const clock = new THREE.Clock();
 
@@ -2435,6 +2813,8 @@
         const dt = Math.min(clock.getDelta(), 0.05);
         const t = clock.elapsedTime;
 
+        stepMagneticButtons(dt);
+
         if (portalCoversWebGL) return;
 
         calibRings.forEach(r => {
@@ -2442,7 +2822,6 @@
         });
         particleField.rotation.y += 0.015 * dt;
 
-        // Animate central astrolabe Home portal (smooth spin-up on hover or portal entry)
         coreHoverAmount = damp(coreHoverAmount, (isCoreHovered || isEnteringHome) ? 1 : 0, 8, dt);
         const coreBoost = 1 + coreHoverAmount * 1.45 + (isEnteringHome ? 2.5 : 0);
 
@@ -2489,12 +2868,12 @@
             m.subSpinTarget -= step;
           }
 
-          const baseBeam = currentThemeKey === 'dark' ? 0.04 : 0.03;
+          const baseBeam = currentThemeKey === 'dark' ? 0.042 : 0.028;
           const targetBeamOp = isReceded ? 0.01 : (baseBeam + m.hoverAmount * 0.065);
           m.beamMat.opacity = damp(m.beamMat.opacity, targetBeamOp, 8, dt);
 
           const haloActive = Math.max(m.hoverAmount, m.focusAmount);
-          m.haloMat.opacity = haloActive * 0.5;
+          m.haloMat.opacity = haloActive * 0.52;
           m.halo.scale.setScalar(1 + haloActive * 0.24);
 
           m.parts.forEach(part => {
@@ -2546,6 +2925,7 @@
       window.addEventListener('resize', () => {
         const w = window.innerWidth;
         const h = window.innerHeight;
+        renderBackdropTexture(currentThemeKey);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         bgRenderer.setSize(w, h);
