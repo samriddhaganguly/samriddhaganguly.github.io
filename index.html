@@ -12,6 +12,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
 
+  <!-- Instant pre-paint theme sync to eliminate flash on load -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Formal Physics Literature Typography (STIX Two Text + IBM Plex Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,13 +44,14 @@
        ========================================================================= */
     :root {
       --bg: #020a24;
-      --bg-surface: rgba(3, 13, 44, 0.78);
-      --bg-surface-strong: rgba(3, 11, 38, 0.91);
-      --bg-well: rgba(1, 6, 22, 0.84);
-      --bg-well-hover: rgba(8, 28, 88, 0.76);
-      --bg-well-active: rgba(16, 56, 168, 0.44);
-      --bg-card: rgba(5, 18, 58, 0.62);
-      --blur-tint: rgba(2, 10, 36, 0.62);
+      --bg-loader: #020a24;
+      --bg-surface: rgba(3, 12, 42, 0.8);
+      --bg-surface-strong: rgba(3, 11, 38, 0.92);
+      --bg-well: rgba(1, 6, 22, 0.85);
+      --bg-well-hover: rgba(8, 28, 88, 0.8);
+      --bg-well-active: rgba(16, 56, 168, 0.48);
+      --bg-card: rgba(5, 18, 58, 0.64);
+      --blur-tint: rgba(2, 10, 36, 0.64);
 
       --accent: #6da3ff;
       --accent-vivid: #1f68ff;
@@ -48,14 +59,13 @@
       --accent-rgb: 31, 104, 255;
       --accent-ice-rgb: 186, 214, 255;
       --accent2: #8aaee6;
-      --accent2-rgb: 138, 174, 230;
 
       --text: #edf3ff;
       --text-muted: #9eb6df;
-      --text-dim: #6179ab;
+      --text-dim: #6680b3;
 
-      --border: rgba(186, 214, 255, 0.17);
-      --border-hover: rgba(109, 163, 255, 0.64);
+      --border: rgba(186, 214, 255, 0.18);
+      --border-hover: rgba(109, 163, 255, 0.68);
       --border-subtle: rgba(186, 214, 255, 0.09);
 
       --well-shadow:
@@ -65,12 +75,12 @@
         0 1px 0 rgba(186, 214, 255, 0.05);
       --well-shadow-hover:
         inset 0 2px 6px rgba(0, 4, 16, 0.88),
-        inset 0 -1px 0 rgba(186, 214, 255, 0.24),
-        0 0 0 1px rgba(31, 104, 255, 0.22),
-        0 6px 18px -8px rgba(31, 104, 255, 0.35);
+        inset 0 -1px 0 rgba(186, 214, 255, 0.26),
+        0 0 0 1px rgba(31, 104, 255, 0.24),
+        0 6px 18px -8px rgba(31, 104, 255, 0.36);
       --well-shadow-active:
         inset 0 3px 8px rgba(0, 4, 18, 0.95),
-        inset 0 0 0 1px rgba(109, 163, 255, 0.35),
+        inset 0 0 0 1px rgba(109, 163, 255, 0.36),
         0 1px 0 rgba(186, 214, 255, 0.1);
       --dock-shadow:
         inset 0 2px 6px rgba(0, 3, 14, 0.88),
@@ -81,61 +91,63 @@
         inset 0 1px 0 rgba(186, 214, 255, 0.16),
         0 0 0 1px rgba(31, 104, 255, 0.16);
       --panel-top-rule: linear-gradient(90deg, transparent, #0a297e 18%, #1f68ff 50%, #bad6ff 82%, transparent);
-      --vignette-edge: rgba(1, 5, 20, 0.78);
+      --vignette-edge: rgba(1, 5, 20, 0.74);
       --swatch-next: #1f9466;
+      --title-glow: none;
     }
 
     [data-theme="light"] {
-      --bg: #eaf4ef;
-      --bg-surface: rgba(236, 246, 241, 0.82);
-      --bg-surface-strong: rgba(242, 249, 245, 0.93);
-      --bg-well: rgba(6, 40, 33, 0.06);
-      --bg-well-hover: rgba(13, 92, 67, 0.11);
-      --bg-well-active: rgba(13, 92, 67, 0.17);
-      --bg-card: rgba(159, 221, 187, 0.18);
-      --blur-tint: rgba(234, 244, 239, 0.58);
+      --bg: #79cfa4;
+      --bg-loader: #0a3c2f;
+      --bg-surface: rgba(233, 248, 239, 0.82);
+      --bg-surface-strong: rgba(240, 251, 245, 0.92);
+      --bg-well: rgba(214, 242, 227, 0.76);
+      --bg-well-hover: rgba(185, 232, 208, 0.9);
+      --bg-well-active: rgba(13, 92, 67, 0.2);
+      --bg-card: rgba(159, 221, 187, 0.26);
+      --blur-tint: rgba(13, 72, 54, 0.32);
 
       --accent: #0d5c43;
       --accent-vivid: #1f9466;
       --accent-ice: #9fddbb;
       --accent-rgb: 13, 92, 67;
       --accent-ice-rgb: 159, 221, 187;
-      --accent2: #246853;
-      --accent2-rgb: 36, 104, 83;
+      --accent2: #0a4936;
 
       --text: #062821;
-      --text-muted: #244e41;
-      --text-dim: #52786b;
+      --text-muted: #164437;
+      --text-dim: #2b5d4e;
 
-      --border: rgba(6, 40, 33, 0.18);
-      --border-hover: rgba(13, 92, 67, 0.56);
-      --border-subtle: rgba(6, 40, 33, 0.09);
+      --border: rgba(6, 40, 33, 0.28);
+      --border-hover: rgba(6, 40, 33, 0.64);
+      --border-subtle: rgba(6, 40, 33, 0.14);
 
       --well-shadow:
-        inset 0 2px 4px rgba(6, 40, 33, 0.17),
-        inset 0 1px 1px rgba(6, 40, 33, 0.12),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.88),
-        0 1px 0 rgba(255, 255, 255, 0.72);
+        inset 0 2px 4px rgba(6, 40, 33, 0.24),
+        inset 0 1px 1px rgba(6, 40, 33, 0.18),
+        inset 0 -1px 0 rgba(244, 255, 249, 0.82),
+        0 1px 0 rgba(244, 255, 249, 0.48);
       --well-shadow-hover:
-        inset 0 2px 5px rgba(6, 40, 33, 0.2),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.92),
-        0 0 0 1px rgba(13, 92, 67, 0.16),
-        0 6px 16px -8px rgba(6, 40, 33, 0.18);
+        inset 0 2px 5px rgba(6, 40, 33, 0.28),
+        inset 0 -1px 0 rgba(244, 255, 249, 0.9),
+        0 0 0 1px rgba(6, 40, 33, 0.18),
+        0 6px 16px -8px rgba(6, 40, 33, 0.28);
       --well-shadow-active:
-        inset 0 3px 7px rgba(6, 40, 33, 0.26),
-        inset 0 0 0 1px rgba(13, 92, 67, 0.3),
-        0 1px 0 rgba(255, 255, 255, 0.85);
+        inset 0 3px 7px rgba(6, 40, 33, 0.34),
+        inset 0 0 0 1px rgba(13, 92, 67, 0.36),
+        0 1px 0 rgba(244, 255, 249, 0.72);
       --dock-shadow:
-        inset 0 2px 5px rgba(6, 40, 33, 0.14),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.9),
-        0 14px 36px -12px rgba(6, 40, 33, 0.15);
+        inset 0 2px 5px rgba(6, 40, 33, 0.2),
+        inset 0 -1px 0 rgba(244, 255, 249, 0.75),
+        0 16px 38px -12px rgba(6, 40, 33, 0.34);
       --shadow-panel:
-        0 24px 54px -16px rgba(6, 40, 33, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85),
-        0 0 0 1px rgba(13, 92, 67, 0.14);
+        0 26px 58px -16px rgba(6, 40, 33, 0.34),
+        inset 0 1px 0 rgba(244, 255, 249, 0.85),
+        0 0 0 1px rgba(6, 40, 33, 0.2);
       --panel-top-rule: linear-gradient(90deg, transparent, #062821 15%, #0d5c43 45%, #1f9466 75%, #9fddbb 92%, transparent);
-      --vignette-edge: rgba(159, 221, 187, 0.28);
+      --vignette-edge: rgba(6, 40, 33, 0.34);
       --swatch-next: #1f68ff;
+      --title-glow: 0 1px 14px rgba(188, 240, 212, 0.55);
     }
 
     *, *::before, *::after {
@@ -207,9 +219,7 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 48%, rgba(var(--accent-rgb), 0.04) 0%, transparent 56%),
-        radial-gradient(circle at 50% 50%, transparent 56%, var(--vignette-edge) 100%);
+      background: radial-gradient(circle at 50% 48%, transparent 56%, var(--vignette-edge) 100%);
       transition: background 0.45s ease;
     }
 
@@ -258,54 +268,100 @@
     }
 
     /* =========================================================================
-       CENTRAL HOME PORTAL TRANSITION OVERLAY
+       UNIFIED PHYSICS LOADER & OUT-OF-PAGE TRANSITION VEIL
        ========================================================================= */
-    #portal-transition-veil {
+    #physics-transition-veil {
       position: fixed;
       inset: 0;
-      z-index: 90;
-      pointer-events: none;
+      z-index: 100;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background-color: var(--bg);
+      gap: 14px;
+      background: radial-gradient(circle at 50% 46%, rgba(var(--accent-rgb), 0.14) 0%, var(--bg-loader) 68%);
       opacity: 0;
       visibility: hidden;
-      will-change: opacity;
-      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.36s ease;
+      pointer-events: none;
+      transition:
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.42s ease;
     }
-    #portal-transition-veil.entering {
-      pointer-events: auto;
+    #physics-transition-veil.visible {
       opacity: 1;
       visibility: visible;
+      pointer-events: auto;
     }
-    #portal-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+
+    .loader-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      transform: translateY(6px) scale(0.97);
+      opacity: 0;
+      transition:
+        transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.34s ease;
+    }
+    #physics-transition-veil.visible .loader-inner {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    #physics-glyph-canvas {
+      width: 96px;
+      height: 96px;
       display: block;
     }
-    .portal-caption {
+
+    .loader-track {
+      width: 92px;
+      height: 1.5px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.14);
       position: relative;
-      z-index: 2;
+    }
+    .loader-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 42%;
+      border-radius: 2px;
+      background: #bad6ff;
+      animation: loaderSweep 1.15s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+    [data-theme="light"] .loader-bar {
+      background: #9fddbb;
+    }
+    @keyframes loaderSweep {
+      0%   { transform: translateX(-105%); }
+      100% { transform: translateX(255%); }
+    }
+
+    .loader-label {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.28em;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--accent);
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.42s ease 0.16s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.16s;
+      color: #bad6ff;
     }
-    #portal-transition-veil.entering .portal-caption {
-      opacity: 1;
-      transform: translateY(0);
+    [data-theme="light"] .loader-label {
+      color: #9fddbb;
     }
-    #portal-transition-veil.settling .portal-caption {
-      opacity: 0;
-      transform: translateY(-4px);
-      transition: opacity 0.22s ease, transform 0.22s ease;
+
+    .loader-sub {
+      font-family: 'STIX Two Text', Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      color: rgba(237, 243, 255, 0.7);
+      letter-spacing: 0.02em;
+      margin-top: -6px;
+    }
+    [data-theme="light"] .loader-sub {
+      color: rgba(214, 246, 229, 0.78);
     }
 
     /* =========================================================================
@@ -378,7 +434,6 @@
       border-color: var(--border);
     }
 
-    /* Recessed cursor-following optical sheen */
     .ui-btn::after,
     .ui-pill::after {
       content: '';
@@ -387,7 +442,7 @@
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(72px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.22), transparent 72%);
+      background: radial-gradient(72px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.24), transparent 72%);
       transition: opacity 0.25s ease;
     }
     .ui-btn:hover::after,
@@ -428,7 +483,6 @@
       pointer-events: none;
     }
 
-    /* Side Navigation Arrows (preserve vertical centering with magnetic offsets) */
     .nav-arrow-btn {
       top: 50%;
       transform: translate3d(var(--mag-x), calc(-50% + var(--mag-y)), 0);
@@ -437,7 +491,6 @@
       transform: translate3d(var(--mag-x), calc(-50% + var(--mag-y) + 1px), 0) scale(0.96);
     }
 
-    /* Recessed Swatch Indicator */
     .theme-swatch {
       width: 6px;
       height: 6px;
@@ -474,7 +527,7 @@
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(120px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.14), transparent 72%);
+      background: radial-gradient(120px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.16), transparent 72%);
       transition: opacity 0.25s ease;
     }
     .card-link:hover::after {
@@ -503,7 +556,7 @@
       transform: translate(calc(-50% + var(--mag-x)), calc(-100% + var(--mag-y)));
       pointer-events: auto;
       cursor: pointer;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 4px;
       background: var(--bg-well);
       backdrop-filter: blur(14px);
@@ -517,6 +570,11 @@
         box-shadow 0.22s ease;
       white-space: nowrap;
     }
+    @media (max-width: 639px) {
+      .projected-tag {
+        padding: 3px 8px;
+      }
+    }
     .projected-tag.is-hovered {
       border-color: var(--border-hover);
       background: var(--bg-well-hover);
@@ -525,11 +583,11 @@
     }
 
     .core-home-tag {
-      padding: 5px 13px;
+      padding: 5px 12px;
       border-color: var(--border-hover);
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.42rem;
     }
     .core-home-tag.is-hovered {
       border-color: var(--accent-vivid);
@@ -567,10 +625,11 @@
        FLOATING TITLE OVERLAY
        ========================================================================= */
     #title-block {
+      text-shadow: var(--title-glow);
       transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
     }
     #title-block.compact {
-      opacity: 0.76;
+      opacity: 0.78;
       transform: scale(0.94);
       transform-origin: top left;
     }
@@ -649,21 +708,22 @@
       animation: tabFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Scrollbars */
     .ed-scroll {
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
     }
     .ed-scroll::-webkit-scrollbar { width: 3px; height: 3px; }
     .ed-scroll::-webkit-scrollbar-track { background: transparent; }
-    .ed-scroll::-webkit-scrollbar-thumb { background: rgba(var(--accent-rgb), 0.42); border-radius: 2px; }
+    .ed-scroll::-webkit-scrollbar-thumb { background: rgba(var(--accent-rgb), 0.45); border-radius: 2px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     @media (prefers-reduced-motion: reduce) {
       ::view-transition-old(root),
       ::view-transition-new(root),
-      #portal-transition-veil,
+      #physics-transition-veil,
+      .loader-bar,
       .core-pulse-dot {
         animation: none !important;
         transition: opacity 0.2s ease !important;
@@ -681,13 +741,25 @@
   </style>
 </head>
 <body>
-  <!-- Layer 0: Procedural Cobalt Glass (Dark) / Malachite (Light) Texture Canvas -->
+  <!-- Unified Physics Loader & Out-of-Page Transition Screen (starts visible on load) -->
+  <div id="physics-transition-veil" class="visible" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <canvas id="physics-glyph-canvas" width="192" height="192" aria-hidden="true"></canvas>
+      <div class="loader-track" aria-hidden="true">
+        <div class="loader-bar"></div>
+      </div>
+      <div class="loader-label" id="loader-label">INITIALIZING STATE</div>
+      <div class="loader-sub" id="loader-sub">Samriddha Ganguly</div>
+    </div>
+  </div>
+
+  <!-- Layer 0: Procedural Cobalt Glass (Dark) / Malachite Agate Relief (Light) Canvas -->
   <canvas id="texture-backdrop" aria-hidden="true"></canvas>
 
-  <!-- Layer 1: Background 3D Stage (floor, core, non-focused structures) -->
+  <!-- Layer 1: Background 3D Stage (core & non-focused structures) -->
   <div id="webgl-bg" aria-hidden="true"></div>
 
-  <!-- Layer 2: Subtle Vignette -->
+  <!-- Layer 2: Subtle Edge Vignette -->
   <div class="atmosphere-vignette"></div>
 
   <!-- Layer 3: Optical Background Blur Veil (activates when inspecting a structure) -->
@@ -713,8 +785,8 @@
     <!-- Central Core Home Portal Tag -->
     <button id="core-home-tag" type="button" class="projected-tag core-home-tag mag-target" data-mag="4.5" aria-label="Enter Classic Home Page">
       <span class="core-pulse-dot" aria-hidden="true"></span>
-      <span class="font-mono-ed text-[10px] tracking-[0.16em] uppercase text-accent">Home</span>
-      <span class="font-mono-ed text-[10px] text-main">&rarr;</span>
+      <span class="font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.16em] uppercase text-accent">Home</span>
+      <span class="font-mono-ed text-[9.5px] sm:text-[10px] text-main">&rarr;</span>
     </button>
   </div>
 
@@ -726,50 +798,38 @@
     <div class="font-mono-ed text-[9px] text-dim mt-2 uppercase tracking-widest" id="hc-cta">Click to inspect</div>
   </div>
 
-  <!-- Portal Transition Overlay for Navigating to /home/ -->
-  <div id="portal-transition-veil" aria-hidden="true">
-    <canvas id="portal-canvas" aria-hidden="true"></canvas>
-    <span class="portal-caption">Entering Home</span>
-  </div>
-
   <!-- =========================================================================
        MINIMAL FLOATING TITLE (TOP-LEFT, LINKS TO ROOT LANDING PAGE)
        ========================================================================= -->
-  <div id="title-block" class="fixed top-4 left-4 sm:top-7 sm:left-8 z-30 pointer-events-none" style="padding-top: env(safe-area-inset-top, 0px);">
+  <div id="title-block" class="fixed top-3.5 left-3.5 sm:top-7 sm:left-8 z-30 pointer-events-none max-w-[66vw] sm:max-w-none" style="padding-top: env(safe-area-inset-top, 0px);">
     <div class="pointer-events-auto">
-      <div class="font-mono-ed text-[9px] sm:text-[9.5px] tracking-[0.22em] uppercase text-accent flex items-center gap-2">
-        <span class="w-4 h-px bg-[var(--accent)]"></span>
+      <div class="font-mono-ed text-[8.5px] sm:text-[9.5px] tracking-[0.2em] uppercase text-accent flex items-center gap-2">
+        <span class="w-3.5 sm:w-4 h-px bg-[var(--accent)]"></span>
         Quantum Condensed Matter
       </div>
-      <a href="https://samriddhaganguly.github.io/" class="block no-underline text-main group">
-        <h1 class="font-serif-ed text-[26px] sm:text-[38px] font-normal tracking-[-0.015em] text-main group-hover:text-accent transition-colors leading-[1.08] mt-1">
+      <a href="https://samriddhaganguly.github.io/" class="block no-underline text-main group" data-transition-label="Reloading Observatory">
+        <h1 class="font-serif-ed text-[24px] sm:text-[38px] font-normal tracking-[-0.015em] text-main group-hover:text-accent transition-colors leading-[1.08] mt-1">
           Samriddha <em class="italic text-accent font-normal">Ganguly</em>
         </h1>
       </a>
-      <p class="font-mono-ed text-[10px] sm:text-[10.5px] text-accent2 tracking-[0.12em] mt-1">
+      <p class="font-mono-ed text-[9.5px] sm:text-[10.5px] text-accent2 tracking-[0.11em] mt-1">
         IISER Bhopal &middot; CEA Grenoble
       </p>
     </div>
   </div>
 
   <!-- =========================================================================
-       MINIMAL FLOATING INDENTED MAGNETIC CONTROLS (TOP-RIGHT)
+       MINIMAL FLOATING THEME CONTROL (TOP-RIGHT: LIGHT / DARK)
        ========================================================================= -->
-  <div class="fixed top-4 right-4 sm:top-7 sm:right-8 z-30 flex items-center gap-2" style="padding-top: env(safe-area-inset-top, 0px);">
-    <button id="audio-btn" type="button" aria-label="Toggle subtle sound effects" class="ui-pill mag-target px-3 py-1.5 sm:px-3.5 sm:py-1.5 font-mono-ed text-[9.5px] tracking-[0.15em] uppercase" data-mag="5">
-      <span id="audio-dot" class="w-1.5 h-1.5 rounded-[1px] bg-[var(--text-dim)] transition-colors"></span>
-      <span class="hidden sm:inline">SFX</span>
-      <span id="audio-label">OFF</span>
-    </button>
-
-    <button id="theme-btn" type="button" aria-label="Switch Cobalt Glass or Malachite Theme" class="ui-pill mag-target px-3 py-1.5 sm:px-3.5 sm:py-1.5 font-mono-ed text-[9.5px] tracking-[0.15em] uppercase" data-mag="5">
+  <div class="fixed top-3.5 right-3.5 sm:top-7 sm:right-8 z-30 flex items-center" style="padding-top: env(safe-area-inset-top, 0px);">
+    <button id="theme-btn" type="button" aria-label="Switch Light or Dark Theme" class="ui-pill mag-target px-3 py-1.5 sm:px-3.5 sm:py-1.5 font-mono-ed text-[9.5px] tracking-[0.16em] uppercase" data-mag="5">
       <span class="theme-swatch" aria-hidden="true"></span>
-      <span id="theme-label">MALACHITE</span>
+      <span id="theme-label">LIGHT</span>
     </button>
   </div>
 
   <!-- Mobile Top-Left Back Pill (Appears only on mobile when inspecting a structure) -->
-  <button id="mobile-back-btn" type="button" class="lg:hidden fixed top-4 left-4 z-30 hidden ui-pill mag-target px-3 py-1.5 font-mono-ed text-[9.5px] tracking-[0.14em] uppercase" data-mag="4" style="margin-top: env(safe-area-inset-top, 0px);">
+  <button id="mobile-back-btn" type="button" class="lg:hidden fixed top-3.5 left-3.5 z-30 hidden ui-pill mag-target px-3 py-1.5 font-mono-ed text-[9.5px] tracking-[0.14em] uppercase" data-mag="4" style="margin-top: env(safe-area-inset-top, 0px);">
     &larr; Overview
   </button>
 
@@ -791,16 +851,16 @@
        ========================================================================= -->
   <div id="detail-wrap" class="lg:right-16 lg:top-20 lg:bottom-24 lg:w-[420px] xl:w-[452px] flex items-end lg:items-center justify-center">
     <section id="detail-panel" class="glass-panel relative w-full lg:max-h-[78dvh] flex flex-col overflow-hidden" aria-live="polite">
-      <!-- Subtle Mobile Sheet Handle -->
-      <div class="lg:hidden w-full flex justify-center pt-2.5 pb-1 shrink-0">
-        <span class="w-9 h-[3px] rounded-sm" style="background: var(--border-hover);"></span>
+      <!-- Swipe-Down Mobile Sheet Handle -->
+      <div id="sheet-drag-handle" class="lg:hidden w-full flex justify-center pt-2.5 pb-1.5 shrink-0 cursor-grab">
+        <span class="w-10 h-[3px] rounded-sm" style="background: var(--border-hover);"></span>
       </div>
 
       <!-- Panel Header -->
-      <div class="px-4 sm:px-5 py-3 sm:py-4 border-b border-soft flex items-center justify-between gap-2 shrink-0">
+      <div class="px-4 sm:px-5 py-2.5 sm:py-4 border-b border-soft flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
           <div class="font-mono-ed text-[9.5px] tracking-[0.18em] uppercase text-accent" id="dp-code">01 / PROFILE</div>
-          <h2 class="font-serif-ed text-[22px] sm:text-[25px] font-medium text-main truncate leading-tight mt-0.5" id="dp-title">Samriddha Ganguly</h2>
+          <h2 class="font-serif-ed text-[20px] sm:text-[25px] font-medium text-main truncate leading-tight mt-0.5" id="dp-title">Samriddha Ganguly</h2>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
@@ -840,9 +900,9 @@
   <!-- =========================================================================
        MINIMALIST INDENTED BOTTOM DOCK (RESPONSIVE FOR MOBILE & DESKTOP)
        ========================================================================= -->
-  <nav id="bottom-dock-wrap" aria-label="Observatory Sections" class="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 w-[calc(100vw-1.25rem)] sm:w-auto max-w-3xl" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
-    <div class="glass-surface p-1 sm:p-1.5 flex items-center justify-between sm:justify-center gap-1 overflow-x-auto no-scrollbar">
-      <button id="dock-overview" type="button" class="ui-btn mag-target is-active px-2.5 sm:px-4 py-1.5 sm:py-2 font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.12em] uppercase shrink-0" data-mag="4">
+  <nav id="bottom-dock-wrap" aria-label="Observatory Sections" class="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 w-[calc(100vw-1rem)] sm:w-auto max-w-3xl" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+    <div class="glass-surface p-1 sm:p-1.5 flex items-center justify-between sm:justify-center gap-1">
+      <button id="dock-overview" type="button" class="ui-btn mag-target is-active px-2.5 sm:px-4 py-2 font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.1em] uppercase shrink-0" data-mag="4">
         <span class="hidden sm:inline">Overview</span>
         <span class="sm:hidden">All</span>
       </button>
@@ -854,35 +914,29 @@
   </nav>
 
   <!-- =========================================================================
-       DUAL-STAGE THREE.JS ENGINE, MATERIAL TEXTURES & MAGNETIC UI CONTROLLER
+       DUAL-STAGE THREE.JS ENGINE, MATERIAL TEXTURES, PHYSICS LOADER & MAGNETICS
        ========================================================================= -->
   <script>
     (function () {
       'use strict';
 
       /* -----------------------------------------------------------------------
-         1. DUAL MATERIAL PALETTES: COBALT GLASS (DARK) & MALACHITE (LIGHT)
+         1. DUAL PALETTES: DARK (COBALT GLASS) & LIGHT (MALACHITE RELIEF)
          ----------------------------------------------------------------------- */
       const THEMES = {
         dark: {
-          label: 'MALACHITE',
+          label: 'LIGHT',
           primaryHex: 0x1f68ff,   // Cobalt Glass Vivid
-          secondaryHex: 0x5c96ff, // Mid Luminous Cobalt
+          secondaryHex: 0x629bff, // Luminous Cobalt Mid
           accentHex: 0xbad6ff,    // Ice Cobalt Specular
-          gridHex: 0x0a297e,      // Deep Cobalt Matrix Grid
-          bgHex: 0x020a24,        // Midnight Cobalt Base
-          gridOpacity: 0.24,
-          particleOpacity: 0.56
+          bgHex: 0x020a24
         },
         light: {
-          label: 'COBALT',
-          primaryHex: 0x0d5c43,   // Rich Malachite Emerald
-          secondaryHex: 0x1f9466, // Banded Jade Malachite
-          accentHex: 0x062821,    // Deep Malachite Ink
-          gridHex: 0x1f9466,      // Mineral Lattice Grid
-          bgHex: 0xeaf4ef,        // Archival Pale Malachite
-          gridOpacity: 0.16,
-          particleOpacity: 0.44
+          label: 'DARK',
+          primaryHex: 0x062821,   // Deep Obsidian Malachite
+          secondaryHex: 0x0d5c43, // Rich Banded Malachite
+          accentHex: 0xe6fbf0,    // Luminous Mineral Specular
+          bgHex: 0x79cfa4
         }
       };
 
@@ -890,12 +944,252 @@
       document.documentElement.setAttribute('data-theme', currentThemeKey);
 
       /* -----------------------------------------------------------------------
-         2. PROCEDURAL TEXTURE BACKDROP (COBALT GLASS MATRIX & MALACHITE BANDS)
+         2. UNIFIED PHYSICS LOADING SCREEN & OUT-OF-PAGE TRANSITION CONTROLLER
+         ----------------------------------------------------------------------- */
+      const transitionVeil = document.getElementById('physics-transition-veil');
+      const glyphCanvas = document.getElementById('physics-glyph-canvas');
+      const loaderLabel = document.getElementById('loader-label');
+      const loaderSub = document.getElementById('loader-sub');
+
+      let glyphRafId = null;
+      let glyphRunning = false;
+      let isNavigatingOut = false;
+      let navTimer = null;
+      const pageStartTime = performance.now();
+
+      function startPhysicsGlyph() {
+        if (glyphRunning || !glyphCanvas) return;
+        const ctx = glyphCanvas.getContext('2d');
+        if (!ctx) return;
+        glyphRunning = true;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const size = 96;
+        glyphCanvas.width = Math.floor(size * dpr);
+        glyphCanvas.height = Math.floor(size * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const cx = size * 0.5;
+        const cy = size * 0.5;
+        const R = 33;
+
+        function drawFrame(now) {
+          if (!glyphRunning) return;
+          const t = now * 0.001;
+          const isLight = currentThemeKey === 'light';
+
+          const primary = isLight ? '#9fddbb' : '#bad6ff';
+          const vivid = isLight ? '#1f9466' : '#1f68ff';
+          const dim = isLight ? 'rgba(159, 221, 187, 0.28)' : 'rgba(186, 214, 255, 0.24)';
+
+          ctx.clearRect(0, 0, size, size);
+
+          // 1. Outer Bloch Meridian Circle
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.strokeStyle = dim;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // 2. Polar axis tick marks
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - R - 4);
+          ctx.lineTo(cx, cy - R + 3);
+          ctx.moveTo(cx, cy + R - 3);
+          ctx.lineTo(cx, cy + R + 4);
+          ctx.strokeStyle = dim;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // 3. Coupled Precessing Ellipses (Tilted Quantum Orbitals)
+          for (let k = 0; k < 2; k++) {
+            const tilt = (k === 0 ? 0.42 : -0.42) + Math.sin(t * 0.8 + k * Math.PI) * 0.08;
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(tilt);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, R, R * 0.36, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = k === 0 ? primary : vivid;
+            ctx.globalAlpha = k === 0 ? 0.52 : 0.72;
+            ctx.lineWidth = 1.05;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // 4. Equatorial Standing Wavepacket (Bloch / Superconducting Phase Wave)
+          ctx.beginPath();
+          const samples = 48;
+          for (let i = 0; i <= samples; i++) {
+            const u = (i / samples) * 2 - 1;
+            const x = cx + u * (R * 0.86);
+            const env = Math.exp(-u * u * 3.4);
+            const y = cy + Math.sin(u * 10.5 - t * 5.2) * 5.8 * env;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = primary;
+          ctx.globalAlpha = 0.82;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+
+          // 5. Phase-Locked Precessing Particles + Bloch State Vector
+          const phi = t * 2.55;
+          const tiltA = 0.42 + Math.sin(t * 0.8) * 0.08;
+          const px1 = Math.cos(phi) * R;
+          const py1 = Math.sin(phi) * R * 0.36;
+          const rx1 = cx + px1 * Math.cos(tiltA) - py1 * Math.sin(tiltA);
+          const ry1 = cy + px1 * Math.sin(tiltA) + py1 * Math.cos(tiltA);
+
+          const phi2 = -t * 2.1 + Math.PI * 0.65;
+          const tiltB = -0.42 + Math.sin(t * 0.8 + Math.PI) * 0.08;
+          const px2 = Math.cos(phi2) * R;
+          const py2 = Math.sin(phi2) * R * 0.36;
+          const rx2 = cx + px2 * Math.cos(tiltB) - py2 * Math.sin(tiltB);
+          const ry2 = cy + px2 * Math.sin(tiltB) + py2 * Math.cos(tiltB);
+
+          // Precession vector from origin to primary state node
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(rx1, ry1);
+          ctx.strokeStyle = primary;
+          ctx.globalAlpha = 0.45;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Central Dirac / Core Node
+          ctx.beginPath();
+          ctx.arc(cx, cy, 2.3, 0, Math.PI * 2);
+          ctx.fillStyle = primary;
+          ctx.globalAlpha = 0.95;
+          ctx.fill();
+
+          // Orbiting Nodes with soft optical halo
+          [
+            { x: rx1, y: ry1, col: primary, r: 2.7 },
+            { x: rx2, y: ry2, col: vivid, r: 2.3 }
+          ].forEach((pt) => {
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r * 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = pt.col;
+            ctx.globalAlpha = 0.22;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fillStyle = pt.col;
+            ctx.globalAlpha = 1;
+            ctx.fill();
+          });
+
+          ctx.globalAlpha = 1;
+          glyphRafId = requestAnimationFrame(drawFrame);
+        }
+
+        glyphRafId = requestAnimationFrame(drawFrame);
+      }
+
+      function stopPhysicsGlyph() {
+        glyphRunning = false;
+        if (glyphRafId) {
+          cancelAnimationFrame(glyphRafId);
+          glyphRafId = null;
+        }
+      }
+
+      function showTransitionVeil(labelText, subText) {
+        if (loaderLabel) loaderLabel.textContent = labelText || 'TRANSITIONING';
+        if (loaderSub) loaderSub.textContent = subText || 'Samriddha Ganguly';
+        transitionVeil.classList.add('visible');
+        startPhysicsGlyph();
+      }
+
+      function hideTransitionVeil() {
+        transitionVeil.classList.remove('visible');
+        setTimeout(() => {
+          if (!transitionVeil.classList.contains('visible')) {
+            stopPhysicsGlyph();
+          }
+        }, 460);
+      }
+
+      function inferRouteLabel(urlStr, explicitLabel) {
+        if (explicitLabel) return explicitLabel.toUpperCase();
+        try {
+          const parsed = new URL(urlStr, window.location.origin);
+          const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
+          if (!clean) return 'LOADING OBSERVATORY';
+          const map = {
+            home: 'ENTERING HOME',
+            cv: 'OPENING CURRICULUM VITAE',
+            research: 'OPENING RESEARCH',
+            publications: 'OPENING PUBLICATIONS',
+            open_board: 'OPENING OPEN_BOARD',
+            resources: 'OPENING PHYSICS LIBRARY',
+            courses: 'OPENING COURSEWORK',
+            blog: 'OPENING ESSAYS',
+            gallery: 'OPENING GALLERY',
+            reading: 'OPENING READING SHELF',
+            contact: 'OPENING CORRESPONDENCE'
+          };
+          const firstSeg = clean.split('/')[0].toLowerCase();
+          return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
+        } catch (e) {
+          return 'TRANSITIONING';
+        }
+      }
+
+      function navigateWithTransition(href, explicitLabel, subText) {
+        if (isNavigatingOut || !href) return;
+        isNavigatingOut = true;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        showTransitionVeil(inferRouteLabel(href, explicitLabel), subText || 'Quantum Condensed Matter');
+        const delay = reduced ? 160 : 540;
+        navTimer = setTimeout(() => {
+          window.location.href = href;
+        }, delay);
+      }
+
+      // Start the physics glyph immediately on initial load
+      startPhysicsGlyph();
+
+      // Intercept all same-tab out-of-page link clicks across the document
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (link.target && link.target !== '_self') return;
+        if (link.hasAttribute('download')) return;
+
+        const rawHref = link.getAttribute('href') || '';
+        if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+          return;
+        }
+
+        e.preventDefault();
+        const customLabel = link.getAttribute('data-transition-label') || '';
+        const textHint = (link.textContent || '').replace(/[→\s]+/g, ' ').trim();
+        navigateWithTransition(link.href, customLabel, textHint && textHint.length < 32 ? textHint : 'Samriddha Ganguly');
+      });
+
+      // Reset cleanly when returning via browser Back/Forward cache
+      window.addEventListener('pageshow', (ev) => {
+        isNavigatingOut = false;
+        if (navTimer) {
+          clearTimeout(navTimer);
+          navTimer = null;
+        }
+        if (ev.persisted) {
+          hideTransitionVeil();
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         3. PROCEDURAL TEXTURE BACKDROP (COBALT GLASS & DEPTH-SHADED MALACHITE)
          ----------------------------------------------------------------------- */
       const textureCanvas = document.getElementById('texture-backdrop');
 
-      function lerpChannel(a, b, t) {
-        return Math.round(a + (b - a) * t);
+      function lerpVal(a, b, t) {
+        return a + (b - a) * t;
       }
 
       function samplePalette(stops, t) {
@@ -906,13 +1200,45 @@
           if (clamped >= s0.p && clamped <= s1.p) {
             const localT = (clamped - s0.p) / (s1.p - s0.p || 1);
             return [
-              lerpChannel(s0.c[0], s1.c[0], localT),
-              lerpChannel(s0.c[1], s1.c[1], localT),
-              lerpChannel(s0.c[2], s1.c[2], localT)
+              Math.round(lerpVal(s0.c[0], s1.c[0], localT)),
+              Math.round(lerpVal(s0.c[1], s1.c[1], localT)),
+              Math.round(lerpVal(s0.c[2], s1.c[2], localT))
             ];
           }
         }
         return stops[stops.length - 1].c;
+      }
+
+      // Deterministic smooth 2D value noise + fBm for organic malachite agate veins
+      function hash2D(ix, iy) {
+        const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
+        return n - Math.floor(n);
+      }
+
+      function valueNoise2D(x, y) {
+        const ix = Math.floor(x);
+        const iy = Math.floor(y);
+        const fx = x - ix;
+        const fy = y - iy;
+        const ux = fx * fx * (3 - 2 * fx);
+        const uy = fy * fy * (3 - 2 * fy);
+        const a = hash2D(ix, iy);
+        const b = hash2D(ix + 1, iy);
+        const c = hash2D(ix, iy + 1);
+        const d = hash2D(ix + 1, iy + 1);
+        return lerpVal(lerpVal(a, b, ux), lerpVal(c, d, ux), uy);
+      }
+
+      function fbm2D(x, y) {
+        let sum = 0;
+        let amp = 0.55;
+        let freq = 1.0;
+        for (let o = 0; o < 4; o++) {
+          sum += amp * (valueNoise2D(x * freq, y * freq) * 2 - 1);
+          freq *= 2.04;
+          amp *= 0.48;
+        }
+        return sum;
       }
 
       function renderBackdropTexture(themeKey) {
@@ -927,16 +1253,15 @@
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
         if (themeKey === 'dark') {
-          // COBALT GLASS: Deep cobalt gradient + LED matrix dot array
+          // COBALT GLASS: Deep cobalt gradient + crisp LED matrix array
           const baseGrad = ctx.createLinearGradient(0, 0, 0, h);
           baseGrad.addColorStop(0.0, '#020a24');
-          baseGrad.addColorStop(0.45, '#030d2d');
-          baseGrad.addColorStop(0.82, '#071b54');
+          baseGrad.addColorStop(0.45, '#030e30');
+          baseGrad.addColorStop(0.82, '#071d5c');
           baseGrad.addColorStop(1.0, '#0a297e');
           ctx.fillStyle = baseGrad;
           ctx.fillRect(0, 0, w, h);
 
-          // Exact Cobalt Glass stops: #020A24 (0%), #0A297E (34%), #1F68FF (68%), #BAD6FF (100%)
           const cobaltStops = [
             { p: 0.0,  c: [2, 10, 36] },
             { p: 0.34, c: [10, 41, 126] },
@@ -945,7 +1270,7 @@
           ];
 
           const cell = w < 768 ? 14 : 16;
-          const dotR = w < 768 ? 2.4 : 2.9;
+          const dotR = w < 768 ? 2.3 : 2.8;
           const cx = w * 0.5;
           const cy = h * 0.48;
           const maxDist = Math.hypot(cx, cy);
@@ -953,12 +1278,11 @@
           for (let y = cell * 0.5; y < h + cell; y += cell) {
             const yn = y / h;
             const [r, g, b] = samplePalette(cobaltStops, Math.pow(yn, 1.12));
-            // Keep the optical matrix restrained so 3D sculptures and serif text remain crisp
-            const rowAlpha = 0.07 + Math.pow(yn, 1.55) * 0.25;
+            const rowAlpha = 0.08 + Math.pow(yn, 1.5) * 0.28;
 
             for (let x = cell * 0.5; x < w + cell; x += cell) {
               const distNorm = Math.hypot(x - cx, y - cy) / maxDist;
-              const centerDamp = 0.42 + 0.58 * Math.min(1, distNorm * 1.15);
+              const centerDamp = 0.45 + 0.55 * Math.min(1, distNorm * 1.12);
               const alpha = rowAlpha * centerDamp;
 
               ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
@@ -968,80 +1292,139 @@
             }
           }
 
-          // Subtle lower cobalt horizon glow
           const lowerWash = ctx.createRadialGradient(w * 0.5, h * 1.08, 20, w * 0.5, h * 1.08, Math.max(w, h) * 0.68);
-          lowerWash.addColorStop(0, 'rgba(31, 104, 255, 0.16)');
-          lowerWash.addColorStop(0.55, 'rgba(10, 41, 126, 0.07)');
+          lowerWash.addColorStop(0, 'rgba(31, 104, 255, 0.18)');
+          lowerWash.addColorStop(0.55, 'rgba(10, 41, 126, 0.08)');
           lowerWash.addColorStop(1, 'rgba(2, 10, 36, 0)');
           ctx.fillStyle = lowerWash;
           ctx.fillRect(0, 0, w, h);
         } else {
-          // MALACHITE: Archival light mineral ground + 30 warped agate contour bands
-          const baseGrad = ctx.createLinearGradient(0, 0, 0, h);
-          baseGrad.addColorStop(0.0, '#f1f8f4');
-          baseGrad.addColorStop(0.42, '#e6f3ec');
-          baseGrad.addColorStop(0.76, '#cdeada');
-          baseGrad.addColorStop(1.0, '#9fddbb');
-          ctx.fillStyle = baseGrad;
-          ctx.fillRect(0, 0, w, h);
-
-          // Exact Malachite stops calibrated for archival light-mode legibility
+          // MALACHITE: Prominent 30-band warped agate strata with sculpted geological depth
+          // Exact Malachite mineral palette: #062821, #0D5C43, #1F9466, #9FDDBB
+          // Light-mode polarity: bright celadon malachite near top for title contrast,
+          // deepening into vivid emerald & dark banded malachite strata with sculpted 3D bevels.
           const malachiteStops = [
-            { p: 0.0,  c: [159, 221, 187] },
-            { p: 0.34, c: [31, 148, 102] },
-            { p: 0.68, c: [13, 92, 67] },
-            { p: 1.0,  c: [6, 40, 33] }
+            { p: 0.0,  c: [188, 236, 209] }, // Illuminated celadon crest
+            { p: 0.26, c: [159, 221, 187] }, // #9FDDBB (exact stop)
+            { p: 0.62, c: [31, 148, 102] },  // #1F9466 (exact stop)
+            { p: 0.88, c: [13, 92, 67] },    // #0D5C43 (exact stop)
+            { p: 1.0,  c: [6, 40, 33] }      // #062821 (exact stop)
           ];
 
-          const bandCount = 30;
-          const stepX = w < 768 ? 14 : 18;
+          const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+          bgGrad.addColorStop(0.0, '#bcecd1');
+          bgGrad.addColorStop(0.28, '#9fddbb');
+          bgGrad.addColorStop(0.64, '#1f9466');
+          bgGrad.addColorStop(0.9, '#0d5c43');
+          bgGrad.addColorStop(1.0, '#062821');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, w, h);
 
-          function bandY(bandIdx, x) {
-            const base = (bandIdx / bandCount) * h;
-            const nx = x / Math.max(w, 1);
-            const ph = bandIdx * 0.42;
-            const w1 = Math.sin(nx * Math.PI * 2.2 + ph) * 18;
-            const w2 = Math.cos(nx * Math.PI * 5.4 - ph * 1.35) * 9.5;
-            const w3 = Math.sin(nx * Math.PI * 11.2 + bandIdx * 1.1) * 4.2;
-            const w4 = Math.cos(nx * Math.PI * 19.0 + bandIdx * 2.3) * 1.8;
-            return base + w1 + w2 + w3 + w4;
+          const bandCount = 30;
+          const stepX = w < 768 ? 10 : 12;
+          const cols = Math.ceil(w / stepX) + 1;
+          const aspectScale = Math.max(1.2, w / 460);
+
+          // Precompute 31 domain-warped contour rows so adjacent bands share seamless seams
+          const curves = [];
+          for (let b = 0; b <= bandCount; b++) {
+            const row = new Float32Array(cols);
+            const normB = b / bandCount;
+            const baseY = -28 + normB * (h + 56);
+            const ny = normB * 4.2;
+
+            for (let ci = 0; ci < cols; ci++) {
+              const x = ci * stepX;
+              const nx = (x / Math.max(w, 1)) * aspectScale;
+              // Domain-warped fractal displacement for authentic agate pinching and swelling
+              const warpX = nx * 1.15 + fbm2D(nx * 0.9, ny * 0.75) * 0.48;
+              const macro = fbm2D(warpX, ny * 0.85) * 44;
+              const micro = fbm2D(warpX * 3.1 + 7.4, ny * 2.1 - 3.2) * 11;
+              row[ci] = baseY + macro + micro;
+            }
+            curves.push(row);
           }
 
+          // Render each sculpted mineral stratum with internal curvature gradient + 3D relief seam
           for (let b = 0; b < bandCount; b++) {
+            const topRow = curves[b];
+            const botRow = curves[b + 1];
             const tBand = b / (bandCount - 1);
-            const [r, g, bCol] = samplePalette(malachiteStops, tBand * 0.72);
-            const fillAlpha = 0.045 + Math.pow(tBand, 1.35) * 0.14;
+
+            // Subtle tonal oscillation between alternating bands (natural mineral banding)
+            const toneShift = (b % 2 === 0 ? -0.028 : 0.022) + (b % 5 === 0 ? -0.035 : 0);
+            const [r0, g0, b0] = samplePalette(malachiteStops, Math.max(0, Math.min(1, tBand + toneShift - 0.04)));
+            const [r1, g1, b1] = samplePalette(malachiteStops, Math.max(0, Math.min(1, tBand + toneShift + 0.05)));
+
+            // Find approximate vertical bounds of band for per-stratum 3D curvature shading
+            let minY = h + 60;
+            let maxY = -60;
+            for (let ci = 0; ci < cols; ci += 4) {
+              if (topRow[ci] < minY) minY = topRow[ci];
+              if (botRow[ci] > maxY) maxY = botRow[ci];
+            }
+
+            const bandGrad = ctx.createLinearGradient(0, minY, 0, Math.max(minY + 8, maxY));
+            bandGrad.addColorStop(0.0, `rgb(${Math.max(4, r0 - 20)}, ${Math.max(26, g0 - 26)}, ${Math.max(20, b0 - 20)})`);
+            bandGrad.addColorStop(0.28, `rgb(${r0}, ${g0}, ${b0})`);
+            bandGrad.addColorStop(0.84, `rgb(${Math.min(220, r1 + 12)}, ${Math.min(248, g1 + 14)}, ${Math.min(232, b1 + 11)})`);
+            bandGrad.addColorStop(1.0, `rgb(${Math.max(4, r1 - 14)}, ${Math.max(24, g1 - 18)}, ${Math.max(18, b1 - 14)})`);
 
             ctx.beginPath();
-            ctx.moveTo(0, bandY(b, 0));
-            for (let x = stepX; x <= w + stepX; x += stepX) {
-              ctx.lineTo(x, bandY(b, x));
+            ctx.moveTo(0, topRow[0]);
+            for (let ci = 1; ci < cols; ci++) {
+              ctx.lineTo(ci * stepX, topRow[ci]);
             }
-            for (let x = w + stepX; x >= 0; x -= stepX) {
-              ctx.lineTo(x, bandY(b + 1, x));
+            for (let ci = cols - 1; ci >= 0; ci--) {
+              ctx.lineTo(ci * stepX, botRow[ci]);
             }
             ctx.closePath();
-            ctx.fillStyle = `rgba(${r}, ${g}, ${bCol}, ${fillAlpha.toFixed(3)})`;
+            ctx.fillStyle = bandGrad;
             ctx.fill();
 
-            // Crisp geological agate vein contour line
-            const lineAlpha = 0.075 + tBand * 0.13;
+            // 3-pass geological ridge depth along the seam:
+            // Pass 1: Soft cast shadow underneath the overhanging agate ridge
+            const isMajorRidge = (b % 4 === 0);
             ctx.beginPath();
-            ctx.moveTo(0, bandY(b, 0));
-            for (let x = stepX; x <= w + stepX; x += stepX) {
-              ctx.lineTo(x, bandY(b, x));
+            ctx.moveTo(0, topRow[0] + 2.2);
+            for (let ci = 1; ci < cols; ci++) {
+              ctx.lineTo(ci * stepX, topRow[ci] + 2.2);
             }
-            ctx.strokeStyle = `rgba(6, 40, 33, ${lineAlpha.toFixed(3)})`;
-            ctx.lineWidth = b % 4 === 0 ? 1.15 : 0.7;
+            ctx.strokeStyle = `rgba(6, 40, 33, ${(isMajorRidge ? 0.24 : 0.14).toFixed(3)})`;
+            ctx.lineWidth = isMajorRidge ? 5.2 : 3.2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+
+            // Pass 2: Specular light-catching mineral bevel just above the ridge
+            ctx.beginPath();
+            ctx.moveTo(0, topRow[0] - 1.15);
+            for (let ci = 1; ci < cols; ci++) {
+              ctx.lineTo(ci * stepX, topRow[ci] - 1.15);
+            }
+            const hiAlpha = lerpVal(0.46, 0.14, tBand);
+            ctx.strokeStyle = `rgba(222, 252, 236, ${hiAlpha.toFixed(3)})`;
+            ctx.lineWidth = isMajorRidge ? 1.45 : 0.95;
+            ctx.stroke();
+
+            // Pass 3: Crisp dark obsidian-malachite contour vein (#062821)
+            ctx.beginPath();
+            ctx.moveTo(0, topRow[0]);
+            for (let ci = 1; ci < cols; ci++) {
+              ctx.lineTo(ci * stepX, topRow[ci]);
+            }
+            const veinAlpha = isMajorRidge ? 0.62 : 0.36;
+            ctx.strokeStyle = `rgba(6, 40, 33, ${veinAlpha.toFixed(3)})`;
+            ctx.lineWidth = isMajorRidge ? 2.1 : 1.15;
             ctx.stroke();
           }
 
-          // Gentle bright veil over the upper-center to keep typography and 3D models crystal sharp
-          const centerClearing = ctx.createRadialGradient(w * 0.5, h * 0.42, 40, w * 0.5, h * 0.45, Math.max(w, h) * 0.62);
-          centerClearing.addColorStop(0, 'rgba(241, 248, 244, 0.52)');
-          centerClearing.addColorStop(0.68, 'rgba(234, 244, 239, 0.22)');
-          centerClearing.addColorStop(1, 'rgba(234, 244, 239, 0)');
-          ctx.fillStyle = centerClearing;
+          // Subtle directional mineral sheen across the stone (top-left light source)
+          const mineralSheen = ctx.createRadialGradient(w * 0.22, h * 0.14, 20, w * 0.3, h * 0.25, Math.max(w, h) * 0.78);
+          mineralSheen.addColorStop(0, 'rgba(225, 252, 238, 0.24)');
+          mineralSheen.addColorStop(0.48, 'rgba(159, 221, 187, 0.06)');
+          mineralSheen.addColorStop(1, 'rgba(6, 40, 33, 0.16)');
+          ctx.fillStyle = mineralSheen;
           ctx.fillRect(0, 0, w, h);
         }
       }
@@ -1049,7 +1432,7 @@
       renderBackdropTexture(currentThemeKey);
 
       /* -----------------------------------------------------------------------
-         3. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER
+         4. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER
          ----------------------------------------------------------------------- */
       const magneticStates = new Map();
       const canMagnet = () =>
@@ -1118,57 +1501,6 @@
           }
         });
       }
-
-      /* -----------------------------------------------------------------------
-         4. SUBTLE HARMONIC WEB AUDIO (OFF BY DEFAULT)
-         ----------------------------------------------------------------------- */
-      const SoundFX = {
-        ctx: null,
-        enabled: false,
-        unlocked: false,
-
-        unlock() {
-          if (!this.ctx) {
-            try {
-              const AC = window.AudioContext || window.webkitAudioContext;
-              if (AC) this.ctx = new AC();
-            } catch (e) { this.enabled = false; return; }
-          }
-          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
-          this.unlocked = true;
-        },
-
-        chime(freq = 520, endFreq = null, duration = 0.09, gain = 0.016) {
-          if (!this.enabled || !this.unlocked || !this.ctx) return;
-          try {
-            const t = this.ctx.currentTime;
-            const osc = this.ctx.createOscillator();
-            const g = this.ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, t);
-            if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(80, endFreq), t + duration);
-            g.gain.setValueAtTime(0.0001, t);
-            g.gain.exponentialRampToValueAtTime(gain, t + 0.012);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-            osc.connect(g);
-            g.connect(this.ctx.destination);
-            osc.start(t);
-            osc.stop(t + duration + 0.02);
-          } catch (e) {}
-        },
-
-        hover() { this.chime(660, 740, 0.055, 0.011); },
-        select() {
-          this.chime(440, 554, 0.1, 0.016);
-          setTimeout(() => this.chime(659, 659, 0.09, 0.012), 55);
-        },
-        portal() {
-          this.chime(392, 587, 0.18, 0.02);
-          setTimeout(() => this.chime(587, 784, 0.24, 0.018), 90);
-        },
-        tab() { this.chime(587, 659, 0.065, 0.012); },
-        glide() { this.chime(340, 440, 0.14, 0.014); }
-      };
 
       /* -----------------------------------------------------------------------
          5. PORTFOLIO MODULES (CONNECTED TO REAL SITE ROUTES)
@@ -1485,18 +1817,14 @@
       ];
 
       /* -----------------------------------------------------------------------
-         6. DUAL THREE.JS SCENES (BACKGROUND + SHARP ISOLATED FOREGROUND)
+         6. DUAL THREE.JS SCENES (CLEAN STAGE — NO FLOOR GRID, ORBITS OR SPECKS)
          ----------------------------------------------------------------------- */
       const bgContainer = document.getElementById('webgl-bg');
       const fgContainer = document.getElementById('webgl-fg');
       const interactionStage = document.getElementById('interaction-stage');
       const focusBlurVeil = document.getElementById('focus-blur-veil');
-      const portalVeil = document.getElementById('portal-transition-veil');
-      const portalCanvas = document.getElementById('portal-canvas');
 
       const bgScene = new THREE.Scene();
-      bgScene.fog = new THREE.FogExp2(THEMES[currentThemeKey].bgHex, 0.017);
-
       const fgScene = new THREE.Scene();
 
       const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 140);
@@ -1518,14 +1846,13 @@
       fgContainer.style.visibility = 'hidden';
       fgContainer.appendChild(fgRenderer.domElement);
 
-      // Identical Studio Lighting in Both Scenes for Seamless Reparenting
       function addStudioLights(targetScene) {
-        const hemi = new THREE.HemisphereLight(0xf4faff, 0x061530, 1.08);
-        const key = new THREE.DirectionalLight(0xffffff, 1.02);
+        const hemi = new THREE.HemisphereLight(0xf6fcff, 0x061b18, 1.15);
+        const key = new THREE.DirectionalLight(0xffffff, 1.05);
         key.position.set(11, 18, 15);
-        const fill = new THREE.DirectionalLight(THEMES[currentThemeKey].accentHex, 0.48);
+        const fill = new THREE.DirectionalLight(THEMES[currentThemeKey].accentHex, 0.55);
         fill.position.set(-12, -8, 10);
-        const rim = new THREE.DirectionalLight(THEMES[currentThemeKey].primaryHex, 0.9);
+        const rim = new THREE.DirectionalLight(THEMES[currentThemeKey].primaryHex, 0.92);
         rim.position.set(-13, 8, -14);
         targetScene.add(hemi, key, fill, rim);
         return { fill, rim };
@@ -1534,17 +1861,15 @@
       const bgLights = addStudioLights(bgScene);
       const fgLights = addStudioLights(fgScene);
 
-      // Material Registry for live Cobalt Glass / Malachite switching
       const materialRegistry = [];
 
       function getRoleColor(role, theme = THEMES[currentThemeKey]) {
         if (role === 'primary') return theme.primaryHex;
         if (role === 'secondary') return theme.secondaryHex;
-        if (role === 'accent') return theme.accentHex;
-        return theme.gridHex;
+        return theme.accentHex;
       }
 
-      function makeLineMat(role = 'primary', opacity = 0.76) {
+      function makeLineMat(role = 'primary', opacity = 0.82) {
         const mat = new THREE.LineBasicMaterial({
           color: getRoleColor(role),
           transparent: true,
@@ -1555,12 +1880,12 @@
         return mat;
       }
 
-      function makeGlassMat(role = 'primary', opacity = 0.22) {
+      function makeGlassMat(role = 'primary', opacity = 0.28) {
         const mat = new THREE.MeshPhysicalMaterial({
           color: getRoleColor(role),
           roughness: 0.16,
-          metalness: 0.14,
-          clearcoat: 0.9,
+          metalness: 0.16,
+          clearcoat: 0.92,
           clearcoatRoughness: 0.12,
           transparent: true,
           opacity,
@@ -1571,13 +1896,13 @@
         return mat;
       }
 
-      function makeSolidMat(role = 'primary', opacity = 0.95) {
+      function makeSolidMat(role = 'primary', opacity = 0.96) {
         const mat = new THREE.MeshPhysicalMaterial({
           color: getRoleColor(role),
           roughness: 0.2,
-          metalness: 0.52,
-          clearcoat: 0.78,
-          clearcoatRoughness: 0.16,
+          metalness: 0.54,
+          clearcoat: 0.8,
+          clearcoatRoughness: 0.15,
           transparent: opacity < 1,
           opacity
         });
@@ -1585,7 +1910,7 @@
         return mat;
       }
 
-      function makeCircleLoop(radius, segments = 96, role = 'primary', opacity = 0.78) {
+      function makeCircleLoop(radius, segments = 96, role = 'primary', opacity = 0.8) {
         const pts = [];
         for (let i = 0; i <= segments; i++) {
           const a = (i / segments) * Math.PI * 2;
@@ -1594,13 +1919,13 @@
         return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), makeLineMat(role, opacity));
       }
 
-      function makeTubeRing(radius, tubeRadius = 0.014, radialSegs = 12, tubularSegs = 96, role = 'primary', opacity = 0.88) {
+      function makeTubeRing(radius, tubeRadius = 0.014, radialSegs = 12, tubularSegs = 96, role = 'primary', opacity = 0.9) {
         const geo = new THREE.TorusGeometry(radius, tubeRadius, radialSegs, tubularSegs);
         geo.rotateX(Math.PI / 2);
         return new THREE.Mesh(geo, makeSolidMat(role, opacity));
       }
 
-      function makeStrut(pA, pB, radius = 0.013, role = 'secondary', opacity = 0.65) {
+      function makeStrut(pA, pB, radius = 0.013, role = 'secondary', opacity = 0.72) {
         const dir = new THREE.Vector3().subVectors(pB, pA);
         const len = dir.length();
         const geo = new THREE.CylinderGeometry(radius, radius, len, 10, 1);
@@ -1611,82 +1936,28 @@
       }
 
       /* -----------------------------------------------------------------------
-         7. ARCHITECTURAL FLOOR GRID, ASTROLABE RINGS & PARTICLES (BG SCENE)
-         ----------------------------------------------------------------------- */
-      const floorY = -2.5;
-
-      const gridPts = [];
-      const gridHalf = 22;
-      for (let i = -gridHalf; i <= gridHalf; i += 2.75) {
-        gridPts.push(new THREE.Vector3(-gridHalf, floorY, i), new THREE.Vector3(gridHalf, floorY, i));
-        gridPts.push(new THREE.Vector3(i, floorY, -gridHalf), new THREE.Vector3(i, floorY, gridHalf));
-      }
-      bgScene.add(new THREE.LineSegments(
-        new THREE.BufferGeometry().setFromPoints(gridPts),
-        makeLineMat('grid', THEMES[currentThemeKey].gridOpacity)
-      ));
-
-      const pedestalGroup = new THREE.Group();
-      pedestalGroup.position.y = floorY + 0.02;
-      bgScene.add(pedestalGroup);
-
-      const calibRings = [];
-      [1.9, 3.6, 5.8, 7.6].forEach((r, idx) => {
-        pedestalGroup.add(makeCircleLoop(r, 96, idx === 2 ? 'primary' : 'secondary', idx === 2 ? 0.42 : 0.22));
-
-        const arcGeo = new THREE.RingGeometry(r + 0.12, r + 0.16, 64, 1, 0, Math.PI * 0.85);
-        arcGeo.rotateX(-Math.PI / 2);
-        const arc = new THREE.Mesh(arcGeo, makeGlassMat(idx % 2 === 0 ? 'primary' : 'secondary', 0.22));
-        arc.userData.speed = (idx % 2 === 0 ? 0.09 : -0.07) * (idx + 1) * 0.35;
-        pedestalGroup.add(arc);
-        calibRings.push(arc);
-      });
-
-      const particleCount = window.innerWidth < 768 ? 120 : 220;
-      const pPos = new Float32Array(particleCount * 3);
-      for (let i = 0; i < particleCount; i++) {
-        const rad = 2.8 + Math.random() * 17;
-        const ang = Math.random() * Math.PI * 2;
-        pPos[i * 3] = Math.cos(ang) * rad;
-        pPos[i * 3 + 1] = floorY + 0.6 + Math.random() * 9.2;
-        pPos[i * 3 + 2] = Math.sin(ang) * rad;
-      }
-      const particleGeo = new THREE.BufferGeometry();
-      particleGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-      const particleMat = new THREE.PointsMaterial({
-        color: THEMES[currentThemeKey].accentHex,
-        size: 0.056,
-        transparent: true,
-        opacity: THEMES[currentThemeKey].particleOpacity,
-        depthWrite: false
-      });
-      materialRegistry.push({ mat: particleMat, role: 'accent', kind: 'points' });
-      const particleField = new THREE.Points(particleGeo, particleMat);
-      bgScene.add(particleField);
-
-      /* -----------------------------------------------------------------------
-         8. CENTRAL GIMBAL CORE: INTERACTIVE HOME PORTAL (/home/)
+         7. CENTRAL GIMBAL CORE: INTERACTIVE HOME PORTAL (/home/)
          ----------------------------------------------------------------------- */
       const raycastTargets = [];
 
       const coreGroup = new THREE.Group();
-      coreGroup.position.set(0, 0.45, 0);
+      coreGroup.position.set(0, 0.25, 0);
       bgScene.add(coreGroup);
 
       const corePearl = new THREE.Mesh(new THREE.SphereGeometry(0.36, 32, 32), makeSolidMat('accent', 0.98));
       const coreOctGeo = new THREE.OctahedronGeometry(0.76, 0);
-      const coreOctFill = new THREE.Mesh(coreOctGeo, makeGlassMat('primary', 0.26));
+      const coreOctFill = new THREE.Mesh(coreOctGeo, makeGlassMat('primary', 0.3));
       const coreOctEdges = new THREE.LineSegments(new THREE.EdgesGeometry(coreOctGeo), makeLineMat('accent', 0.92));
       coreGroup.add(corePearl, coreOctFill, coreOctEdges);
 
-      const gRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.02, 14, 112), makeSolidMat('primary', 0.9));
+      const gRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.021, 14, 112), makeSolidMat('primary', 0.92));
       gRing1.rotation.x = Math.PI / 2.4;
 
-      const gRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.016, 14, 112), makeSolidMat('secondary', 0.8));
+      const gRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.017, 14, 112), makeSolidMat('secondary', 0.84));
       gRing2.rotation.y = Math.PI / 3;
       gRing2.rotation.x = -Math.PI / 4;
 
-      const gRing3 = new THREE.Mesh(new THREE.TorusGeometry(2.04, 0.012, 12, 112), makeSolidMat('accent', 0.54));
+      const gRing3 = new THREE.Mesh(new THREE.TorusGeometry(2.04, 0.013, 12, 112), makeSolidMat('accent', 0.62));
       gRing3.rotation.z = Math.PI / 6;
 
       const coreHitMesh = new THREE.Mesh(
@@ -1698,9 +1969,9 @@
       raycastTargets.push(coreHitMesh);
 
       /* -----------------------------------------------------------------------
-         9. FIVE ARCHITECTURAL 3D SCULPTURES
+         8. FIVE ARCHITECTURAL 3D SCULPTURES (CLEAN FLOATING OBJECTS)
          ----------------------------------------------------------------------- */
-      const ORBIT_RADIUS = 5.8;
+      const ORBIT_RADIUS = 5.65;
       const moduleObjects = [];
       let signalPulseObj = null;
       let signalCurveRef = null;
@@ -1720,7 +1991,7 @@
         if (index === 0) {
           // 01 PROFILE: Sculpted Torus-Knot + Solid Tubular Spine + Machined Gyro Hoops
           const knotGeo = new THREE.TorusKnotGeometry(0.62, 0.145, 220, 32, 2, 3);
-          const knotMesh = new THREE.Mesh(knotGeo, makeGlassMat('primary', 0.36));
+          const knotMesh = new THREE.Mesh(knotGeo, makeGlassMat('primary', 0.38));
           parts.push(registerPart(container, knotMesh, { hover: [0, 0.08, 0] }));
 
           class KnotCurve extends THREE.Curve {
@@ -1738,7 +2009,7 @@
 
           const hoop1Group = new THREE.Group();
           hoop1Group.rotation.x = Math.PI / 2.25;
-          hoop1Group.add(new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.02, 14, 112), makeSolidMat('secondary', 0.88)));
+          hoop1Group.add(new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.02, 14, 112), makeSolidMat('secondary', 0.9)));
           const satGeo = new THREE.SphereGeometry(0.068, 20, 20);
           const satA = new THREE.Mesh(satGeo, makeSolidMat('primary', 0.98));
           satA.position.set(1.16, 0, 0);
@@ -1747,7 +2018,7 @@
           hoop1Group.add(satA, satB);
           parts.push(registerPart(container, hoop1Group, { hover: [0, 0.18, 0], focus: [0, 0.12, 0], explode: [0, 0.66, 0.14] }));
 
-          const hoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.014, 12, 112), makeSolidMat('primary', 0.7));
+          const hoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.014, 12, 112), makeSolidMat('primary', 0.74));
           hoop2.rotation.set(-Math.PI / 3, Math.PI / 4, 0);
           parts.push(registerPart(container, hoop2, { hover: [0, -0.16, 0], focus: [0, -0.12, 0], explode: [0, -0.66, -0.14] }));
 
@@ -1760,10 +2031,10 @@
             const role = li === 1 ? 'secondary' : 'primary';
 
             const hexGeo = new THREE.CylinderGeometry(0.98, 0.98, 0.048, 6, 1);
-            layerGroup.add(new THREE.Mesh(hexGeo, makeGlassMat(role, 0.25)));
-            layerGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(hexGeo), makeLineMat(role, 0.9)));
+            layerGroup.add(new THREE.Mesh(hexGeo, makeGlassMat(role, 0.28)));
+            layerGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(hexGeo), makeLineMat(role, 0.92)));
 
-            const innerHex = makeCircleLoop(0.48, 6, role, 0.56);
+            const innerHex = makeCircleLoop(0.48, 6, role, 0.6);
             innerHex.rotation.y = Math.PI / 6;
             layerGroup.add(innerHex);
 
@@ -1778,7 +2049,7 @@
               const atom = new THREE.Mesh(atomGeo, atomMat);
               atom.position.set(vx, 0, vz);
               layerGroup.add(atom);
-              layerGroup.add(makeStrut(new THREE.Vector3(0, 0, 0), new THREE.Vector3(vx, 0, vz), 0.011, role, 0.54));
+              layerGroup.add(makeStrut(new THREE.Vector3(0, 0, 0), new THREE.Vector3(vx, 0, vz), 0.011, role, 0.58));
             }
 
             const dir = li - 1;
@@ -1798,7 +2069,7 @@
               new THREE.Vector3(vx, 0.62, vz),
               0.012,
               'secondary',
-              0.48
+              0.52
             )));
           }
 
@@ -1809,14 +2080,14 @@
             const maxH = 0.96;
             const maxR = 0.84;
 
-            const veil = new THREE.Mesh(new THREE.ConeGeometry(maxR, maxH, 72, 1, true), makeGlassMat(role, 0.18));
+            const veil = new THREE.Mesh(new THREE.ConeGeometry(maxR, maxH, 72, 1, true), makeGlassMat(role, 0.2));
             if (sign > 0) veil.rotation.x = Math.PI;
             veil.position.y = sign * (maxH * 0.5);
             halfGroup.add(veil);
 
             [0.28, 0.52, 0.76, 1.0].forEach((f, fi) => {
               const tubeR = fi === 3 ? 0.018 : 0.011;
-              const ring = makeTubeRing(maxR * f, tubeR, 12, 96, role, fi === 3 ? 0.92 : 0.66);
+              const ring = makeTubeRing(maxR * f, tubeR, 12, 96, role, fi === 3 ? 0.94 : 0.7);
               ring.position.y = sign * (maxH * f);
               halfGroup.add(ring);
             });
@@ -1828,7 +2099,7 @@
                 new THREE.Vector3(Math.cos(a) * maxR, sign * maxH, Math.sin(a) * maxR),
                 0.01,
                 role,
-                0.56
+                0.6
               ));
             }
             return halfGroup;
@@ -1839,7 +2110,7 @@
 
           parts.push(registerPart(container, new THREE.Mesh(new THREE.SphereGeometry(0.115, 28, 28), makeSolidMat('accent', 0.98))));
 
-          const fermiRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.017, 14, 112), makeSolidMat('primary', 0.84));
+          const fermiRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.017, 14, 112), makeSolidMat('primary', 0.88));
           fermiRing.rotation.x = Math.PI / 2;
           parts.push(registerPart(container, fermiRing, { explode: [0, 0, 0.45] }));
 
@@ -1847,9 +2118,9 @@
           // 04 ARCHIVE: Faceted Brillouin-Zone Polyhedron + Orbital Nodes
           const dodecaGeo = new THREE.DodecahedronGeometry(0.84, 0);
           const hullGroup = new THREE.Group();
-          hullGroup.add(new THREE.Mesh(dodecaGeo, makeGlassMat('primary', 0.22)));
-          hullGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(dodecaGeo), makeLineMat('primary', 0.9)));
-          hullGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), makeSolidMat('secondary', 0.74)));
+          hullGroup.add(new THREE.Mesh(dodecaGeo, makeGlassMat('primary', 0.25)));
+          hullGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(dodecaGeo), makeLineMat('primary', 0.92)));
+          hullGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), makeSolidMat('secondary', 0.78)));
           parts.push(registerPart(container, hullGroup));
 
           const coords = [
@@ -1864,7 +2135,7 @@
             nodeGroup.position.set(...c);
             const role = ni % 2 === 0 ? 'primary' : 'secondary';
             nodeGroup.add(new THREE.Mesh(nodeGeo, makeSolidMat(role, 0.98)));
-            const collar = new THREE.Mesh(ringGeo, makeSolidMat('accent', 0.78));
+            const collar = new THREE.Mesh(ringGeo, makeSolidMat('accent', 0.82));
             collar.lookAt(0, 0, 0);
             nodeGroup.add(collar);
 
@@ -1880,7 +2151,7 @@
               new THREE.Vector3(...c),
               0.012,
               'secondary',
-              0.52
+              0.56
             )));
           });
 
@@ -1888,24 +2159,24 @@
           // 05 CONTACT: Geodesic Armillary Globe + Bhopal-to-Grenoble Signal Arc
           const globeGroup = new THREE.Group();
           const R = 0.88;
-          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.96, 48, 36), makeGlassMat('primary', 0.17)));
+          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.96, 48, 36), makeGlassMat('primary', 0.2)));
 
           [-0.58, -0.29, 0, 0.29, 0.58].forEach((latY, li) => {
             const rLat = Math.sqrt(Math.max(0.01, R * R - latY * latY));
             const isEq = li === 2;
-            const latTube = makeTubeRing(rLat, isEq ? 0.015 : 0.009, 10, 96, isEq ? 'primary' : 'secondary', isEq ? 0.84 : 0.48);
+            const latTube = makeTubeRing(rLat, isEq ? 0.015 : 0.009, 10, 96, isEq ? 'primary' : 'secondary', isEq ? 0.88 : 0.54);
             latTube.position.y = latY;
             globeGroup.add(latTube);
           });
 
           for (let m = 0; m < 6; m++) {
-            const mer = new THREE.Mesh(new THREE.TorusGeometry(R, 0.009, 10, 96), makeSolidMat('primary', 0.48));
+            const mer = new THREE.Mesh(new THREE.TorusGeometry(R, 0.009, 10, 96), makeSolidMat('primary', 0.54));
             mer.rotation.y = (m / 6) * Math.PI;
             globeGroup.add(mer);
           }
           parts.push(registerPart(container, globeGroup));
 
-          const eqOrbit = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.015, 12, 112), makeSolidMat('secondary', 0.74));
+          const eqOrbit = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.015, 12, 112), makeSolidMat('secondary', 0.78));
           eqOrbit.rotation.x = Math.PI / 2.25;
           parts.push(registerPart(container, eqOrbit, { hover: [0, 0.15, 0], explode: [0, 0.62, 0] }));
 
@@ -1923,7 +2194,7 @@
             const bGroup = new THREE.Group();
             bGroup.position.copy(pos);
             bGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.088, 24, 24), makeSolidMat(role, 0.98)));
-            const halo = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.01, 10, 48), makeSolidMat('accent', 0.82));
+            const halo = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.01, 10, 48), makeSolidMat('accent', 0.85));
             halo.lookAt(pos.clone().multiplyScalar(2));
             bGroup.add(halo);
             parts.push(registerPart(container, bGroup, { explode: explodeVec }));
@@ -1948,23 +2219,8 @@
         root.position.set(x, 0, z);
         bgScene.add(root);
 
-        const floorRing = makeCircleLoop(0.95, 56, 'primary', 0.34);
-        floorRing.position.y = floorY + 0.04;
-        root.add(floorRing);
-
-        const beamMat = makeGlassMat('primary', 0.04);
-        const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.44, 3.25, 32, 1, true), beamMat);
-        beam.position.y = floorY + 1.68;
-        root.add(beam);
-
-        const haloMat = makeLineMat('primary', 0.0);
-        const halo = makeCircleLoop(1.22, 64, 'primary', 0.0);
-        halo.material = haloMat;
-        halo.position.y = 0.2;
-        root.add(halo);
-
         const pivot = new THREE.Group();
-        pivot.position.y = 0.48;
+        pivot.position.y = 0.28;
         root.add(pivot);
 
         const parts = createSculpture(idx, pivot);
@@ -1983,11 +2239,6 @@
           root,
           pivot,
           hitMesh,
-          floorRing,
-          beam,
-          beamMat,
-          halo,
-          haloMat,
           parts,
           hoverAmount: 0,
           focusAmount: 0,
@@ -1997,7 +2248,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         10. PROJECTED LABELS, CENTRAL HOME TAG & INDENTED MAGNETIC DOCK
+         9. PROJECTED LABELS, CENTRAL HOME TAG & INDENTED MAGNETIC DOCK
          ----------------------------------------------------------------------- */
       const projectedLabelsLayer = document.getElementById('projected-labels-layer');
       const coreHomeTag = document.getElementById('core-home-tag');
@@ -2010,7 +2261,7 @@
         tag.type = 'button';
         tag.className = 'projected-tag mag-target text-left';
         tag.dataset.mag = '4';
-        tag.innerHTML = `<span class="font-mono-ed text-[9.5px] text-accent mr-1.5">${mod.code}</span><span class="font-serif-ed text-[14px] font-medium tracking-wide text-main">${mod.name}</span>`;
+        tag.innerHTML = `<span class="font-mono-ed text-[9px] sm:text-[9.5px] text-accent mr-1 sm:mr-1.5">${mod.code}</span><span class="font-serif-ed text-[13px] sm:text-[14px] font-medium tracking-wide text-main">${mod.name}</span>`;
         tag.addEventListener('mouseenter', () => setHovered(idx));
         tag.addEventListener('mouseleave', () => setHovered(-1));
         tag.addEventListener('click', () => focusModule(idx));
@@ -2019,7 +2270,7 @@
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'ui-btn mag-target px-2.5 sm:px-3.5 py-1.5 sm:py-2 font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.1em] uppercase shrink-0 flex-1 sm:flex-initial';
+        btn.className = 'ui-btn mag-target px-2 sm:px-3.5 py-2 font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.08em] uppercase shrink-0 flex-1 sm:flex-initial';
         btn.dataset.mag = '4';
         btn.innerHTML = `<span class="text-accent sm:mr-1">${mod.code}</span><span class="hidden sm:inline">${mod.name}</span>`;
         btn.setAttribute('aria-label', `${mod.code} ${mod.name}`);
@@ -2035,31 +2286,26 @@
       coreHomeTag.addEventListener('click', () => enterHomePortal());
 
       /* -----------------------------------------------------------------------
-         11. FOREGROUND ISOLATION, SWIRL PORTAL & CAMERA FRAMING
+         10. FOREGROUND ISOLATION, CAMERA FRAMING & HOME PORTAL DIVE
          ----------------------------------------------------------------------- */
       let hoveredIndex = -1;
       let isCoreHovered = false;
       let coreHoverAmount = 0;
-      let isEnteringHome = false;
-      let portalCoversWebGL = false;
-      let portalRafId = null;
-      let portalNavTimer = null;
 
       let focusedIndex = -1;
       let fgIsolatedIndex = -1;
-      let fgRestoreTimer = null;
       let fgNeedsFlush = false;
       let isExploded = false;
 
       let orbitTheta = 0.28;
-      let orbitPhi = 0.46;
+      let orbitPhi = 0.44;
       let targetOrbitTheta = 0.28;
-      let targetOrbitPhi = 0.46;
+      let targetOrbitPhi = 0.44;
 
       const currentCamPos = camera.position.clone();
       const targetCamPos = camera.position.clone();
-      const currentLookAt = new THREE.Vector3(0, -0.82, 0);
-      const targetLookAt = new THREE.Vector3(0, -0.82, 0);
+      const currentLookAt = new THREE.Vector3(0, -0.35, 0);
+      const targetLookAt = new THREE.Vector3(0, -0.35, 0);
 
       let isPointerDown = false;
       let pointerMoved = false;
@@ -2079,6 +2325,7 @@
       const mPrevBtn = document.getElementById('m-prev-btn');
       const mNextBtn = document.getElementById('m-next-btn');
       const detailPanel = document.getElementById('detail-panel');
+      const sheetDragHandle = document.getElementById('sheet-drag-handle');
       const dpCode = document.getElementById('dp-code');
       const dpTitle = document.getElementById('dp-title');
       const dpTabs = document.getElementById('dp-tabs');
@@ -2093,246 +2340,49 @@
       }
 
       function setCoreHovered(state) {
-        if (focusedIndex !== -1 || isEnteringHome) state = false;
+        if (focusedIndex !== -1 || isNavigatingOut) state = false;
         if (isCoreHovered === state) return;
         isCoreHovered = state;
         if (state) {
           hoveredIndex = -1;
           projectedLabelEls.forEach(el => el.classList.remove('is-hovered'));
-          SoundFX.hover();
         }
         coreHomeTag.classList.toggle('is-hovered', state);
         updateCursor();
       }
 
       function setHovered(idx) {
-        if (isEnteringHome) return;
+        if (isNavigatingOut) return;
         if (idx !== -1 && isCoreHovered) {
           isCoreHovered = false;
           coreHomeTag.classList.remove('is-hovered');
         }
         if (hoveredIndex === idx) return;
         hoveredIndex = idx;
-        if (idx !== -1 && idx !== focusedIndex) SoundFX.hover();
         projectedLabelEls.forEach((el, i) => el.classList.toggle('is-hovered', i === idx));
         updateCursor();
       }
 
-      // Smooth 60fps Portal Streamline Canvas Transition (Cobalt Glass / Malachite palettes)
-      function startStarryPortalAnimation(originX, originY) {
-        if (portalRafId) cancelAnimationFrame(portalRafId);
-        const ctx = portalCanvas.getContext('2d', { alpha: false });
-        if (!ctx) return;
-
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
-        portalCanvas.width = Math.floor(w * ratio);
-        portalCanvas.height = Math.floor(h * ratio);
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-        const isLight = currentThemeKey === 'light';
-        const bgColor = isLight ? '#eaf4ef' : '#020a24';
-        const fadeFill = isLight ? 'rgba(234, 244, 239, 0.14)' : 'rgba(2, 10, 36, 0.14)';
-        const strokePalette = isLight
-          ? ['#062821', '#0d5c43', '#1f9466', '#9fddbb']
-          : ['#1f68ff', '#bad6ff', '#0a297e', '#6da3ff'];
-
-        const cx = originX || w * 0.5;
-        const cy = originY || h * 0.5;
-        const maxR = Math.hypot(w, h) * 0.65;
-
-        const eddies = [
-          { x: cx, y: cy, strength: 1.0, dir: 1 },
-          { x: w * 0.26, y: h * 0.34, strength: 0.55, dir: -1 },
-          { x: w * 0.76, y: h * 0.66, strength: 0.55, dir: 1 }
-        ];
-
-        const streamCount = w < 768 ? 110 : 185;
-        const streams = [];
-        for (let i = 0; i < streamCount; i++) {
-          const angle = Math.random() * Math.PI * 2;
-          const dist = 24 + Math.pow(Math.random(), 0.72) * maxR;
-          streams.push({
-            x: cx + Math.cos(angle) * dist,
-            y: cy + Math.sin(angle) * dist,
-            speed: 2.2 + Math.random() * 2.8,
-            width: 1.0 + Math.random() * 2.1,
-            color: strokePalette[i % strokePalette.length],
-            alpha: 0.35 + Math.random() * 0.55
-          });
-        }
-
-        const starCount = w < 768 ? 22 : 38;
-        const stars = [];
-        for (let i = 0; i < starCount; i++) {
-          stars.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: 1.4 + Math.random() * 2.6,
-            phase: Math.random() * Math.PI * 2,
-            color: strokePalette[i % 2 === 0 ? 0 : 1]
-          });
-        }
-
-        ctx.fillStyle = bgColor;
-        ctx.fillRect(0, 0, w, h);
-
-        const startTime = performance.now();
-        const totalDuration = 920;
-
-        function renderFrame(now) {
-          if (!isEnteringHome) return;
-          const elapsed = now - startTime;
-          const progress = Math.min(1, elapsed / totalDuration);
-
-          if (elapsed > 360) portalCoversWebGL = true;
-
-          ctx.fillStyle = fadeFill;
-          ctx.fillRect(0, 0, w, h);
-
-          ctx.lineCap = 'round';
-          for (let i = 0; i < streams.length; i++) {
-            const s = streams[i];
-            const prevX = s.x;
-            const prevY = s.y;
-
-            let vx = 0;
-            let vy = 0;
-            for (let e = 0; e < eddies.length; e++) {
-              const ed = eddies[e];
-              const dx = s.x - ed.x;
-              const dy = s.y - ed.y;
-              const d2 = dx * dx + dy * dy + 2400;
-              const d = Math.sqrt(d2);
-              const falloff = (ed.strength * 260) / (d + 110);
-              vx += (-dy / d * ed.dir - dx / d * 0.14) * falloff;
-              vy += (dx / d * ed.dir - dy / d * 0.14) * falloff;
-            }
-
-            const wave = Math.sin(s.x * 0.008 + elapsed * 0.002) * 0.35;
-            vx += Math.cos(wave) * 0.45;
-            vy += Math.sin(wave) * 0.45;
-
-            const vLen = Math.hypot(vx, vy) || 1;
-            const boost = 1 + Math.sin(progress * Math.PI) * 1.15;
-            s.x += (vx / vLen) * s.speed * boost;
-            s.y += (vy / vLen) * s.speed * boost;
-
-            if (Math.hypot(s.x - cx, s.y - cy) < 14 || s.x < -40 || s.x > w + 40 || s.y < -40 || s.y > h + 40) {
-              const a = Math.random() * Math.PI * 2;
-              const r = maxR * (0.55 + Math.random() * 0.45);
-              s.x = cx + Math.cos(a) * r;
-              s.y = cy + Math.sin(a) * r;
-              continue;
-            }
-
-            ctx.beginPath();
-            ctx.moveTo(prevX, prevY);
-            ctx.lineTo(s.x, s.y);
-            ctx.strokeStyle = s.color;
-            ctx.globalAlpha = s.alpha * (1 - Math.max(0, (progress - 0.72) / 0.28));
-            ctx.lineWidth = s.width;
-            ctx.stroke();
-          }
-
-          const starFade = 1 - Math.max(0, (progress - 0.72) / 0.28);
-          for (let i = 0; i < stars.length; i++) {
-            const st = stars[i];
-            const pulse = 0.65 + 0.35 * Math.sin(elapsed * 0.006 + st.phase);
-            ctx.beginPath();
-            ctx.arc(st.x, st.y, st.r * (1.8 + pulse * 0.7), 0, Math.PI * 2);
-            ctx.strokeStyle = st.color;
-            ctx.globalAlpha = 0.16 * pulse * starFade;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.arc(st.x, st.y, st.r * 0.55, 0, Math.PI * 2);
-            ctx.fillStyle = st.color;
-            ctx.globalAlpha = 0.6 * pulse * starFade;
-            ctx.fill();
-          }
-
-          ctx.globalAlpha = 1;
-
-          if (progress > 0.76) {
-            portalVeil.classList.add('settling');
-            const settleAlpha = Math.min(1, (progress - 0.76) / 0.22);
-            ctx.fillStyle = isLight
-              ? `rgba(234, 244, 239, ${(settleAlpha * 0.45).toFixed(3)})`
-              : `rgba(2, 10, 36, ${(settleAlpha * 0.45).toFixed(3)})`;
-            ctx.fillRect(0, 0, w, h);
-          }
-
-          if (progress < 1) {
-            portalRafId = requestAnimationFrame(renderFrame);
-          }
-        }
-
-        portalRafId = requestAnimationFrame(renderFrame);
-      }
-
       function enterHomePortal() {
-        if (isEnteringHome) return;
-        isEnteringHome = true;
-        portalCoversWebGL = false;
+        if (isNavigatingOut) return;
         setHovered(-1);
         setCoreHovered(false);
 
-        const corePt = projectToScreen(coreGroup.getWorldPosition(new THREE.Vector3()));
         const diveDir = currentCamPos.clone().sub(coreGroup.position).normalize();
-        targetCamPos.copy(coreGroup.position).add(diveDir.multiplyScalar(2.6));
+        targetCamPos.copy(coreGroup.position).add(diveDir.multiplyScalar(3.2));
         targetLookAt.copy(coreGroup.position);
 
-        SoundFX.portal();
-
-        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        portalVeil.classList.remove('settling');
-        portalVeil.classList.add('entering');
-
-        if (!reduced) {
-          startStarryPortalAnimation(corePt.x, corePt.y);
-          portalNavTimer = setTimeout(() => {
-            window.location.href = '/home/';
-          }, 920);
-        } else {
-          portalNavTimer = setTimeout(() => {
-            window.location.href = '/home/';
-          }, 220);
-        }
+        navigateWithTransition('/home/', 'ENTERING HOME', 'Main Editorial Portfolio');
       }
 
-      window.addEventListener('pageshow', () => {
-        isEnteringHome = false;
-        portalCoversWebGL = false;
-        if (portalRafId) {
-          cancelAnimationFrame(portalRafId);
-          portalRafId = null;
-        }
-        if (portalNavTimer) {
-          clearTimeout(portalNavTimer);
-          portalNavTimer = null;
-        }
-        portalVeil.classList.remove('entering', 'settling');
-      });
-
       function isolateInForeground(idx) {
-        if (fgRestoreTimer) {
-          clearTimeout(fgRestoreTimer);
-          fgRestoreTimer = null;
-        }
         if (fgIsolatedIndex !== -1 && fgIsolatedIndex !== idx) {
           const prev = moduleObjects[fgIsolatedIndex];
-          prev.floorRing.visible = true;
-          prev.beam.visible = true;
           bgScene.add(prev.root);
           fgIsolatedIndex = -1;
         }
         if (idx !== -1) {
           const curr = moduleObjects[idx];
-          curr.floorRing.visible = false;
-          curr.beam.visible = false;
           fgScene.add(curr.root);
           fgIsolatedIndex = idx;
           fgNeedsFlush = false;
@@ -2342,8 +2392,6 @@
           focusBlurVeil.classList.remove('active');
           if (fgIsolatedIndex !== -1) {
             const m = moduleObjects[fgIsolatedIndex];
-            m.floorRing.visible = true;
-            m.beam.visible = true;
             bgScene.add(m.root);
             fgIsolatedIndex = -1;
           }
@@ -2358,8 +2406,8 @@
         const isDesktop = window.innerWidth >= 1024;
         const aspect = window.innerWidth / window.innerHeight;
 
-        const dist = isDesktop ? 7.4 : (aspect < 0.65 ? 9.6 : 8.2);
-        const camY = isDesktop ? 1.5 : 1.75;
+        const dist = isDesktop ? 7.3 : (aspect < 0.65 ? 9.4 : 8.1);
+        const camY = isDesktop ? 1.35 : 1.55;
         const camPos = pos.clone()
           .add(outward.clone().multiplyScalar(dist))
           .add(new THREE.Vector3(0, camY, 0));
@@ -2370,10 +2418,10 @@
         const lookAt = pos.clone();
         if (isDesktop) {
           const rightShift = window.innerWidth >= 1280 ? 1.65 : 1.42;
-          lookAt.y += 0.62;
+          lookAt.y += 0.44;
           lookAt.add(camRight.multiplyScalar(rightShift));
         } else {
-          lookAt.y -= (aspect < 0.65 ? 1.25 : 0.95);
+          lookAt.y -= (aspect < 0.65 ? 1.35 : 1.0);
         }
 
         targetCamPos.copy(camPos);
@@ -2396,7 +2444,6 @@
           btn.dataset.mag = '3.5';
           btn.textContent = t.label;
           btn.addEventListener('click', () => {
-            SoundFX.tab();
             moduleObjects[idx].subSpinTarget += Math.PI * 0.45;
             renderDetailPanel(idx, ti);
           });
@@ -2413,8 +2460,7 @@
       }
 
       function focusModule(idx) {
-        if (idx < 0 || idx >= MODULES.length || isEnteringHome) return;
-        const wasFocused = focusedIndex !== -1;
+        if (idx < 0 || idx >= MODULES.length || isNavigatingOut) return;
         focusedIndex = idx;
         isCoreHovered = false;
         coreHomeTag.classList.remove('is-hovered');
@@ -2435,13 +2481,10 @@
 
         dockOverviewBtn.classList.remove('is-active');
         dockBtnEls.forEach((b, i) => b.classList.toggle('is-active', i === idx));
-
-        if (wasFocused) SoundFX.glide();
-        else SoundFX.select();
       }
 
       function returnToOverview() {
-        if (focusedIndex === -1 || isEnteringHome) return;
+        if (focusedIndex === -1 || isNavigatingOut) return;
         focusedIndex = -1;
         isExploded = false;
         explodeBtn.classList.remove('is-active');
@@ -2458,11 +2501,10 @@
 
         dockOverviewBtn.classList.add('is-active');
         dockBtnEls.forEach(b => b.classList.remove('is-active'));
-        SoundFX.glide();
       }
 
       function cycleModule(step) {
-        if (isEnteringHome) return;
+        if (isNavigatingOut) return;
         if (focusedIndex === -1) {
           focusModule(step > 0 ? 0 : MODULES.length - 1);
         } else {
@@ -2478,12 +2520,26 @@
       mPrevBtn.addEventListener('click', () => cycleModule(-1));
       mNextBtn.addEventListener('click', () => cycleModule(1));
 
+      // Swipe-down gesture on mobile bottom sheet handle to return to overview
+      let sheetTouchStartY = null;
+      sheetDragHandle.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 1) {
+          sheetTouchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      sheetDragHandle.addEventListener('touchend', (e) => {
+        if (sheetTouchStartY !== null && e.changedTouches && e.changedTouches.length === 1) {
+          const delta = e.changedTouches[0].clientY - sheetTouchStartY;
+          if (delta > 36) returnToOverview();
+        }
+        sheetTouchStartY = null;
+      }, { passive: true });
+
       explodeBtn.addEventListener('click', () => {
         if (focusedIndex === -1) return;
         isExploded = !isExploded;
         explodeBtn.classList.toggle('is-active', isExploded);
         explodeBtn.textContent = isExploded ? 'Assemble' : 'Explode';
-        SoundFX.tab();
       });
 
       window.addEventListener('keydown', (e) => {
@@ -2495,7 +2551,7 @@
 
       let wheelCooldown = 0;
       window.addEventListener('wheel', (e) => {
-        if (e.target.closest('#detail-panel') || isEnteringHome) return;
+        if (e.target.closest('#detail-panel') || isNavigatingOut) return;
         const now = performance.now();
         if (now - wheelCooldown < 460) return;
         if (Math.abs(e.deltaY) > 24) {
@@ -2506,7 +2562,7 @@
 
       // Pointer / Touch Drag & Tap on Unified Interaction Layer
       interactionStage.addEventListener('pointerdown', (e) => {
-        if (isEnteringHome) return;
+        if (isNavigatingOut) return;
         isPointerDown = true;
         pointerMoved = false;
         lastPointerX = e.clientX;
@@ -2515,7 +2571,7 @@
       });
 
       interactionStage.addEventListener('pointermove', (e) => {
-        if (isEnteringHome) return;
+        if (isNavigatingOut) return;
         const w = window.innerWidth;
         const h = window.innerHeight;
         mouseNDC.x = (e.clientX / w) * 2 - 1;
@@ -2528,7 +2584,7 @@
 
           if (focusedIndex === -1) {
             targetOrbitTheta -= dx * 0.0058;
-            targetOrbitPhi = Math.max(0.28, Math.min(0.95, targetOrbitPhi + dy * 0.004));
+            targetOrbitPhi = Math.max(0.24, Math.min(0.92, targetOrbitPhi + dy * 0.004));
           } else {
             const mod = moduleObjects[focusedIndex];
             mod.pivot.rotation.y += dx * 0.0105;
@@ -2554,7 +2610,7 @@
       });
 
       interactionStage.addEventListener('pointerup', (e) => {
-        if (isPointerDown && !pointerMoved && !isEnteringHome) {
+        if (isPointerDown && !pointerMoved && !isNavigatingOut) {
           mouseNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
           mouseNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
           raycaster.setFromCamera(mouseNDC, camera);
@@ -2583,13 +2639,10 @@
       });
 
       /* -----------------------------------------------------------------------
-         12. LIVE MATERIAL THEME SWITCHER (COBALT GLASS <-> MALACHITE) & AUDIO
+         11. LIVE THEME SWITCHER (LIGHT <-> DARK)
          ----------------------------------------------------------------------- */
       const themeBtn = document.getElementById('theme-btn');
       const themeLabel = document.getElementById('theme-label');
-      const audioBtn = document.getElementById('audio-btn');
-      const audioLabel = document.getElementById('audio-label');
-      const audioDot = document.getElementById('audio-dot');
 
       function applyTheme(key) {
         currentThemeKey = key;
@@ -2601,7 +2654,6 @@
 
         renderBackdropTexture(key);
 
-        bgScene.fog.color.setHex(t.bgHex);
         bgLights.rim.color.setHex(t.primaryHex);
         fgLights.rim.color.setHex(t.primaryHex);
         bgLights.fill.color.setHex(t.accentHex);
@@ -2609,8 +2661,6 @@
 
         materialRegistry.forEach(entry => {
           entry.mat.color.setHex(getRoleColor(entry.role, t));
-          if (entry.role === 'grid') entry.mat.opacity = t.gridOpacity;
-          else if (entry.kind === 'points') entry.mat.opacity = t.particleOpacity;
           entry.mat.needsUpdate = true;
         });
 
@@ -2623,7 +2673,6 @@
       themeLabel.textContent = THEMES[currentThemeKey].label;
 
       themeBtn.addEventListener('click', (e) => {
-        SoundFX.tab();
         if (window.SGExtras && typeof window.SGExtras.toggleTheme === 'function') {
           window.SGExtras.toggleTheme(e);
         } else {
@@ -2646,19 +2695,8 @@
         }
       });
 
-      audioBtn.addEventListener('click', () => {
-        SoundFX.enabled = !SoundFX.enabled;
-        audioLabel.textContent = SoundFX.enabled ? 'ON' : 'OFF';
-        audioBtn.classList.toggle('is-active', SoundFX.enabled);
-        audioDot.style.backgroundColor = SoundFX.enabled ? 'var(--accent-vivid)' : 'var(--text-dim)';
-        if (SoundFX.enabled) {
-          SoundFX.unlock();
-          SoundFX.tab();
-        }
-      });
-
       /* -----------------------------------------------------------------------
-         13. 3D-TO-SCREEN PROJECTION & ARCHITECTURAL LEADER LINES
+         12. 3D-TO-SCREEN PROJECTION & ARCHITECTURAL LEADER LINES
          ----------------------------------------------------------------------- */
       const hoverCalloutEl = document.getElementById('hover-callout');
       const hcCode = document.getElementById('hc-code');
@@ -2685,16 +2723,19 @@
       function updateOverlays() {
         const w = window.innerWidth;
         const h = window.innerHeight;
-        const safeTop = w < 768 ? 112 : 76;
-        const safeBottom = h - 78;
+        const isMobile = w < 768;
+        const safeTop = isMobile ? 104 : 76;
+        const safeBottom = h - (isMobile ? 74 : 78);
+        const sidePad = isMobile ? 56 : 36;
 
         // 1. Central Home Portal Tag
-        if (focusedIndex === -1 && !isEnteringHome) {
+        if (focusedIndex === -1 && !isNavigatingOut) {
           const corePos = coreGroup.getWorldPosition(new THREE.Vector3());
-          corePos.y += 2.25;
+          corePos.y += 2.22;
           const corePt = projectToScreen(corePos);
-          if (corePt.visible && corePt.x > 24 && corePt.x < w - 24 && corePt.y > safeTop && corePt.y < safeBottom) {
-            coreHomeTag.style.left = `${corePt.x.toFixed(1)}px`;
+          if (corePt.visible && corePt.y > safeTop && corePt.y < safeBottom) {
+            const clampedX = Math.max(sidePad, Math.min(w - sidePad, corePt.x));
+            coreHomeTag.style.left = `${clampedX.toFixed(1)}px`;
             coreHomeTag.style.top = `${corePt.y.toFixed(1)}px`;
             coreHomeTag.style.opacity = (hoveredIndex === -1 || isCoreHovered) ? '1' : '0.45';
             coreHomeTag.style.pointerEvents = 'auto';
@@ -2707,20 +2748,21 @@
           coreHomeTag.style.pointerEvents = 'none';
         }
 
-        // 2. Five Orbiting Module Tags
+        // 2. Five Orbiting Module Tags (clamped safely on mobile edges)
         moduleObjects.forEach((modObj, i) => {
           const el = projectedLabelEls[i];
-          if (focusedIndex !== -1 || isEnteringHome) {
+          if (focusedIndex !== -1 || isNavigatingOut) {
             el.style.opacity = '0';
             el.style.pointerEvents = 'none';
             return;
           }
           const labelWorld = modObj.pivot.getWorldPosition(new THREE.Vector3());
-          labelWorld.y += 1.56;
+          labelWorld.y += 1.54;
           const pt = projectToScreen(labelWorld);
 
-          if (pt.visible && pt.x > 24 && pt.x < w - 24 && pt.y > safeTop && pt.y < safeBottom) {
-            el.style.left = `${pt.x.toFixed(1)}px`;
+          if (pt.visible && pt.y > safeTop && pt.y < safeBottom && pt.x > -20 && pt.x < w + 20) {
+            const clampedX = Math.max(sidePad, Math.min(w - sidePad, pt.x));
+            el.style.left = `${clampedX.toFixed(1)}px`;
             el.style.top = `${pt.y.toFixed(1)}px`;
             el.style.opacity = (hoveredIndex === -1 && !isCoreHovered) || hoveredIndex === i ? '1' : '0.4';
             el.style.pointerEvents = 'auto';
@@ -2731,7 +2773,7 @@
         });
 
         // 3. Desktop Overview Hover Callout
-        if (focusedIndex === -1 && !isEnteringHome && w >= 768 && (isCoreHovered || hoveredIndex !== -1)) {
+        if (focusedIndex === -1 && !isNavigatingOut && !isMobile && (isCoreHovered || hoveredIndex !== -1)) {
           let anchor, codeStr, titleStr, descStr, ctaStr;
           if (isCoreHovered) {
             anchor = projectToScreen(coreGroup.getWorldPosition(new THREE.Vector3()));
@@ -2774,7 +2816,7 @@
         }
 
         // 4. Desktop Inspection Architectural Leader Line
-        if (focusedIndex !== -1 && !isEnteringHome && w >= 1024) {
+        if (focusedIndex !== -1 && !isNavigatingOut && w >= 1024) {
           const modObj = moduleObjects[focusedIndex];
           const anchor = projectToScreen(modObj.pivot.getWorldPosition(new THREE.Vector3()));
           const panelRect = detailPanel.getBoundingClientRect();
@@ -2785,7 +2827,7 @@
           if (targetX - startX > 36) {
             const midX = startX + (targetX - startX) * 0.45;
             detailTetherLine.setAttribute('points', `${startX},${anchor.y} ${midX},${anchor.y} ${midX + 20},${targetY} ${targetX},${targetY}`);
-            detailTetherLine.setAttribute('opacity', '0.55');
+            detailTetherLine.setAttribute('opacity', '0.58');
             detailTetherDot.setAttribute('cx', startX);
             detailTetherDot.setAttribute('cy', anchor.y);
             detailTetherDot.setAttribute('opacity', '0.9');
@@ -2800,7 +2842,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         14. FLUID FRAME-RATE-INDEPENDENT RENDER LOOP (DUAL PASS + MAGNETICS)
+         13. FLUID FRAME-RATE-INDEPENDENT RENDER LOOP (DUAL PASS + MAGNETICS)
          ----------------------------------------------------------------------- */
       const clock = new THREE.Clock();
 
@@ -2815,24 +2857,17 @@
 
         stepMagneticButtons(dt);
 
-        if (portalCoversWebGL) return;
-
-        calibRings.forEach(r => {
-          if (r.userData.speed) r.rotation.z += r.userData.speed * dt;
-        });
-        particleField.rotation.y += 0.015 * dt;
-
-        coreHoverAmount = damp(coreHoverAmount, (isCoreHovered || isEnteringHome) ? 1 : 0, 8, dt);
-        const coreBoost = 1 + coreHoverAmount * 1.45 + (isEnteringHome ? 2.5 : 0);
+        coreHoverAmount = damp(coreHoverAmount, (isCoreHovered || isNavigatingOut) ? 1 : 0, 8, dt);
+        const coreBoost = 1 + coreHoverAmount * 1.45 + (isNavigatingOut ? 2.2 : 0);
 
         coreOctFill.rotation.y += 0.2 * coreBoost * dt;
         coreOctEdges.rotation.y = coreOctFill.rotation.y;
         gRing1.rotation.z += 0.22 * coreBoost * dt;
         gRing2.rotation.z -= 0.16 * coreBoost * dt;
         gRing3.rotation.y += 0.12 * coreBoost * dt;
-        coreGroup.position.y = 0.45 + Math.sin(t * 1.1) * 0.08 + coreHoverAmount * 0.16;
+        coreGroup.position.y = 0.25 + Math.sin(t * 1.1) * 0.08 + coreHoverAmount * 0.16;
 
-        const targetCoreScale = 1 + coreHoverAmount * 0.12 + (isEnteringHome ? 0.22 : 0);
+        const targetCoreScale = 1 + coreHoverAmount * 0.12 + (isNavigatingOut ? 0.18 : 0);
         coreGroup.scale.setScalar(damp(coreGroup.scale.x, targetCoreScale, 8, dt));
 
         if (signalPulseObj && signalCurveRef) {
@@ -2850,8 +2885,8 @@
           m.focusAmount = damp(m.focusAmount, isFocused ? 1 : 0, 7, dt);
           m.explodeAmount = damp(m.explodeAmount, (isFocused && isExploded) ? 1 : 0, 6.5, dt);
 
-          const baseFloat = 0.48 + Math.sin(t * 1.15 + idx * 1.25) * 0.075;
-          const targetY = baseFloat + m.hoverAmount * 0.34 + m.focusAmount * 0.28 - (isReceded ? 0.3 : 0);
+          const baseFloat = 0.28 + Math.sin(t * 1.15 + idx * 1.25) * 0.08;
+          const targetY = baseFloat + m.hoverAmount * 0.34 + m.focusAmount * 0.26 - (isReceded ? 0.28 : 0);
           m.pivot.position.y = damp(m.pivot.position.y, targetY, 8, dt);
 
           const targetScale = (isReceded ? 0.72 : 1.0) + m.hoverAmount * 0.14 + m.focusAmount * 0.16;
@@ -2868,14 +2903,6 @@
             m.subSpinTarget -= step;
           }
 
-          const baseBeam = currentThemeKey === 'dark' ? 0.042 : 0.028;
-          const targetBeamOp = isReceded ? 0.01 : (baseBeam + m.hoverAmount * 0.065);
-          m.beamMat.opacity = damp(m.beamMat.opacity, targetBeamOp, 8, dt);
-
-          const haloActive = Math.max(m.hoverAmount, m.focusAmount);
-          m.haloMat.opacity = haloActive * 0.52;
-          m.halo.scale.setScalar(1 + haloActive * 0.24);
-
           m.parts.forEach(part => {
             const dest = part.userData.basePos.clone()
               .addScaledVector(part.userData.hoverOffset, m.hoverAmount)
@@ -2885,23 +2912,23 @@
           });
         });
 
-        if (focusedIndex === -1 && !isEnteringHome) {
+        if (focusedIndex === -1 && !isNavigatingOut) {
           if (!isPointerDown) targetOrbitTheta += 0.028 * dt;
           orbitTheta = damp(orbitTheta, targetOrbitTheta, 5.5, dt);
           orbitPhi = damp(orbitPhi, targetOrbitPhi, 5.5, dt);
 
           const aspect = window.innerWidth / window.innerHeight;
           const isSmall = window.innerWidth < 768;
-          const r = isSmall ? (aspect < 0.65 ? 24.5 : 21.5) : 18.6;
+          const r = isSmall ? (aspect < 0.6 ? 25.0 : (aspect < 0.75 ? 22.8 : 20.4)) : 18.2;
           targetCamPos.set(
             Math.sin(orbitTheta) * Math.cos(orbitPhi) * r,
-            Math.sin(orbitPhi) * r + 0.65,
+            Math.sin(orbitPhi) * r + 0.45,
             Math.cos(orbitTheta) * Math.cos(orbitPhi) * r
           );
-          targetLookAt.set(0, isSmall ? -0.95 : -0.82, 0);
+          targetLookAt.set(0, isSmall ? -0.45 : -0.35, 0);
         }
 
-        const camLerp = 1 - Math.exp(-(isEnteringHome ? 4.2 : 5.4) * dt);
+        const camLerp = 1 - Math.exp(-(isNavigatingOut ? 4.2 : 5.4) * dt);
         const lookLerp = 1 - Math.exp(-6.2 * dt);
         currentCamPos.lerp(targetCamPos, camLerp);
         currentLookAt.lerp(targetLookAt, lookLerp);
@@ -2934,9 +2961,23 @@
         if (focusedIndex !== -1) computeFocusCamera(focusedIndex);
       });
 
-      window.onload = function () {
+      // Dismiss initial loading screen smoothly once fonts & first WebGL frames are ready
+      function finishInitialLoad() {
         animate();
-      };
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const minHold = reduced ? 160 : 620;
+        const elapsed = performance.now() - pageStartTime;
+        const remaining = Math.max(0, minHold - elapsed);
+        setTimeout(() => {
+          if (!isNavigatingOut) hideTransitionVeil();
+        }, remaining);
+      }
+
+      if (document.readyState === 'complete') {
+        finishInitialLoad();
+      } else {
+        window.addEventListener('load', finishInitialLoad, { once: true });
+      }
     })();
   </script>
 </body>
