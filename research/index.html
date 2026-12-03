@@ -1,780 +1,2433 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Research & Publications: Samriddha Ganguly</title>
-  <meta property="og:title" content="Research & Publications — Samriddha Ganguly">
-  <meta property="og:description" content="Research in condensed matter, topology, and quantum systems.">
-  <meta property="og:url" content="https://samriddhaganguly.github.io/research/">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link rel="stylesheet" href="/style.css"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Research &amp; Publications | Samriddha Ganguly</title>
+  <meta name="description" content="Research in condensed matter, topology, unconventional superconductivity, and quantum systems by Samriddha Ganguly." />
+  <meta property="og:title" content="Research &amp; Publications | Samriddha Ganguly" />
+  <meta property="og:description" content="Research in condensed matter, topology, and quantum systems." />
+  <meta property="og:url" content="https://samriddhaganguly.github.io/research/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
+
+  <!-- Instant pre-paint theme sync -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Formal Physics Literature Typography (STIX Two Text + IBM Plex Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Site-wide Search, Keyboard Shortcuts & Radial Theme Controller -->
+  <script src="/site-extras.js" defer></script>
 
   <style>
-    /* ─── PAGE-LEVEL NAV ANCHOR BAR ─── */
-    .section-nav {
+    /* =========================================================================
+       MATERIAL OBSERVATORY PALETTE
+       Dark Mode  = Cobalt Glass (#020A24, #0A297E, #1F68FF, #BAD6FF)
+       Light Mode = Terracotta   (#3B160C, #9C4126, #DD8259, #F6D2BA)
+       ========================================================================= */
+    :root {
+      --serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --bg: #020a24;
+      --bg-intermediary: #020a24;
+      --bg-intermediary-glow: rgba(10, 41, 126, 0.34);
+      --intermediary-ink: #bad6ff;
+      --intermediary-sub: rgba(237, 243, 255, 0.74);
+      --intermediary-track: rgba(186, 214, 255, 0.16);
+      --intermediary-bar: #bad6ff;
+      --intermediary-rule: rgba(186, 214, 255, 0.12);
+
+      --bg-nav: rgba(2, 10, 34, 0.82);
+      --bg-subnav: rgba(2, 10, 34, 0.74);
+      --bg-panel: rgba(3, 12, 40, 0.87);
+      --bg-well: rgba(1, 6, 22, 0.85);
+      --bg-well-hover: rgba(8, 28, 88, 0.82);
+      --bg-well-active: rgba(16, 56, 168, 0.48);
+      --bg-chip: rgba(10, 41, 126, 0.36);
+
+      --accent: #6da3ff;
+      --accent-vivid: #1f68ff;
+      --accent-ice: #bad6ff;
+      --accent-rgb: 31, 104, 255;
+      --accent-ice-rgb: 186, 214, 255;
+      --accent2: #8aaee6;
+
+      --text: #edf3ff;
+      --text-muted: #a6bce2;
+      --text-dim: #6f88b8;
+
+      --border: rgba(186, 214, 255, 0.18);
+      --border-hover: rgba(109, 163, 255, 0.68);
+      --border-subtle: rgba(186, 214, 255, 0.09);
+
+      --well-shadow:
+        inset 0 2px 5px rgba(0, 3, 12, 0.92),
+        inset 0 1px 1px rgba(0, 3, 12, 0.96),
+        inset 0 -1px 0 rgba(186, 214, 255, 0.14),
+        0 1px 0 rgba(186, 214, 255, 0.05);
+      --well-shadow-hover:
+        inset 0 2px 6px rgba(0, 4, 16, 0.88),
+        inset 0 -1px 0 rgba(186, 214, 255, 0.26),
+        0 0 0 1px rgba(31, 104, 255, 0.24),
+        0 6px 18px -8px rgba(31, 104, 255, 0.36);
+      --well-shadow-active:
+        inset 0 3px 8px rgba(0, 4, 18, 0.95),
+        inset 0 0 0 1px rgba(109, 163, 255, 0.36),
+        0 1px 0 rgba(186, 214, 255, 0.1);
+      --panel-shadow:
+        0 24px 60px -18px rgba(0, 4, 18, 0.72),
+        inset 0 1px 0 rgba(186, 214, 255, 0.14),
+        0 0 0 1px rgba(31, 104, 255, 0.14);
+      --panel-top-rule: linear-gradient(90deg, transparent, #0a297e 18%, #1f68ff 50%, #bad6ff 82%, transparent);
+      --vignette-edge: rgba(1, 5, 20, 0.72);
+      --swatch-next: #dd8259;
+
+      --max-w: 1120px;
+      --nav-h: 64px;
+      --subnav-h: 52px;
+    }
+
+    [data-theme="light"] {
+      --bg: #dd8259;
+      --bg-intermediary: #f6d2ba;
+      --bg-intermediary-glow: rgba(221, 130, 89, 0.36);
+      --intermediary-ink: #3b160c;
+      --intermediary-sub: rgba(59, 22, 12, 0.78);
+      --intermediary-track: rgba(59, 22, 12, 0.16);
+      --intermediary-bar: #9c4126;
+      --intermediary-rule: rgba(59, 22, 12, 0.14);
+
+      --bg-nav: rgba(251, 234, 222, 0.88);
+      --bg-subnav: rgba(249, 227, 211, 0.82);
+      --bg-panel: rgba(252, 238, 228, 0.91);
+      --bg-well: rgba(242, 207, 184, 0.84);
+      --bg-well-hover: rgba(235, 190, 161, 0.94);
+      --bg-well-active: rgba(156, 65, 38, 0.22);
+      --bg-chip: rgba(156, 65, 38, 0.12);
+
+      --accent: #9c4126;
+      --accent-vivid: #9c4126;
+      --accent-ice: #f6d2ba;
+      --accent-rgb: 156, 65, 38;
+      --accent-ice-rgb: 246, 210, 186;
+      --accent2: #6d2a17;
+
+      --text: #3b160c;
+      --text-muted: #5f2918;
+      --text-dim: #7f412d;
+
+      --border: rgba(59, 22, 12, 0.24);
+      --border-hover: rgba(59, 22, 12, 0.62);
+      --border-subtle: rgba(59, 22, 12, 0.13);
+
+      --well-shadow:
+        inset 0 2px 4px rgba(59, 22, 12, 0.22),
+        inset 0 1px 1px rgba(59, 22, 12, 0.16),
+        inset 0 -1px 0 rgba(255, 245, 238, 0.86),
+        0 1px 0 rgba(255, 245, 238, 0.5);
+      --well-shadow-hover:
+        inset 0 2px 5px rgba(59, 22, 12, 0.26),
+        inset 0 -1px 0 rgba(255, 245, 238, 0.92),
+        0 0 0 1px rgba(156, 65, 38, 0.22),
+        0 6px 16px -8px rgba(59, 22, 12, 0.3);
+      --well-shadow-active:
+        inset 0 3px 7px rgba(59, 22, 12, 0.32),
+        inset 0 0 0 1px rgba(156, 65, 38, 0.4),
+        0 1px 0 rgba(255, 245, 238, 0.78);
+      --panel-shadow:
+        0 24px 56px -18px rgba(59, 22, 12, 0.32),
+        inset 0 1px 0 rgba(255, 245, 238, 0.88),
+        0 0 0 1px rgba(59, 22, 12, 0.18);
+      --panel-top-rule: linear-gradient(90deg, transparent, #3b160c 16%, #9c4126 48%, #dd8259 78%, #f6d2ba 94%, transparent);
+      --vignette-edge: rgba(59, 22, 12, 0.32);
+      --swatch-next: #1f68ff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.65;
+      font-variant-numeric: lining-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    body.drawer-open {
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       RADIAL IRIS THEME TRANSITION (VIEW TRANSITIONS API)
+       ========================================================================= */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-new(root) {
+      animation: themeIrisReveal 0.54s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes themeIrisReveal {
+      from { clip-path: circle(0px at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
+      to { clip-path: circle(150vmax at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
+    }
+
+    /* =========================================================================
+       FIXED TEXTURED BACKDROP CANVAS & VIGNETTE
+       ========================================================================= */
+    #texture-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .atmosphere-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 35%, transparent 52%, var(--vignette-edge) 100%);
+      transition: background 0.45s ease;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 95;
+      background: var(--accent-vivid);
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================================================
+       OUTBOUND-ONLY INTERMEDIARY PHYSICS PAGE
+       ========================================================================= */
+    #page-stage {
+      position: relative;
+      z-index: 2;
+      opacity: 1;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #page-stage.stage-hidden {
+      opacity: 0;
+      transform: scale(0.992);
+      pointer-events: none;
+    }
+
+    #physics-transition-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-intermediary);
+      background-image: radial-gradient(circle at 50% 45%, var(--bg-intermediary-glow) 0%, var(--bg-intermediary) 66%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s ease;
+    }
+    #physics-transition-veil.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #physics-transition-veil::before {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border: 1px solid var(--intermediary-rule);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      #physics-transition-veil::before { inset: 28px; }
+    }
+
+    .loader-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 24px;
+      transform: translateY(8px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+    #physics-transition-veil.visible .loader-inner {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    #physics-glyph-canvas {
+      width: 144px;
+      height: 144px;
+      display: block;
+    }
+    @media (min-width: 640px) {
+      #physics-glyph-canvas {
+        width: 172px;
+        height: 172px;
+      }
+    }
+
+    .loader-track {
+      width: 138px;
+      height: 2px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--intermediary-track);
+      position: relative;
+    }
+    @media (min-width: 640px) {
+      .loader-track { width: 162px; }
+    }
+    .loader-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: 2px;
+      background: var(--intermediary-bar);
+      will-change: width;
+    }
+    .loader-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--intermediary-ink);
+      text-align: center;
+    }
+    .loader-sub {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--intermediary-sub);
+      letter-spacing: 0.02em;
+      margin-top: -8px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       INDENTED MAGNETIC BUTTONS & ARCHITECTURAL SURFACES
+       ========================================================================= */
+    .ui-btn,
+    .ui-pill {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      overflow: hidden;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      box-shadow: var(--well-shadow);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 0.56rem 1.05rem;
+      will-change: transform;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition:
+        color 0.2s ease,
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+
+    .ui-btn::after,
+    .ui-pill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.26), transparent 72%);
+      transition: opacity 0.25s ease;
+    }
+    .ui-btn:hover::after,
+    .ui-pill:hover::after { opacity: 1; }
+
+    .ui-btn:hover,
+    .ui-pill:hover {
+      color: var(--text);
+      background: var(--bg-well-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+
+    .ui-btn:active,
+    .ui-pill:active {
+      box-shadow: var(--well-shadow-active);
+      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.975);
+    }
+
+    .ui-btn.is-primary,
+    .ui-btn.is-active,
+    .ui-pill.is-active {
+      color: var(--text);
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
+    }
+    .ui-btn.is-primary::before,
+    .ui-btn.is-active::before,
+    .ui-pill.is-active::before {
+      content: '';
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent-vivid);
+      pointer-events: none;
+    }
+
+    .ui-icon-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+    }
+
+    .theme-swatch {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--swatch-next);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.45);
+      transition: background-color 0.35s ease;
+    }
+
+    .glass-sheet {
+      position: relative;
+      background: var(--bg-panel);
+      backdrop-filter: blur(22px) saturate(128%);
+      -webkit-backdrop-filter: blur(22px) saturate(128%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--panel-shadow);
+      overflow: hidden;
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-sheet::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: var(--panel-top-rule);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       TOP NAVIGATION & STICKY SECTION ANCHOR SUB-NAV
+       ========================================================================= */
+    .site-nav {
       position: sticky;
       top: 0;
-      z-index: 90;
-      background: var(--bg);
+      z-index: 60;
+      height: var(--nav-h);
+      background: var(--bg-nav);
+      backdrop-filter: blur(22px) saturate(130%);
+      -webkit-backdrop-filter: blur(22px) saturate(130%);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      gap: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
     }
-    .section-nav::-webkit-scrollbar { display: none; }
-    .section-nav a {
+    .nav-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 3vw, 2rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.2s ease;
+    }
+    .nav-logo span {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .nav-logo:hover { color: var(--accent); }
+
+    .nav-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-links a {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.62rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
       font-family: var(--mono);
-      font-size: 0.63rem;
-      letter-spacing: 0.12em;
+      font-size: 10px;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--text-muted);
       text-decoration: none;
-      padding: 0.85rem 1.6rem;
       white-space: nowrap;
-      border-bottom: 2px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .section-nav a:hover,
-    .section-nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
-
-    /* ─── SHARED SECTION DIVIDER ─── */
-    .page-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 0;
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--bg-well);
+      border-color: var(--border-subtle);
+      box-shadow: var(--well-shadow);
     }
-
-    /* ════════════════════════════════
-       RESEARCH STYLES
-    ════════════════════════════════ */
-    .research-areas {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      background: var(--border);
-      margin-bottom: 5rem;
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
     }
-    .ra-item {
-      background: var(--bg);
-      padding: 2.5rem 3rem;
-      display: grid;
-      grid-template-columns: 60px 1fr;
-      gap: 2rem;
-      align-items: start;
-      transition: background 0.3s;
-      position: relative;
-      overflow: hidden;
-    }
-    .ra-item::before {
+    .nav-links a.active::after {
       content: '';
       position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: var(--accent);
-      transform: scaleY(0);
-      transition: transform 0.4s;
-    }
-    .ra-item:hover { background: var(--bg2); }
-    .ra-item:hover::before { transform: scaleY(1); }
-    .ra-num {
-      font-family: var(--mono);
-      font-size: 2rem;
-      font-weight: 300;
-      color: var(--text-dim);
-      line-height: 1;
-      padding-top: 4px;
-    }
-    .ra-title {
-      font-family: var(--serif);
-      font-size: 1.5rem;
-      font-weight: 400;
-      margin-bottom: 0.75rem;
-      line-height: 1.2;
-    }
-    .ra-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.85;
-      max-width: 700px;
-      margin-bottom: 1rem;
-    }
-    .ra-topics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.75rem;
+      left: 22%;
+      right: 22%;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent-vivid);
     }
 
-    /* Current direction banner */
-    .direction-banner {
-      border: 1px solid rgba(122, 162, 247,0.25);
-      padding: 2rem 2.5rem;
-      background: rgba(122, 162, 247,0.04);
-      margin-bottom: 4rem;
-    }
-    .direction-banner strong {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--accent);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 0.6rem;
-    }
-    .direction-banner p {
-      font-size: 0.93rem;
-      color: var(--text-muted);
-      line-height: 1.8;
-    }
-
-    /* Methods grid */
-    .methods-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1px;
-      background: var(--border);
-    }
-    .method-card {
-      background: var(--bg2);
-      padding: 1.75rem;
-      transform: translateY(0);
-      box-shadow: 0 0 0 rgba(0,0,0,0);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      cursor: default;
-    }
-    .method-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.18);
-      border-top: 2px solid var(--accent);
-    }
-    .method-card h4 {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--accent);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
-    .method-card ul { list-style: none; }
-    .method-card li {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      padding: 0.3rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.03);
+    .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.5rem;
+      flex-shrink: 0;
     }
-    .method-card li::before { content: '·'; color: var(--accent); }
+    .nav-theme-btn {
+      padding: 0.44rem 0.8rem;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+    }
 
-    /* ════════════════════════════════
-       PUBLICATIONS STYLES
-    ════════════════════════════════ */
+    .nav-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-menu-btn span {
+      display: block;
+      width: 15px;
+      height: 1.5px;
+      background: currentColor;
+      border-radius: 1px;
+      transition: transform 0.26s ease, opacity 0.2s ease;
+    }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
 
-    /* Stats banner */
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .nav-menu-btn { display: inline-flex; }
+    }
+
+    /* Sticky Sub-Nav cleanly docked below primary nav */
+    .sub-nav {
+      position: sticky;
+      top: var(--nav-h);
+      z-index: 50;
+      height: var(--subnav-h);
+      background: var(--bg-subnav);
+      backdrop-filter: blur(18px) saturate(124%);
+      -webkit-backdrop-filter: blur(18px) saturate(124%);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .sub-nav-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 3vw, 2rem);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sub-nav-inner::-webkit-scrollbar { display: none; }
+    .sub-nav a {
+      padding: 0.38rem 0.8rem;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Mobile Navigation Drawer */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(1, 5, 18, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      z-index: 75;
+      background: var(--bg-panel);
+      backdrop-filter: blur(26px) saturate(135%);
+      -webkit-backdrop-filter: blur(26px) saturate(135%);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--panel-shadow);
+      padding: calc(1.1rem + env(safe-area-inset-top, 0px)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .drawer-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .drawer-nav {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+    .drawer-nav a {
+      justify-content: space-between;
+      padding: 0.72rem 0.95rem;
+      font-size: 10.5px;
+    }
+
+    /* =========================================================================
+       PAGE SHELL & TYPOGRAPHY
+       ========================================================================= */
+    .page-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(1.35rem, 3.2vw, 2.5rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 4.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.4rem, 2.8vw, 2.25rem);
+    }
+
+    .sheet-pad {
+      padding: clamp(1.4rem, 3.4vw, 2.75rem);
+    }
+
+    .anchor-target {
+      scroll-margin-top: calc(var(--nav-h) + var(--subnav-h) + 18px);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .page-title {
+      margin: 0 0 0.85rem;
+      font-family: var(--serif);
+      font-size: clamp(2.25rem, 5vw, 3.85rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.018em;
+      color: var(--text);
+    }
+    .page-title em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      font-size: clamp(1rem, 1.35vw, 1.12rem);
+      line-height: 1.72;
+      color: var(--text-muted);
+      max-width: 64ch;
+    }
+
+    .section-head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: clamp(1.25rem, 2.5vw, 1.85rem);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.012em;
+      color: var(--text);
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    /* =========================================================================
+       SECTION 1: CURRENT DIRECTION
+       ========================================================================= */
+    .direction-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.85fr);
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+    .direction-well {
+      padding: 1.45rem 1.55rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+    }
+    .direction-well.is-aside {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+    .direction-kicker {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+    }
+    .direction-copy {
+      margin: 0;
+      font-size: 0.99rem;
+      line-height: 1.78;
+      color: var(--text-muted);
+    }
+    .direction-copy em { color: var(--text); }
+    .direction-meta-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+    .direction-meta-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .direction-meta-item strong {
+      color: var(--text);
+      font-weight: 500;
+      text-align: right;
+    }
+    @media (max-width: 880px) {
+      .direction-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================================
+       SECTION 2: RESEARCH TOPICS (5 ARCHITECTURAL CARDS)
+       ========================================================================= */
+    .topics-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .topic-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 1.4rem;
+      padding: 1.55rem 1.7rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      transition: border-color 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .topic-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-well-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+    .topic-num {
+      font-family: var(--mono);
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--accent);
+      line-height: 1.1;
+      padding-top: 2px;
+      letter-spacing: -0.02em;
+    }
+    .topic-title {
+      margin: 0 0 0.65rem;
+      font-family: var(--serif);
+      font-size: clamp(1.22rem, 2vw, 1.45rem);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .topic-desc {
+      margin: 0 0 0.75rem;
+      font-size: 0.96rem;
+      line-height: 1.76;
+      color: var(--text-muted);
+      max-width: 72ch;
+    }
+    .topic-desc:last-of-type { margin-bottom: 1rem; }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+    .tag-chip {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      padding: 0.24rem 0.6rem;
+      border-radius: 4px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+    @media (max-width: 640px) {
+      .topic-card {
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+        padding: 1.2rem 1.25rem;
+      }
+      .topic-num { font-size: 1.05rem; }
+    }
+
+    /* =========================================================================
+       SECTION 3: METHODS & TOOLS (BALANCED 3 + 2 GRID ON DESKTOP)
+       ========================================================================= */
+    .methods-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .method-card {
+      grid-column: span 2;
+      padding: 1.4rem 1.45rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .method-card:nth-child(4),
+    .method-card:nth-child(5) {
+      grid-column: span 3;
+    }
+    .method-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-well-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+    .method-card h3 {
+      margin: 0 0 0.85rem;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      line-height: 1.45;
+    }
+    .method-card ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .method-card li {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      padding: 0.42rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      line-height: 1.5;
+    }
+    .method-card li:last-child { border-bottom: none; padding-bottom: 0; }
+    .method-card li::before {
+      content: '\2022';
+      color: var(--accent);
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+    @media (max-width: 940px) {
+      .methods-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .method-card,
+      .method-card:nth-child(4) { grid-column: span 1; }
+      .method-card:nth-child(5) { grid-column: span 2; }
+    }
+    @media (max-width: 620px) {
+      .methods-grid { grid-template-columns: 1fr; }
+      .method-card,
+      .method-card:nth-child(4),
+      .method-card:nth-child(5) { grid-column: span 1; }
+    }
+
+    /* =========================================================================
+       SECTION 4: PUBLICATIONS (STATS, FILTERS, SMOOTH ABSTRACT DRAWERS)
+       ========================================================================= */
+    .pub-intro {
+      margin: -0.75rem 0 1.6rem;
+      font-size: 0.97rem;
+      line-height: 1.72;
+      color: var(--text-muted);
+      max-width: 64ch;
+    }
+
     .pub-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-      margin-bottom: 4rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.65rem;
     }
-    .stat-box {
-      background: var(--bg2);
-      padding: 1.75rem 2rem;
-      text-align: center;
+    .stat-well {
+      padding: 1.15rem 1.25rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
     }
     .stat-num {
       font-family: var(--serif);
-      font-size: 3rem;
-      font-weight: 300;
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      font-weight: 400;
       color: var(--accent);
       line-height: 1;
-      margin-bottom: 0.5rem;
     }
     .stat-label {
       font-family: var(--mono);
-      font-size: 0.63rem;
-      color: var(--text-muted);
-      letter-spacing: 0.12em;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      color: var(--text-dim);
+      text-align: right;
+    }
+    @media (max-width: 640px) {
+      .pub-stats { grid-template-columns: 1fr; gap: 0.55rem; }
+      .stat-well { padding: 0.85rem 1.1rem; }
     }
 
     .pub-filters {
       display: flex;
-      gap: 0.4rem;
+      align-items: center;
+      gap: 0.5rem;
       flex-wrap: wrap;
-      margin-bottom: 3rem;
+      margin-bottom: 1.45rem;
     }
     .filter-btn {
-      font-family: var(--mono);
-      font-size: 0.63rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.4rem 1rem;
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--bg);
+      padding: 0.44rem 0.92rem;
+      font-size: 9.5px;
     }
 
-    .pub-list { display: flex; flex-direction: column; }
-    .pub-item {
-      display: grid;
-      grid-template-columns: 70px 1fr auto;
-      gap: 1.75rem;
-      align-items: start;
-      padding: 2rem 0;
-      border-bottom: 1px solid var(--border);
-      transition: all 0.2s;
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
     }
-    .pub-item:hover { padding-left: 0.75rem; }
+    .pub-card {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+      gap: 1.25rem;
+      align-items: start;
+      padding: 1.45rem 1.55rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .pub-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-well-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+    .pub-card.is-hidden {
+      display: none;
+    }
     .pub-yr {
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 11px;
+      letter-spacing: 0.12em;
       color: var(--accent);
-      padding-top: 4px;
+      padding-top: 3px;
     }
     .pub-ti {
       font-family: var(--serif);
-      font-size: 1.1rem;
-      font-weight: 400;
-      line-height: 1.4;
-      margin-bottom: 0.4rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 0.35rem;
     }
     .pub-au {
-      font-size: 0.82rem;
+      font-size: 0.93rem;
       color: var(--text-muted);
-      margin-bottom: 0.25rem;
-      line-height: 1.5;
+      margin-bottom: 0.3rem;
+      line-height: 1.55;
     }
-    .pub-au strong { color: var(--accent); font-weight: 500; }
+    .pub-au strong {
+      color: var(--text);
+      font-weight: 600;
+    }
     .pub-ve {
       font-family: var(--mono);
-      font-size: 0.7rem;
+      font-size: 10.5px;
       color: var(--accent2);
-      margin-bottom: 0.6rem;
+      line-height: 1.55;
     }
-    .pub-abstract {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.75;
-      max-width: 700px;
-      margin-top: 0.75rem;
-      display: none;
+    .pub-ve a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(var(--accent-rgb), 0.38);
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
-    .pub-abstract.open { display: block; }
+    .pub-ve a:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
     .pub-badges-row {
       display: flex;
-      gap: 0.4rem;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.8rem;
     }
-    .badge {
-      font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.08em;
-      padding: 0.2rem 0.55rem;
-      border: 1px solid;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
+    .pub-action-btn {
+      padding: 0.3rem 0.72rem;
+      font-size: 9.5px;
     }
-    .badge:hover { opacity: 0.7; }
-    .badge-gold  { border-color: var(--accent);    color: var(--accent); }
-    .badge-blue  { border-color: var(--accent2);   color: var(--accent2); }
-    .badge-purple{ border-color: var(--accent3);   color: var(--accent3); }
-    .badge-dim   { border-color: var(--text-dim);  color: var(--text-muted); }
-
-    .pub-links {
+    .pub-side-actions {
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
-      min-width: 60px;
       align-items: flex-end;
+      gap: 0.45rem;
     }
-    .abs-toggle {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      color: var(--text-dim);
-      background: none;
-      border: none;
-      cursor: pointer;
-      letter-spacing: 0.08em;
-      padding: 0;
-      transition: color 0.2s;
-    }
-    .abs-toggle:hover { color: var(--accent); }
 
-    /* ─── RESPONSIVE ─── */
+    /* Smooth animated accordion for abstracts */
+    .abs-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition:
+        grid-template-rows 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.28s ease,
+        margin-top 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .abs-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.9rem;
+    }
+    .abs-drawer-inner {
+      overflow: hidden;
+    }
+    .abs-box {
+      padding: 0.95rem 1.1rem;
+      border-radius: 5px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.93rem;
+      line-height: 1.72;
+      color: var(--text-muted);
+      max-width: 68ch;
+    }
+
     @media (max-width: 700px) {
-      .ra-item           { grid-template-columns: 1fr; gap: 0.5rem; padding: 2rem; }
-      .ra-num            { font-size: 1.2rem; }
-      .pub-item          { grid-template-columns: 1fr; gap: 0.75rem; }
-      .pub-links         { flex-direction: row; align-items: center; }
-      .pub-stats         { grid-template-columns: 1fr; }
-      .section-nav a     { padding: 0.85rem 1rem; }
+      .pub-card {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+        padding: 1.15rem 1.2rem;
+      }
+      .pub-side-actions {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    /* =========================================================================
+       SECTION 5: PRESENTATIONS & POSTERS
+       ========================================================================= */
+    .poster-card {
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+    }
+    @media (max-width: 700px) {
+      .poster-card { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    .site-footer {
+      margin-top: 0.35rem;
+      padding: 1.35rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      padding: 0.38rem 0.72rem;
+      font-size: 9.5px;
+    }
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    /* =========================================================================
+       SMOOTH SCROLL REVEALS
+       ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1), transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      ::view-transition-old(root),
+      ::view-transition-new(root),
+      .reveal,
+      .abs-drawer,
+      #physics-transition-veil,
+      #page-stage {
+        animation: none !important;
+        transition: opacity 0.2s ease !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
     }
   </style>
 </head>
-
-<script src="script.js"></script>
-  <script src="/site-extras.js" defer></script>
 <body>
+  <!-- Fixed Procedural Material Backdrop: Cobalt Glass (Dark) / Dense Terracotta (Light) -->
+  <canvas id="texture-backdrop" aria-hidden="true"></canvas>
+  <div class="atmosphere-vignette" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-<!-- ══════════════════════════════════════
-     NAV
-══════════════════════════════════════ -->
-<nav>
-  <a href="/" class="nav-logo">S<span>.</span>Ganguly</a>
-  <ul class="nav-links">
-    <li><a href="/home/">Home</a></li>
-    <li><a href="/research/" class="active">Research</a></li>
-    <li><a href="/cv/">About Me</a></li>
-    <li><a href="/blog/">Blog</a></li>
-    <li><a href="/resources/">Resources</a></li>
-    <li><a href="/open_board/">open_board</a></li>
-    <li><a href="/courses/">Courses</a></li>
-    <li><a href="/gallery/">Gallery</a></li>
-    <li><a href="/interests/">Interests</a></li>
-    <li><a href="/contact/">Contact</a></li>
-  </ul>
-  <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
-  <button class="nav-hamburger" id="menuBtn">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- ══════════════════════════════════════
-     PAGE HEADER
-══════════════════════════════════════ -->
-<header class="page-header">
-  <div class="bg-blob" style="width:600px;height:600px;background:radial-gradient(circle,rgba(122, 162, 247,0.06) 0%,transparent 70%);top:-100px;right:-100px;"></div>
-  <div class="bg-blob" style="width:400px;height:400px;background:radial-gradient(circle,rgba(160,123,181,0.05) 0%,transparent 70%);bottom:-60px;left:-60px;"></div>
-  <div class="page-header-inner">
-    <div class="page-eyebrow">IISER Bhopal · Theoretical Physics</div>
-    <h1 class="page-title">Research & <em>Publications</em></h1>
-    <p class="page-subtitle">Exploring topological phases, unconventional superconductivity, and quantum magnetism and the peer-reviewed work that has come out of it.</p>
-  </div>
-</header>
-
-<!-- ══════════════════════════════════════
-     STICKY SECTION NAV
-══════════════════════════════════════ -->
-<nav class="section-nav" id="sectionNav" aria-label="Page sections">
-  <a href="#current"      data-target="current">Current Direction</a>
-  <a href="#topics"       data-target="topics">Research Topics</a>
-  <a href="#methods"      data-target="methods">Methods & Tools</a>
-  <a href="#publications" data-target="publications">Publications</a>
-  <a href="#posters"      data-target="posters">Presentations</a>
-</nav>
-
-<!-- ══════════════════════════════════════
-     SECTION 1 — CURRENT DIRECTION
-══════════════════════════════════════ -->
-<section class="section" id="current" style="background:var(--bg);">
-  <div class="section-inner">
-
-    <div class="direction-banner reveal">
-      <strong>Current Research Direction</strong>
-      <p>For my MS thesis, co-supervised by Prof. Ravi Prakash Singh (IISER Bhopal) and Profs. Julia Meyer and Manuel Houzet (PHELIQS, CEA-IRIG Grenoble), I am studying quasi-two-dimensional Ising superconductivity in the misfit layered compound (PbS)<sub>1.13</sub>TaS<sub>2</sub>. Experimentally, this involves growing single crystals via two-zone chemical vapor transport and characterizing their superconducting properties through XRD, SQUID magnetometry, specific heat, and angular magnetotransport. Theoretically, I use Lawrence-Doniach functionals with symmetry-allowed Lifshitz invariants alongside microscopic spin-orbit Hamiltonians to resolve the gap structure and investigate field-induced finite-momentum pairing. In a parallel theoretical direction with Profs. Meyer and Houzet at CEA-IRIG, I am using energy-resolved quasiclassical Keldysh theory to study whether a uniformly precessing interfacial exchange field in a superconductor-ferromagnetic insulator bilayer can stimulate spin-singlet superconductivity above its equilibrium <em>T<sub>c</sub></em> purely through spin coupling, establishing the non-equilibrium kinetic conditions where sub-gap quasiparticle pumping overcomes heating and pair breaking.</p> <p style="margin-top:1rem;">On a more personal side, I am trying to learn about K-Theoretic Classification of Topological Phases of Matter, trying to well-define myself on the more mathematical aspects of Physics.</p>
-    </div>
-
-  </div>
-</section>
-
-<div class="page-divider"></div>
-
-<!-- ══════════════════════════════════════
-     SECTION 2 — RESEARCH TOPICS
-══════════════════════════════════════ -->
-<section class="section" id="topics" style="background:var(--bg);">
-  <div class="section-inner">
-
-    <div class="section-label">Areas of Focus</div>
-    <h2 class="section-heading">Research <em>Topics</em></h2>
-
-    <div class="research-areas">
-
-      <div class="ra-item reveal">
-        <div class="ra-num">01</div>
-        <div class="ra-content">
-          <h3 class="ra-title">Topological Quantum Matter & Magnetism</h3>
-          <p class="ra-desc">I study topological phases in both electronic and magnetic systems. This includes Chern insulators, symmetry-protected topological phases, and topological magnons. A key focus is on Dirac nodal line (DNL) magnonic phases in layered honeycomb collinear antiferromagnets. I investigate how interlayer spin canting interactions break PT symmetry, induce topological phase transitions, and lead to observable thermal Hall responses.</p>
-          <p class="ra-desc">More broadly I am interested in how crystal symmetries and magnetic order combine to produce non-trivial band topology in bosonic and fermionic systems alike.</p>
-          <div class="ra-topics">
-            <span class="tag">Chern Insulators</span>
-            <span class="tag">Topological Magnons</span>
-            <span class="tag">Honeycomb Antiferromagnets</span>
-            <span class="tag">Thermal Hall Effect</span>
-            <span class="tag">Spin Canting</span>
-            <span class="tag">PT Symmetry</span>
-          </div>
-        </div>
+  <!-- Outbound-Only Intermediary Physics Page (activates only when navigating to another page) -->
+  <div id="physics-transition-veil" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <canvas id="physics-glyph-canvas" width="344" height="344" aria-hidden="true"></canvas>
+      <div class="loader-track" aria-hidden="true">
+        <div class="loader-bar" id="loader-bar"></div>
       </div>
-
-      <div class="ra-item reveal">
-        <div class="ra-num">02</div>
-        <div class="ra-content">
-          <h3 class="ra-title">Topological Superconductivity</h3>
-          <p class="ra-desc">I am fascinated by unconventional superconducting phases where topology protects gapless boundary modes. This includes Majorana zero modes (MZMs) in one-dimensional p-wave superconductors and their realization in proximity-coupled systems. I am interested in the robustness of Majorana modes to disorder, their non-Abelian braiding statistics, and their potential for topological quantum computation.</p>
-          <p class="ra-desc">I also study topological phase transitions driven by the interplay of spin-orbit coupling, magnetism, and superconducting pairing in two-dimensional systems.</p>
-          <div class="ra-topics">
-            <span class="tag">Majorana Zero Modes</span>
-            <span class="tag">p-wave Superconductivity</span>
-            <span class="tag">Topological Phase Transitions</span>
-            <span class="tag">Spin-Orbit Coupling</span>
-            <span class="tag">Non-Abelian Anyons</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="ra-item reveal">
-        <div class="ra-num">03</div>
-        <div class="ra-content">
-          <h3 class="ra-title">Hybrid Superconductor Heterostructures</h3>
-          <p class="ra-desc">Proximity effects at interfaces between superconductors and other quantum materials are a rich playground for emergent physics. I study how superconducting correlations are inherited at SC–semiconductor and SC–magnet interfaces, how Andreev reflection and Crossed Andreev reflection operate in these systems, and what transport signatures can identify topologically non-trivial phases.</p>
-          <p class="ra-desc">I am particularly interested in flat-band systems, altermagnets, and van der Waals heterostructures where topology and correlations intersect in unusual ways.</p>
-          <div class="ra-topics">
-            <span class="tag">Proximity Effect</span>
-            <span class="tag">Andreev Reflection</span>
-            <span class="tag">Van der Waals Systems</span>
-            <span class="tag">Flat-Band Physics</span>
-            <span class="tag">Altermagnets</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="ra-item reveal">
-        <div class="ra-num">04</div>
-        <div class="ra-content">
-          <h3 class="ra-title">Quantum Materials & Engineered Heterostructures</h3>
-          <p class="ra-desc">I am interested in engineered quantum materials where topology and correlations intersect, including flat-band systems, altermagnets, and van der Waals heterostructures. My goal is to connect theoretical models with experimentally realizable systems, making predictions that can guide materials synthesis and spectroscopic measurements.</p>
-          <div class="ra-topics">
-            <span class="tag">Van der Waals Materials</span>
-            <span class="tag">Flat Bands</span>
-            <span class="tag">Altermagnets</span>
-            <span class="tag">Moiré Systems</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="ra-item reveal">
-        <div class="ra-num">05</div>
-       <div class="ra-content">
-  <h3 class="ra-title">Field-Theoretic & Computational Methods</h3>
-  <p class="ra-desc">My theoretical work combines analytical many-body frameworks with numerical modeling in Python and Mathematica. I use quasiclassical Keldysh Green's functions to solve non-equilibrium kinetic equations in driven superconductors, Lindblad master equations to study decoherence in open quantum systems, and Lawrence-Doniach functionals to model layered superconductors. On the computational side, I have worked with exact lattice diagonalization for topological magnon spectra, Floquet theory for driven topological phase transitions, and Markov Chain Monte Carlo (MCMC) simulations of the 1D Ising model at IISc Bengaluru.</p>
-  <p class="ra-desc">During my fellowship at TCS Research, I also applied convolutional neural networks to acoustic sensing data for industrial pipeline leak detection, resulting in a publication in IEEE Sensors Letters.</p>
-  <div class="ra-topics">
-    <span class="tag">Keldysh Green's Functions</span>
-    <span class="tag">Lindblad Master Equations</span>
-    <span class="tag">Exact Diagonalization</span>
-    <span class="tag">Floquet Theory</span>
-    <span class="tag">Monte Carlo (MCMC)</span>
-    <span class="tag">Lawrence-Doniach Theory</span>
-  </div>
-</div>
-      </div>
-
+      <div class="loader-label" id="loader-label">TRANSITIONING</div>
+      <div class="loader-sub" id="loader-sub">Samriddha Ganguly</div>
     </div>
   </div>
-</section>
 
-<div class="page-divider"></div>
+  <!-- Mobile Navigation Drawer -->
+  <div id="drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title">Navigation</span>
+      <button id="drawer-close" type="button" class="ui-btn ui-icon-btn mag-target" data-mag="3.5" aria-label="Close navigation">&times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="/home/" class="ui-btn"><span>Home</span><span>&rarr;</span></a>
+      <a href="/research/" class="ui-btn is-active"><span>Research</span><span>&rarr;</span></a>
+      <a href="/cv/" class="ui-btn"><span>About Me</span><span>&rarr;</span></a>
+      <a href="/blog/" class="ui-btn"><span>Blog</span><span>&rarr;</span></a>
+      <a href="/resources/" class="ui-btn"><span>Resources</span><span>&rarr;</span></a>
+      <a href="/open_board/" class="ui-btn"><span>open_board</span><span>&rarr;</span></a>
+      <a href="/courses/" class="ui-btn"><span>Courses</span><span>&rarr;</span></a>
+      <a href="/gallery/" class="ui-btn"><span>Gallery</span><span>&rarr;</span></a>
+      <a href="/interests/" class="ui-btn"><span>Interests</span><span>&rarr;</span></a>
+      <a href="/contact/" class="ui-btn"><span>Contact</span><span>&rarr;</span></a>
+      <a href="/" class="ui-btn" data-transition-label="ENTERING 3D OBSERVATORY"><span>3D Observatory</span><span>&rarr;</span></a>
+    </nav>
+  </aside>
 
-<!-- ══════════════════════════════════════
-     SECTION 3 — METHODS & TOOLS
-══════════════════════════════════════ -->
-<section class="section" id="methods" style="background:var(--bg2);">
-  <div class="section-inner">
+  <!-- Main Page Stage -->
+  <div id="page-stage">
+    <!-- TOP NAVIGATION -->
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo" data-transition-label="ENTERING 3D OBSERVATORY">S<span>.</span>Ganguly</a>
 
-<div class="section-label">Toolbox</div>
-    <h2 class="section-heading">Methods &amp; <em>Tools</em></h2>
-
-    <div class="methods-grid">
-
-      <div class="method-card reveal">
-        <h4>Superconductivity &amp; Non-Equilibrium Theory</h4>
-        <ul>
-          <li>Quasiclassical Keldysh Green's functions</li>
-          <li>Eilenberger &amp; Usadel formalisms</li>
-          <li>Lawrence–Doniach &amp; Ginzburg–Landau functionals</li>
-          <li>Ising, Rashba &amp; Elliott–Yafet spin-orbit coupling</li>
-          <li>Finite-momentum &amp; unconventional pairing</li>
+        <ul class="nav-links" aria-label="Primary Navigation">
+          <li><a href="/home/" class="mag-target" data-mag="3">Home</a></li>
+          <li><a href="/research/" class="active mag-target" data-mag="3">Research</a></li>
+          <li><a href="/cv/" class="mag-target" data-mag="3">About Me</a></li>
+          <li><a href="/blog/" class="mag-target" data-mag="3">Blog</a></li>
+          <li><a href="/resources/" class="mag-target" data-mag="3">Resources</a></li>
+          <li><a href="/open_board/" class="mag-target" data-mag="3">open_board</a></li>
+          <li><a href="/courses/" class="mag-target" data-mag="3">Courses</a></li>
+          <li><a href="/gallery/" class="mag-target" data-mag="3">Gallery</a></li>
+          <li><a href="/interests/" class="mag-target" data-mag="3">Interests</a></li>
+          <li><a href="/contact/" class="mag-target" data-mag="3">Contact</a></li>
         </ul>
+
+        <div class="nav-actions">
+          <button id="theme-btn" type="button" class="ui-pill nav-theme-btn mag-target" data-mag="4.5" aria-label="Switch Light or Dark Theme">
+            <span class="theme-swatch" aria-hidden="true"></span>
+            <span id="theme-label">LIGHT</span>
+          </button>
+          <button id="menu-btn" type="button" class="ui-pill nav-menu-btn mag-target" data-mag="4" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
+    </header>
 
-      <div class="method-card reveal">
-        <h4>Topological Phases &amp; Magnetism</h4>
-        <ul>
-          <li>Holstein–Primakoff spin-wave theory</li>
-          <li>Berry curvature, Chern numbers &amp; edge states</li>
-          <li>Symmetry-protected Dirac nodal-line magnons</li>
-          <li>Floquet-driven topological phase transitions</li>
-          <li>Group theory &amp; symmetry-allowed Hamiltonians</li>
-        </ul>
+    <!-- STICKY SECTION ANCHOR SUB-NAV -->
+    <nav class="sub-nav" id="sectionNav" aria-label="Page Sections">
+      <div class="sub-nav-inner">
+        <a href="#current" class="ui-btn is-active mag-target" data-mag="3.5" data-target="current">Current Direction</a>
+        <a href="#topics" class="ui-btn mag-target" data-mag="3.5" data-target="topics">Research Topics</a>
+        <a href="#methods" class="ui-btn mag-target" data-mag="3.5" data-target="methods">Methods &amp; Tools</a>
+        <a href="#publications" class="ui-btn mag-target" data-mag="3.5" data-target="publications">Publications</a>
+        <a href="#posters" class="ui-btn mag-target" data-mag="3.5" data-target="posters">Presentations</a>
       </div>
+    </nav>
 
-      <div class="method-card reveal">
-        <h4>Open Quantum Systems</h4>
-        <ul>
-          <li>Density matrix &amp; quantum regression formalism</li>
-          <li>Born–Markov &amp; Lindblad master equations</li>
-          <li>Relaxation, pure dephasing &amp; bath spectral densities</li>
-          <li>Gaussian-state covariance &amp; entanglement decay</li>
-          <li>Time-dependent correlation &amp; coherence dynamics</li>
-        </ul>
-      </div>
+    <main class="page-shell">
+      <!-- PAGE HEADER -->
+      <header class="glass-sheet sheet-pad">
+        <div class="eyebrow">IISER Bhopal &middot; Theoretical Physics</div>
+        <h1 class="page-title">Research &amp; <em>Publications</em></h1>
+        <p class="page-subtitle">
+          Exploring topological phases, unconventional superconductivity, and quantum magnetism, and the peer-reviewed work that has come out of it.
+        </p>
+      </header>
 
-      <div class="method-card reveal">
-        <h4>Computational &amp; Scientific Software</h4>
-        <ul>
-          <li>Exact lattice diagonalization (bulk &amp; ribbon spectra)</li>
-          <li>Markov Chain Monte Carlo (MCMC) simulations</li>
-          <li>Python (NumPy, Kwant, SciPy, Matplotlib, QuTiP)</li>
-          <li>Mathematica, C/C++ &amp; MATLAB</li>
-          <li>LaTeX, Typst &amp; VESTA</li>
-        </ul>
-      </div>
+      <!-- SECTION 1: CURRENT RESEARCH DIRECTION -->
+      <section id="current" class="glass-sheet sheet-pad anchor-target reveal">
+        <div class="eyebrow">Active Program</div>
+        <h2 class="section-title" style="margin-bottom: 1.35rem;">Current <em>Direction</em></h2>
 
-      <div class="method-card reveal">
-        <h4>Experimental Synthesis &amp; Characterization</h4>
-        <ul>
-          <li>Two-zone Chemical Vapor Transport (CVT) growth</li>
-          <li>Powder XRD &amp; Rietveld refinement</li>
-          <li>SQUID magnetometry (MPMS3) &amp; PPMS transport</li>
-          <li>Atomic Force Microscopy (AFM) &amp; SEM-EDS</li>
-          <li>NV-center magnetometry, EPR &amp; lab electronics</li>
-        </ul>
-      </div>
-
-    </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="page-divider"></div>
-
-<!-- ══════════════════════════════════════
-     SECTION 4 — PUBLICATIONS
-══════════════════════════════════════ -->
-<section class="section" id="publications" style="background:var(--bg);">
-  <div class="section-inner">
-
-    <div class="section-label">Peer-Reviewed Work</div>
-    <h2 class="section-heading"><em>Publications</em></h2>
-    <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.75;max-width:620px;margin-bottom:3rem;">Peer-reviewed journal articles, conference proceedings, and preprints. Authored and co-authored work in condensed matter physics and quantum sensing.</p>
-
-    <div class="pub-stats reveal">
-      <div class="stat-box">
-        <div class="stat-num">2</div>
-        <div class="stat-label">Publications</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">2</div>
-        <div class="stat-label">Journals</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">1</div>
-        <div class="stat-label">Solo Authored</div>
-      </div>
-    </div>
-
-    <div class="pub-filters">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="condensed-matter">Condensed Matter</button>
-      <button class="filter-btn" data-filter="ml">Machine Learning</button>
-    </div>
-
-    <div class="pub-list">
-
-      <!-- PUB 1 -->
-      <div class="pub-item reveal" data-cat="condensed-matter">
-        <div class="pub-yr">2026</div>
-        <div>
-          <div class="pub-ti">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</div>
-          <div class="pub-au"><strong>Samriddha Ganguly</strong></div>
-          <div class="pub-ve">Journal of Physics: Condensed Matter, 38, 075801 (2026)</div>
-          <div class="pub-badges-row">
-            <a class="badge badge-gold" href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank">DOI</a>
-            <span class="badge badge-purple">Focus Issue</span>
-            <span class="badge badge-blue">Condensed Matter</span>
-            <span class="badge badge-dim">Solo-Authored</span>
+        <div class="direction-grid">
+          <div class="direction-well">
+            <div class="direction-kicker">MS Thesis &amp; Non-Equilibrium Theory</div>
+            <p class="direction-copy">
+              For my MS thesis, co-supervised by Prof. Ravi Prakash Singh (IISER Bhopal) and Profs. Julia Meyer and Manuel Houzet (PHELIQS, CEA-IRIG Grenoble), I am studying quasi-two-dimensional Ising superconductivity in the misfit layered compound (PbS)<sub>1.13</sub>TaS<sub>2</sub>. Experimentally, this involves growing single crystals via two-zone chemical vapor transport and characterizing their superconducting properties through XRD, SQUID magnetometry, specific heat, and angular magnetotransport. Theoretically, I use Lawrence-Doniach functionals with symmetry-allowed Lifshitz invariants alongside microscopic spin-orbit Hamiltonians to resolve the gap structure and investigate field-induced finite-momentum pairing. In a parallel theoretical direction with Profs. Meyer and Houzet at CEA-IRIG, I am using energy-resolved quasiclassical Keldysh theory to study whether a uniformly precessing interfacial exchange field in a superconductor-ferromagnetic insulator bilayer can stimulate spin-singlet superconductivity above its equilibrium <em>T<sub>c</sub></em> purely through spin coupling, establishing the non-equilibrium kinetic conditions where sub-gap quasiparticle pumping overcomes heating and pair breaking.
+            </p>
           </div>
-          <div class="pub-abstract" id="abs1">
-            This work studies the decoherence of chiral magnon edge modes in a topological bosonic Chern insulator. The paper appears in the Focus Issue on Topological Physics: From Fundamentals to Applications in the Journal of Physics: Condensed Matter. We analyze how the topologically protected edge modes lose quantum coherence due to environmental coupling, and characterize the timescales and mechanisms of decoherence relevant to quantum magnonic devices.
+
+          <div class="direction-well is-aside">
+            <div>
+              <div class="direction-kicker">Independent Study</div>
+              <p class="direction-copy">
+                On a more personal side, I am trying to learn about K-Theoretic Classification of Topological Phases of Matter, trying to well-define myself on the more mathematical aspects of Physics.
+              </p>
+            </div>
+            <div class="direction-meta-list">
+              <div class="direction-meta-item">
+                <span>Primary System</span>
+                <strong>(PbS)<sub>1.13</sub>TaS<sub>2</sub> &middot; S/FI Bilayers</strong>
+              </div>
+              <div class="direction-meta-item">
+                <span>Collaborations</span>
+                <strong>IISER Bhopal &middot; CEA-IRIG</strong>
+              </div>
+              <div class="direction-meta-item">
+                <span>Formalism</span>
+                <strong>Keldysh &middot; Lawrence-Doniach</strong>
+              </div>
+            </div>
           </div>
-          <button class="abs-toggle" onclick="toggleAbs('abs1', this)" style="margin-top:0.6rem;">▸ Abstract</button>
         </div>
-        <div class="pub-links">
-          <a class="badge badge-gold" href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank">PDF</a>
-        </div>
-      </div>
+      </section>
 
-      <!-- PUB 2 -->
-      <div class="pub-item reveal" data-cat="ml">
-        <div class="pub-yr">2025</div>
-        <div>
-          <div class="pub-ti">A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning</div>
-          <div class="pub-au">Mayukh Biswas; Aditya Narayan; Debaudh Ghosh; <strong>Samriddha Ganguly</strong>; Raj Rakshit; Chirabrata Bhaumik</div>
-          <div class="pub-ve">IEEE Sensors Letters, 10(1) (2025) · Publisher: IEEE</div>
-          <div class="pub-badges-row">
-            <a class="badge badge-gold" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank">DOI</a>
-            <span class="badge badge-blue">IEEE</span>
-            <span class="badge badge-dim">Acoustic Sensing</span>
+      <!-- SECTION 2: RESEARCH TOPICS -->
+      <section id="topics" class="glass-sheet sheet-pad anchor-target reveal">
+        <div class="eyebrow">Areas of Focus</div>
+        <h2 class="section-title" style="margin-bottom: 1.45rem;">Research <em>Topics</em></h2>
+
+        <div class="topics-stack">
+          <article class="topic-card">
+            <div class="topic-num">01</div>
+            <div>
+              <h3 class="topic-title">Topological Quantum Matter &amp; Magnetism</h3>
+              <p class="topic-desc">I study topological phases in both electronic and magnetic systems. This includes Chern insulators, symmetry-protected topological phases, and topological magnons. A key focus is on Dirac nodal line (DNL) magnonic phases in layered honeycomb collinear antiferromagnets. I investigate how interlayer spin canting interactions break PT symmetry, induce topological phase transitions, and lead to observable thermal Hall responses.</p>
+              <p class="topic-desc">More broadly I am interested in how crystal symmetries and magnetic order combine to produce non-trivial band topology in bosonic and fermionic systems alike.</p>
+              <div class="tag-row">
+                <span class="tag-chip">Chern Insulators</span>
+                <span class="tag-chip">Topological Magnons</span>
+                <span class="tag-chip">Honeycomb Antiferromagnets</span>
+                <span class="tag-chip">Thermal Hall Effect</span>
+                <span class="tag-chip">Spin Canting</span>
+                <span class="tag-chip">PT Symmetry</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="topic-card">
+            <div class="topic-num">02</div>
+            <div>
+              <h3 class="topic-title">Topological Superconductivity</h3>
+              <p class="topic-desc">I am fascinated by unconventional superconducting phases where topology protects gapless boundary modes. This includes Majorana zero modes (MZMs) in one-dimensional p-wave superconductors and their realization in proximity-coupled systems. I am interested in the robustness of Majorana modes to disorder, their non-Abelian braiding statistics, and their potential for topological quantum computation.</p>
+              <p class="topic-desc">I also study topological phase transitions driven by the interplay of spin-orbit coupling, magnetism, and superconducting pairing in two-dimensional systems.</p>
+              <div class="tag-row">
+                <span class="tag-chip">Majorana Zero Modes</span>
+                <span class="tag-chip">p-wave Superconductivity</span>
+                <span class="tag-chip">Topological Phase Transitions</span>
+                <span class="tag-chip">Spin-Orbit Coupling</span>
+                <span class="tag-chip">Non-Abelian Anyons</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="topic-card">
+            <div class="topic-num">03</div>
+            <div>
+              <h3 class="topic-title">Hybrid Superconductor Heterostructures</h3>
+              <p class="topic-desc">Proximity effects at interfaces between superconductors and other quantum materials are a rich playground for emergent physics. I study how superconducting correlations are inherited at SC-semiconductor and SC-magnet interfaces, how Andreev reflection and Crossed Andreev reflection operate in these systems, and what transport signatures can identify topologically non-trivial phases.</p>
+              <p class="topic-desc">I am particularly interested in flat-band systems, altermagnets, and van der Waals heterostructures where topology and correlations intersect in unusual ways.</p>
+              <div class="tag-row">
+                <span class="tag-chip">Proximity Effect</span>
+                <span class="tag-chip">Andreev Reflection</span>
+                <span class="tag-chip">Van der Waals Systems</span>
+                <span class="tag-chip">Flat-Band Physics</span>
+                <span class="tag-chip">Altermagnets</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="topic-card">
+            <div class="topic-num">04</div>
+            <div>
+              <h3 class="topic-title">Quantum Materials &amp; Engineered Heterostructures</h3>
+              <p class="topic-desc">I am interested in engineered quantum materials where topology and correlations intersect, including flat-band systems, altermagnets, and van der Waals heterostructures. My goal is to connect theoretical models with experimentally realizable systems, making predictions that can guide materials synthesis and spectroscopic measurements.</p>
+              <div class="tag-row">
+                <span class="tag-chip">Van der Waals Materials</span>
+                <span class="tag-chip">Flat Bands</span>
+                <span class="tag-chip">Altermagnets</span>
+                <span class="tag-chip">Moir&eacute; Systems</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="topic-card">
+            <div class="topic-num">05</div>
+            <div>
+              <h3 class="topic-title">Field-Theoretic &amp; Computational Methods</h3>
+              <p class="topic-desc">My theoretical work combines analytical many-body frameworks with numerical modeling in Python and Mathematica. I use quasiclassical Keldysh Green's functions to solve non-equilibrium kinetic equations in driven superconductors, Lindblad master equations to study decoherence in open quantum systems, and Lawrence-Doniach functionals to model layered superconductors. On the computational side, I have worked with exact lattice diagonalization for topological magnon spectra, Floquet theory for driven topological phase transitions, and Markov Chain Monte Carlo (MCMC) simulations of the 1D Ising model at IISc Bengaluru.</p>
+              <p class="topic-desc">During my fellowship at TCS Research, I also applied convolutional neural networks to acoustic sensing data for industrial pipeline leak detection, resulting in a publication in IEEE Sensors Letters.</p>
+              <div class="tag-row">
+                <span class="tag-chip">Keldysh Green's Functions</span>
+                <span class="tag-chip">Lindblad Master Equations</span>
+                <span class="tag-chip">Exact Diagonalization</span>
+                <span class="tag-chip">Floquet Theory</span>
+                <span class="tag-chip">Monte Carlo (MCMC)</span>
+                <span class="tag-chip">Lawrence-Doniach Theory</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 3: METHODS & TOOLS -->
+      <section id="methods" class="glass-sheet sheet-pad anchor-target reveal">
+        <div class="eyebrow">Toolbox</div>
+        <h2 class="section-title" style="margin-bottom: 1.45rem;">Methods &amp; <em>Tools</em></h2>
+
+        <div class="methods-grid">
+          <div class="method-card">
+            <h3>Superconductivity &amp; Non-Equilibrium Theory</h3>
+            <ul>
+              <li>Quasiclassical Keldysh Green's functions</li>
+              <li>Eilenberger &amp; Usadel formalisms</li>
+              <li>Lawrence-Doniach &amp; Ginzburg-Landau functionals</li>
+              <li>Ising, Rashba &amp; Elliott-Yafet spin-orbit coupling</li>
+              <li>Finite-momentum &amp; unconventional pairing</li>
+            </ul>
           </div>
-          <div class="pub-abstract" id="abs2">
-            We present a data-driven methodology for pipeline leak identification and severity analysis, combining acoustic sensing with deep learning models. The approach uses time-series acoustic data collected along industrial pipelines, processed through convolutional and recurrent neural network architectures for leak localization and severity classification. Validation on real-world pipeline data demonstrates high accuracy in both tasks. This work arose from the TCS Research and Innovation Fellowship at IIT Kharagpur Research Park.
+
+          <div class="method-card">
+            <h3>Topological Phases &amp; Magnetism</h3>
+            <ul>
+              <li>Holstein-Primakoff spin-wave theory</li>
+              <li>Berry curvature, Chern numbers &amp; edge states</li>
+              <li>Symmetry-protected Dirac nodal-line magnons</li>
+              <li>Floquet-driven topological phase transitions</li>
+              <li>Group theory &amp; symmetry-allowed Hamiltonians</li>
+            </ul>
           </div>
-          <button class="abs-toggle" onclick="toggleAbs('abs2', this)" style="margin-top:0.6rem;">▸ Abstract</button>
-        </div>
-        <div class="pub-links">
-          <a class="badge badge-gold" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank">PDF</a>
-        </div>
-      </div>
 
-    </div>
+          <div class="method-card">
+            <h3>Open Quantum Systems</h3>
+            <ul>
+              <li>Density matrix &amp; quantum regression formalism</li>
+              <li>Born-Markov &amp; Lindblad master equations</li>
+              <li>Relaxation, pure dephasing &amp; bath spectral densities</li>
+              <li>Gaussian-state covariance &amp; entanglement decay</li>
+              <li>Time-dependent correlation &amp; coherence dynamics</li>
+            </ul>
+          </div>
+
+          <div class="method-card">
+            <h3>Computational &amp; Scientific Software</h3>
+            <ul>
+              <li>Exact lattice diagonalization (bulk &amp; ribbon spectra)</li>
+              <li>Markov Chain Monte Carlo (MCMC) simulations</li>
+              <li>Python (NumPy, Kwant, SciPy, Matplotlib, QuTiP)</li>
+              <li>Mathematica, C/C++ &amp; MATLAB</li>
+              <li>LaTeX, Typst &amp; VESTA</li>
+            </ul>
+          </div>
+
+          <div class="method-card">
+            <h3>Experimental Synthesis &amp; Characterization</h3>
+            <ul>
+              <li>Two-zone Chemical Vapor Transport (CVT) growth</li>
+              <li>Powder XRD &amp; Rietveld refinement</li>
+              <li>SQUID magnetometry (MPMS3) &amp; PPMS transport</li>
+              <li>Atomic Force Microscopy (AFM) &amp; SEM-EDS</li>
+              <li>NV-center magnetometry, EPR &amp; lab electronics</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: PUBLICATIONS -->
+      <section id="publications" class="glass-sheet sheet-pad anchor-target reveal">
+        <div class="section-head-row">
+          <div>
+            <div class="eyebrow">Peer-Reviewed Work</div>
+            <h2 class="section-title"><em>Publications</em></h2>
+          </div>
+
+          <div class="pub-filters" role="group" aria-label="Filter publications">
+            <button type="button" class="ui-btn filter-btn is-active mag-target" data-mag="3.5" data-filter="all">All</button>
+            <button type="button" class="ui-btn filter-btn mag-target" data-mag="3.5" data-filter="condensed-matter">Condensed Matter</button>
+            <button type="button" class="ui-btn filter-btn mag-target" data-mag="3.5" data-filter="ml">Machine Learning</button>
+          </div>
+        </div>
+
+        <p class="pub-intro">
+          Peer-reviewed journal articles, conference proceedings, and preprints. Authored and co-authored work in condensed matter physics and quantum sensing.
+        </p>
+
+        <div class="pub-stats">
+          <div class="stat-well">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Publications</div>
+          </div>
+          <div class="stat-well">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Journals</div>
+          </div>
+          <div class="stat-well">
+            <div class="stat-num">1</div>
+            <div class="stat-label">Solo Authored</div>
+          </div>
+        </div>
+
+        <div class="pub-list">
+          <!-- PUB 1 -->
+          <article class="pub-card" data-cat="condensed-matter">
+            <div class="pub-yr">2026</div>
+            <div>
+              <div class="pub-ti">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</div>
+              <div class="pub-au"><strong>Samriddha Ganguly</strong></div>
+              <div class="pub-ve">Journal of Physics: Condensed Matter, 38, 075801 (2026)</div>
+              <div class="pub-badges-row">
+                <a class="ui-btn is-primary pub-action-btn mag-target" data-mag="3.5" href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer">DOI &rarr;</a>
+                <button type="button" class="ui-btn pub-action-btn abs-toggle mag-target" data-mag="3.5" data-abs="abs1" aria-expanded="false" aria-controls="abs1">Abstract +</button>
+                <span class="tag-chip">Focus Issue</span>
+                <span class="tag-chip">Condensed Matter</span>
+                <span class="tag-chip">Solo-Authored</span>
+              </div>
+              <div class="abs-drawer" id="abs1">
+                <div class="abs-drawer-inner">
+                  <div class="abs-box">
+                    This work studies the decoherence of chiral magnon edge modes in a topological bosonic Chern insulator. The paper appears in the Focus Issue on Topological Physics: From Fundamentals to Applications in the Journal of Physics: Condensed Matter. We analyze how the topologically protected edge modes lose quantum coherence due to environmental coupling, and characterize the timescales and mechanisms of decoherence relevant to quantum magnonic devices.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pub-side-actions">
+              <a class="ui-btn pub-action-btn mag-target" data-mag="3.5" href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer">PDF &rarr;</a>
+            </div>
+          </article>
+
+          <!-- PUB 2 -->
+          <article class="pub-card" data-cat="ml">
+            <div class="pub-yr">2025</div>
+            <div>
+              <div class="pub-ti">A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning</div>
+              <div class="pub-au">Mayukh Biswas; Aditya Narayan; Debaudh Ghosh; <strong>Samriddha Ganguly</strong>; Raj Rakshit; Chirabrata Bhaumik</div>
+              <div class="pub-ve">IEEE Sensors Letters, 10(1) (2025) &middot; Publisher: IEEE</div>
+              <div class="pub-badges-row">
+                <a class="ui-btn is-primary pub-action-btn mag-target" data-mag="3.5" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank" rel="noopener noreferrer">DOI &rarr;</a>
+                <button type="button" class="ui-btn pub-action-btn abs-toggle mag-target" data-mag="3.5" data-abs="abs2" aria-expanded="false" aria-controls="abs2">Abstract +</button>
+                <span class="tag-chip">IEEE</span>
+                <span class="tag-chip">Acoustic Sensing</span>
+              </div>
+              <div class="abs-drawer" id="abs2">
+                <div class="abs-drawer-inner">
+                  <div class="abs-box">
+                    We present a data-driven methodology for pipeline leak identification and severity analysis, combining acoustic sensing with deep learning models. The approach uses time-series acoustic data collected along industrial pipelines, processed through convolutional and recurrent neural network architectures for leak localization and severity classification. Validation on real-world pipeline data demonstrates high accuracy in both tasks. This work arose from the TCS Research and Innovation Fellowship at IIT Kharagpur Research Park.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pub-side-actions">
+              <a class="ui-btn pub-action-btn mag-target" data-mag="3.5" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank" rel="noopener noreferrer">PDF &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 5: PRESENTATIONS & POSTERS -->
+      <section id="posters" class="glass-sheet sheet-pad anchor-target reveal">
+        <div class="eyebrow">Conference Activity</div>
+        <h2 class="section-title" style="margin-bottom: 1.45rem;">Presentations &amp; <em>Posters</em></h2>
+
+        <div class="pub-list">
+          <article class="pub-card poster-card">
+            <div class="pub-yr">2026</div>
+            <div>
+              <div class="pub-ti">Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</div>
+              <div class="pub-au"><strong>Samriddha Ganguly</strong>, Julia S. Meyer, and Manuel Houzet</div>
+              <div class="pub-ve">
+                <a href="https://gdr-meso-ple-26.sciencesconf.org/program?lang=en" target="_blank" rel="noopener noreferrer">GDR 2426 Physique Quantique M&eacute;soscopique</a>, Aussois, France
+              </div>
+            </div>
+            <div class="pub-side-actions">
+              <span class="tag-chip">Poster</span>
+            </div>
+          </article>
+
+          <article class="pub-card poster-card">
+            <div class="pub-yr">2025</div>
+            <div>
+              <div class="pub-ti">Topological Dirac Nodal Line Magnonic Phases in Layered Honeycomb Antiferromagnets</div>
+              <div class="pub-au"><strong>Samriddha Ganguly</strong>, Shayan Garai and Nirmal Ganguli</div>
+              <div class="pub-ve">International Conference on Quantum Materials and Emerging Concepts (QMEC 2025)</div>
+            </div>
+            <div class="pub-side-actions">
+              <span class="tag-chip">Poster</span>
+            </div>
+          </article>
+
+          <article class="pub-card poster-card">
+            <div class="pub-yr">2025</div>
+            <div>
+              <div class="pub-ti">Topological Dirac Nodal Line Magnonic Phases with Interlayer Spin Canting</div>
+              <div class="pub-au"><strong>Samriddha Ganguly</strong></div>
+              <div class="pub-ve">12th National Conference on Recent Trends in Material Science and Technology, IIST Trivandrum</div>
+            </div>
+            <div class="pub-side-actions">
+              <span class="tag-chip">Poster</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="glass-sheet site-footer">
+        <a href="/" class="nav-logo" data-transition-label="ENTERING 3D OBSERVATORY">S<span>.</span>Ganguly</a>
+        <ul class="footer-links">
+          <li><a href="/research/" class="ui-btn is-active mag-target" data-mag="3">Research</a></li>
+          <li><a href="/publications/" class="ui-btn mag-target" data-mag="3">Publications</a></li>
+          <li><a href="/contact/" class="ui-btn mag-target" data-mag="3">Contact</a></li>
+        </ul>
+        <span class="footer-copy">&copy; 2026 Samriddha Ganguly</span>
+      </footer>
+    </main>
   </div>
-</section>
 
-<div class="page-divider"></div>
+  <!-- =========================================================================
+       MATERIAL TEXTURES, MAGNETIC PHYSICS, OUTBOUND INTERMEDIARY & INTERACTIONS
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
 
-<!-- ══════════════════════════════════════
-     SECTION 5 — POSTERS / PRESENTATIONS
-══════════════════════════════════════ -->
-<section class="section" id="posters" style="background:var(--bg);">
-  <div class="section-inner">
-<div class="section-label">Conference Activity</div>
-    <h2 class="section-heading">Presentations &amp; <em>Posters</em></h2>
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    <div class="pub-list">
-      <div class="pub-item reveal">
-        <div class="pub-yr">2026</div>
-        <div>
-          <div class="pub-ti">Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</div>
-          <div class="pub-au"><strong>Samriddha Ganguly</strong>, Julia S. Meyer, and Manuel Houzet</div>
-          <div class="pub-ve"><a href="https://gdr-meso-ple-26.sciencesconf.org/program?lang=en" target="_blank">GDR 2426 Physique Quantique Mésoscopique</a>, Aussois, France — Poster</div>
-        </div>
-      </div>
-      <div class="pub-item reveal">
-        <div class="pub-yr">2025</div>
-        <div>
-          <div class="pub-ti">Topological Dirac Nodal Line Magnonic Phases in Layered Honeycomb Antiferromagnets</div>
-          <div class="pub-au"><strong>Samriddha Ganguly</strong>, Shayan Garai and Nirmal Ganguli</div>
-          <div class="pub-ve">International Conference on Quantum Materials and Emerging Concepts (QMEC 2025) — Poster</div>
-        </div>
-      </div>
-      <div class="pub-item reveal">
-        <div class="pub-yr">2025</div>
-        <div>
-          <div class="pub-ti">Topological Dirac Nodal Line Magnonic Phases with Interlayer Spin Canting</div>
-          <div class="pub-au"><strong>Samriddha Ganguly</strong></div>
-          <div class="pub-ve">12th National Conference on Recent Trends in Material Science and Technology, IIST Trivandrum — Poster</div>
-        </div>
-      </div>
-    </div>
+      let currentThemeKey = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', currentThemeKey);
+      document.body.classList.toggle('light', currentThemeKey === 'light');
 
-  </div>
-</section>
+      /* -----------------------------------------------------------------------
+         1. PROCEDURAL TEXTURE BACKDROP
+            DARK  = COBALT GLASS LED MATRIX
+            LIGHT = VERY SMALL, DENSE MICRO-TERRACOTTA TRUCHET WEAVE
+         ----------------------------------------------------------------------- */
+      const textureCanvas = document.getElementById('texture-backdrop');
 
-<!-- ══════════════════════════════════════
-     FOOTER
-══════════════════════════════════════ -->
-<footer>
-  <div class="footer-inner">
-    <a href="/" class="footer-logo">S<span>.</span>Ganguly</a>
-    <ul class="footer-links">
-      <li><a href="/research/">Research</a></li>
-      <li><a href="/publications/">Publications</a></li>
-      <li><a href="/contact/">Contact</a></li>
-    </ul>
-    <span class="footer-copy">© 2026 Samriddha Ganguly</span>
-  </div>
-</footer>
-
-<!-- ══════════════════════════════════════
-     SCRIPTS
-══════════════════════════════════════ -->
-<script>
-  /* ── Hamburger ── */
-  document.getElementById('menuBtn').addEventListener('click', () => {
-    document.querySelector('.nav-links').classList.toggle('open');
-  });
-
-  /* ── Theme toggle ── */
-  const themeBtn = document.getElementById('themeBtn');
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light') {
-    document.body.classList.add('light');
-    themeBtn.textContent = 'DARK';
-  }
-  themeBtn.addEventListener('click', () => {
-    const isLight = document.body.classList.toggle('light');
-    themeBtn.textContent = isLight ? 'DARK' : 'LIGHT';
-    localStorage.setItem('theme', isLight ? 'light' : 'dark');
-  });
-
-  /* ── Abstract toggle ── */
-  function toggleAbs(id, btn) {
-    const el = document.getElementById(id);
-    el.classList.toggle('open');
-    btn.textContent = el.classList.contains('open') ? '▾ Abstract' : '▸ Abstract';
-  }
-
-  /* ── Publication filter ── */
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const f = btn.dataset.filter;
-      document.querySelectorAll('.pub-item[data-cat]').forEach(item => {
-        item.style.display = (f === 'all' || item.dataset.cat === f) ? '' : 'none';
-      });
-    });
-  });
-
-  /* ── Scroll reveal ── */
-  const reveals = document.querySelectorAll('.reveal');
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
-        obs.unobserve(e.target);
+      function lerpVal(a, b, t) {
+        return a + (b - a) * t;
       }
-    });
-  }, { threshold: 0.08 });
-  reveals.forEach(r => obs.observe(r));
 
-  /* ── Sticky section nav active state ── */
-  const sections = ['current', 'topics', 'methods', 'publications', 'posters'];
-  const navLinks = document.querySelectorAll('.section-nav a');
+      function samplePalette(stops, t) {
+        const clamped = Math.max(0, Math.min(1, t));
+        for (let i = 0; i < stops.length - 1; i++) {
+          const s0 = stops[i];
+          const s1 = stops[i + 1];
+          if (clamped >= s0.p && clamped <= s1.p) {
+            const localT = (clamped - s0.p) / (s1.p - s0.p || 1);
+            return [
+              Math.round(lerpVal(s0.c[0], s1.c[0], localT)),
+              Math.round(lerpVal(s0.c[1], s1.c[1], localT)),
+              Math.round(lerpVal(s0.c[2], s1.c[2], localT))
+            ];
+          }
+        }
+        return stops[stops.length - 1].c;
+      }
 
-  const sectionObs = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        navLinks.forEach(a => {
-          a.classList.toggle('active', a.dataset.target === id);
+      function hash2D(ix, iy) {
+        const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
+        return n - Math.floor(n);
+      }
+
+      function renderBackdropTexture(themeKey) {
+        const ctx = textureCanvas.getContext('2d');
+        if (!ctx) return;
+
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const pxW = Math.floor(w * ratio);
+        const pxH = Math.floor(h * ratio);
+        textureCanvas.width = pxW;
+        textureCanvas.height = pxH;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        if (themeKey === 'dark') {
+          const baseGrad = ctx.createLinearGradient(0, 0, 0, h);
+          baseGrad.addColorStop(0.0, '#020a24');
+          baseGrad.addColorStop(0.45, '#030e30');
+          baseGrad.addColorStop(0.82, '#071d5c');
+          baseGrad.addColorStop(1.0, '#0a297e');
+          ctx.fillStyle = baseGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const cobaltStops = [
+            { p: 0.0,  c: [2, 10, 36] },
+            { p: 0.34, c: [10, 41, 126] },
+            { p: 0.68, c: [31, 104, 255] },
+            { p: 1.0,  c: [186, 214, 255] }
+          ];
+
+          const cell = w < 768 ? 14 : 16;
+          const dotR = w < 768 ? 2.3 : 2.8;
+          const cx = w * 0.5;
+          const cy = h * 0.45;
+          const maxDist = Math.hypot(cx, cy);
+
+          for (let y = cell * 0.5; y < h + cell; y += cell) {
+            const yn = y / h;
+            const [r, g, b] = samplePalette(cobaltStops, Math.pow(yn, 1.12));
+            const rowAlpha = 0.08 + Math.pow(yn, 1.5) * 0.28;
+
+            for (let x = cell * 0.5; x < w + cell; x += cell) {
+              const distNorm = Math.hypot(x - cx, y - cy) / maxDist;
+              const centerDamp = 0.45 + 0.55 * Math.min(1, distNorm * 1.12);
+              const alpha = rowAlpha * centerDamp;
+
+              ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(x, y, dotR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          const lowerWash = ctx.createRadialGradient(w * 0.5, h * 1.08, 20, w * 0.5, h * 1.08, Math.max(w, h) * 0.68);
+          lowerWash.addColorStop(0, 'rgba(31, 104, 255, 0.18)');
+          lowerWash.addColorStop(0.55, 'rgba(10, 41, 126, 0.08)');
+          lowerWash.addColorStop(1, 'rgba(2, 10, 36, 0)');
+          ctx.fillStyle = lowerWash;
+          ctx.fillRect(0, 0, w, h);
+        } else {
+          const groundGrad = ctx.createLinearGradient(0, 0, 0, h);
+          groundGrad.addColorStop(0.0,  '#ebb190');
+          groundGrad.addColorStop(0.32, '#dd8259');
+          groundGrad.addColorStop(0.72, '#b65434');
+          groundGrad.addColorStop(1.0,  '#9c4126');
+          ctx.fillStyle = groundGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const tile = w < 768 ? 10 : 12;
+          const r = tile * 0.5;
+          const strokeW = w < 768 ? 1.35 : 1.6;
+          const period = 28;
+          const patPx = Math.round(period * tile * ratio);
+
+          function tracePeriodicTruchet(pctx, offsetX, offsetY) {
+            pctx.beginPath();
+            for (let row = -1; row <= period; row++) {
+              const wr = ((row % period) + period) % period;
+              const y = row * tile + offsetY;
+              for (let col = -1; col <= period; col++) {
+                const wc = ((col % period) + period) % period;
+                const x = col * tile + offsetX;
+                const flip = hash2D(wc * 1.37 + 17.3, wr * 2.13 + 9.1) < 0.5;
+                if (flip) {
+                  pctx.moveTo(x + r, y);
+                  pctx.arc(x, y, r, 0, Math.PI * 0.5, false);
+                  pctx.moveTo(x + r, y + tile);
+                  pctx.arc(x + tile, y + tile, r, Math.PI, Math.PI * 1.5, false);
+                } else {
+                  pctx.moveTo(x + tile, y + r);
+                  pctx.arc(x + tile, y, r, Math.PI * 0.5, Math.PI, false);
+                  pctx.moveTo(x, y + r);
+                  pctx.arc(x, y + tile, r, -Math.PI * 0.5, 0, false);
+                }
+              }
+            }
+          }
+
+          function buildPatternCanvas(offsetX, offsetY, strokeStyle, lineWidth) {
+            const pc = document.createElement('canvas');
+            pc.width = patPx;
+            pc.height = patPx;
+            const pctx = pc.getContext('2d');
+            pctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            pctx.lineCap = 'round';
+            pctx.lineJoin = 'round';
+            tracePeriodicTruchet(pctx, offsetX, offsetY);
+            pctx.strokeStyle = strokeStyle;
+            pctx.lineWidth = lineWidth;
+            pctx.stroke();
+            return pc;
+          }
+
+          const shadowTile = buildPatternCanvas(0, 0.75, 'rgba(59, 22, 12, 0.28)', strokeW + 0.35);
+          const ribbonMaskTile = buildPatternCanvas(0, 0, '#ffffff', strokeW);
+          const specularTile = buildPatternCanvas(0, -0.35, 'rgba(255, 245, 236, 0.22)', 0.55);
+
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+          const shadowPat = ctx.createPattern(shadowTile, 'repeat');
+          if (shadowPat) {
+            ctx.fillStyle = shadowPat;
+            ctx.fillRect(0, 0, pxW, pxH);
+          }
+
+          const ribbonLayer = document.createElement('canvas');
+          ribbonLayer.width = pxW;
+          ribbonLayer.height = pxH;
+          const rctx = ribbonLayer.getContext('2d');
+          const maskPat = rctx.createPattern(ribbonMaskTile, 'repeat');
+          if (maskPat) {
+            rctx.fillStyle = maskPat;
+            rctx.fillRect(0, 0, pxW, pxH);
+            rctx.globalCompositeOperation = 'source-in';
+            const arcGrad = rctx.createLinearGradient(0, 0, 0, pxH);
+            arcGrad.addColorStop(0.0,  '#fbe4d4');
+            arcGrad.addColorStop(0.32, '#f6d2ba');
+            arcGrad.addColorStop(0.72, '#e8a280');
+            arcGrad.addColorStop(1.0,  '#dd8259');
+            rctx.fillStyle = arcGrad;
+            rctx.fillRect(0, 0, pxW, pxH);
+
+            ctx.globalAlpha = 0.76;
+            ctx.drawImage(ribbonLayer, 0, 0);
+            ctx.globalAlpha = 1;
+          }
+
+          const specPat = ctx.createPattern(specularTile, 'repeat');
+          if (specPat) {
+            ctx.fillStyle = specPat;
+            ctx.fillRect(0, 0, pxW, pxH);
+          }
+
+          ctx.restore();
+
+          const kilnGlaze = ctx.createRadialGradient(w * 0.2, h * 0.14, 24, w * 0.3, h * 0.26, Math.max(w, h) * 0.78);
+          kilnGlaze.addColorStop(0, 'rgba(252, 231, 216, 0.26)');
+          kilnGlaze.addColorStop(0.5, 'rgba(246, 210, 186, 0.05)');
+          kilnGlaze.addColorStop(1, 'rgba(59, 22, 12, 0.16)');
+          ctx.fillStyle = kilnGlaze;
+          ctx.fillRect(0, 0, w, h);
+        }
+      }
+
+      renderBackdropTexture(currentThemeKey);
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => renderBackdropTexture(currentThemeKey), 90);
+      });
+
+      /* -----------------------------------------------------------------------
+         2. LIVE THEME SWITCHER (LIGHT <-> DARK) + SITE-EXTRAS SYNC
+         ----------------------------------------------------------------------- */
+      const themeBtn = document.getElementById('theme-btn');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(key) {
+        currentThemeKey = key === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', currentThemeKey);
+        document.body.classList.toggle('light', currentThemeKey === 'light');
+        localStorage.setItem('theme', currentThemeKey);
+        themeLabel.textContent = currentThemeKey === 'dark' ? 'LIGHT' : 'DARK';
+        renderBackdropTexture(currentThemeKey);
+      }
+
+      themeLabel.textContent = currentThemeKey === 'dark' ? 'LIGHT' : 'DARK';
+
+      themeBtn.addEventListener('click', (e) => {
+        if (window.SGExtras && typeof window.SGExtras.toggleTheme === 'function') {
+          window.SGExtras.toggleTheme(e);
+        } else {
+          const nextKey = currentThemeKey === 'dark' ? 'light' : 'dark';
+          document.documentElement.style.setProperty('--sg-tx', `${e.clientX || window.innerWidth / 2}px`);
+          document.documentElement.style.setProperty('--sg-ty', `${e.clientY || window.innerHeight / 2}px`);
+          if (document.startViewTransition && !prefersReducedMotion()) {
+            document.startViewTransition(() => applyTheme(nextKey));
+          } else {
+            applyTheme(nextKey);
+          }
+        }
+      });
+
+      window.addEventListener('site-theme-changed', (e) => {
+        const nextKey = e.detail && e.detail.theme === 'light' ? 'light' : 'dark';
+        if (nextKey !== currentThemeKey) {
+          applyTheme(nextKey);
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         3. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER
+         ----------------------------------------------------------------------- */
+      const magneticStates = new Map();
+      const canMagnet = () =>
+        window.matchMedia &&
+        window.matchMedia('(pointer: fine)').matches &&
+        !prefersReducedMotion();
+
+      let activeMagnetEl = null;
+      let magRafId = null;
+      let magLastTime = 0;
+
+      function ensureMagLoop() {
+        if (magRafId) return;
+        magLastTime = performance.now();
+        magRafId = requestAnimationFrame(stepMagneticButtons);
+      }
+
+      function stepMagneticButtons(now) {
+        const dt = Math.min((now - magLastTime) / 1000, 0.05);
+        magLastTime = now;
+
+        const factor = 1 - Math.exp(-13 * dt);
+        magneticStates.forEach((st, el) => {
+          if (!el.isConnected) {
+            magneticStates.delete(el);
+            return;
+          }
+          st.cx += (st.tx - st.cx) * factor;
+          st.cy += (st.ty - st.cy) * factor;
+          if (Math.abs(st.cx) < 0.04 && Math.abs(st.cy) < 0.04 && st.tx === 0 && st.ty === 0) {
+            el.style.setProperty('--mag-x', '0px');
+            el.style.setProperty('--mag-y', '0px');
+            magneticStates.delete(el);
+          } else {
+            el.style.setProperty('--mag-x', `${st.cx.toFixed(2)}px`);
+            el.style.setProperty('--mag-y', `${st.cy.toFixed(2)}px`);
+          }
+        });
+
+        if (magneticStates.size > 0) {
+          magRafId = requestAnimationFrame(stepMagneticButtons);
+        } else {
+          magRafId = null;
+        }
+      }
+
+      document.addEventListener('pointermove', (e) => {
+        if (!canMagnet()) return;
+        const target = e.target.closest('.mag-target');
+
+        if (activeMagnetEl && activeMagnetEl !== target) {
+          const prev = magneticStates.get(activeMagnetEl);
+          if (prev) { prev.tx = 0; prev.ty = 0; }
+          activeMagnetEl = null;
+        }
+
+        if (target) {
+          activeMagnetEl = target;
+          const rect = target.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const relX = (e.clientX - rect.left) / rect.width;
+            const relY = (e.clientY - rect.top) / rect.height;
+            const nx = Math.max(-1, Math.min(1, (relX - 0.5) * 2));
+            const ny = Math.max(-1, Math.min(1, (relY - 0.5) * 2));
+            const strength = parseFloat(target.dataset.mag || '4');
+
+            target.style.setProperty('--mx', `${(relX * 100).toFixed(1)}%`);
+            target.style.setProperty('--my', `${(relY * 100).toFixed(1)}%`);
+
+            let st = magneticStates.get(target);
+            if (!st) {
+              st = { cx: 0, cy: 0, tx: 0, ty: 0 };
+              magneticStates.set(target, st);
+            }
+            st.tx = nx * strength;
+            st.ty = ny * (strength * 0.78);
+            ensureMagLoop();
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', () => {
+        magneticStates.forEach((st) => { st.tx = 0; st.ty = 0; });
+        activeMagnetEl = null;
+        if (magneticStates.size > 0) ensureMagLoop();
+      });
+
+      /* -----------------------------------------------------------------------
+         4. MOBILE DRAWER NAVIGATION
+         ----------------------------------------------------------------------- */
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const drawerClose = document.getElementById('drawer-close');
+
+      function setDrawer(open) {
+        mobileDrawer.classList.toggle('open', open);
+        drawerBackdrop.classList.toggle('open', open);
+        document.body.classList.toggle('drawer-open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        drawerBackdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+      }
+
+      menuBtn.addEventListener('click', () => setDrawer(!mobileDrawer.classList.contains('open')));
+      drawerClose.addEventListener('click', () => setDrawer(false));
+      drawerBackdrop.addEventListener('click', () => setDrawer(false));
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+          setDrawer(false);
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         5. PUBLICATION FILTERS & SMOOTH ANIMATED ABSTRACT DRAWERS
+         ----------------------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const filterablePubs = document.querySelectorAll('.pub-card[data-cat]');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const filterVal = btn.dataset.filter;
+          filterablePubs.forEach((card) => {
+            const match = filterVal === 'all' || card.dataset.cat === filterVal;
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
+      document.querySelectorAll('.abs-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.abs);
+          if (!target) return;
+          const isOpen = target.classList.toggle('open');
+          btn.classList.toggle('is-active', isOpen);
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          btn.textContent = isOpen ? 'Abstract -' : 'Abstract +';
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         6. STICKY SECTION SUB-NAV ACTIVE HIGHLIGHT
+         ----------------------------------------------------------------------- */
+      const sectionIds = ['current', 'topics', 'methods', 'publications', 'posters'];
+      const subNavLinks = document.querySelectorAll('#sectionNav a[data-target]');
+
+      function setActiveSubNav(id) {
+        subNavLinks.forEach((link) => {
+          const active = link.dataset.target === id;
+          link.classList.toggle('is-active', active);
+          if (active && window.innerWidth < 768) {
+            link.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
         });
       }
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
 
-  sections.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) sectionObs.observe(el);
-  });
-</script>
+      if ('IntersectionObserver' in window) {
+        const secObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveSubNav(entry.target.id);
+            }
+          });
+        }, { rootMargin: '-32% 0px -56% 0px' });
+
+        sectionIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) secObs.observe(el);
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         7. OUTBOUND-ONLY INTERMEDIARY PHYSICS PAGE (OTHER-PAGE LINKS ONLY)
+         ----------------------------------------------------------------------- */
+      const pageStage = document.getElementById('page-stage');
+      const transitionVeil = document.getElementById('physics-transition-veil');
+      const glyphCanvas = document.getElementById('physics-glyph-canvas');
+      const loaderBar = document.getElementById('loader-bar');
+      const loaderLabel = document.getElementById('loader-label');
+      const loaderSub = document.getElementById('loader-sub');
+
+      let glyphRafId = null;
+      let glyphRunning = false;
+      let isNavigatingOut = false;
+      let navTimer = null;
+      let progressStartTime = 0;
+      let progressDuration = 1220;
+
+      function startPhysicsGlyph(durationMs) {
+        progressStartTime = performance.now();
+        progressDuration = durationMs || 1220;
+        if (loaderBar) loaderBar.style.width = '0%';
+        if (glyphRunning || !glyphCanvas) return;
+
+        const ctx = glyphCanvas.getContext('2d');
+        if (!ctx) return;
+        glyphRunning = true;
+
+        function drawFrame(now) {
+          if (!glyphRunning) return;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const cssSize = window.innerWidth >= 640 ? 172 : 144;
+          const targetPx = Math.floor(cssSize * dpr);
+          if (glyphCanvas.width !== targetPx || glyphCanvas.height !== targetPx) {
+            glyphCanvas.width = targetPx;
+            glyphCanvas.height = targetPx;
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
+          const easedP = 1 - Math.pow(1 - rawP, 2.4);
+          if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+
+          const t = now * 0.001;
+          const isLight = currentThemeKey === 'light';
+
+          const primary = isLight ? '#3b160c' : '#bad6ff';
+          const vivid = isLight ? '#9c4126' : '#1f68ff';
+          const mid = isLight ? '#dd8259' : '#6da3ff';
+          const dim = isLight ? 'rgba(59, 22, 12, 0.24)' : 'rgba(186, 214, 255, 0.22)';
+          const faint = isLight ? 'rgba(59, 22, 12, 0.12)' : 'rgba(186, 214, 255, 0.11)';
+
+          const cx = cssSize * 0.5;
+          const cy = cssSize * 0.5;
+          const R = cssSize * 0.34;
+
+          ctx.clearRect(0, 0, cssSize, cssSize);
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R + 9, 0, Math.PI * 2);
+          ctx.strokeStyle = faint;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          for (let k = 0; k < 12; k++) {
+            const ang = (k / 12) * Math.PI * 2;
+            const r0 = R + 6.5;
+            const r1 = k % 3 === 0 ? R + 12.5 : R + 9.5;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+            ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+            ctx.strokeStyle = k % 3 === 0 ? dim : faint;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.strokeStyle = dim;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - R);
+          ctx.lineTo(cx, cy + R);
+          ctx.strokeStyle = faint;
+          ctx.setLineDash([2.5, 3.5]);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, R, R * 0.27, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = faint;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          const tiltA = 0.44 + Math.sin(t * 0.85) * 0.08;
+          const tiltB = -0.44 + Math.sin(t * 0.85 + Math.PI) * 0.08;
+
+          [
+            { tilt: tiltA, col: primary, alpha: 0.62, ry: 0.36 },
+            { tilt: tiltB, col: vivid,   alpha: 0.82, ry: 0.36 }
+          ].forEach((orb) => {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(orb.tilt);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, R, R * orb.ry, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = orb.col;
+            ctx.globalAlpha = orb.alpha;
+            ctx.lineWidth = 1.25;
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          ctx.beginPath();
+          const samples = 64;
+          for (let i = 0; i <= samples; i++) {
+            const u = (i / samples) * 2 - 1;
+            const x = cx + u * (R * 0.88);
+            const env = Math.exp(-u * u * 3.2);
+            const y = cy + Math.sin(u * 11.5 - t * 5.0) * (R * 0.17) * env;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = mid;
+          ctx.globalAlpha = 0.92;
+          ctx.lineWidth = 1.45;
+          ctx.stroke();
+
+          const phi1 = t * 2.35;
+          const px1 = Math.cos(phi1) * R;
+          const py1 = Math.sin(phi1) * R * 0.36;
+          const rx1 = cx + px1 * Math.cos(tiltA) - py1 * Math.sin(tiltA);
+          const ry1 = cy + px1 * Math.sin(tiltA) + py1 * Math.cos(tiltA);
+
+          const phi2 = -t * 1.9 + Math.PI * 0.7;
+          const px2 = Math.cos(phi2) * R;
+          const py2 = Math.sin(phi2) * R * 0.36;
+          const rx2 = cx + px2 * Math.cos(tiltB) - py2 * Math.sin(tiltB);
+          const ry2 = cy + px2 * Math.sin(tiltB) + py2 * Math.cos(tiltB);
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(rx1, ry1);
+          ctx.strokeStyle = primary;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, 3.0, 0, Math.PI * 2);
+          ctx.fillStyle = primary;
+          ctx.globalAlpha = 0.95;
+          ctx.fill();
+
+          [
+            { x: rx1, y: ry1, col: primary, r: 3.6 },
+            { x: rx2, y: ry2, col: vivid,   r: 3.1 }
+          ].forEach((pt) => {
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r * 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = pt.col;
+            ctx.globalAlpha = 0.16;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r * 1.55, 0, Math.PI * 2);
+            ctx.strokeStyle = pt.col;
+            ctx.globalAlpha = 0.45;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fillStyle = pt.col;
+            ctx.globalAlpha = 1;
+            ctx.fill();
+          });
+
+          ctx.globalAlpha = 1;
+          glyphRafId = requestAnimationFrame(drawFrame);
+        }
+
+        glyphRafId = requestAnimationFrame(drawFrame);
+      }
+
+      function stopPhysicsGlyph() {
+        glyphRunning = false;
+        if (glyphRafId) {
+          cancelAnimationFrame(glyphRafId);
+          glyphRafId = null;
+        }
+      }
+
+      function inferRouteLabel(urlStr, explicitLabel) {
+        if (explicitLabel) return explicitLabel.toUpperCase();
+        try {
+          const parsed = new URL(urlStr, window.location.origin);
+          const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
+          if (!clean) return 'ENTERING 3D OBSERVATORY';
+          const map = {
+            home: 'OPENING HOME',
+            cv: 'OPENING CURRICULUM VITAE',
+            research: 'OPENING RESEARCH',
+            publications: 'OPENING PUBLICATIONS',
+            open_board: 'OPENING OPEN_BOARD',
+            resources: 'OPENING PHYSICS LIBRARY',
+            courses: 'OPENING COURSEWORK',
+            blog: 'OPENING ESSAYS',
+            gallery: 'OPENING GALLERY',
+            reading: 'OPENING READING SHELF',
+            interests: 'OPENING INTERESTS',
+            contact: 'OPENING CORRESPONDENCE'
+          };
+          const firstSeg = clean.split('/')[0].toLowerCase();
+          return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
+        } catch (e) {
+          return 'TRANSITIONING';
+        }
+      }
+
+      function normalizePath(pathname) {
+        return pathname.replace(/\/+$/, '') || '/';
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (link.target && link.target !== '_self') return;
+        if (link.hasAttribute('download')) return;
+
+        const rawHref = link.getAttribute('href') || '';
+        if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+          return;
+        }
+
+        try {
+          const dest = new URL(link.href, window.location.origin);
+          if (dest.origin === window.location.origin && normalizePath(dest.pathname) === normalizePath(window.location.pathname)) {
+            if (mobileDrawer.classList.contains('open')) setDrawer(false);
+            return;
+          }
+        } catch (err) {}
+
+        e.preventDefault();
+        if (isNavigatingOut) return;
+        isNavigatingOut = true;
+        if (mobileDrawer.classList.contains('open')) setDrawer(false);
+
+        const dwell = prefersReducedMotion() ? 300 : 1220;
+        const customLabel = link.getAttribute('data-transition-label') || '';
+        const textHint = (link.textContent || '').replace(/[→\s]+/g, ' ').trim();
+
+        loaderLabel.textContent = inferRouteLabel(link.href, customLabel);
+        loaderSub.textContent = textHint && textHint.length < 34 ? textHint : 'Samriddha Ganguly';
+
+        pageStage.classList.add('stage-hidden');
+        transitionVeil.classList.add('visible');
+        startPhysicsGlyph(dwell);
+
+        navTimer = setTimeout(() => {
+          window.location.href = link.href;
+        }, dwell);
+      });
+
+      window.addEventListener('pageshow', () => {
+        isNavigatingOut = false;
+        if (navTimer) {
+          clearTimeout(navTimer);
+          navTimer = null;
+        }
+        transitionVeil.classList.remove('visible');
+        pageStage.classList.remove('stage-hidden');
+        stopPhysicsGlyph();
+      });
+
+      /* -----------------------------------------------------------------------
+         8. SMOOTH SCROLL PROGRESS & INTERSECTION REVEALS
+         ----------------------------------------------------------------------- */
+      const scrollProgress = document.getElementById('scroll-progress');
+      let scrollTicking = false;
+
+      function updateScrollProgress() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        scrollProgress.style.width = `${pct.toFixed(2)}%`;
+        scrollTicking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollProgress);
+        }
+      }, { passive: true });
+      updateScrollProgress();
+
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !prefersReducedMotion()) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
+    })();
+  </script>
 </body>
 </html>
