@@ -1,45 +1,791 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Gallery: Samriddha Ganguly</title>
-  <meta property="og:title" content="Samriddha Ganguly">
-  <meta property="og:description" content="Research in condensed matter, topology, and quantum systems.">
-  <meta property="og:url" content="https://samriddhaganguly.github.io/gallery/">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/style.css"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gallery | Samriddha Ganguly</title>
+  <meta name="description" content="Visual archive of labs, conferences, travels across Europe, and life beyond equations by Samriddha Ganguly." />
+  <meta property="og:title" content="Gallery | Samriddha Ganguly" />
+  <meta property="og:description" content="Research in condensed matter, topology, and quantum systems." />
+  <meta property="og:url" content="https://samriddhaganguly.github.io/gallery/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
+
+  <!-- Instant pre-paint theme sync -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Formal Physics Literature Typography (STIX Two Text + IBM Plex Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Site-wide Search, Keyboard Shortcuts & Radial Theme Controller -->
+  <script src="/site-extras.js" defer></script>
 
   <style>
-    /* ───────── TIGHTER PAGE SPACING ───────── */
-    .gallery-header {
-      padding-bottom: 1.5rem !important;
+    /* =========================================================================
+       MATERIAL OBSERVATORY PALETTE
+       Dark Mode  = Cobalt Glass (#020A24, #0A297E, #1F68FF, #BAD6FF)
+       Light Mode = Terracotta   (#3B160C, #9C4126, #DD8259, #F6D2BA)
+       ========================================================================= */
+    :root {
+      --serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --bg: #020a24;
+      --bg-intermediary: #020a24;
+      --bg-intermediary-glow: rgba(10, 41, 126, 0.34);
+      --intermediary-ink: #bad6ff;
+      --intermediary-sub: rgba(237, 243, 255, 0.74);
+      --intermediary-track: rgba(186, 214, 255, 0.16);
+      --intermediary-bar: #bad6ff;
+      --intermediary-rule: rgba(186, 214, 255, 0.12);
+
+      --bg-nav: rgba(2, 10, 34, 0.82);
+      --bg-panel: rgba(3, 12, 40, 0.88);
+      --bg-well: rgba(1, 6, 22, 0.85);
+      --bg-well-hover: rgba(8, 28, 88, 0.82);
+      --bg-well-active: rgba(16, 56, 168, 0.48);
+      --bg-chip: rgba(10, 41, 126, 0.36);
+
+      --lightbox-bg: rgba(2, 8, 28, 0.94);
+      --lightbox-bar: rgba(3, 11, 36, 0.9);
+
+      --accent: #6da3ff;
+      --accent-vivid: #1f68ff;
+      --accent-ice: #bad6ff;
+      --accent-rgb: 31, 104, 255;
+      --accent-ice-rgb: 186, 214, 255;
+      --accent2: #8aaee6;
+
+      --text: #edf3ff;
+      --text-muted: #a6bce2;
+      --text-dim: #6f88b8;
+
+      --border: rgba(186, 214, 255, 0.18);
+      --border-hover: rgba(109, 163, 255, 0.68);
+      --border-subtle: rgba(186, 214, 255, 0.09);
+
+      --well-shadow:
+        inset 0 2px 5px rgba(0, 3, 12, 0.92),
+        inset 0 1px 1px rgba(0, 3, 12, 0.96),
+        inset 0 -1px 0 rgba(186, 214, 255, 0.14),
+        0 1px 0 rgba(186, 214, 255, 0.05);
+      --well-shadow-hover:
+        inset 0 2px 6px rgba(0, 4, 16, 0.88),
+        inset 0 -1px 0 rgba(186, 214, 255, 0.26),
+        0 0 0 1px rgba(31, 104, 255, 0.24),
+        0 6px 18px -8px rgba(31, 104, 255, 0.36);
+      --well-shadow-active:
+        inset 0 3px 8px rgba(0, 4, 18, 0.95),
+        inset 0 0 0 1px rgba(109, 163, 255, 0.36),
+        0 1px 0 rgba(186, 214, 255, 0.1);
+      --panel-shadow:
+        0 24px 60px -18px rgba(0, 4, 18, 0.72),
+        inset 0 1px 0 rgba(186, 214, 255, 0.14),
+        0 0 0 1px rgba(31, 104, 255, 0.14);
+      --frame-shadow:
+        0 22px 54px rgba(0, 4, 18, 0.72),
+        0 4px 16px rgba(0, 4, 18, 0.42);
+      --frame-active-shadow:
+        0 28px 72px rgba(0, 4, 18, 0.84),
+        0 0 0 1px rgba(109, 163, 255, 0.42);
+      --panel-top-rule: linear-gradient(90deg, transparent, #0a297e 18%, #1f68ff 50%, #bad6ff 82%, transparent);
+      --vignette-edge: rgba(1, 5, 20, 0.72);
+      --swatch-next: #dd8259;
+
+      --max-w: 1120px;
+      --nav-h: 64px;
     }
 
-    .gallery-header .page-subtitle {
-      margin-bottom: 0;
+    [data-theme="light"] {
+      --bg: #dd8259;
+      --bg-intermediary: #f6d2ba;
+      --bg-intermediary-glow: rgba(221, 130, 89, 0.36);
+      --intermediary-ink: #3b160c;
+      --intermediary-sub: rgba(59, 22, 12, 0.78);
+      --intermediary-track: rgba(59, 22, 12, 0.16);
+      --intermediary-bar: #9c4126;
+      --intermediary-rule: rgba(59, 22, 12, 0.14);
+
+      --bg-nav: rgba(251, 234, 222, 0.88);
+      --bg-panel: rgba(252, 238, 228, 0.91);
+      --bg-well: rgba(242, 207, 184, 0.84);
+      --bg-well-hover: rgba(235, 190, 161, 0.94);
+      --bg-well-active: rgba(156, 65, 38, 0.22);
+      --bg-chip: rgba(156, 65, 38, 0.12);
+
+      --lightbox-bg: rgba(42, 16, 9, 0.94);
+      --lightbox-bar: rgba(59, 22, 12, 0.92);
+
+      --accent: #9c4126;
+      --accent-vivid: #9c4126;
+      --accent-ice: #f6d2ba;
+      --accent-rgb: 156, 65, 38;
+      --accent-ice-rgb: 246, 210, 186;
+      --accent2: #6d2a17;
+
+      --text: #3b160c;
+      --text-muted: #5f2918;
+      --text-dim: #7f412d;
+
+      --border: rgba(59, 22, 12, 0.24);
+      --border-hover: rgba(59, 22, 12, 0.62);
+      --border-subtle: rgba(59, 22, 12, 0.13);
+
+      --well-shadow:
+        inset 0 2px 4px rgba(59, 22, 12, 0.22),
+        inset 0 1px 1px rgba(59, 22, 12, 0.16),
+        inset 0 -1px 0 rgba(255, 245, 238, 0.86),
+        0 1px 0 rgba(255, 245, 238, 0.5);
+      --well-shadow-hover:
+        inset 0 2px 5px rgba(59, 22, 12, 0.26),
+        inset 0 -1px 0 rgba(255, 245, 238, 0.92),
+        0 0 0 1px rgba(156, 65, 38, 0.22),
+        0 6px 16px -8px rgba(59, 22, 12, 0.3);
+      --well-shadow-active:
+        inset 0 3px 7px rgba(59, 22, 12, 0.32),
+        inset 0 0 0 1px rgba(156, 65, 38, 0.4),
+        0 1px 0 rgba(255, 245, 238, 0.78);
+      --panel-shadow:
+        0 24px 56px -18px rgba(59, 22, 12, 0.32),
+        inset 0 1px 0 rgba(255, 245, 238, 0.88),
+        0 0 0 1px rgba(59, 22, 12, 0.18);
+      --frame-shadow:
+        0 20px 46px rgba(59, 22, 12, 0.3),
+        0 4px 14px rgba(59, 22, 12, 0.16);
+      --frame-active-shadow:
+        0 26px 64px rgba(59, 22, 12, 0.4),
+        0 0 0 1px rgba(156, 65, 38, 0.45);
+      --panel-top-rule: linear-gradient(90deg, transparent, #3b160c 16%, #9c4126 48%, #dd8259 78%, #f6d2ba 94%, transparent);
+      --vignette-edge: rgba(59, 22, 12, 0.32);
+      --swatch-next: #1f68ff;
     }
 
-    .gallery-section {
-      padding-top: 1.25rem !important;
-      padding-bottom: 3rem !important;
-      overflow-x: clip;
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* ───────── GALLERY CONTROLS & FILTER PILLS ───────── */
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.65;
+      font-variant-numeric: lining-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    body.scroll-locked {
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       RADIAL IRIS THEME TRANSITION (VIEW TRANSITIONS API)
+       ========================================================================= */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-new(root) {
+      animation: themeIrisReveal 0.54s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes themeIrisReveal {
+      from { clip-path: circle(0px at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
+      to { clip-path: circle(150vmax at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
+    }
+
+    /* =========================================================================
+       FIXED TEXTURED BACKDROP CANVAS & VIGNETTE
+       ========================================================================= */
+    #texture-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .atmosphere-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 35%, transparent 52%, var(--vignette-edge) 100%);
+      transition: background 0.45s ease;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 95;
+      background: var(--accent-vivid);
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================================================
+       OUTBOUND-ONLY INTERMEDIARY PHYSICS PAGE
+       ========================================================================= */
+    #page-stage {
+      position: relative;
+      z-index: 2;
+      opacity: 1;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #page-stage.stage-hidden {
+      opacity: 0;
+      transform: scale(0.992);
+      pointer-events: none;
+    }
+
+    #physics-transition-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-intermediary);
+      background-image: radial-gradient(circle at 50% 45%, var(--bg-intermediary-glow) 0%, var(--bg-intermediary) 66%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s ease;
+    }
+    #physics-transition-veil.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #physics-transition-veil::before {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border: 1px solid var(--intermediary-rule);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      #physics-transition-veil::before { inset: 28px; }
+    }
+
+    .loader-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 24px;
+      transform: translateY(8px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+    #physics-transition-veil.visible .loader-inner {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    #physics-glyph-canvas {
+      width: 144px;
+      height: 144px;
+      display: block;
+    }
+    @media (min-width: 640px) {
+      #physics-glyph-canvas {
+        width: 172px;
+        height: 172px;
+      }
+    }
+
+    .loader-track {
+      width: 138px;
+      height: 2px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--intermediary-track);
+      position: relative;
+    }
+    @media (min-width: 640px) {
+      .loader-track { width: 162px; }
+    }
+    .loader-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: 2px;
+      background: var(--intermediary-bar);
+      will-change: width;
+    }
+    .loader-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--intermediary-ink);
+      text-align: center;
+    }
+    .loader-sub {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--intermediary-sub);
+      letter-spacing: 0.02em;
+      margin-top: -8px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       INDENTED MAGNETIC BUTTONS & ARCHITECTURAL SURFACES
+       ========================================================================= */
+    .ui-btn,
+    .ui-pill {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      overflow: hidden;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      box-shadow: var(--well-shadow);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 0.54rem 1rem;
+      will-change: transform;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition:
+        color 0.2s ease,
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+
+    .ui-btn::after,
+    .ui-pill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.26), transparent 72%);
+      transition: opacity 0.25s ease;
+    }
+    .ui-btn:hover::after,
+    .ui-pill:hover::after { opacity: 1; }
+
+    .ui-btn:hover,
+    .ui-pill:hover {
+      color: var(--text);
+      background: var(--bg-well-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+
+    .ui-btn:active,
+    .ui-pill:active {
+      box-shadow: var(--well-shadow-active);
+      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.975);
+    }
+
+    .ui-btn.is-primary,
+    .ui-btn.is-active,
+    .ui-pill.is-active {
+      color: var(--text);
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
+    }
+    .ui-btn.is-primary::before,
+    .ui-btn.is-active::before,
+    .ui-pill.is-active::before {
+      content: '';
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent-vivid);
+      pointer-events: none;
+    }
+
+    .ui-icon-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+    }
+
+    .theme-swatch {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--swatch-next);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.45);
+      transition: background-color 0.35s ease;
+    }
+
+    .glass-sheet {
+      position: relative;
+      background: var(--bg-panel);
+      backdrop-filter: blur(22px) saturate(128%);
+      -webkit-backdrop-filter: blur(22px) saturate(128%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--panel-shadow);
+      overflow: hidden;
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-sheet::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: var(--panel-top-rule);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       TOP NAVIGATION & MOBILE DRAWER
+       ========================================================================= */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--nav-h);
+      background: var(--bg-nav);
+      backdrop-filter: blur(22px) saturate(130%);
+      -webkit-backdrop-filter: blur(22px) saturate(130%);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 3vw, 2rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.2s ease;
+    }
+    .nav-logo span {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .nav-logo:hover { color: var(--accent); }
+
+    .nav-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-links a {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.62rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--bg-well);
+      border-color: var(--border-subtle);
+      box-shadow: var(--well-shadow);
+    }
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
+    }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent-vivid);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .nav-theme-btn {
+      padding: 0.44rem 0.8rem;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-menu-btn span {
+      display: block;
+      width: 15px;
+      height: 1.5px;
+      background: currentColor;
+      border-radius: 1px;
+      transition: transform 0.26s ease, opacity 0.2s ease;
+    }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .nav-menu-btn { display: inline-flex; }
+    }
+
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(1, 5, 18, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      z-index: 75;
+      background: var(--bg-panel);
+      backdrop-filter: blur(26px) saturate(135%);
+      -webkit-backdrop-filter: blur(26px) saturate(135%);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--panel-shadow);
+      padding: calc(1.1rem + env(safe-area-inset-top, 0px)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .drawer-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .drawer-nav {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+    .drawer-nav a {
+      justify-content: space-between;
+      padding: 0.72rem 0.95rem;
+      font-size: 10.5px;
+    }
+
+    /* =========================================================================
+       PAGE SHELL & HEADERS
+       ========================================================================= */
+    .page-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(1.35rem, 3.2vw, 2.5rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 4.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.35rem, 2.6vw, 2rem);
+    }
+
+    .sheet-pad {
+      padding: clamp(1.35rem, 3.2vw, 2.5rem);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.6rem;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      margin: 0 0 0.7rem;
+      font-family: var(--serif);
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.018em;
+      color: var(--text);
+    }
+    .page-title em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 62ch;
+    }
+
+    .header-metrics {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .metric-well {
+      padding: 0.58rem 0.95rem;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+    }
+    .metric-val {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .metric-lbl {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* =========================================================================
+       GALLERY CONTROLS BAR (FILTERS, VIEW SWITCH, COUNTER)
+       ========================================================================= */
     .gallery-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.85rem;
-      margin-bottom: 1.1rem;
-      padding-bottom: 0.9rem;
-      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.2rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .gallery-filters {
@@ -49,56 +795,69 @@
     }
 
     .filter-pill {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 0.44rem 0.95rem;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      cursor: pointer;
-      transition: all 0.25s ease;
+      padding: 0.44rem 0.88rem;
+      font-size: 9.5px;
+    }
+    .pill-count {
+      opacity: 0.62;
+      font-size: 8.5px;
     }
 
-    body.light .filter-pill {
-      background: rgba(0, 0, 0, 0.02);
-    }
-
-    .filter-pill:hover {
-      color: var(--text);
-      border-color: var(--accent);
-    }
-
-    .filter-pill.active {
-      color: var(--accent);
-      border-color: var(--accent);
-      background: rgba(122, 162, 247, 0.1);
-      box-shadow: 0 4px 18px rgba(122, 162, 247, 0.12);
-    }
-
-    .gallery-counter-wrap {
+    .gallery-right-tools {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.16em;
-      color: var(--text-dim);
+      gap: 0.65rem;
+      flex-wrap: wrap;
     }
 
-    .gallery-counter-wrap strong {
+    .view-switch {
+      display: inline-flex;
+      gap: 0.25rem;
+      padding: 0.2rem;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+    }
+    .view-btn {
+      padding: 0.36rem 0.72rem;
+      font-size: 9px;
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+    }
+    .view-btn:hover {
+      border-color: var(--border-subtle);
+    }
+
+    .gallery-counter {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      color: var(--text-dim);
+      padding: 0.36rem 0.72rem;
+      border-radius: 4px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+    }
+    .gallery-counter strong {
       color: var(--accent);
       font-weight: 500;
     }
 
-    /* ───────── COVERFLOW STAGE ───────── */
+    /* =========================================================================
+       STAGE VIEW: 3D COVERFLOW CAROUSEL + CAPTION PLATE + FILMSTRIP
+       ========================================================================= */
+    .stage-view-wrap.is-hidden,
+    .grid-view-wrap.is-hidden {
+      display: none;
+    }
+
     .carousel-shell {
       position: relative;
       width: 100%;
-      padding: 0.25rem 0 0.75rem;
+      padding: 0.2rem 0 0.5rem;
       user-select: none;
       -webkit-user-select: none;
       overflow: hidden;
@@ -107,68 +866,50 @@
     .carousel-stage {
       position: relative;
       width: 100%;
-      height: 460px;
-      perspective: 1400px;
+      height: 440px;
+      perspective: 1450px;
       overflow: hidden;
       touch-action: pan-y;
       cursor: grab;
     }
-
     .carousel-stage.dragging {
       cursor: grabbing;
     }
-
     .carousel-stage::before {
       content: '';
       position: absolute;
       left: 50%;
       top: 50%;
       width: 58%;
-      height: 70%;
+      height: 74%;
       transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(122, 162, 247, 0.12) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.14) 0%, transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* ───────── INDIVIDUAL GLASSY SLIDE CARD ───────── */
     .carousel-card {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: min(620px, 76vw);
-      height: 410px;
-      margin-left: calc(min(620px, 76vw) / -2);
-      margin-top: -205px;
-      border-radius: 16px;
+      width: min(600px, 76vw);
+      height: 396px;
+      margin-left: calc(min(600px, 76vw) / -2);
+      margin-top: -198px;
+      border-radius: 8px;
       overflow: hidden;
-      background: rgba(20, 24, 34, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow:
-        0 20px 52px rgba(0, 0, 0, 0.5),
-        0 4px 16px rgba(0, 0, 0, 0.26),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--frame-shadow);
       transform-style: preserve-3d;
       will-change: transform, opacity, filter;
       transition:
-        transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.48s ease,
-        filter 0.48s ease,
-        box-shadow 0.48s ease,
-        border-color 0.38s ease;
+        transform 0.54s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.44s ease,
+        filter 0.44s ease,
+        box-shadow 0.44s ease,
+        border-color 0.32s ease;
     }
-
-    body.light .carousel-card {
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(20, 28, 45, 0.12);
-      box-shadow:
-        0 20px 50px rgba(15, 23, 42, 0.16),
-        0 6px 16px rgba(15, 23, 42, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
-    }
-
     .carousel-stage.dragging .carousel-card {
       transition: none !important;
     }
@@ -177,27 +918,15 @@
       z-index: 10;
       opacity: 1;
       filter: blur(0px) brightness(1);
-      border-color: rgba(122, 162, 247, 0.45);
-      box-shadow:
-        0 28px 70px rgba(0, 0, 0, 0.58),
-        0 0 0 1px rgba(122, 162, 247, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      border-color: var(--border-hover);
+      box-shadow: var(--frame-active-shadow);
       cursor: zoom-in;
     }
-
-    body.light .carousel-card.is-active {
-      box-shadow:
-        0 24px 60px rgba(15, 23, 42, 0.22),
-        0 0 0 1px rgba(122, 162, 247, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
     .carousel-card.is-side {
       cursor: pointer;
     }
-
     .carousel-card.is-side:hover {
-      border-color: rgba(122, 162, 247, 0.35);
+      border-color: var(--border-hover);
     }
 
     .carousel-card img {
@@ -207,11 +936,10 @@
       object-position: center;
       display: block;
       pointer-events: none;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     .carousel-card.is-active:hover img {
-      transform: scale(1.03);
+      transform: scale(1.025);
     }
 
     .carousel-card::after {
@@ -220,35 +948,39 @@
       inset: 0;
       background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0.02) 35%,
-        transparent 65%,
-        rgba(0, 0, 0, 0.22) 100%
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.01) 35%,
+        transparent 68%,
+        rgba(0, 0, 0, 0.24) 100%
       );
       pointer-events: none;
     }
 
     .card-badge {
       position: absolute;
-      top: 0.9rem;
-      left: 0.9rem;
+      top: 0.85rem;
+      left: 0.85rem;
       z-index: 3;
       font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.16em;
+      font-size: 9px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #f3f6ff;
-      padding: 0.3rem 0.68rem;
-      border-radius: 999px;
-      background: rgba(12, 16, 26, 0.52);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      color: #edf3ff;
+      padding: 0.28rem 0.62rem;
+      border-radius: 4px;
+      background: rgba(2, 10, 36, 0.72);
+      border: 1px solid rgba(186, 214, 255, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       opacity: 0;
       transform: translateY(-4px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
-
+    [data-theme="light"] .card-badge {
+      color: #f6d2ba;
+      background: rgba(59, 22, 12, 0.78);
+      border-color: rgba(246, 210, 186, 0.28);
+    }
     .carousel-card.is-active .card-badge {
       opacity: 1;
       transform: translateY(0);
@@ -256,144 +988,116 @@
 
     .card-zoom-hint {
       position: absolute;
-      top: 0.9rem;
-      right: 0.9rem;
+      top: 0.85rem;
+      right: 0.85rem;
       z-index: 3;
       width: 32px;
       height: 32px;
-      border-radius: 50%;
+      border-radius: 5px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #f3f6ff;
-      background: rgba(12, 16, 26, 0.52);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      color: #edf3ff;
+      background: rgba(2, 10, 36, 0.72);
+      border: 1px solid rgba(186, 214, 255, 0.26);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       opacity: 0;
-      transition: opacity 0.3s ease, transform 0.25s ease;
+      transition: opacity 0.26s ease, transform 0.24s ease;
     }
-
+    [data-theme="light"] .card-zoom-hint {
+      color: #f6d2ba;
+      background: rgba(59, 22, 12, 0.78);
+      border-color: rgba(246, 210, 186, 0.3);
+    }
     .carousel-card.is-active:hover .card-zoom-hint {
       opacity: 1;
-      transform: scale(1.06);
+      transform: scale(1.05);
     }
 
-    /* ───────── GLASSY SIDE NAVIGATION BUTTONS ───────── */
+    /* Magnetic Side Carousel Arrows */
     .carousel-nav {
       position: absolute;
       top: 50%;
-      transform: translateY(-50%);
       z-index: 20;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(16, 20, 30, 0.55);
-      color: var(--text);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s, background 0.25s, color 0.25s;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      transform: translate3d(var(--mag-x), calc(-50% + var(--mag-y)), 0);
     }
-
-    body.light .carousel-nav {
-      background: rgba(255, 255, 255, 0.78);
-      border-color: rgba(15, 23, 42, 0.14);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
-    }
-
-    .carousel-nav:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-50%) scale(1.08);
-      background: rgba(122, 162, 247, 0.15);
-    }
-
     .carousel-nav:active {
-      transform: translateY(-50%) scale(0.96);
+      transform: translate3d(var(--mag-x), calc(-50% + var(--mag-y) + 1px), 0) scale(0.96);
     }
+    .carousel-nav.prev { left: 0.5rem; }
+    .carousel-nav.next { right: 0.5rem; }
 
-    .carousel-nav.prev { left: 0.85rem; }
-    .carousel-nav.next { right: 0.85rem; }
-
-    /* ───────── GLASSY CAPTION PANEL ───────── */
+    /* Recessed Caption Dossier */
     .caption-panel {
-      max-width: 660px;
-      margin: 0.25rem auto 0;
-      padding: 1.15rem 1.75rem;
-      border-radius: 14px;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      margin-top: 0.45rem;
+      padding: 1.2rem 1.45rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1rem 1.5rem;
+      align-items: center;
+      transition: opacity 0.22s ease, transform 0.22s ease;
     }
-
-    body.light .caption-panel {
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-    }
-
     .caption-panel.switching {
-      opacity: 0.25;
+      opacity: 0.28;
       transform: translateY(3px);
     }
-
     .caption-meta {
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 9.5px;
       color: var(--accent);
-      letter-spacing: 0.2em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
-
     .caption-title {
+      margin: 0 0 0.3rem;
       font-family: var(--serif);
-      font-size: 1.45rem;
-      font-weight: 400;
-      line-height: 1.28;
+      font-size: clamp(1.25rem, 2.2vw, 1.52rem);
+      font-weight: 500;
+      line-height: 1.26;
       color: var(--text);
-      margin-bottom: 0.35rem;
     }
-
     .caption-desc {
-      font-size: 0.83rem;
+      margin: 0;
+      font-size: 0.94rem;
       color: var(--text-muted);
-      line-height: 1.65;
-      max-width: 520px;
-      margin: 0 auto;
+      line-height: 1.62;
+      max-width: 62ch;
+    }
+    .caption-expand-btn {
+      padding: 0.5rem 0.92rem;
+      font-size: 9.5px;
+      white-space: nowrap;
     }
 
-    /* ───────── THUMBNAIL FILMSTRIP ───────── */
+    /* Recessed Thumbnail Filmstrip */
     .thumb-strip-wrap {
-      margin-top: 1.25rem;
-      position: relative;
+      margin-top: 1.15rem;
     }
-
     .thumb-strip {
       display: flex;
-      gap: 0.55rem;
+      gap: 0.5rem;
       overflow-x: auto;
-      padding: 0.4rem 0.25rem 0.6rem;
+      padding: 0.45rem 0.5rem 0.55rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
       scrollbar-width: thin;
       scrollbar-color: var(--border) transparent;
     }
-
-    .thumb-strip::-webkit-scrollbar {
-      height: 4px;
-    }
-
+    .thumb-strip::-webkit-scrollbar { height: 4px; }
     .thumb-strip::-webkit-scrollbar-thumb {
       background: var(--border);
-      border-radius: 99px;
+      border-radius: 2px;
     }
 
     .thumb-btn {
@@ -401,27 +1105,24 @@
       width: 64px;
       height: 44px;
       padding: 0;
-      border-radius: 8px;
+      border-radius: 4px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--bg2);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-panel);
       opacity: 0.48;
       cursor: pointer;
-      transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.22s ease, opacity 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
-
     .thumb-btn:hover {
-      opacity: 0.85;
-      transform: translateY(-2px);
+      opacity: 0.88;
+      transform: translateY(-1px);
     }
-
     .thumb-btn.active {
       opacity: 1;
-      border-color: var(--accent);
-      transform: translateY(-2px) scale(1.05);
-      box-shadow: 0 6px 16px rgba(122, 162, 247, 0.28);
+      border-color: var(--accent-vivid);
+      transform: translateY(-1px) scale(1.04);
+      box-shadow: 0 0 0 1px var(--accent-vivid);
     }
-
     .thumb-btn img {
       width: 100%;
       height: 100%;
@@ -431,863 +1132,1898 @@
 
     .swipe-hint {
       text-align: center;
-      margin-top: 0.5rem;
+      margin-top: 0.65rem;
       font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.15em;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text-dim);
     }
 
-    /* ───────── LIGHTBOX MODAL ───────── */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(8, 10, 16, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+    /* =========================================================================
+       CONTACT SHEET GRID VIEW (ALL FILTERED PHOTOS AT A GLANCE)
+       ========================================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .contact-card {
+      position: relative;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1.5rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
+      text-align: left;
+      padding: 0;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      overflow: hidden;
+      cursor: pointer;
+      color: inherit;
+      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .contact-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-well-hover);
+      box-shadow: var(--well-shadow-hover);
     }
 
-    .lightbox.open {
-      opacity: 1;
-      pointer-events: auto;
+    .contact-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-panel);
+    }
+    .contact-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .contact-card:hover .contact-thumb img {
+      transform: scale(1.04);
+    }
+    .contact-index {
+      position: absolute;
+      top: 0.55rem;
+      left: 0.55rem;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      padding: 0.2rem 0.48rem;
+      border-radius: 3px;
+      color: #edf3ff;
+      background: rgba(2, 10, 36, 0.72);
+      border: 1px solid rgba(186, 214, 255, 0.22);
+    }
+    [data-theme="light"] .contact-index {
+      color: #f6d2ba;
+      background: rgba(59, 22, 12, 0.78);
+      border-color: rgba(246, 210, 186, 0.26);
     }
 
-    .lightbox-img {
-      max-width: min(1100px, 92vw);
-      max-height: 76vh;
-      object-fit: contain;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
-      transform: scale(0.96);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    .contact-body {
+      padding: 0.85rem 1rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex: 1;
     }
-
-    .lightbox.open .lightbox-img {
-      transform: scale(1);
+    .contact-tag {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
-
-    .lightbox-caption {
-      margin-top: 1.1rem;
-      text-align: center;
-      max-width: 640px;
-    }
-
-    .lightbox-caption h3 {
+    .contact-title {
       font-family: var(--serif);
-      font-size: 1.35rem;
-      font-weight: 400;
-      color: #f3f6ff;
-      margin-bottom: 0.3rem;
+      font-size: 1.04rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .contact-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    .lightbox-caption p {
-      font-size: 0.82rem;
-      color: rgba(230, 236, 250, 0.72);
+    /* =========================================================================
+       CLOSING QUOTE STRIP
+       ========================================================================= */
+    .quote-sheet {
+      padding: 1.65rem 1.85rem;
+      text-align: center;
+    }
+    .gallery-quote {
+      margin: 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--text-muted);
       line-height: 1.6;
     }
 
-    .lightbox-close {
-      position: absolute;
-      top: 1.4rem;
-      right: 1.5rem;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
+    /* =========================================================================
+       UPGRADED LIGHTBOX MODAL (WITH PREV / NEXT, COUNTER & TOUCH SWIPE)
+       ========================================================================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--lightbox-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lb-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: calc(0.75rem + env(safe-area-inset-top, 0px)) clamp(0.85rem, 2.5vw, 1.5rem) 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--lightbox-bar);
+      color: #f3f6ff;
+      flex-shrink: 0;
+    }
+    .lb-meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-ice);
+    }
+
+    .lb-btn {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 5px;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-size: 1.25rem;
+      background: rgba(0, 0, 0, 0.38);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+      color: #edf3ff;
       cursor: pointer;
+      font-size: 1.15rem;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .lb-btn:hover {
+      border-color: var(--accent-ice);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .lb-stage {
+      flex: 1;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s, border-color 0.2s;
+      padding: 1rem 4rem;
+      overflow: hidden;
+      touch-action: pan-y;
     }
 
-    .lightbox-close:hover {
-      background: rgba(122, 162, 247, 0.25);
-      border-color: var(--accent);
+    .lightbox-img {
+      max-width: min(1080px, 100%);
+      max-height: 70dvh;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72);
+      transform: scale(0.97);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    .lightbox.open .lightbox-img {
+      transform: scale(1);
+      opacity: 1;
     }
 
-    /* ───────── QUOTE ───────── */
-    .gallery-quote {
-      margin-top: 2.25rem;
+    .lb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translate3d(var(--mag-x, 0px), calc(-50% + var(--mag-y, 0px)), 0);
+      z-index: 10;
+    }
+    .lb-arrow.prev { left: 1rem; }
+    .lb-arrow.next { right: 1rem; }
+
+    .lb-caption {
+      padding: 0.9rem clamp(1rem, 3vw, 2rem) calc(1rem + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--lightbox-bar);
       text-align: center;
-      padding-top: 1.75rem;
-      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .lb-caption h3 {
+      margin: 0 0 0.25rem;
       font-family: var(--serif);
-      font-size: 1.08rem;
-      color: var(--text-muted);
-      line-height: 1.7;
+      font-size: clamp(1.15rem, 2vw, 1.42rem);
+      font-weight: 500;
+      color: #ffffff;
+    }
+    .lb-caption p {
+      margin: 0 auto;
+      max-width: 64ch;
+      font-size: 0.92rem;
+      color: rgba(235, 240, 252, 0.76);
+      line-height: 1.55;
     }
 
-    /* ───────── RESPONSIVE ───────── */
-    @media (max-width: 900px) {
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    .site-footer {
+      margin-top: 0.25rem;
+      padding: 1.35rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      padding: 0.38rem 0.72rem;
+      font-size: 9.5px;
+    }
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    /* =========================================================================
+       RESPONSIVE
+       ========================================================================= */
+    @media (max-width: 920px) {
+      .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .carousel-stage {
-        height: 380px;
+        height: 365px;
       }
-
       .carousel-card {
-        width: min(500px, 78vw);
-        height: 335px;
-        margin-left: calc(min(500px, 78vw) / -2);
-        margin-top: -167.5px;
+        width: min(490px, 78vw);
+        height: 324px;
+        margin-left: calc(min(490px, 78vw) / -2);
+        margin-top: -162px;
       }
-
-      .carousel-nav {
-        width: 40px;
-        height: 40px;
+      .caption-panel {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
       }
-
-      .carousel-nav.prev { left: 0.45rem; }
-      .carousel-nav.next { right: 0.45rem; }
     }
 
-    @media (max-width: 560px) {
-      .gallery-header {
-        padding-bottom: 1rem !important;
+    @media (max-width: 600px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
       }
-
-      .gallery-section {
-        padding-top: 0.85rem !important;
-      }
-
       .gallery-controls {
         flex-direction: column;
-        align-items: flex-start;
-        margin-bottom: 0.75rem;
+        align-items: stretch;
       }
-
+      .gallery-right-tools {
+        justify-content: space-between;
+      }
       .carousel-stage {
-        height: 305px;
+        height: 292px;
       }
-
       .carousel-card {
         width: 82vw;
-        height: 265px;
+        height: 256px;
         margin-left: -41vw;
-        margin-top: -132.5px;
-        border-radius: 14px;
+        margin-top: -128px;
       }
-
       .carousel-nav {
         width: 36px;
         height: 36px;
       }
-
-      .carousel-nav.prev { left: 0.3rem; }
-      .carousel-nav.next { right: 0.3rem; }
-
+      .carousel-nav.prev { left: 0.25rem; }
+      .carousel-nav.next { right: 0.25rem; }
       .caption-panel {
-        padding: 1rem 1.1rem;
+        padding: 1rem 1.05rem;
       }
-
-      .caption-title {
-        font-size: 1.2rem;
+      .caption-expand-btn {
+        width: 100%;
       }
-
-      .caption-desc {
-        font-size: 0.79rem;
-      }
-
       .thumb-btn {
         width: 54px;
         height: 38px;
       }
+      .lb-stage {
+        padding: 0.75rem 0.75rem 3.4rem;
+      }
+      .lb-arrow {
+        top: auto;
+        bottom: 0.65rem;
+        transform: none;
+      }
+      .lb-arrow.prev { left: 1rem; }
+      .lb-arrow.next { right: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      ::view-transition-old(root),
+      ::view-transition-new(root),
+      #physics-transition-veil,
+      #page-stage,
+      .carousel-card {
+        animation: none !important;
+        transition: opacity 0.2s ease !important;
+      }
     }
   </style>
 </head>
-<script src="/site-extras.js" defer></script>
 <body>
+  <!-- Fixed Procedural Material Backdrop: Cobalt Glass (Dark) / Dense Terracotta (Light) -->
+  <canvas id="texture-backdrop" aria-hidden="true"></canvas>
+  <div class="atmosphere-vignette" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-<!-- NAV -->
-<nav>
-  <a href="/" class="nav-logo">S<span>.</span>Ganguly</a>
-
-  <ul class="nav-links">
-    <li><a href="/home/">Home</a></li>
-    <li><a href="/research/">Research</a></li>
-    <li><a href="/cv/">About Me</a></li>
-    <li><a href="/blog/">Blog</a></li>
-    <li><a href="/resources/">Resources</a></li>
-    <li><a href="/open_board/">open_board</a></li>
-    <li><a href="/courses/">Courses</a></li>
-    <li><a href="/gallery/" class="active">Gallery</a></li>
-    <li><a href="/interests/">Interests</a></li>
-    <li><a href="/contact/">Contact</a></li>
-  </ul>
-  <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
-  <button class="nav-hamburger" id="menuBtn" aria-label="Toggle navigation">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- HEADER -->
-<header class="page-header gallery-header">
-  <div class="page-header-inner">
-    <div class="page-eyebrow">Moments &amp; Memories</div>
-    <h1 class="page-title">Visual <em>Archive</em></h1>
-    <p class="page-subtitle">
-      A curated selection of moments from labs, conferences, travels across Europe, and life beyond equations.
-    </p>
+  <!-- Outbound-Only Intermediary Physics Page (activates only when navigating to another page) -->
+  <div id="physics-transition-veil" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <canvas id="physics-glyph-canvas" width="344" height="344" aria-hidden="true"></canvas>
+      <div class="loader-track" aria-hidden="true">
+        <div class="loader-bar" id="loader-bar"></div>
+      </div>
+      <div class="loader-label" id="loader-label">TRANSITIONING</div>
+      <div class="loader-sub" id="loader-sub">Samriddha Ganguly</div>
+    </div>
   </div>
-</header>
 
-<section class="section gallery-section">
-  <div class="section-inner">
+  <!-- Mobile Navigation Drawer -->
+  <div id="drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title">Navigation</span>
+      <button id="drawer-close" type="button" class="ui-btn ui-icon-btn mag-target" data-mag="3.5" aria-label="Close navigation">&times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="/home/" class="ui-btn"><span>Home</span><span>&rarr;</span></a>
+      <a href="/research/" class="ui-btn"><span>Research</span><span>&rarr;</span></a>
+      <a href="/cv/" class="ui-btn"><span>About Me</span><span>&rarr;</span></a>
+      <a href="/blog/" class="ui-btn"><span>Blog</span><span>&rarr;</span></a>
+      <a href="/resources/" class="ui-btn"><span>Resources</span><span>&rarr;</span></a>
+      <a href="/open_board/" class="ui-btn"><span>open_board</span><span>&rarr;</span></a>
+      <a href="/courses/" class="ui-btn"><span>Courses</span><span>&rarr;</span></a>
+      <a href="/gallery/" class="ui-btn is-active"><span>Gallery</span><span>&rarr;</span></a>
+      <a href="/interests/" class="ui-btn"><span>Interests</span><span>&rarr;</span></a>
+      <a href="/contact/" class="ui-btn"><span>Contact</span><span>&rarr;</span></a>
+      <a href="/" class="ui-btn" data-transition-label="ENTERING 3D OBSERVATORY"><span>3D Observatory</span><span>&rarr;</span></a>
+    </nav>
+  </aside>
 
-    <!-- FILTER & COUNTER -->
-    <div class="gallery-controls">
-      <div class="gallery-filters" id="filterBar">
-        <button class="filter-pill active" data-filter="all">All</button>
-        <button class="filter-pill" data-filter="physics">Physics &amp; Academia</button>
-        <button class="filter-pill" data-filter="travels">Travels</button>
-        <button class="filter-pill" data-filter="life">Food &amp; Life</button>
+  <!-- Main Page Stage -->
+  <div id="page-stage">
+    <!-- TOP NAVIGATION -->
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo" data-transition-label="ENTERING 3D OBSERVATORY">S<span>.</span>Ganguly</a>
+
+        <ul class="nav-links" aria-label="Primary Navigation">
+          <li><a href="/home/" class="mag-target" data-mag="3">Home</a></li>
+          <li><a href="/research/" class="mag-target" data-mag="3">Research</a></li>
+          <li><a href="/cv/" class="mag-target" data-mag="3">About Me</a></li>
+          <li><a href="/blog/" class="mag-target" data-mag="3">Blog</a></li>
+          <li><a href="/resources/" class="mag-target" data-mag="3">Resources</a></li>
+          <li><a href="/open_board/" class="mag-target" data-mag="3">open_board</a></li>
+          <li><a href="/courses/" class="mag-target" data-mag="3">Courses</a></li>
+          <li><a href="/gallery/" class="active mag-target" data-mag="3">Gallery</a></li>
+          <li><a href="/interests/" class="mag-target" data-mag="3">Interests</a></li>
+          <li><a href="/contact/" class="mag-target" data-mag="3">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button id="theme-btn" type="button" class="ui-pill nav-theme-btn mag-target" data-mag="4.5" aria-label="Switch Light or Dark Theme">
+            <span class="theme-swatch" aria-hidden="true"></span>
+            <span id="theme-label">LIGHT</span>
+          </button>
+          <button id="menu-btn" type="button" class="ui-pill nav-menu-btn mag-target" data-mag="4" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
-      <div class="gallery-counter-wrap">
-        <span id="slideCounter"><strong>01</strong> / 33</span>
-      </div>
+    </header>
+
+    <main class="page-shell">
+      <!-- HEADER SHEET -->
+      <header class="glass-sheet sheet-pad">
+        <div class="header-row">
+          <div>
+            <div class="eyebrow">Moments &amp; Memories</div>
+            <h1 class="page-title">Visual <em>Archive</em></h1>
+            <p class="page-subtitle">
+              A curated selection of moments from labs, conferences, travels across Europe, and life beyond equations.
+            </p>
+          </div>
+          <div class="header-metrics" aria-label="Archive summary">
+            <div class="metric-well">
+              <span class="metric-val">33</span>
+              <span class="metric-lbl">Frames</span>
+            </div>
+            <div class="metric-well">
+              <span class="metric-val">3</span>
+              <span class="metric-lbl">Collections</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ARCHIVE WORKSPACE SHEET -->
+      <section class="glass-sheet sheet-pad" aria-label="Photo Gallery">
+        <!-- Filters, View Toggle & Counter -->
+        <div class="gallery-controls">
+          <div class="gallery-filters" id="filterBar" role="group" aria-label="Filter photos by category">
+            <button type="button" class="ui-btn filter-pill is-active mag-target" data-mag="3.5" data-filter="all">All <span class="pill-count">33</span></button>
+            <button type="button" class="ui-btn filter-pill mag-target" data-mag="3.5" data-filter="physics">Physics &amp; Academia <span class="pill-count">8</span></button>
+            <button type="button" class="ui-btn filter-pill mag-target" data-mag="3.5" data-filter="travels">Travels <span class="pill-count">17</span></button>
+            <button type="button" class="ui-btn filter-pill mag-target" data-mag="3.5" data-filter="life">Food &amp; Life <span class="pill-count">8</span></button>
+          </div>
+
+          <div class="gallery-right-tools">
+            <div class="view-switch" role="group" aria-label="Display mode">
+              <button type="button" class="ui-btn view-btn is-active mag-target" data-mag="3" data-view="stage">Stage</button>
+              <button type="button" class="ui-btn view-btn mag-target" data-mag="3" data-view="grid">Grid</button>
+            </div>
+            <div class="gallery-counter" id="slideCounter"><strong>01</strong> / 33</div>
+          </div>
+        </div>
+
+        <!-- VIEW 1: 3D COVERFLOW STAGE -->
+        <div class="stage-view-wrap" id="stageViewWrap">
+          <div class="carousel-shell">
+            <button type="button" class="ui-pill carousel-nav prev mag-target" data-mag="5" id="prevBtn" aria-label="Previous photo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div class="carousel-stage" id="carouselStage" aria-live="polite"></div>
+
+            <button type="button" class="ui-pill carousel-nav next mag-target" data-mag="5" id="nextBtn" aria-label="Next photo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <div class="caption-panel" id="captionPanel">
+            <div>
+              <div class="caption-meta" id="captionMeta">01 &middot; Physics &amp; Academia</div>
+              <h2 class="caption-title" id="captionTitle"></h2>
+              <p class="caption-desc" id="captionDesc"></p>
+            </div>
+            <button type="button" class="ui-btn is-primary caption-expand-btn mag-target" data-mag="4" id="expandActiveBtn">
+              Expand Frame &nearr;
+            </button>
+          </div>
+
+          <div class="thumb-strip-wrap">
+            <div class="thumb-strip" id="thumbStrip"></div>
+            <div class="swipe-hint">Swipe, drag, click side frames, or use arrow keys &middot; Click center frame to expand</div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: CONTACT SHEET GRID -->
+        <div class="grid-view-wrap is-hidden" id="gridViewWrap">
+          <div class="contact-grid" id="contactGrid"></div>
+        </div>
+      </section>
+
+      <!-- CLOSING QUOTE -->
+      <section class="glass-sheet quote-sheet" aria-label="Closing note">
+        <p class="gallery-quote">"Physics is not just a subject, it's a way of seeing."</p>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="glass-sheet site-footer">
+        <a href="/" class="nav-logo" data-transition-label="ENTERING 3D OBSERVATORY">S<span>.</span>Ganguly</a>
+        <ul class="footer-links">
+          <li><a href="/research/" class="ui-btn mag-target" data-mag="3">Research</a></li>
+          <li><a href="/publications/" class="ui-btn mag-target" data-mag="3">Publications</a></li>
+          <li><a href="/contact/" class="ui-btn mag-target" data-mag="3">Contact</a></li>
+        </ul>
+        <span class="footer-copy">&copy; 2026 Samriddha Ganguly</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- EXPANDED LIGHTBOX WITH PREV / NEXT & SWIPE -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image view">
+    <div class="lb-topbar">
+      <div class="lb-meta" id="lbMeta">01 / 33 &middot; Physics &amp; Academia</div>
+      <button type="button" class="lb-btn mag-target" data-mag="3.5" id="lightboxClose" aria-label="Close expanded view">&times;</button>
     </div>
 
-    <!-- INTERACTIVE COVERFLOW CAROUSEL -->
-    <div class="carousel-shell">
-      <button class="carousel-nav prev" id="prevBtn" aria-label="Previous photo">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    <div class="lb-stage" id="lbStage">
+      <button type="button" class="lb-btn lb-arrow prev mag-target" data-mag="4" id="lbPrevBtn" aria-label="Previous photo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
 
-      <div class="carousel-stage" id="carouselStage" aria-live="polite"></div>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
 
-      <button class="carousel-nav next" id="nextBtn" aria-label="Next photo">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <button type="button" class="lb-btn lb-arrow next mag-target" data-mag="4" id="lbNextBtn" aria-label="Next photo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
     </div>
 
-    <!-- ACTIVE CAPTION -->
-    <div class="caption-panel" id="captionPanel">
-      <div class="caption-meta" id="captionMeta">01 · Physics &amp; Academia</div>
-      <h2 class="caption-title" id="captionTitle"></h2>
-      <p class="caption-desc" id="captionDesc"></p>
+    <div class="lb-caption">
+      <h3 id="lightboxTitle"></h3>
+      <p id="lightboxDesc"></p>
     </div>
-
-    <!-- THUMBNAIL STRIP -->
-    <div class="thumb-strip-wrap">
-      <div class="thumb-strip" id="thumbStrip"></div>
-      <div class="swipe-hint">Swipe, drag, click side frames, or use arrow keys · Click center image to expand</div>
-    </div>
-
-    <!-- QUOTE -->
-    <div class="gallery-quote">
-      "Physics is not just a subject, it's a way of seeing."
-    </div>
-
   </div>
-</section>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image view">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Close expanded view">&times;</button>
-  <img class="lightbox-img" id="lightboxImg" src="" alt=""/>
-  <div class="lightbox-caption">
-    <h3 id="lightboxTitle"></h3>
-    <p id="lightboxDesc"></p>
-  </div>
-</div>
+  <!-- =========================================================================
+       MATERIAL TEXTURES, MAGNETICS, COVERFLOW + GRID GALLERY & TRANSITIONS
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
 
-<footer>
-  <div class="footer-inner">
-    <a href="/" class="footer-logo">S<span>.</span>Ganguly</a>
-    <ul class="footer-links">
-      <li><a href="/research/">Research</a></li>
-      <li><a href="/publications/">Publications</a></li>
-      <li><a href="/contact/">Contact</a></li>
-    </ul>
-    <span class="footer-copy">© 2026 Samriddha Ganguly</span>
-  </div>
-</footer>
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-<script>
-  // ───────── GALLERY DATA (ALL 33 IMAGES, NO EM-DASHES) ─────────
-  const ALL_ITEMS = [
-    {
-      file: "IISC.jpg",
-      category: "physics",
-      tag: "Physics & Academia",
-      title: "Indian Institute of Science, Bengaluru",
-      desc: "One of the most inspiring academic spaces and my first dive into undergrad research!"
-    },
-    {
-      file: "GROUPS.jpg",
-      category: "physics",
-      tag: "Physics & Academia",
-      title: "Who says Physics people do not do Math?",
-      desc: "Trying to Solve my Groups assignment aesthetically..."
-    },
-    {
-      file: "GMRT.jpg",
-      category: "physics",
-      tag: "Physics & Academia",
-      title: "GMRT during RAWS December 2023",
-      desc: "Exploring the powerhouse of radio astronomy infrastructure in India"
-    },
-    {
-      file: "NCRA.jpg",
-      category: "physics",
-      tag: "Physics & Academia",
-      title: "NCRA-TIFR Main Building, Pune",
-      desc: "My home for 2 very fun weeks in December 2023!"
-    },
-    {
-      file: "qmec1.jpeg",
-      category: "physics",
-      tag: "Physics & Academia",
-      title: "International Conference on Quantum Materials (2025)",
-      desc: "After lots of ideas and discussions (and food) on emerging directions in condensed matter physics."
-    },
-    {
-      file: "iicm.jpeg",
-      category: "life",
-      tag: "Food & Life",
-      title: "Inter-INCI Cultural Meet 2025, Gold Medal",
-      desc: "Leading IISERB Quiz Club to gold! (Peak!)"
-    },
-    {
-      file: "cric1.jpeg",
-      category: "life",
-      tag: "Food & Life",
-      title: "Physics Department Cricket Team",
-      desc: "We did our best! Go Cosmos!"
-    },
+      let currentThemeKey = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', currentThemeKey);
+      document.body.classList.toggle('light', currentThemeKey === 'light');
 
-    {
-      file: "Inside LHC CERN.jpeg",
-      category: "physics",
-      tag: "Physics & Academia",
-      title: "Inside the Large Hadron Collider, CERN",
-      desc: "What does it look like inside LHC?"
-    },
-    {
-      file: "Inside CERN AntiMatter Factory.jpeg",
-      category: "physics",
-      tag: "Physics & Academia",
-      title: "CERN Antimatter Factory",
-      desc: "Inside the Antiproton Decelerator hall where antimatter is cooled and studied."
-    },
-    {
-      file: "CEA from the Bastille.jpeg",
-      category: "physics",
-      tag: "Physics & Academia",
-      title: "CEA Grenoble from the Bastille",
-      desc: "Overlooking the CEA research peninsula and the confluence of the Isère and Drac."
-    },
-    {
-      file: "Me and Mom with my telescope on my 7th Birthday.jpeg",
-      category: "life",
-      tag: "Food & Life",
-      title: "My 7th Birthday Telescope",
-      desc: "With my mom and my very first telescope!"
-    },
+      /* -----------------------------------------------------------------------
+         1. PROCEDURAL TEXTURE BACKDROP
+            DARK  = COBALT GLASS LED MATRIX
+            LIGHT = VERY SMALL, DENSE MICRO-TERRACOTTA TRUCHET WEAVE
+         ----------------------------------------------------------------------- */
+      const textureCanvas = document.getElementById('texture-backdrop');
 
-    {
-      file: "Alps in Grenoble.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "The Alps in Grenoble",
-      desc: "Mountain peaks framing the skyline on an everyday commute through Grenoble."
-    },
-    {
-      file: "Isere River in Grenoble.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "Isère River, Grenoble",
-      desc: "Isère winding past the foothills."
-    },
-    {
-      file: "Grenoble in a Festive Decor.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "Grenoble in Festive Decor",
-      desc: "Grenoble in a carnival mood!"
-    },
-    {
-      file: "Annecy.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "Annecy",
-      desc: "The Greenish Blue and Crystal Clear Water of Annecy canals"
-    },
-    {
-      file: "Annecy Lake.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "Lake Annecy",
-      desc: "Clear mountain water stretching out toward the surrounding peaks."
-    },
-    {
-      file: "Annecy ship like building.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "Palais de l'Île, Annecy",
-      desc: "The ship-shaped medieval island landmark anchored in the Thiou canal."
-    },
-    {
-      file: "Church in Annecy.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "Church in Annecy",
-      desc: "A moment of peace."
-    },
-    {
-      file: "annecy-old-town.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "Annecy Old Town",
-      desc: "Lively canalside alleys and weekend crowds through the old town."
-    },
+      function lerpVal(a, b, t) {
+        return a + (b - a) * t;
+      }
 
-    {
-      file: "Lyon Confluence.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "Lyon Confluence",
-      desc: "A shot where the Rhône and Saône meet."
-    },
-    {
-      file: "Lyon River.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "Along the River in Lyon",
-      desc: "A view from the bridge in Lyon"
-    },
-    {
-      file: "Only Surviving OG Darth Vader Helmet in Lyon.jpeg",
-      category: "life",
-      tag: "Food & Life",
-      title: "Original Darth Vader Helmet, Lyon",
-      desc: "The only surviving original screen-used Darth Vader helmet, spotted in Lyon."
-    },
-    {
-      file: "The Eiffel Tower lighted up.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "The Eiffel Tower at Night",
-      desc: "Paris after dark with the iron lattice lit up against the night sky."
-    },
-    {
-      file: "Koln Cathedral at night.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "Cologne Cathedral at Night",
-      desc: "The twin Gothic spires of Kölner Dom glowing in the evening."
-    },
-    {
-      file: "Koln Rail Bridge at Night.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "Cologne Rail Bridge at Night",
-      desc: "Illuminated arches of the Hohenzollern Bridge crossing the Rhine."
-    },
-    {
-      file: "La Sagrada Familia.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "La Sagrada Família, Barcelona",
-      desc: "Gaudí's soaring towers and sculpted stone geometry in Barcelona."
-    },
-    {
-      file: "Park Guell.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "Park Güell, Barcelona",
-      desc: "Ceramic mosaics and open terraces and the famous salamander!"
-    },
-    {
-      file: "Barceloneta.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "Barceloneta",
-      desc: "Sea breeze and late-afternoon light along the Mediterranean shore."
-    },
-    {
-      file: "Streets in Barcelona.jpeg",
-      category: "travels",
-      tag: "Travels",
-      title: "Streets of Barcelona",
-      desc: "Unhurried walks through Barcelona."
-    },
+      function samplePalette(stops, t) {
+        const clamped = Math.max(0, Math.min(1, t));
+        for (let i = 0; i < stops.length - 1; i++) {
+          const s0 = stops[i];
+          const s1 = stops[i + 1];
+          if (clamped >= s0.p && clamped <= s1.p) {
+            const localT = (clamped - s0.p) / (s1.p - s0.p || 1);
+            return [
+              Math.round(lerpVal(s0.c[0], s1.c[0], localT)),
+              Math.round(lerpVal(s0.c[1], s1.c[1], localT)),
+              Math.round(lerpVal(s0.c[2], s1.c[2], localT))
+            ];
+          }
+        }
+        return stops[stops.length - 1].c;
+      }
 
-    {
-      file: "Indian Food Cooked by me.jpeg",
-      category: "life",
-      tag: "Food & Life",
-      title: "Home-Cooked Indian Meal",
-      desc: "Cooking familiar flavors from home while living abroad."
-    },
-    {
-      file: "Food 2 Pasta made by me.jpeg",
-      category: "life",
-      tag: "Food & Life",
-      title: "Homemade Pasta",
-      desc: "A comforting plate of pasta put together in the kitchen."
-    },
-    {
-      file: "Gyudon.jpeg",
-      category: "life",
-      tag: "Food & Life",
-      title: "Gyudon",
-      desc: "A warm bowl of Japanese sliced meat and rice."
-    },
-    {
-      file: "Apricot cheesecake and Strawberry Matcha.jpeg",
-      category: "life",
-      tag: "Food & Life",
-      title: "Apricot Cheesecake & Strawberry Matcha",
-      desc: "An afternoon café trip with cheesecake and iced strawberry matcha."
-    }
-  ];
+      function hash2D(ix, iy) {
+        const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
+        return n - Math.floor(n);
+      }
 
-  // ───────── STATE ─────────
-  let currentItems = [...ALL_ITEMS];
-  let activeIndex = 0;
-  let cards = [];
-  let thumbs = [];
+      function renderBackdropTexture(themeKey) {
+        const ctx = textureCanvas.getContext('2d');
+        if (!ctx) return;
 
-  const stage = document.getElementById('carouselStage');
-  const thumbStrip = document.getElementById('thumbStrip');
-  const captionPanel = document.getElementById('captionPanel');
-  const captionMeta = document.getElementById('captionMeta');
-  const captionTitle = document.getElementById('captionTitle');
-  const captionDesc = document.getElementById('captionDesc');
-  const slideCounter = document.getElementById('slideCounter');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  const filterBar = document.getElementById('filterBar');
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const pxW = Math.floor(w * ratio);
+        const pxH = Math.floor(h * ratio);
+        textureCanvas.width = pxW;
+        textureCanvas.height = pxH;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxTitle = document.getElementById('lightboxTitle');
-  const lightboxDesc = document.getElementById('lightboxDesc');
-  const lightboxClose = document.getElementById('lightboxClose');
+        if (themeKey === 'dark') {
+          const baseGrad = ctx.createLinearGradient(0, 0, 0, h);
+          baseGrad.addColorStop(0.0, '#020a24');
+          baseGrad.addColorStop(0.45, '#030e30');
+          baseGrad.addColorStop(0.82, '#071d5c');
+          baseGrad.addColorStop(1.0, '#0a297e');
+          ctx.fillStyle = baseGrad;
+          ctx.fillRect(0, 0, w, h);
 
-  function getImgSrc(file) {
-    return encodeURI('/assets/' + file);
-  }
+          const cobaltStops = [
+            { p: 0.0,  c: [2, 10, 36] },
+            { p: 0.34, c: [10, 41, 126] },
+            { p: 0.68, c: [31, 104, 255] },
+            { p: 1.0,  c: [186, 214, 255] }
+          ];
 
-  function formatIndex(n) {
-    return String(n + 1).padStart(2, '0');
-  }
+          const cell = w < 768 ? 14 : 16;
+          const dotR = w < 768 ? 2.3 : 2.8;
+          const cx = w * 0.5;
+          const cy = h * 0.45;
+          const maxDist = Math.hypot(cx, cy);
 
-  function getCircularOffset(idx, active, len) {
-    let diff = idx - active;
-    if (diff > len / 2) diff -= len;
-    if (diff < -len / 2) diff += len;
-    return diff;
-  }
+          for (let y = cell * 0.5; y < h + cell; y += cell) {
+            const yn = y / h;
+            const [r, g, b] = samplePalette(cobaltStops, Math.pow(yn, 1.12));
+            const rowAlpha = 0.08 + Math.pow(yn, 1.5) * 0.28;
 
-  // Horizontally center active thumbnail inside thumbStrip ONLY (never moves page scrollbar)
-  function centerActiveThumb(smooth = true) {
-    const activeThumb = thumbs[activeIndex];
-    if (!activeThumb) return;
-    const stripRect = thumbStrip.getBoundingClientRect();
-    const thumbRect = activeThumb.getBoundingClientRect();
-    const targetLeft =
-      thumbStrip.scrollLeft +
-      (thumbRect.left - stripRect.left) -
-      (stripRect.width / 2) +
-      (thumbRect.width / 2);
+            for (let x = cell * 0.5; x < w + cell; x += cell) {
+              const distNorm = Math.hypot(x - cx, y - cy) / maxDist;
+              const centerDamp = 0.45 + 0.55 * Math.min(1, distNorm * 1.12);
+              const alpha = rowAlpha * centerDamp;
 
-    thumbStrip.scrollTo({
-      left: Math.max(0, targetLeft),
-      behavior: smooth ? 'smooth' : 'auto'
-    });
-  }
+              ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(x, y, dotR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
 
-  // ───────── BUILD CAROUSEL DOM ─────────
-  function buildGallery() {
-    stage.innerHTML = '';
-    thumbStrip.innerHTML = '';
-    cards = [];
-    thumbs = [];
-
-    currentItems.forEach((item, idx) => {
-      const card = document.createElement('div');
-      card.className = 'carousel-card';
-      card.dataset.index = idx;
-
-      const badge = document.createElement('span');
-      badge.className = 'card-badge';
-      badge.textContent = item.tag;
-
-      const zoomHint = document.createElement('span');
-      zoomHint.className = 'card-zoom-hint';
-      zoomHint.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
-
-      const img = document.createElement('img');
-      img.src = getImgSrc(item.file);
-      img.alt = item.title;
-      img.draggable = false;
-      img.loading = idx < 3 || idx > currentItems.length - 3 ? 'eager' : 'lazy';
-
-      card.appendChild(img);
-      card.appendChild(badge);
-      card.appendChild(zoomHint);
-
-      card.addEventListener('click', () => {
-        if (didDrag) return;
-        const offset = getCircularOffset(idx, activeIndex, currentItems.length);
-        if (offset === 0) {
-          openLightbox(item);
+          const lowerWash = ctx.createRadialGradient(w * 0.5, h * 1.08, 20, w * 0.5, h * 1.08, Math.max(w, h) * 0.68);
+          lowerWash.addColorStop(0, 'rgba(31, 104, 255, 0.18)');
+          lowerWash.addColorStop(0.55, 'rgba(10, 41, 126, 0.08)');
+          lowerWash.addColorStop(1, 'rgba(2, 10, 36, 0)');
+          ctx.fillStyle = lowerWash;
+          ctx.fillRect(0, 0, w, h);
         } else {
-          goTo(idx);
+          const groundGrad = ctx.createLinearGradient(0, 0, 0, h);
+          groundGrad.addColorStop(0.0,  '#ebb190');
+          groundGrad.addColorStop(0.32, '#dd8259');
+          groundGrad.addColorStop(0.72, '#b65434');
+          groundGrad.addColorStop(1.0,  '#9c4126');
+          ctx.fillStyle = groundGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const tile = w < 768 ? 10 : 12;
+          const r = tile * 0.5;
+          const strokeW = w < 768 ? 1.35 : 1.6;
+          const period = 28;
+          const patPx = Math.round(period * tile * ratio);
+
+          function tracePeriodicTruchet(pctx, offsetX, offsetY) {
+            pctx.beginPath();
+            for (let row = -1; row <= period; row++) {
+              const wr = ((row % period) + period) % period;
+              const y = row * tile + offsetY;
+              for (let col = -1; col <= period; col++) {
+                const wc = ((col % period) + period) % period;
+                const x = col * tile + offsetX;
+                const flip = hash2D(wc * 1.37 + 17.3, wr * 2.13 + 9.1) < 0.5;
+                if (flip) {
+                  pctx.moveTo(x + r, y);
+                  pctx.arc(x, y, r, 0, Math.PI * 0.5, false);
+                  pctx.moveTo(x + r, y + tile);
+                  pctx.arc(x + tile, y + tile, r, Math.PI, Math.PI * 1.5, false);
+                } else {
+                  pctx.moveTo(x + tile, y + r);
+                  pctx.arc(x + tile, y, r, Math.PI * 0.5, Math.PI, false);
+                  pctx.moveTo(x, y + r);
+                  pctx.arc(x, y + tile, r, -Math.PI * 0.5, 0, false);
+                }
+              }
+            }
+          }
+
+          function buildPatternCanvas(offsetX, offsetY, strokeStyle, lineWidth) {
+            const pc = document.createElement('canvas');
+            pc.width = patPx;
+            pc.height = patPx;
+            const pctx = pc.getContext('2d');
+            pctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            pctx.lineCap = 'round';
+            pctx.lineJoin = 'round';
+            tracePeriodicTruchet(pctx, offsetX, offsetY);
+            pctx.strokeStyle = strokeStyle;
+            pctx.lineWidth = lineWidth;
+            pctx.stroke();
+            return pc;
+          }
+
+          const shadowTile = buildPatternCanvas(0, 0.75, 'rgba(59, 22, 12, 0.28)', strokeW + 0.35);
+          const ribbonMaskTile = buildPatternCanvas(0, 0, '#ffffff', strokeW);
+          const specularTile = buildPatternCanvas(0, -0.35, 'rgba(255, 245, 236, 0.22)', 0.55);
+
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+          const shadowPat = ctx.createPattern(shadowTile, 'repeat');
+          if (shadowPat) {
+            ctx.fillStyle = shadowPat;
+            ctx.fillRect(0, 0, pxW, pxH);
+          }
+
+          const ribbonLayer = document.createElement('canvas');
+          ribbonLayer.width = pxW;
+          ribbonLayer.height = pxH;
+          const rctx = ribbonLayer.getContext('2d');
+          const maskPat = rctx.createPattern(ribbonMaskTile, 'repeat');
+          if (maskPat) {
+            rctx.fillStyle = maskPat;
+            rctx.fillRect(0, 0, pxW, pxH);
+            rctx.globalCompositeOperation = 'source-in';
+            const arcGrad = rctx.createLinearGradient(0, 0, 0, pxH);
+            arcGrad.addColorStop(0.0,  '#fbe4d4');
+            arcGrad.addColorStop(0.32, '#f6d2ba');
+            arcGrad.addColorStop(0.72, '#e8a280');
+            arcGrad.addColorStop(1.0,  '#dd8259');
+            rctx.fillStyle = arcGrad;
+            rctx.fillRect(0, 0, pxW, pxH);
+
+            ctx.globalAlpha = 0.76;
+            ctx.drawImage(ribbonLayer, 0, 0);
+            ctx.globalAlpha = 1;
+          }
+
+          const specPat = ctx.createPattern(specularTile, 'repeat');
+          if (specPat) {
+            ctx.fillStyle = specPat;
+            ctx.fillRect(0, 0, pxW, pxH);
+          }
+
+          ctx.restore();
+
+          const kilnGlaze = ctx.createRadialGradient(w * 0.2, h * 0.14, 24, w * 0.3, h * 0.26, Math.max(w, h) * 0.78);
+          kilnGlaze.addColorStop(0, 'rgba(252, 231, 216, 0.26)');
+          kilnGlaze.addColorStop(0.5, 'rgba(246, 210, 186, 0.05)');
+          kilnGlaze.addColorStop(1, 'rgba(59, 22, 12, 0.16)');
+          ctx.fillStyle = kilnGlaze;
+          ctx.fillRect(0, 0, w, h);
+        }
+      }
+
+      renderBackdropTexture(currentThemeKey);
+
+      /* -----------------------------------------------------------------------
+         2. LIVE THEME SWITCHER (LIGHT <-> DARK) + SITE-EXTRAS SYNC
+         ----------------------------------------------------------------------- */
+      const themeBtn = document.getElementById('theme-btn');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(key) {
+        currentThemeKey = key === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', currentThemeKey);
+        document.body.classList.toggle('light', currentThemeKey === 'light');
+        localStorage.setItem('theme', currentThemeKey);
+        themeLabel.textContent = currentThemeKey === 'dark' ? 'LIGHT' : 'DARK';
+        renderBackdropTexture(currentThemeKey);
+      }
+
+      themeLabel.textContent = currentThemeKey === 'dark' ? 'LIGHT' : 'DARK';
+
+      themeBtn.addEventListener('click', (e) => {
+        if (window.SGExtras && typeof window.SGExtras.toggleTheme === 'function') {
+          window.SGExtras.toggleTheme(e);
+        } else {
+          const nextKey = currentThemeKey === 'dark' ? 'light' : 'dark';
+          document.documentElement.style.setProperty('--sg-tx', `${e.clientX || window.innerWidth / 2}px`);
+          document.documentElement.style.setProperty('--sg-ty', `${e.clientY || window.innerHeight / 2}px`);
+          if (document.startViewTransition && !prefersReducedMotion()) {
+            document.startViewTransition(() => applyTheme(nextKey));
+          } else {
+            applyTheme(nextKey);
+          }
         }
       });
 
-      stage.appendChild(card);
-      cards.push(card);
+      window.addEventListener('site-theme-changed', (e) => {
+        const nextKey = e.detail && e.detail.theme === 'light' ? 'light' : 'dark';
+        if (nextKey !== currentThemeKey) {
+          applyTheme(nextKey);
+        }
+      });
 
-      const thumb = document.createElement('button');
-      thumb.className = 'thumb-btn';
-      thumb.setAttribute('aria-label', 'View ' + item.title);
-      const tImg = document.createElement('img');
-      tImg.src = getImgSrc(item.file);
-      tImg.alt = '';
-      tImg.loading = 'lazy';
-      thumb.appendChild(tImg);
-      thumb.addEventListener('click', () => goTo(idx));
-      thumbStrip.appendChild(thumb);
-      thumbs.push(thumb);
-    });
+      /* -----------------------------------------------------------------------
+         3. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER (DELEGATED)
+         ----------------------------------------------------------------------- */
+      const magneticStates = new Map();
+      const canMagnet = () =>
+        window.matchMedia &&
+        window.matchMedia('(pointer: fine)').matches &&
+        !prefersReducedMotion();
 
-    updatePositions(0, false);
-    updateCaption(false);
-  }
+      let activeMagnetEl = null;
+      let magRafId = null;
+      let magLastTime = 0;
 
-  // ───────── POSITIONING ENGINE ─────────
-  function updatePositions(dragPx = 0, smoothThumb = true) {
-    const len = currentItems.length;
-    const isMobile = window.innerWidth <= 560;
-    const isTablet = window.innerWidth <= 900;
-    const baseSpacing = isMobile ? 235 : isTablet ? 340 : 430;
-    const dragFraction = dragPx / baseSpacing;
-
-    cards.forEach((card, idx) => {
-      const rawOffset = getCircularOffset(idx, activeIndex, len);
-      const offset = rawOffset + dragFraction;
-      const absOff = Math.abs(offset);
-
-      card.classList.toggle('is-active', rawOffset === 0 && dragPx === 0);
-      card.classList.toggle('is-side', Math.abs(rawOffset) === 1);
-
-      if (absOff > 2.45) {
-        card.style.opacity = '0';
-        card.style.pointerEvents = 'none';
-        card.style.zIndex = '0';
-        card.style.transform = `translate3d(${offset > 0 ? 115 : -115}%, 0, -400px) scale(0.58)`;
-        return;
+      function ensureMagLoop() {
+        if (magRafId) return;
+        magLastTime = performance.now();
+        magRafId = requestAnimationFrame(stepMagneticButtons);
       }
 
-      const translateX = offset * (isMobile ? 76 : isTablet ? 68 : 64);
-      const translateZ = -absOff * (isMobile ? 130 : 180);
-      const rotateY = Math.max(-28, Math.min(28, -offset * (isMobile ? 14 : 18)));
-      const scale = Math.max(0.62, 1 - absOff * 0.18);
-      const opacity = Math.max(0, 1 - absOff * 0.44);
-      const blur = absOff < 0.08 ? 0 : Math.min(4, absOff * 1.7);
-      const brightness = Math.max(0.55, 1 - absOff * 0.24);
-      const zIndex = Math.round(10 - absOff * 3);
+      function stepMagneticButtons(now) {
+        const dt = Math.min((now - magLastTime) / 1000, 0.05);
+        magLastTime = now;
 
-      card.style.transform = `translate3d(${translateX}%, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
-      card.style.opacity = opacity.toFixed(3);
-      card.style.filter = `blur(${blur.toFixed(2)}px) brightness(${brightness.toFixed(2)})`;
-      card.style.zIndex = String(zIndex);
-      card.style.pointerEvents = absOff <= 1.6 ? 'auto' : 'none';
-    });
+        const factor = 1 - Math.exp(-13 * dt);
+        magneticStates.forEach((st, el) => {
+          if (!el.isConnected) {
+            magneticStates.delete(el);
+            return;
+          }
+          st.cx += (st.tx - st.cx) * factor;
+          st.cy += (st.ty - st.cy) * factor;
+          if (Math.abs(st.cx) < 0.04 && Math.abs(st.cy) < 0.04 && st.tx === 0 && st.ty === 0) {
+            el.style.setProperty('--mag-x', '0px');
+            el.style.setProperty('--mag-y', '0px');
+            magneticStates.delete(el);
+          } else {
+            el.style.setProperty('--mag-x', `${st.cx.toFixed(2)}px`);
+            el.style.setProperty('--mag-y', `${st.cy.toFixed(2)}px`);
+          }
+        });
 
-    thumbs.forEach((t, idx) => {
-      t.classList.toggle('active', idx === activeIndex);
-    });
-
-    if (dragPx === 0) {
-      centerActiveThumb(smoothThumb);
-    }
-  }
-
-  let captionTimer = null;
-  function updateCaption(animate = true) {
-    const item = currentItems[activeIndex];
-    const len = currentItems.length;
-    slideCounter.innerHTML = `<strong>${formatIndex(activeIndex)}</strong> / ${String(len).padStart(2, '0')}`;
-
-    const applyText = () => {
-      captionMeta.textContent = `${formatIndex(activeIndex)} · ${item.tag}`;
-      captionTitle.textContent = item.title;
-      captionDesc.textContent = item.desc;
-      captionPanel.classList.remove('switching');
-    };
-
-    if (!animate) {
-      applyText();
-      return;
-    }
-
-    clearTimeout(captionTimer);
-    captionPanel.classList.add('switching');
-    captionTimer = setTimeout(applyText, 130);
-  }
-
-  function goTo(newIdx) {
-    const len = currentItems.length;
-    activeIndex = ((newIdx % len) + len) % len;
-    updatePositions(0, true);
-    updateCaption(true);
-  }
-
-  function nextSlide() { goTo(activeIndex + 1); }
-  function prevSlide() { goTo(activeIndex - 1); }
-
-  prevBtn.addEventListener('click', prevSlide);
-  nextBtn.addEventListener('click', nextSlide);
-
-  // ───────── FLUID POINTER SWIPE / DRAG ─────────
-  let isPointerDown = false;
-  let startX = 0;
-  let startY = 0;
-  let currentDragX = 0;
-  let startTime = 0;
-  let didDrag = false;
-  let isHorizontalSwipe = null;
-
-  stage.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
-    isPointerDown = true;
-    didDrag = false;
-    isHorizontalSwipe = null;
-    startX = e.clientX;
-    startY = e.clientY;
-    currentDragX = 0;
-    startTime = performance.now();
-    stage.setPointerCapture(e.pointerId);
-  });
-
-  stage.addEventListener('pointermove', (e) => {
-    if (!isPointerDown) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-
-    if (isHorizontalSwipe === null) {
-      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
-        isHorizontalSwipe = Math.abs(dx) >= Math.abs(dy);
-        if (isHorizontalSwipe) stage.classList.add('dragging');
+        if (magneticStates.size > 0) {
+          magRafId = requestAnimationFrame(stepMagneticButtons);
+        } else {
+          magRafId = null;
+        }
       }
-    }
 
-    if (!isHorizontalSwipe) return;
+      document.addEventListener('pointermove', (e) => {
+        if (!canMagnet()) return;
+        const target = e.target.closest('.mag-target');
 
-    if (Math.abs(dx) > 8) didDrag = true;
-    currentDragX = dx;
-    updatePositions(currentDragX, false);
-  });
+        if (activeMagnetEl && activeMagnetEl !== target) {
+          const prev = magneticStates.get(activeMagnetEl);
+          if (prev) { prev.tx = 0; prev.ty = 0; }
+          activeMagnetEl = null;
+        }
 
-  function endPointer(e) {
-    if (!isPointerDown) return;
-    isPointerDown = false;
-    stage.classList.remove('dragging');
-    try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
+        if (target) {
+          activeMagnetEl = target;
+          const rect = target.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const relX = (e.clientX - rect.left) / rect.width;
+            const relY = (e.clientY - rect.top) / rect.height;
+            const nx = Math.max(-1, Math.min(1, (relX - 0.5) * 2));
+            const ny = Math.max(-1, Math.min(1, (relY - 0.5) * 2));
+            const strength = parseFloat(target.dataset.mag || '4');
 
-    if (isHorizontalSwipe) {
-      const elapsed = Math.max(1, performance.now() - startTime);
-      const velocity = Math.abs(currentDragX) / elapsed;
-      const threshold = window.innerWidth <= 560 ? 42 : 60;
+            target.style.setProperty('--mx', `${(relX * 100).toFixed(1)}%`);
+            target.style.setProperty('--my', `${(relY * 100).toFixed(1)}%`);
 
-      if (currentDragX < -threshold || (currentDragX < -20 && velocity > 0.35)) {
-        nextSlide();
-      } else if (currentDragX > threshold || (currentDragX > 20 && velocity > 0.35)) {
-        prevSlide();
-      } else {
+            let st = magneticStates.get(target);
+            if (!st) {
+              st = { cx: 0, cy: 0, tx: 0, ty: 0 };
+              magneticStates.set(target, st);
+            }
+            st.tx = nx * strength;
+            st.ty = ny * (strength * 0.78);
+            ensureMagLoop();
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', () => {
+        magneticStates.forEach((st) => { st.tx = 0; st.ty = 0; });
+        activeMagnetEl = null;
+        if (magneticStates.size > 0) ensureMagLoop();
+      });
+
+      /* -----------------------------------------------------------------------
+         4. MOBILE DRAWER NAVIGATION & SHARED SCROLL LOCK
+         ----------------------------------------------------------------------- */
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const drawerClose = document.getElementById('drawer-close');
+      const lightbox = document.getElementById('lightbox');
+
+      function syncScrollLock() {
+        const locked = mobileDrawer.classList.contains('open') || lightbox.classList.contains('open');
+        document.body.classList.toggle('scroll-locked', locked);
+      }
+
+      function setDrawer(open) {
+        mobileDrawer.classList.toggle('open', open);
+        drawerBackdrop.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        drawerBackdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+        syncScrollLock();
+      }
+
+      menuBtn.addEventListener('click', () => setDrawer(!mobileDrawer.classList.contains('open')));
+      drawerClose.addEventListener('click', () => setDrawer(false));
+      drawerBackdrop.addEventListener('click', () => setDrawer(false));
+
+      /* -----------------------------------------------------------------------
+         5. GALLERY DATA (ALL 33 IMAGES PRESERVED)
+         ----------------------------------------------------------------------- */
+      const ALL_ITEMS = [
+        {
+          file: 'IISC.jpg',
+          category: 'physics',
+          tag: 'Physics & Academia',
+          title: 'Indian Institute of Science, Bengaluru',
+          desc: 'One of the most inspiring academic spaces and my first dive into undergrad research!'
+        },
+        {
+          file: 'GROUPS.jpg',
+          category: 'physics',
+          tag: 'Physics & Academia',
+          title: 'Who says Physics people do not do Math?',
+          desc: 'Trying to Solve my Groups assignment aesthetically...'
+        },
+        {
+          file: 'GMRT.jpg',
+          category: 'physics',
+          tag: 'Physics & Academia',
+          title: 'GMRT during RAWS December 2023',
+          desc: 'Exploring the powerhouse of radio astronomy infrastructure in India'
+        },
+        {
+          file: 'NCRA.jpg',
+          category: 'physics',
+          tag: 'Physics & Academia',
+          title: 'NCRA-TIFR Main Building, Pune',
+          desc: 'My home for 2 very fun weeks in December 2023!'
+        },
+        {
+          file: 'qmec1.jpeg',
+          category: 'physics',
+          tag: 'Physics & Academia',
+          title: 'International Conference on Quantum Materials (2025)',
+          desc: 'After lots of ideas and discussions (and food) on emerging directions in condensed matter physics.'
+        },
+        {
+          file: 'iicm.jpeg',
+          category: 'life',
+          tag: 'Food & Life',
+          title: 'Inter-INCI Cultural Meet 2025, Gold Medal',
+          desc: 'Leading IISERB Quiz Club to gold! (Peak!)'
+        },
+        {
+          file: 'cric1.jpeg',
+          category: 'life',
+          tag: 'Food & Life',
+          title: 'Physics Department Cricket Team',
+          desc: 'We did our best! Go Cosmos!'
+        },
+        {
+          file: 'Inside LHC CERN.jpeg',
+          category: 'physics',
+          tag: 'Physics & Academia',
+          title: 'Inside the Large Hadron Collider, CERN',
+          desc: 'What does it look like inside LHC?'
+        },
+        {
+          file: 'Inside CERN AntiMatter Factory.jpeg',
+          category: 'physics',
+          tag: 'Physics & Academia',
+          title: 'CERN Antimatter Factory',
+          desc: 'Inside the Antiproton Decelerator hall where antimatter is cooled and studied.'
+        },
+        {
+          file: 'CEA from the Bastille.jpeg',
+          category: 'physics',
+          tag: 'Physics & Academia',
+          title: 'CEA Grenoble from the Bastille',
+          desc: 'Overlooking the CEA research peninsula and the confluence of the Isère and Drac.'
+        },
+        {
+          file: 'Me and Mom with my telescope on my 7th Birthday.jpeg',
+          category: 'life',
+          tag: 'Food & Life',
+          title: 'My 7th Birthday Telescope',
+          desc: 'With my mom and my very first telescope!'
+        },
+        {
+          file: 'Alps in Grenoble.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'The Alps in Grenoble',
+          desc: 'Mountain peaks framing the skyline on an everyday commute through Grenoble.'
+        },
+        {
+          file: 'Isere River in Grenoble.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'Isère River, Grenoble',
+          desc: 'Isère winding past the foothills.'
+        },
+        {
+          file: 'Grenoble in a Festive Decor.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'Grenoble in Festive Decor',
+          desc: 'Grenoble in a carnival mood!'
+        },
+        {
+          file: 'Annecy.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'Annecy',
+          desc: 'The Greenish Blue and Crystal Clear Water of Annecy canals'
+        },
+        {
+          file: 'Annecy Lake.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'Lake Annecy',
+          desc: 'Clear mountain water stretching out toward the surrounding peaks.'
+        },
+        {
+          file: 'Annecy ship like building.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: "Palais de l'Île, Annecy",
+          desc: 'The ship-shaped medieval island landmark anchored in the Thiou canal.'
+        },
+        {
+          file: 'Church in Annecy.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'Church in Annecy',
+          desc: 'A moment of peace.'
+        },
+        {
+          file: 'annecy-old-town.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'Annecy Old Town',
+          desc: 'Lively canalside alleys and weekend crowds through the old town.'
+        },
+        {
+          file: 'Lyon Confluence.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'Lyon Confluence',
+          desc: 'A shot where the Rhône and Saône meet.'
+        },
+        {
+          file: 'Lyon River.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'Along the River in Lyon',
+          desc: 'A view from the bridge in Lyon'
+        },
+        {
+          file: 'Only Surviving OG Darth Vader Helmet in Lyon.jpeg',
+          category: 'life',
+          tag: 'Food & Life',
+          title: 'Original Darth Vader Helmet, Lyon',
+          desc: 'The only surviving original screen-used Darth Vader helmet, spotted in Lyon.'
+        },
+        {
+          file: 'The Eiffel Tower lighted up.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'The Eiffel Tower at Night',
+          desc: 'Paris after dark with the iron lattice lit up against the night sky.'
+        },
+        {
+          file: 'Koln Cathedral at night.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'Cologne Cathedral at Night',
+          desc: 'The twin Gothic spires of Kölner Dom glowing in the evening.'
+        },
+        {
+          file: 'Koln Rail Bridge at Night.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'Cologne Rail Bridge at Night',
+          desc: 'Illuminated arches of the Hohenzollern Bridge crossing the Rhine.'
+        },
+        {
+          file: 'La Sagrada Familia.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'La Sagrada Família, Barcelona',
+          desc: "Gaudí's soaring towers and sculpted stone geometry in Barcelona."
+        },
+        {
+          file: 'Park Guell.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'Park Güell, Barcelona',
+          desc: 'Ceramic mosaics and open terraces and the famous salamander!'
+        },
+        {
+          file: 'Barceloneta.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'Barceloneta',
+          desc: 'Sea breeze and late-afternoon light along the Mediterranean shore.'
+        },
+        {
+          file: 'Streets in Barcelona.jpeg',
+          category: 'travels',
+          tag: 'Travels',
+          title: 'Streets of Barcelona',
+          desc: 'Unhurried walks through Barcelona.'
+        },
+        {
+          file: 'Indian Food Cooked by me.jpeg',
+          category: 'life',
+          tag: 'Food & Life',
+          title: 'Home-Cooked Indian Meal',
+          desc: 'Cooking familiar flavors from home while living abroad.'
+        },
+        {
+          file: 'Food 2 Pasta made by me.jpeg',
+          category: 'life',
+          tag: 'Food & Life',
+          title: 'Homemade Pasta',
+          desc: 'A comforting plate of pasta put together in the kitchen.'
+        },
+        {
+          file: 'Gyudon.jpeg',
+          category: 'life',
+          tag: 'Food & Life',
+          title: 'Gyudon',
+          desc: 'A warm bowl of Japanese sliced meat and rice.'
+        },
+        {
+          file: 'Apricot cheesecake and Strawberry Matcha.jpeg',
+          category: 'life',
+          tag: 'Food & Life',
+          title: 'Apricot Cheesecake & Strawberry Matcha',
+          desc: 'An afternoon café trip with cheesecake and iced strawberry matcha.'
+        }
+      ];
+
+      /* -----------------------------------------------------------------------
+         6. COVERFLOW STAGE, CONTACT SHEET GRID & LIGHTBOX ENGINE
+         ----------------------------------------------------------------------- */
+      let currentItems = [...ALL_ITEMS];
+      let activeIndex = 0;
+      let viewMode = 'stage';
+      let cards = [];
+      let thumbs = [];
+
+      const stageViewWrap = document.getElementById('stageViewWrap');
+      const gridViewWrap = document.getElementById('gridViewWrap');
+      const contactGrid = document.getElementById('contactGrid');
+      const stage = document.getElementById('carouselStage');
+      const thumbStrip = document.getElementById('thumbStrip');
+      const captionPanel = document.getElementById('captionPanel');
+      const captionMeta = document.getElementById('captionMeta');
+      const captionTitle = document.getElementById('captionTitle');
+      const captionDesc = document.getElementById('captionDesc');
+      const expandActiveBtn = document.getElementById('expandActiveBtn');
+      const slideCounter = document.getElementById('slideCounter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const filterBar = document.getElementById('filterBar');
+
+      const lbMeta = document.getElementById('lbMeta');
+      const lbStage = document.getElementById('lbStage');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxDesc = document.getElementById('lightboxDesc');
+      const lightboxClose = document.getElementById('lightboxClose');
+      const lbPrevBtn = document.getElementById('lbPrevBtn');
+      const lbNextBtn = document.getElementById('lbNextBtn');
+
+      function getImgSrc(file) {
+        return encodeURI('/assets/' + file);
+      }
+
+      function formatIndex(n) {
+        return String(n + 1).padStart(2, '0');
+      }
+
+      function getCircularOffset(idx, active, len) {
+        if (len <= 1) return 0;
+        let diff = idx - active;
+        if (diff > len / 2) diff -= len;
+        if (diff < -len / 2) diff += len;
+        return diff;
+      }
+
+      function centerActiveThumb(smooth = true) {
+        const activeThumb = thumbs[activeIndex];
+        if (!activeThumb) return;
+        const stripRect = thumbStrip.getBoundingClientRect();
+        const thumbRect = activeThumb.getBoundingClientRect();
+        const targetLeft =
+          thumbStrip.scrollLeft +
+          (thumbRect.left - stripRect.left) -
+          (stripRect.width / 2) +
+          (thumbRect.width / 2);
+
+        thumbStrip.scrollTo({
+          left: Math.max(0, targetLeft),
+          behavior: smooth ? 'smooth' : 'auto'
+        });
+      }
+
+      function buildGallery() {
+        stage.innerHTML = '';
+        thumbStrip.innerHTML = '';
+        contactGrid.innerHTML = '';
+        cards = [];
+        thumbs = [];
+
+        currentItems.forEach((item, idx) => {
+          // 1. Coverflow Card
+          const card = document.createElement('div');
+          card.className = 'carousel-card';
+          card.dataset.index = idx;
+
+          const badge = document.createElement('span');
+          badge.className = 'card-badge';
+          badge.textContent = item.tag;
+
+          const zoomHint = document.createElement('span');
+          zoomHint.className = 'card-zoom-hint';
+          zoomHint.setAttribute('aria-hidden', 'true');
+          zoomHint.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+
+          const img = document.createElement('img');
+          img.src = getImgSrc(item.file);
+          img.alt = item.title;
+          img.draggable = false;
+          img.loading = idx < 3 || idx > currentItems.length - 3 ? 'eager' : 'lazy';
+
+          card.appendChild(img);
+          card.appendChild(badge);
+          card.appendChild(zoomHint);
+
+          card.addEventListener('click', () => {
+            if (didDrag) return;
+            const offset = getCircularOffset(idx, activeIndex, currentItems.length);
+            if (offset === 0) {
+              openLightbox(idx);
+            } else {
+              goTo(idx);
+            }
+          });
+
+          stage.appendChild(card);
+          cards.push(card);
+
+          // 2. Filmstrip Thumbnail
+          const thumb = document.createElement('button');
+          thumb.type = 'button';
+          thumb.className = 'thumb-btn';
+          thumb.setAttribute('aria-label', 'View ' + item.title);
+          const tImg = document.createElement('img');
+          tImg.src = getImgSrc(item.file);
+          tImg.alt = '';
+          tImg.loading = 'lazy';
+          thumb.appendChild(tImg);
+          thumb.addEventListener('click', () => goTo(idx));
+          thumbStrip.appendChild(thumb);
+          thumbs.push(thumb);
+
+          // 3. Contact Sheet Grid Card
+          const gCard = document.createElement('button');
+          gCard.type = 'button';
+          gCard.className = 'contact-card';
+          gCard.innerHTML = `
+            <div class="contact-thumb">
+              <img src="${getImgSrc(item.file)}" alt="${item.title.replace(/"/g, '&quot;')}" loading="lazy" />
+              <span class="contact-index">${formatIndex(idx)}</span>
+            </div>
+            <div class="contact-body">
+              <div class="contact-tag">${item.tag}</div>
+              <div class="contact-title">${item.title}</div>
+              <div class="contact-desc">${item.desc}</div>
+            </div>
+          `;
+          gCard.addEventListener('click', () => {
+            activeIndex = idx;
+            updatePositions(0, false);
+            updateCaption(false);
+            openLightbox(idx);
+          });
+          contactGrid.appendChild(gCard);
+        });
+
         updatePositions(0, false);
+        updateCaption(false);
+        updateScrollProgress();
       }
-    }
-    currentDragX = 0;
-    setTimeout(() => { didDrag = false; }, 50);
-  }
 
-  stage.addEventListener('pointerup', endPointer);
-  stage.addEventListener('pointercancel', endPointer);
+      function updatePositions(dragPx = 0, smoothThumb = true) {
+        const len = currentItems.length;
+        const isMobile = window.innerWidth <= 600;
+        const isTablet = window.innerWidth <= 920;
+        const baseSpacing = isMobile ? 225 : isTablet ? 330 : 420;
+        const dragFraction = len > 1 ? dragPx / baseSpacing : 0;
 
-  // ───────── KEYBOARD & RESIZE ─────────
-  window.addEventListener('keydown', (e) => {
-    if (lightbox.classList.contains('open')) {
-      if (e.key === 'Escape') closeLightbox();
-      return;
-    }
-    if (e.key === 'ArrowRight') nextSlide();
-    if (e.key === 'ArrowLeft') prevSlide();
-  });
+        cards.forEach((card, idx) => {
+          const rawOffset = getCircularOffset(idx, activeIndex, len);
+          const offset = rawOffset + dragFraction;
+          const absOff = Math.abs(offset);
 
-  window.addEventListener('resize', () => updatePositions(0, false));
+          card.classList.toggle('is-active', rawOffset === 0 && dragPx === 0);
+          card.classList.toggle('is-side', Math.abs(rawOffset) === 1);
 
-  // ───────── CATEGORY FILTERS ─────────
-  filterBar.querySelectorAll('.filter-pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBar.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
-      currentItems = filter === 'all'
-        ? [...ALL_ITEMS]
-        : ALL_ITEMS.filter(item => item.category === filter);
-      activeIndex = 0;
+          if (absOff > 2.45) {
+            card.style.opacity = '0';
+            card.style.pointerEvents = 'none';
+            card.style.zIndex = '0';
+            card.style.transform = `translate3d(${offset > 0 ? 115 : -115}%, 0, -400px) scale(0.58)`;
+            return;
+          }
+
+          const translateX = offset * (isMobile ? 76 : isTablet ? 68 : 64);
+          const translateZ = -absOff * (isMobile ? 125 : 175);
+          const rotateY = Math.max(-28, Math.min(28, -offset * (isMobile ? 14 : 18)));
+          const scale = Math.max(0.62, 1 - absOff * 0.18);
+          const opacity = Math.max(0, 1 - absOff * 0.44);
+          const blur = absOff < 0.08 ? 0 : Math.min(3.8, absOff * 1.6);
+          const brightness = Math.max(0.55, 1 - absOff * 0.24);
+          const zIndex = Math.round(10 - absOff * 3);
+
+          card.style.transform = `translate3d(${translateX}%, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+          card.style.opacity = opacity.toFixed(3);
+          card.style.filter = `blur(${blur.toFixed(2)}px) brightness(${brightness.toFixed(2)})`;
+          card.style.zIndex = String(zIndex);
+          card.style.pointerEvents = absOff <= 1.6 ? 'auto' : 'none';
+        });
+
+        thumbs.forEach((t, idx) => {
+          t.classList.toggle('active', idx === activeIndex);
+        });
+
+        if (dragPx === 0 && viewMode === 'stage') {
+          centerActiveThumb(smoothThumb);
+        }
+      }
+
+      let captionTimer = null;
+      function updateCaption(animate = true) {
+        const item = currentItems[activeIndex];
+        const len = currentItems.length;
+        slideCounter.innerHTML = `<strong>${formatIndex(activeIndex)}</strong> / ${String(len).padStart(2, '0')}`;
+
+        const applyText = () => {
+          captionMeta.textContent = `${formatIndex(activeIndex)} · ${item.tag}`;
+          captionTitle.textContent = item.title;
+          captionDesc.textContent = item.desc;
+          captionPanel.classList.remove('switching');
+        };
+
+        if (!animate) {
+          applyText();
+          return;
+        }
+
+        clearTimeout(captionTimer);
+        captionPanel.classList.add('switching');
+        captionTimer = setTimeout(applyText, 120);
+      }
+
+      function goTo(newIdx) {
+        const len = currentItems.length;
+        if (!len) return;
+        activeIndex = ((newIdx % len) + len) % len;
+        updatePositions(0, true);
+        updateCaption(true);
+        if (lightbox.classList.contains('open')) {
+          syncLightboxContent();
+        }
+      }
+
+      function nextSlide() { goTo(activeIndex + 1); }
+      function prevSlide() { goTo(activeIndex - 1); }
+
+      prevBtn.addEventListener('click', prevSlide);
+      nextBtn.addEventListener('click', nextSlide);
+      expandActiveBtn.addEventListener('click', () => openLightbox(activeIndex));
+
+      // Fluid Pointer Swipe / Drag (captures only on horizontal intent to protect mobile scrolling)
+      let isPointerDown = false;
+      let startX = 0;
+      let startY = 0;
+      let currentDragX = 0;
+      let startTime = 0;
+      let didDrag = false;
+      let isHorizontalSwipe = null;
+      let capturedPointerId = null;
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        isPointerDown = true;
+        didDrag = false;
+        isHorizontalSwipe = null;
+        capturedPointerId = null;
+        startX = e.clientX;
+        startY = e.clientY;
+        currentDragX = 0;
+        startTime = performance.now();
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!isPointerDown) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (isHorizontalSwipe === null) {
+          if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+            isHorizontalSwipe = Math.abs(dx) >= Math.abs(dy);
+            if (isHorizontalSwipe) {
+              stage.classList.add('dragging');
+              try {
+                stage.setPointerCapture(e.pointerId);
+                capturedPointerId = e.pointerId;
+              } catch (_) {}
+            }
+          }
+        }
+
+        if (!isHorizontalSwipe) return;
+
+        if (Math.abs(dx) > 9) didDrag = true;
+        currentDragX = dx;
+        updatePositions(currentDragX, false);
+      });
+
+      function endPointer() {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        stage.classList.remove('dragging');
+        if (capturedPointerId !== null) {
+          try { stage.releasePointerCapture(capturedPointerId); } catch (_) {}
+          capturedPointerId = null;
+        }
+
+        if (isHorizontalSwipe) {
+          const elapsed = Math.max(1, performance.now() - startTime);
+          const velocity = Math.abs(currentDragX) / elapsed;
+          const threshold = window.innerWidth <= 600 ? 40 : 58;
+
+          if (currentDragX < -threshold || (currentDragX < -18 && velocity > 0.35)) {
+            nextSlide();
+          } else if (currentDragX > threshold || (currentDragX > 18 && velocity > 0.35)) {
+            prevSlide();
+          } else {
+            updatePositions(0, false);
+          }
+        }
+        currentDragX = 0;
+        setTimeout(() => { didDrag = false; }, 55);
+      }
+
+      stage.addEventListener('pointerup', endPointer);
+      stage.addEventListener('pointercancel', endPointer);
+
+      // Category Filter Pills
+      filterBar.querySelectorAll('.filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const filter = btn.dataset.filter;
+          currentItems = filter === 'all'
+            ? [...ALL_ITEMS]
+            : ALL_ITEMS.filter((item) => item.category === filter);
+          activeIndex = 0;
+          buildGallery();
+        });
+      });
+
+      // Stage / Grid View Mode Switch
+      document.querySelectorAll('.view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.view-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          viewMode = btn.dataset.view;
+          stageViewWrap.classList.toggle('is-hidden', viewMode !== 'stage');
+          gridViewWrap.classList.toggle('is-hidden', viewMode !== 'grid');
+          if (viewMode === 'stage') {
+            updatePositions(0, false);
+          }
+          updateScrollProgress();
+        });
+      });
+
+      // Lightbox
+      function syncLightboxContent() {
+        const item = currentItems[activeIndex];
+        if (!item) return;
+        lightboxImg.src = getImgSrc(item.file);
+        lightboxImg.alt = item.title;
+        lbMeta.textContent = `${formatIndex(activeIndex)} / ${String(currentItems.length).padStart(2, '0')} · ${item.tag}`;
+        lightboxTitle.textContent = item.title;
+        lightboxDesc.textContent = item.desc;
+      }
+
+      function openLightbox(idx) {
+        if (typeof idx === 'number') activeIndex = idx;
+        syncLightboxContent();
+        lightbox.classList.add('open');
+        syncScrollLock();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        syncScrollLock();
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lbPrevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        prevSlide();
+      });
+      lbNextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        nextSlide();
+      });
+      lbStage.addEventListener('click', (e) => {
+        if (e.target === lbStage) closeLightbox();
+      });
+
+      // Touch swipe inside Lightbox
+      let lbTouchStartX = 0;
+      let lbTouchStartY = 0;
+      lbStage.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        lbTouchStartX = e.touches[0].clientX;
+        lbTouchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      lbStage.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - lbTouchStartX;
+        const dy = e.changedTouches[0].clientY - lbTouchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+
+      // Keyboard Shortcuts
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (lightbox.classList.contains('open')) {
+          if (e.key === 'Escape') closeLightbox();
+          else if (e.key === 'ArrowRight') nextSlide();
+          else if (e.key === 'ArrowLeft') prevSlide();
+          return;
+        }
+        if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+          setDrawer(false);
+          return;
+        }
+        if (viewMode === 'stage') {
+          if (e.key === 'ArrowRight') nextSlide();
+          else if (e.key === 'ArrowLeft') prevSlide();
+        }
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        updatePositions(0, false);
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => renderBackdropTexture(currentThemeKey), 100);
+      });
+
+      /* -----------------------------------------------------------------------
+         7. OUTBOUND-ONLY INTERMEDIARY PHYSICS PAGE (OTHER-PAGE LINKS ONLY)
+         ----------------------------------------------------------------------- */
+      const pageStage = document.getElementById('page-stage');
+      const transitionVeil = document.getElementById('physics-transition-veil');
+      const glyphCanvas = document.getElementById('physics-glyph-canvas');
+      const loaderBar = document.getElementById('loader-bar');
+      const loaderLabel = document.getElementById('loader-label');
+      const loaderSub = document.getElementById('loader-sub');
+
+      let glyphRafId = null;
+      let glyphRunning = false;
+      let isNavigatingOut = false;
+      let navTimer = null;
+      let progressStartTime = 0;
+      let progressDuration = 1220;
+
+      function startPhysicsGlyph(durationMs) {
+        progressStartTime = performance.now();
+        progressDuration = durationMs || 1220;
+        if (loaderBar) loaderBar.style.width = '0%';
+        if (glyphRunning || !glyphCanvas) return;
+
+        const ctx = glyphCanvas.getContext('2d');
+        if (!ctx) return;
+        glyphRunning = true;
+
+        function drawFrame(now) {
+          if (!glyphRunning) return;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const cssSize = window.innerWidth >= 640 ? 172 : 144;
+          const targetPx = Math.floor(cssSize * dpr);
+          if (glyphCanvas.width !== targetPx || glyphCanvas.height !== targetPx) {
+            glyphCanvas.width = targetPx;
+            glyphCanvas.height = targetPx;
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
+          const easedP = 1 - Math.pow(1 - rawP, 2.4);
+          if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+
+          const t = now * 0.001;
+          const isLight = currentThemeKey === 'light';
+
+          const primary = isLight ? '#3b160c' : '#bad6ff';
+          const vivid = isLight ? '#9c4126' : '#1f68ff';
+          const mid = isLight ? '#dd8259' : '#6da3ff';
+          const dim = isLight ? 'rgba(59, 22, 12, 0.24)' : 'rgba(186, 214, 255, 0.22)';
+          const faint = isLight ? 'rgba(59, 22, 12, 0.12)' : 'rgba(186, 214, 255, 0.11)';
+
+          const cx = cssSize * 0.5;
+          const cy = cssSize * 0.5;
+          const R = cssSize * 0.34;
+
+          ctx.clearRect(0, 0, cssSize, cssSize);
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R + 9, 0, Math.PI * 2);
+          ctx.strokeStyle = faint;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          for (let k = 0; k < 12; k++) {
+            const ang = (k / 12) * Math.PI * 2;
+            const r0 = R + 6.5;
+            const r1 = k % 3 === 0 ? R + 12.5 : R + 9.5;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+            ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+            ctx.strokeStyle = k % 3 === 0 ? dim : faint;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.strokeStyle = dim;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - R);
+          ctx.lineTo(cx, cy + R);
+          ctx.strokeStyle = faint;
+          ctx.setLineDash([2.5, 3.5]);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, R, R * 0.27, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = faint;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          const tiltA = 0.44 + Math.sin(t * 0.85) * 0.08;
+          const tiltB = -0.44 + Math.sin(t * 0.85 + Math.PI) * 0.08;
+
+          [
+            { tilt: tiltA, col: primary, alpha: 0.62, ry: 0.36 },
+            { tilt: tiltB, col: vivid,   alpha: 0.82, ry: 0.36 }
+          ].forEach((orb) => {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(orb.tilt);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, R, R * orb.ry, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = orb.col;
+            ctx.globalAlpha = orb.alpha;
+            ctx.lineWidth = 1.25;
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          ctx.beginPath();
+          const samples = 64;
+          for (let i = 0; i <= samples; i++) {
+            const u = (i / samples) * 2 - 1;
+            const x = cx + u * (R * 0.88);
+            const env = Math.exp(-u * u * 3.2);
+            const y = cy + Math.sin(u * 11.5 - t * 5.0) * (R * 0.17) * env;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = mid;
+          ctx.globalAlpha = 0.92;
+          ctx.lineWidth = 1.45;
+          ctx.stroke();
+
+          const phi1 = t * 2.35;
+          const px1 = Math.cos(phi1) * R;
+          const py1 = Math.sin(phi1) * R * 0.36;
+          const rx1 = cx + px1 * Math.cos(tiltA) - py1 * Math.sin(tiltA);
+          const ry1 = cy + px1 * Math.sin(tiltA) + py1 * Math.cos(tiltA);
+
+          const phi2 = -t * 1.9 + Math.PI * 0.7;
+          const px2 = Math.cos(phi2) * R;
+          const py2 = Math.sin(phi2) * R * 0.36;
+          const rx2 = cx + px2 * Math.cos(tiltB) - py2 * Math.sin(tiltB);
+          const ry2 = cy + px2 * Math.sin(tiltB) + py2 * Math.cos(tiltB);
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(rx1, ry1);
+          ctx.strokeStyle = primary;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, 3.0, 0, Math.PI * 2);
+          ctx.fillStyle = primary;
+          ctx.globalAlpha = 0.95;
+          ctx.fill();
+
+          [
+            { x: rx1, y: ry1, col: primary, r: 3.6 },
+            { x: rx2, y: ry2, col: vivid,   r: 3.1 }
+          ].forEach((pt) => {
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r * 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = pt.col;
+            ctx.globalAlpha = 0.16;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r * 1.55, 0, Math.PI * 2);
+            ctx.strokeStyle = pt.col;
+            ctx.globalAlpha = 0.45;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fillStyle = pt.col;
+            ctx.globalAlpha = 1;
+            ctx.fill();
+          });
+
+          ctx.globalAlpha = 1;
+          glyphRafId = requestAnimationFrame(drawFrame);
+        }
+
+        glyphRafId = requestAnimationFrame(drawFrame);
+      }
+
+      function stopPhysicsGlyph() {
+        glyphRunning = false;
+        if (glyphRafId) {
+          cancelAnimationFrame(glyphRafId);
+          glyphRafId = null;
+        }
+      }
+
+      function inferRouteLabel(urlStr, explicitLabel) {
+        if (explicitLabel) return explicitLabel.toUpperCase();
+        try {
+          const parsed = new URL(urlStr, window.location.origin);
+          const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
+          if (!clean) return 'ENTERING 3D OBSERVATORY';
+          const map = {
+            home: 'OPENING HOME',
+            cv: 'OPENING CURRICULUM VITAE',
+            research: 'OPENING RESEARCH',
+            publications: 'OPENING PUBLICATIONS',
+            open_board: 'OPENING OPEN_BOARD',
+            resources: 'OPENING PHYSICS LIBRARY',
+            courses: 'OPENING COURSEWORK',
+            blog: 'OPENING ESSAYS',
+            gallery: 'OPENING GALLERY',
+            reading: 'OPENING READING ROOM',
+            movies: 'OPENING CINEMA ROOM',
+            interests: 'OPENING INTERESTS',
+            contact: 'OPENING CORRESPONDENCE'
+          };
+          const firstSeg = clean.split('/')[0].toLowerCase();
+          return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
+        } catch (e) {
+          return 'TRANSITIONING';
+        }
+      }
+
+      function normalizePath(pathname) {
+        return pathname.replace(/\/+$/, '') || '/';
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (link.target && link.target !== '_self') return;
+        if (link.hasAttribute('download')) return;
+
+        const rawHref = link.getAttribute('href') || '';
+        if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+          return;
+        }
+
+        try {
+          const dest = new URL(link.href, window.location.origin);
+          if (dest.origin === window.location.origin && normalizePath(dest.pathname) === normalizePath(window.location.pathname)) {
+            if (mobileDrawer.classList.contains('open')) setDrawer(false);
+            return;
+          }
+        } catch (err) {}
+
+        e.preventDefault();
+        if (isNavigatingOut) return;
+        isNavigatingOut = true;
+        if (mobileDrawer.classList.contains('open')) setDrawer(false);
+
+        const dwell = prefersReducedMotion() ? 300 : 1220;
+        const customLabel = link.getAttribute('data-transition-label') || '';
+        const textHint = (link.textContent || '').replace(/[→←\s]+/g, ' ').trim();
+
+        loaderLabel.textContent = inferRouteLabel(link.href, customLabel);
+        loaderSub.textContent = textHint && textHint.length < 34 ? textHint : 'Samriddha Ganguly';
+
+        pageStage.classList.add('stage-hidden');
+        transitionVeil.classList.add('visible');
+        startPhysicsGlyph(dwell);
+
+        navTimer = setTimeout(() => {
+          window.location.href = link.href;
+        }, dwell);
+      });
+
+      window.addEventListener('pageshow', () => {
+        isNavigatingOut = false;
+        if (navTimer) {
+          clearTimeout(navTimer);
+          navTimer = null;
+        }
+        transitionVeil.classList.remove('visible');
+        pageStage.classList.remove('stage-hidden');
+        stopPhysicsGlyph();
+      });
+
+      /* -----------------------------------------------------------------------
+         8. SCROLL PROGRESS & INIT
+         ----------------------------------------------------------------------- */
+      const scrollProgress = document.getElementById('scroll-progress');
+      let scrollTicking = false;
+
+      function updateScrollProgress() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        scrollProgress.style.width = `${pct.toFixed(2)}%`;
+        scrollTicking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollProgress);
+        }
+      }, { passive: true });
+
       buildGallery();
-    });
-  });
-
-  // ───────── LIGHTBOX ─────────
-  function openLightbox(item) {
-    lightboxImg.src = getImgSrc(item.file);
-    lightboxImg.alt = item.title;
-    lightboxTitle.textContent = item.title;
-    lightboxDesc.textContent = item.desc;
-    lightbox.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  lightboxClose.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  // ───────── NAV & THEME TOGGLE ─────────
-  document.getElementById('menuBtn').addEventListener('click', () => {
-    document.querySelector('.nav-links').classList.toggle('open');
-  });
-
-  const themeBtn = document.getElementById('themeBtn');
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light') {
-    document.body.classList.add('light');
-    themeBtn.textContent = 'DARK';
-  }
-  themeBtn.addEventListener('click', () => {
-    const isLight = document.body.classList.toggle('light');
-    themeBtn.textContent = isLight ? 'DARK' : 'LIGHT';
-    localStorage.setItem('theme', isLight ? 'light' : 'dark');
-  });
-
-  // Initial render
-  buildGallery();
-</script>
+    })();
+  </script>
 </body>
 </html>
