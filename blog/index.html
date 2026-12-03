@@ -1,48 +1,761 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Blog: Samriddha Ganguly</title>
-  <meta property="og:title" content="Samriddha Ganguly | Blog">
-  <meta property="og:description" content="Notes, expositions, and essays on condensed matter physics, symmetry, and quantum theory.">
-  <meta property="og:url" content="https://samriddhaganguly.github.io/blog/">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/style.css"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Blog | Samriddha Ganguly</title>
+  <meta name="description" content="Notes, expositions, and essays on condensed matter physics, symmetry, and quantum theory by Samriddha Ganguly." />
+  <meta property="og:title" content="Samriddha Ganguly | Blog" />
+  <meta property="og:description" content="Notes, expositions, and essays on condensed matter physics, symmetry, and quantum theory." />
+  <meta property="og:url" content="https://samriddhaganguly.github.io/blog/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
+
+  <!-- Instant pre-paint theme sync -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Formal Physics Literature Typography (STIX Two Text + IBM Plex Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- PDF.js for Live Booklet Cover & Page Rendering -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- Site-wide Search, Keyboard Shortcuts & Radial Theme Controller -->
   <script src="/site-extras.js" defer></script>
 
   <style>
-    /* ───────── TIGHTER PAGE SPACING ───────── */
-    .blog-header {
-      padding-bottom: 1.5rem !important;
+    /* =========================================================================
+       MATERIAL OBSERVATORY PALETTE
+       Dark Mode  = Cobalt Glass (#020A24, #0A297E, #1F68FF, #BAD6FF)
+       Light Mode = Terracotta   (#3B160C, #9C4126, #DD8259, #F6D2BA)
+       ========================================================================= */
+    :root {
+      --serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --bg: #020a24;
+      --bg-intermediary: #020a24;
+      --bg-intermediary-glow: rgba(10, 41, 126, 0.34);
+      --intermediary-ink: #bad6ff;
+      --intermediary-sub: rgba(237, 243, 255, 0.74);
+      --intermediary-track: rgba(186, 214, 255, 0.16);
+      --intermediary-bar: #bad6ff;
+      --intermediary-rule: rgba(186, 214, 255, 0.12);
+
+      --bg-nav: rgba(2, 10, 34, 0.82);
+      --bg-panel: rgba(3, 12, 40, 0.88);
+      --bg-well: rgba(1, 6, 22, 0.85);
+      --bg-well-hover: rgba(8, 28, 88, 0.82);
+      --bg-well-active: rgba(16, 56, 168, 0.48);
+      --bg-chip: rgba(10, 41, 126, 0.36);
+
+      --reader-bg: rgba(2, 8, 28, 0.94);
+      --reader-bar: rgba(3, 11, 36, 0.9);
+      --reader-glow: rgba(31, 104, 255, 0.16);
+
+      --accent: #6da3ff;
+      --accent-vivid: #1f68ff;
+      --accent-ice: #bad6ff;
+      --accent-rgb: 31, 104, 255;
+      --accent-ice-rgb: 186, 214, 255;
+      --accent2: #8aaee6;
+
+      --text: #edf3ff;
+      --text-muted: #a6bce2;
+      --text-dim: #6f88b8;
+
+      --border: rgba(186, 214, 255, 0.18);
+      --border-hover: rgba(109, 163, 255, 0.68);
+      --border-subtle: rgba(186, 214, 255, 0.09);
+
+      --well-shadow:
+        inset 0 2px 5px rgba(0, 3, 12, 0.92),
+        inset 0 1px 1px rgba(0, 3, 12, 0.96),
+        inset 0 -1px 0 rgba(186, 214, 255, 0.14),
+        0 1px 0 rgba(186, 214, 255, 0.05);
+      --well-shadow-hover:
+        inset 0 2px 6px rgba(0, 4, 16, 0.88),
+        inset 0 -1px 0 rgba(186, 214, 255, 0.26),
+        0 0 0 1px rgba(31, 104, 255, 0.24),
+        0 6px 18px -8px rgba(31, 104, 255, 0.36);
+      --well-shadow-active:
+        inset 0 3px 8px rgba(0, 4, 18, 0.95),
+        inset 0 0 0 1px rgba(109, 163, 255, 0.36),
+        0 1px 0 rgba(186, 214, 255, 0.1);
+      --panel-shadow:
+        0 24px 60px -18px rgba(0, 4, 18, 0.72),
+        inset 0 1px 0 rgba(186, 214, 255, 0.14),
+        0 0 0 1px rgba(31, 104, 255, 0.14);
+      --book-shadow:
+        -10px 26px 56px rgba(0, 4, 18, 0.72),
+        0 6px 18px rgba(0, 4, 18, 0.42),
+        inset 10px 0 18px rgba(0, 4, 18, 0.32);
+      --book-active-shadow:
+        -12px 32px 72px rgba(0, 4, 18, 0.82),
+        0 0 0 1px rgba(109, 163, 255, 0.38),
+        inset 10px 0 18px rgba(0, 4, 18, 0.28);
+      --panel-top-rule: linear-gradient(90deg, transparent, #0a297e 18%, #1f68ff 50%, #bad6ff 82%, transparent);
+      --vignette-edge: rgba(1, 5, 20, 0.72);
+      --swatch-next: #dd8259;
+
+      --max-w: 1120px;
+      --nav-h: 64px;
     }
 
-    .blog-header .page-subtitle {
-      margin-bottom: 0;
+    [data-theme="light"] {
+      --bg: #dd8259;
+      --bg-intermediary: #f6d2ba;
+      --bg-intermediary-glow: rgba(221, 130, 89, 0.36);
+      --intermediary-ink: #3b160c;
+      --intermediary-sub: rgba(59, 22, 12, 0.78);
+      --intermediary-track: rgba(59, 22, 12, 0.16);
+      --intermediary-bar: #9c4126;
+      --intermediary-rule: rgba(59, 22, 12, 0.14);
+
+      --bg-nav: rgba(251, 234, 222, 0.88);
+      --bg-panel: rgba(252, 238, 228, 0.91);
+      --bg-well: rgba(242, 207, 184, 0.84);
+      --bg-well-hover: rgba(235, 190, 161, 0.94);
+      --bg-well-active: rgba(156, 65, 38, 0.22);
+      --bg-chip: rgba(156, 65, 38, 0.12);
+
+      --reader-bg: rgba(42, 16, 9, 0.94);
+      --reader-bar: rgba(59, 22, 12, 0.92);
+      --reader-glow: rgba(221, 130, 89, 0.18);
+
+      --accent: #9c4126;
+      --accent-vivid: #9c4126;
+      --accent-ice: #f6d2ba;
+      --accent-rgb: 156, 65, 38;
+      --accent-ice-rgb: 246, 210, 186;
+      --accent2: #6d2a17;
+
+      --text: #3b160c;
+      --text-muted: #5f2918;
+      --text-dim: #7f412d;
+
+      --border: rgba(59, 22, 12, 0.24);
+      --border-hover: rgba(59, 22, 12, 0.62);
+      --border-subtle: rgba(59, 22, 12, 0.13);
+
+      --well-shadow:
+        inset 0 2px 4px rgba(59, 22, 12, 0.22),
+        inset 0 1px 1px rgba(59, 22, 12, 0.16),
+        inset 0 -1px 0 rgba(255, 245, 238, 0.86),
+        0 1px 0 rgba(255, 245, 238, 0.5);
+      --well-shadow-hover:
+        inset 0 2px 5px rgba(59, 22, 12, 0.26),
+        inset 0 -1px 0 rgba(255, 245, 238, 0.92),
+        0 0 0 1px rgba(156, 65, 38, 0.22),
+        0 6px 16px -8px rgba(59, 22, 12, 0.3);
+      --well-shadow-active:
+        inset 0 3px 7px rgba(59, 22, 12, 0.32),
+        inset 0 0 0 1px rgba(156, 65, 38, 0.4),
+        0 1px 0 rgba(255, 245, 238, 0.78);
+      --panel-shadow:
+        0 24px 56px -18px rgba(59, 22, 12, 0.32),
+        inset 0 1px 0 rgba(255, 245, 238, 0.88),
+        0 0 0 1px rgba(59, 22, 12, 0.18);
+      --book-shadow:
+        -8px 22px 48px rgba(59, 22, 12, 0.3),
+        0 6px 16px rgba(59, 22, 12, 0.16),
+        inset 8px 0 14px rgba(59, 22, 12, 0.12);
+      --book-active-shadow:
+        -10px 28px 64px rgba(59, 22, 12, 0.38),
+        0 0 0 1px rgba(156, 65, 38, 0.42),
+        inset 8px 0 14px rgba(59, 22, 12, 0.1);
+      --panel-top-rule: linear-gradient(90deg, transparent, #3b160c 16%, #9c4126 48%, #dd8259 78%, #f6d2ba 94%, transparent);
+      --vignette-edge: rgba(59, 22, 12, 0.32);
+      --swatch-next: #1f68ff;
     }
 
-    .blog-section {
-      background: var(--bg);
-      padding-top: 1.25rem !important;
-      padding-bottom: 3.5rem !important;
-      overflow-x: clip;
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* ───────── FILTER BAR ───────── */
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.65;
+      font-variant-numeric: lining-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    body.scroll-locked {
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       RADIAL IRIS THEME TRANSITION (VIEW TRANSITIONS API)
+       ========================================================================= */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-new(root) {
+      animation: themeIrisReveal 0.54s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes themeIrisReveal {
+      from { clip-path: circle(0px at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
+      to { clip-path: circle(150vmax at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
+    }
+
+    /* =========================================================================
+       FIXED TEXTURED BACKDROP CANVAS & VIGNETTE
+       ========================================================================= */
+    #texture-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .atmosphere-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 35%, transparent 52%, var(--vignette-edge) 100%);
+      transition: background 0.45s ease;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 95;
+      background: var(--accent-vivid);
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================================================
+       OUTBOUND-ONLY INTERMEDIARY PHYSICS PAGE
+       ========================================================================= */
+    #page-stage {
+      position: relative;
+      z-index: 2;
+      opacity: 1;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #page-stage.stage-hidden {
+      opacity: 0;
+      transform: scale(0.992);
+      pointer-events: none;
+    }
+
+    #physics-transition-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-intermediary);
+      background-image: radial-gradient(circle at 50% 45%, var(--bg-intermediary-glow) 0%, var(--bg-intermediary) 66%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s ease;
+    }
+    #physics-transition-veil.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #physics-transition-veil::before {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border: 1px solid var(--intermediary-rule);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      #physics-transition-veil::before { inset: 28px; }
+    }
+
+    .loader-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 24px;
+      transform: translateY(8px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+    #physics-transition-veil.visible .loader-inner {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    #physics-glyph-canvas {
+      width: 144px;
+      height: 144px;
+      display: block;
+    }
+    @media (min-width: 640px) {
+      #physics-glyph-canvas {
+        width: 172px;
+        height: 172px;
+      }
+    }
+
+    .loader-track {
+      width: 138px;
+      height: 2px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--intermediary-track);
+      position: relative;
+    }
+    @media (min-width: 640px) {
+      .loader-track { width: 162px; }
+    }
+    .loader-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: 2px;
+      background: var(--intermediary-bar);
+      will-change: width;
+    }
+    .loader-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--intermediary-ink);
+      text-align: center;
+    }
+    .loader-sub {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--intermediary-sub);
+      letter-spacing: 0.02em;
+      margin-top: -8px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       INDENTED MAGNETIC BUTTONS & ARCHITECTURAL SURFACES
+       ========================================================================= */
+    .ui-btn,
+    .ui-pill {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      overflow: hidden;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      box-shadow: var(--well-shadow);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 0.56rem 1.05rem;
+      will-change: transform;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition:
+        color 0.2s ease,
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+
+    .ui-btn::after,
+    .ui-pill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.26), transparent 72%);
+      transition: opacity 0.25s ease;
+    }
+    .ui-btn:hover::after,
+    .ui-pill:hover::after { opacity: 1; }
+
+    .ui-btn:hover,
+    .ui-pill:hover {
+      color: var(--text);
+      background: var(--bg-well-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+
+    .ui-btn:active,
+    .ui-pill:active {
+      box-shadow: var(--well-shadow-active);
+      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.975);
+    }
+
+    .ui-btn.is-primary,
+    .ui-btn.is-active,
+    .ui-pill.is-active {
+      color: var(--text);
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
+    }
+    .ui-btn.is-primary::before,
+    .ui-btn.is-active::before,
+    .ui-pill.is-active::before {
+      content: '';
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent-vivid);
+      pointer-events: none;
+    }
+
+    .ui-icon-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+    }
+
+    .theme-swatch {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--swatch-next);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.45);
+      transition: background-color 0.35s ease;
+    }
+
+    .glass-sheet {
+      position: relative;
+      background: var(--bg-panel);
+      backdrop-filter: blur(22px) saturate(128%);
+      -webkit-backdrop-filter: blur(22px) saturate(128%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--panel-shadow);
+      overflow: hidden;
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-sheet::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: var(--panel-top-rule);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       TOP NAVIGATION & MOBILE DRAWER
+       ========================================================================= */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--nav-h);
+      background: var(--bg-nav);
+      backdrop-filter: blur(22px) saturate(130%);
+      -webkit-backdrop-filter: blur(22px) saturate(130%);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 3vw, 2rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.2s ease;
+    }
+    .nav-logo span {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .nav-logo:hover { color: var(--accent); }
+
+    .nav-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-links a {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.62rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--bg-well);
+      border-color: var(--border-subtle);
+      box-shadow: var(--well-shadow);
+    }
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
+    }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent-vivid);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .nav-theme-btn {
+      padding: 0.44rem 0.8rem;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-menu-btn span {
+      display: block;
+      width: 15px;
+      height: 1.5px;
+      background: currentColor;
+      border-radius: 1px;
+      transition: transform 0.26s ease, opacity 0.2s ease;
+    }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .nav-menu-btn { display: inline-flex; }
+    }
+
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(1, 5, 18, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      z-index: 75;
+      background: var(--bg-panel);
+      backdrop-filter: blur(26px) saturate(135%);
+      -webkit-backdrop-filter: blur(26px) saturate(135%);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--panel-shadow);
+      padding: calc(1.1rem + env(safe-area-inset-top, 0px)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .drawer-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .drawer-nav {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+    .drawer-nav a {
+      justify-content: space-between;
+      padding: 0.72rem 0.95rem;
+      font-size: 10.5px;
+    }
+
+    /* =========================================================================
+       PAGE SHELL & HEADERS
+       ========================================================================= */
+    .page-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(1.35rem, 3.2vw, 2.5rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 4.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.35rem, 2.6vw, 2rem);
+    }
+
+    .sheet-pad {
+      padding: clamp(1.35rem, 3.2vw, 2.5rem);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.6rem;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .page-title {
+      margin: 0 0 0.7rem;
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4.8vw, 3.65rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.018em;
+      color: var(--text);
+    }
+    .page-title em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 62ch;
+    }
+
+    /* =========================================================================
+       READING ROOM: FILTER BAR + 3D BOOKLET STAGE + ACTIVE ESSAY DOSSIER
+       ========================================================================= */
     .blog-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.9rem;
-      border-bottom: 1px solid var(--border);
+      gap: 0.8rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .blog-filters {
@@ -52,53 +765,31 @@
     }
 
     .filter-pill {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 0.44rem 0.95rem;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    body.light .filter-pill {
-      background: rgba(0, 0, 0, 0.02);
-    }
-
-    .filter-pill:hover {
-      color: var(--text);
-      border-color: var(--accent);
-    }
-
-    .filter-pill.active {
-      color: var(--accent);
-      border-color: var(--accent);
-      background: rgba(122, 162, 247, 0.1);
-      box-shadow: 0 4px 18px rgba(122, 162, 247, 0.12);
+      padding: 0.44rem 0.9rem;
+      font-size: 9.5px;
     }
 
     .blog-counter {
       font-family: var(--mono);
-      font-size: 0.65rem;
+      font-size: 10.5px;
       letter-spacing: 0.16em;
       color: var(--text-dim);
+      padding: 0.34rem 0.72rem;
+      border-radius: 4px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
     }
-
     .blog-counter strong {
       color: var(--accent);
       font-weight: 500;
     }
 
-    /* ───────── BOOKSHELF COVERFLOW STAGE ───────── */
+    /* 3D Coverflow Stage */
     .shelf-shell {
       position: relative;
       width: 100%;
-      padding: 0.35rem 0 0.85rem;
+      padding: 0.35rem 0 0.5rem;
       user-select: none;
       -webkit-user-select: none;
       overflow: hidden;
@@ -107,50 +798,42 @@
     .shelf-stage {
       position: relative;
       width: 100%;
-      height: 490px;
+      height: 430px;
       perspective: 1500px;
       overflow: hidden;
       touch-action: pan-y;
       cursor: grab;
     }
-
     .shelf-stage.dragging {
       cursor: grabbing;
     }
-
     .shelf-stage::before {
       content: '';
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 48%;
-      height: 75%;
+      width: 52%;
+      height: 76%;
       transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(122, 162, 247, 0.13) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.14) 0%, transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* ───────── GLASSY BOOK COVER CARD (EXACT A4 RATIO 1:1.414) ───────── */
+    /* Exact A4 Ratio Booklet Cover Card (1 : 1.414) */
     .book-card {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 311px;
-      height: 440px;
-      margin-left: -155.5px;
-      margin-top: -220px;
-      border-radius: 6px 14px 14px 6px;
+      width: 274px;
+      height: 388px;
+      margin-left: -137px;
+      margin-top: -194px;
+      border-radius: 4px 10px 10px 4px;
       overflow: hidden;
-      background: rgba(18, 22, 32, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow:
-        -10px 24px 55px rgba(0, 0, 0, 0.55),
-        0 4px 16px rgba(0, 0, 0, 0.28),
-        inset 12px 0 18px rgba(0, 0, 0, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--book-shadow);
       transform-style: preserve-3d;
       will-change: transform, opacity, filter;
       transition:
@@ -158,52 +841,44 @@
         opacity 0.44s ease,
         filter 0.44s ease,
         box-shadow 0.44s ease,
-        border-color 0.35s ease;
-    }
-
-    body.light .book-card {
-      background: rgba(255, 255, 255, 0.88);
-      border-color: rgba(15, 23, 42, 0.14);
-      box-shadow:
-        -8px 22px 48px rgba(15, 23, 42, 0.2),
-        0 6px 16px rgba(15, 23, 42, 0.08),
-        inset 10px 0 16px rgba(15, 23, 42, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        border-color 0.32s ease;
     }
 
     .shelf-stage.dragging .book-card {
       transition: none !important;
     }
 
+    /* Realistic Book Spine Crease */
     .book-card::before {
       content: '';
       position: absolute;
       left: 0;
       top: 0;
       bottom: 0;
-      width: 14px;
+      width: 13px;
       z-index: 4;
       background: linear-gradient(
         to right,
-        rgba(0, 0, 0, 0.32),
-        rgba(255, 255, 255, 0.14) 28%,
-        rgba(0, 0, 0, 0.16) 58%,
+        rgba(0, 0, 0, 0.3),
+        rgba(255, 255, 255, 0.16) 28%,
+        rgba(0, 0, 0, 0.14) 58%,
         transparent
       );
       pointer-events: none;
     }
 
+    /* Subtle Paper Sheen */
     .book-card::after {
       content: '';
       position: absolute;
       inset: 0;
       z-index: 3;
       background: linear-gradient(
-        130deg,
-        rgba(255, 255, 255, 0.14) 0%,
+        132deg,
+        rgba(255, 255, 255, 0.12) 0%,
         rgba(255, 255, 255, 0.02) 38%,
         transparent 68%,
-        rgba(0, 0, 0, 0.16) 100%
+        rgba(0, 0, 0, 0.14) 100%
       );
       pointer-events: none;
     }
@@ -212,65 +887,56 @@
       z-index: 10;
       opacity: 1;
       filter: blur(0px) brightness(1);
-      border-color: rgba(122, 162, 247, 0.5);
-      box-shadow:
-        -12px 30px 72px rgba(0, 0, 0, 0.62),
-        0 0 0 1px rgba(122, 162, 247, 0.24),
-        inset 12px 0 18px rgba(0, 0, 0, 0.25),
-        inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      border-color: var(--border-hover);
+      box-shadow: var(--book-active-shadow);
       cursor: pointer;
     }
 
     .book-card.is-side {
       cursor: pointer;
     }
-
     .book-card.is-side:hover {
-      border-color: rgba(122, 162, 247, 0.38);
+      border-color: var(--border-hover);
     }
 
     .book-cover-media {
       position: relative;
       width: 100%;
       height: 100%;
-      background: var(--bg2);
+      background: var(--bg-well);
       overflow: hidden;
     }
 
-    /* Clean typographic placeholder shown only during first-ever PDF load */
     .book-cover-placeholder {
       position: absolute;
       inset: 0;
-      padding: 2.2rem 1.8rem;
+      padding: 2rem 1.65rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      background: linear-gradient(145deg, var(--bg2), var(--bg3));
+      background: var(--bg-panel);
       color: var(--text);
     }
-
     .book-cover-placeholder .ph-tag {
       font-family: var(--mono);
-      font-size: 0.56rem;
+      font-size: 9px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 0.85rem;
     }
-
     .book-cover-placeholder .ph-title {
       font-family: var(--serif);
-      font-size: 1.35rem;
-      font-weight: 400;
+      font-size: 1.25rem;
+      font-weight: 500;
       line-height: 1.3;
       margin-bottom: 0.75rem;
     }
-
     .book-cover-placeholder .ph-author {
       font-family: var(--mono);
-      font-size: 0.6rem;
+      font-size: 9.5px;
       color: var(--text-dim);
       letter-spacing: 0.1em;
     }
@@ -288,7 +954,6 @@
       opacity: 0;
       transition: opacity 0.28s ease;
     }
-
     .book-cover-img.ready,
     .book-cover-canvas.ready {
       opacity: 1;
@@ -296,253 +961,335 @@
 
     .book-cover-badge {
       position: absolute;
-      top: 0.85rem;
-      right: 0.85rem;
+      top: 0.75rem;
+      right: 0.75rem;
       z-index: 5;
       font-family: var(--mono);
-      font-size: 0.55rem;
+      font-size: 9px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #f3f6ff;
-      padding: 0.28rem 0.62rem;
-      border-radius: 999px;
-      background: rgba(12, 16, 26, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      color: #edf3ff;
+      padding: 0.26rem 0.58rem;
+      border-radius: 4px;
+      background: rgba(2, 10, 36, 0.72);
+      border: 1px solid rgba(186, 214, 255, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       pointer-events: none;
+    }
+    [data-theme="light"] .book-cover-badge {
+      color: #f6d2ba;
+      background: rgba(59, 22, 12, 0.8);
+      border-color: rgba(246, 210, 186, 0.28);
     }
 
     .book-open-overlay {
       position: absolute;
       inset: auto 0 0 0;
       z-index: 6;
-      padding: 2.4rem 1rem 1rem;
-      background: linear-gradient(to top, rgba(10, 14, 24, 0.86), transparent);
+      padding: 2.2rem 1rem 0.95rem;
+      background: linear-gradient(to top, rgba(2, 8, 28, 0.82), transparent);
       display: flex;
       justify-content: center;
       opacity: 0;
       transform: translateY(6px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.24s ease, transform 0.24s ease;
       pointer-events: none;
     }
-
+    [data-theme="light"] .book-open-overlay {
+      background: linear-gradient(to top, rgba(59, 22, 12, 0.8), transparent);
+    }
     .book-card.is-active:hover .book-open-overlay {
       opacity: 1;
       transform: translateY(0);
     }
-
     .book-open-chip {
-      font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #fff;
-      padding: 0.48rem 1.1rem;
-      border-radius: 999px;
-      background: rgba(122, 162, 247, 0.32);
-      border: 1px solid rgba(122, 162, 247, 0.72);
-      backdrop-filter: blur(10px);
       pointer-events: auto;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.2s;
+      padding: 0.44rem 1rem;
+      font-size: 9.5px;
+      background: rgba(2, 10, 36, 0.88);
+      color: #edf3ff;
+      border-color: rgba(186, 214, 255, 0.5);
+    }
+    [data-theme="light"] .book-open-chip {
+      background: rgba(59, 22, 12, 0.9);
+      color: #f6d2ba;
+      border-color: rgba(246, 210, 186, 0.55);
     }
 
-    .book-open-chip:hover {
-      background: rgba(122, 162, 247, 0.5);
-      transform: scale(1.04);
-    }
-
-    /* ───────── SIDE NAVIGATION BUTTONS ───────── */
+    /* Side Shelf Arrows (Magnetic + Centered) */
     .shelf-nav {
       position: absolute;
       top: 50%;
-      transform: translateY(-50%);
       z-index: 20;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(16, 20, 30, 0.55);
-      color: var(--text);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s, background 0.25s, color 0.25s;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      transform: translate3d(var(--mag-x), calc(-50% + var(--mag-y)), 0);
     }
-
-    body.light .shelf-nav {
-      background: rgba(255, 255, 255, 0.8);
-      border-color: rgba(15, 23, 42, 0.14);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+    .shelf-nav:active {
+      transform: translate3d(var(--mag-x), calc(-50% + var(--mag-y) + 1px), 0) scale(0.96);
     }
+    .shelf-nav.prev { left: 0.45rem; }
+    .shelf-nav.next { right: 0.45rem; }
 
-    .shelf-nav:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-50%) scale(1.08);
-      background: rgba(122, 162, 247, 0.15);
-    }
-
-    .shelf-nav.prev { left: 0.85rem; }
-    .shelf-nav.next { right: 0.85rem; }
-
-    /* ───────── ACTIVE ESSAY SUMMARY PANEL ───────── */
+    /* Active Essay Dossier (Recessed Well Inside Sheet) */
     .essay-panel {
-      max-width: 680px;
-      margin: 0.25rem auto 0;
-      padding: 1.35rem 1.85rem;
-      border-radius: 14px;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      margin-top: 0.5rem;
+      padding: 1.35rem 1.55rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.15rem 1.75rem;
+      align-items: center;
+      transition: opacity 0.24s ease, transform 0.24s ease;
     }
-
-    body.light .essay-panel {
-      background: rgba(255, 255, 255, 0.74);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-    }
-
     .essay-panel.switching {
-      opacity: 0.25;
+      opacity: 0.28;
       transform: translateY(4px);
     }
 
     .essay-meta {
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 9.5px;
       color: var(--accent);
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.35rem;
     }
-
     .essay-title {
+      margin: 0 0 0.45rem;
       font-family: var(--serif);
-      font-size: 1.55rem;
-      font-weight: 400;
-      line-height: 1.28;
+      font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+      font-weight: 500;
+      line-height: 1.26;
       color: var(--text);
-      margin-bottom: 0.5rem;
     }
-
     .essay-desc {
-      font-size: 0.84rem;
+      margin: 0;
+      font-size: 0.95rem;
       color: var(--text-muted);
-      line-height: 1.7;
-      max-width: 560px;
-      margin: 0 auto 1.15rem;
+      line-height: 1.68;
+      max-width: 66ch;
     }
-
     .essay-actions {
       display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.55rem;
+      min-width: 176px;
+    }
+    .essay-actions .ui-btn {
+      width: 100%;
+    }
+
+    /* Shelf Dots & Subtle Hint */
+    .shelf-footer-bar {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+      gap: 0.65rem;
     }
-
-    .open-book-btn {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 0.68rem 1.35rem;
-      border-radius: 8px;
-      border: 1px solid var(--accent);
-      background: rgba(122, 162, 247, 0.14);
-      color: var(--accent);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: all 0.25s ease;
-    }
-
-    .open-book-btn:hover {
-      background: rgba(122, 162, 247, 0.25);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(122, 162, 247, 0.18);
-    }
-
-    .pdf-dl-link {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.68rem 1.1rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: all 0.22s ease;
-    }
-
-    .pdf-dl-link:hover {
-      border-color: var(--accent2);
-      color: var(--accent2);
-    }
-
     .shelf-dots {
       display: flex;
       justify-content: center;
-      gap: 0.5rem;
-      margin-top: 1.15rem;
+      gap: 0.45rem;
     }
-
     .shelf-dot {
       width: 24px;
       height: 3px;
-      border-radius: 99px;
+      border-radius: 2px;
       border: none;
       background: var(--border);
       cursor: pointer;
       padding: 0;
-      transition: all 0.3s ease;
+      transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
     }
-
     .shelf-dot.active {
-      width: 42px;
-      background: var(--accent);
+      width: 44px;
+      background: var(--accent-vivid);
     }
-
     .swipe-hint {
-      text-align: center;
-      margin-top: 0.7rem;
       font-family: var(--mono);
-      font-size: 0.57rem;
-      letter-spacing: 0.15em;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text-dim);
+      text-align: center;
     }
 
-    /* ═══════════════════════════════════════════════════════
-       3D INTERACTIVE BOOK READER OVERLAY
-    ═══════════════════════════════════════════════════════ */
+    /* =========================================================================
+       COMPACT ESSAY INDEX SHELF (ALL VISIBLE AT A GLANCE)
+       ========================================================================= */
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .index-card {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.8rem;
+      text-align: left;
+      padding: 1.2rem 1.25rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      cursor: pointer;
+      overflow: hidden;
+      will-change: transform;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .index-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(120px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.16), transparent 72%);
+      transition: opacity 0.25s ease;
+    }
+    .index-card:hover::after { opacity: 1; }
+    .index-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-well-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+    .index-card.is-selected {
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
+    }
+    .index-card.is-selected::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent-vivid);
+    }
+    .idx-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .idx-pages {
+      color: var(--text-dim);
+    }
+    .idx-title {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 500;
+      line-height: 1.32;
+      color: var(--text);
+      margin-top: 0.35rem;
+    }
+    .idx-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 900px) {
+      .essay-panel {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .essay-actions {
+        flex-direction: row;
+        min-width: 0;
+      }
+      .essay-actions .ui-btn {
+        width: auto;
+        flex: 1;
+      }
+      .index-grid {
+        grid-template-columns: 1fr;
+      }
+      .shelf-stage {
+        height: 380px;
+      }
+      .book-card {
+        width: 242px;
+        height: 342px;
+        margin-left: -121px;
+        margin-top: -171px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .shelf-stage {
+        height: 336px;
+      }
+      .book-card {
+        width: 212px;
+        height: 300px;
+        margin-left: -106px;
+        margin-top: -150px;
+      }
+      .shelf-nav {
+        width: 36px;
+        height: 36px;
+      }
+      .shelf-nav.prev { left: 0.2rem; }
+      .shelf-nav.next { right: 0.2rem; }
+      .essay-panel {
+        padding: 1.1rem 1.1rem;
+      }
+      .essay-actions {
+        flex-direction: column;
+      }
+      .essay-actions .ui-btn {
+        width: 100%;
+      }
+    }
+
+    /* =========================================================================
+       3D INTERACTIVE BOOK READER MODAL
+       ========================================================================= */
     .book-modal {
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background: rgba(8, 10, 16, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: var(--reader-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       display: flex;
       flex-direction: column;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
     }
-
     .book-modal.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -551,107 +1298,108 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding: 0.8rem 1.4rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(12, 16, 24, 0.7);
-      color: #eef2ff;
+      padding: calc(0.75rem + env(safe-area-inset-top, 0px)) clamp(0.85rem, 2.5vw, 1.5rem) 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--reader-bar);
+      color: #f3f6ff;
       flex-shrink: 0;
     }
 
     .reader-title-wrap {
       min-width: 0;
     }
-
+    .reader-sub {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: var(--accent-ice);
+      text-transform: uppercase;
+    }
     .reader-title {
       font-family: var(--serif);
-      font-size: 1.15rem;
-      font-weight: 400;
-      color: #f4f7ff;
+      font-size: clamp(1.02rem, 1.8vw, 1.25rem);
+      font-weight: 500;
+      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .reader-sub {
-      font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      text-transform: uppercase;
+      margin-top: 0.1rem;
     }
 
     .reader-toolbar {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-shrink: 0;
     }
 
     .reader-btn {
-      font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.48rem 0.78rem;
-      border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
-      color: #e6ecff;
-      cursor: pointer;
+      --mag-x: 0px;
+      --mag-y: 0px;
+      position: relative;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.46rem 0.78rem;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.34);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+      color: #e8eefc;
       text-decoration: none;
-      transition: all 0.2s;
+      cursor: pointer;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
-
     .reader-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(122, 162, 247, 0.15);
+      border-color: var(--accent-ice);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
     }
-
     .reader-btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--accent-ice);
+      color: var(--accent-ice);
+      background: rgba(255, 255, 255, 0.08);
     }
-
     .reader-close {
       width: 34px;
       height: 34px;
       padding: 0;
-      justify-content: center;
       font-size: 1.15rem;
-      border-radius: 50%;
     }
 
-    /* ───────── BOOK STAGE & SPREAD ───────── */
+    /* Book Stage & Spread */
     .reader-stage {
       flex: 1;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.15rem 3.8rem;
+      padding: 1.1rem 3.8rem;
       overflow: hidden;
       perspective: 2200px;
       touch-action: pan-y;
+      background: radial-gradient(circle at 50% 50%, var(--reader-glow) 0%, transparent 66%);
     }
 
     .book-wrapper {
       position: relative;
       display: flex;
-      border-radius: 6px;
+      border-radius: 5px;
       box-shadow:
-        0 34px 85px rgba(0, 0, 0, 0.75),
-        0 0 0 1px rgba(255, 255, 255, 0.12);
+        0 34px 85px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(255, 255, 255, 0.14);
       transform: scale(0.95) rotateX(4deg);
       opacity: 0;
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
       transform-style: preserve-3d;
       background: #fcfaf6;
     }
-
     .book-wrapper.ready {
       transform: scale(1) rotateX(0deg);
       opacity: 1;
@@ -665,27 +1413,19 @@
       align-items: center;
       justify-content: center;
     }
-
     .book-page-slot.left-slot {
-      border-radius: 6px 0 0 6px;
+      border-radius: 5px 0 0 5px;
       cursor: w-resize;
     }
-
-    .book-page-slot.left-slot.disabled {
-      cursor: default;
-    }
-
     .book-page-slot.right-slot {
-      border-radius: 0 6px 6px 0;
+      border-radius: 0 5px 5px 0;
       cursor: e-resize;
     }
-
-    .book-page-slot.right-slot.disabled {
+    .book-page-slot.disabled {
       cursor: default;
     }
-
     .book-wrapper.single-mode .book-page-slot.right-slot {
-      border-radius: 6px;
+      border-radius: 5px;
       cursor: pointer;
     }
 
@@ -707,7 +1447,6 @@
         transparent
       );
     }
-
     .book-wrapper.single-mode .book-spine-shadow {
       display: none;
     }
@@ -723,14 +1462,14 @@
     .page-empty-note {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 0.92rem;
-      color: #999;
+      font-size: 0.96rem;
+      color: #7c756c;
       padding: 1.5rem;
       text-align: center;
       user-select: none;
     }
 
-    /* ───────── 3D FLIPPING LEAF ───────── */
+    /* 3D Flipping Leaf */
     .flip-leaf {
       position: absolute;
       top: 0;
@@ -741,15 +1480,10 @@
       display: none;
       will-change: transform;
     }
-
-    .flip-leaf.active {
-      display: block;
-    }
-
+    .flip-leaf.active { display: block; }
     .flip-leaf.animating {
       transition: transform 0.48s cubic-bezier(0.32, 0.04, 0.22, 1);
     }
-
     .flip-face {
       position: absolute;
       inset: 0;
@@ -759,11 +1493,7 @@
       overflow: hidden;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
     }
-
-    .flip-face.back {
-      transform: rotateY(180deg);
-    }
-
+    .flip-face.back { transform: rotateY(180deg); }
     .flip-face::after {
       content: '';
       position: absolute;
@@ -778,41 +1508,26 @@
       pointer-events: none;
     }
 
-    /* Reader side arrows */
+    /* Reader Side Arrows */
     .reader-arrow {
       position: absolute;
       top: 50%;
-      transform: translateY(-50%);
       z-index: 20;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(16, 20, 30, 0.65);
-      color: #f0f4ff;
-      backdrop-filter: blur(12px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.22s ease;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 5px;
+      transform: translate3d(var(--mag-x, 0px), calc(-50% + var(--mag-y, 0px)), 0);
     }
-
-    .reader-arrow:hover:not(:disabled) {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-50%) scale(1.08);
-    }
-
     .reader-arrow:disabled {
-      opacity: 0.2;
+      opacity: 0.22;
       cursor: not-allowed;
+      pointer-events: none;
     }
-
     .reader-arrow.prev { left: 1rem; }
     .reader-arrow.next { right: 1rem; }
 
-    /* Loading spinner */
+    /* Booklet Opening Loader */
     .reader-loader {
       position: absolute;
       inset: 0;
@@ -821,1138 +1536,1863 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.8rem;
-      background: rgba(10, 13, 20, 0.65);
-      color: #e8eeff;
+      gap: 0.85rem;
+      background: rgba(2, 8, 24, 0.56);
+      color: #f3f6ff;
       font-family: var(--mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.15em;
+      font-size: 10px;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
     }
-
-    .reader-loader.show {
-      display: flex;
-    }
-
-    .spinner {
-      width: 28px;
-      height: 28px;
+    .reader-loader.show { display: flex; }
+    .reader-spinner {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      border: 2px solid rgba(122, 162, 247, 0.25);
-      border-top-color: var(--accent);
-      animation: spin 0.7s linear infinite;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-top-color: var(--accent-ice);
+      animation: spin 0.75s linear infinite;
     }
-
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
 
-    /* Bottom scrubber bar */
+    /* Bottom Scrubber Bar */
     .reader-bottombar {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 1rem;
-      padding: 0.72rem 1.4rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(12, 16, 24, 0.7);
-      color: #cbd5f5;
+      padding: 0.72rem 1.25rem calc(0.72rem + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--reader-bar);
+      color: #dbe4fa;
       font-family: var(--mono);
-      font-size: 0.62rem;
+      font-size: 10px;
       letter-spacing: 0.12em;
       flex-shrink: 0;
     }
-
     .page-scrubber {
-      width: min(260px, 46vw);
-      accent-color: var(--accent);
+      width: min(280px, 48vw);
+      accent-color: var(--accent-ice);
       cursor: pointer;
     }
 
-    /* ───────── RESPONSIVE ───────── */
-    @media (max-width: 900px) {
-      .shelf-stage {
-        height: 430px;
-      }
-
-      .book-card {
-        width: 269px;
-        height: 380px;
-        margin-left: -134.5px;
-        margin-top: -190px;
-      }
-
-      .reader-stage {
-        padding: 1rem 3rem;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .blog-header {
-        padding-bottom: 1rem !important;
-      }
-
-      .blog-section {
-        padding-top: 0.85rem !important;
-      }
-
-      .blog-controls {
-        flex-direction: column;
-        align-items: flex-start;
-        margin-bottom: 0.75rem;
-      }
-
-      .shelf-stage {
-        height: 375px;
-      }
-
-      .book-card {
-        width: 235px;
-        height: 332px;
-        margin-left: -117.5px;
-        margin-top: -166px;
-      }
-
-      .shelf-nav {
-        width: 36px;
-        height: 36px;
-      }
-
-      .shelf-nav.prev { left: 0.3rem; }
-      .shelf-nav.next { right: 0.3rem; }
-
-      .essay-panel {
-        padding: 1.1rem 1.15rem;
-      }
-
-      .essay-title {
-        font-size: 1.28rem;
-      }
-
-      .reader-topbar {
-        padding: 0.7rem 0.85rem;
-      }
-
-      .reader-btn .btn-label {
-        display: none;
-      }
-
-      .reader-stage {
-        padding: 0.75rem 0.75rem;
-      }
-
+    @media (max-width: 860px) {
+      .reader-stage { padding: 0.85rem 1rem 3.4rem; }
       .reader-arrow {
-        width: 36px;
-        height: 36px;
         top: auto;
-        bottom: 0.6rem;
+        bottom: 0.65rem;
+        width: 38px;
+        height: 38px;
         transform: none;
       }
+      .reader-arrow.prev { left: 1rem; }
+      .reader-arrow.next { right: 1rem; }
+    }
+    @media (max-width: 600px) {
+      .reader-btn .btn-label { display: none; }
+    }
 
-      .reader-arrow:hover:not(:disabled) {
-        transform: scale(1.06);
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    .site-footer {
+      margin-top: 0.25rem;
+      padding: 1.35rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      padding: 0.38rem 0.72rem;
+      font-size: 9.5px;
+    }
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      ::view-transition-old(root),
+      ::view-transition-new(root),
+      #physics-transition-veil,
+      #page-stage,
+      .book-card {
+        animation: none !important;
+        transition: opacity 0.2s ease !important;
       }
-
-      .reader-arrow.prev { left: 0.75rem; }
-      .reader-arrow.next { right: 0.75rem; }
     }
   </style>
 </head>
 <body>
+  <!-- Fixed Procedural Material Backdrop: Cobalt Glass (Dark) / Dense Terracotta (Light) -->
+  <canvas id="texture-backdrop" aria-hidden="true"></canvas>
+  <div class="atmosphere-vignette" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-<nav>
-  <a href="/" class="nav-logo">S<span>.</span>Ganguly</a>
-  <ul class="nav-links">
-    <li><a href="/home/">Home</a></li>
-    <li><a href="/research/">Research</a></li>
-    <li><a href="/cv/">About Me</a></li>
-    <li><a href="/blog/" class="active">Blog</a></li>
-    <li><a href="/resources/">Resources</a></li>
-    <li><a href="/open_board/">open_board</a></li>
-    <li><a href="/courses/">Courses</a></li>
-    <li><a href="/gallery/">Gallery</a></li>
-    <li><a href="/interests/">Interests</a></li>
-    <li><a href="/contact/">Contact</a></li>
-  </ul>
-  <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
-  <button class="nav-hamburger" id="menuBtn" aria-label="Toggle navigation">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<header class="page-header blog-header">
-  <div class="page-header-inner">
-    <div class="page-eyebrow">Notes, Expositions &amp; Essays</div>
-    <h1 class="page-title">My <em>Blog</em></h1>
-    <p class="page-subtitle">Personal essays and expositions on condensed matter, symmetry, and quantum physics, presented as interactive readable booklets.</p>
-  </div>
-</header>
-
-<section class="section blog-section">
-  <div class="section-inner">
-
-    <!-- FILTER BAR -->
-    <div class="blog-controls">
-      <div class="blog-filters" id="filterBar">
-        <button class="filter-pill active" data-filter="all">All Essays</button>
-        <button class="filter-pill" data-filter="intro">Condensed Matter</button>
-        <button class="filter-pill" data-filter="pillars">Pillars of Physics</button>
-        <button class="filter-pill" data-filter="quantum">Quantum Mind</button>
+  <!-- Outbound-Only Intermediary Physics Page (activates only when navigating to another page) -->
+  <div id="physics-transition-veil" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <canvas id="physics-glyph-canvas" width="344" height="344" aria-hidden="true"></canvas>
+      <div class="loader-track" aria-hidden="true">
+        <div class="loader-bar" id="loader-bar"></div>
       </div>
-      <div class="blog-counter" id="shelfCounter"><strong>01</strong> / 03</div>
+      <div class="loader-label" id="loader-label">TRANSITIONING</div>
+      <div class="loader-sub" id="loader-sub">Samriddha Ganguly</div>
     </div>
+  </div>
 
-    <!-- INTERACTIVE BOOK COVER CAROUSEL -->
-    <div class="shelf-shell">
-      <button class="shelf-nav prev" id="shelfPrev" aria-label="Previous article">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-
-      <div class="shelf-stage" id="shelfStage" aria-live="polite"></div>
-
-      <button class="shelf-nav next" id="shelfNext" aria-label="Next article">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
+  <!-- Mobile Navigation Drawer -->
+  <div id="drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title">Navigation</span>
+      <button id="drawer-close" type="button" class="ui-btn ui-icon-btn mag-target" data-mag="3.5" aria-label="Close navigation">&times;</button>
     </div>
+    <nav class="drawer-nav">
+      <a href="/home/" class="ui-btn"><span>Home</span><span>&rarr;</span></a>
+      <a href="/research/" class="ui-btn"><span>Research</span><span>&rarr;</span></a>
+      <a href="/cv/" class="ui-btn"><span>About Me</span><span>&rarr;</span></a>
+      <a href="/blog/" class="ui-btn is-active"><span>Blog</span><span>&rarr;</span></a>
+      <a href="/resources/" class="ui-btn"><span>Resources</span><span>&rarr;</span></a>
+      <a href="/open_board/" class="ui-btn"><span>open_board</span><span>&rarr;</span></a>
+      <a href="/courses/" class="ui-btn"><span>Courses</span><span>&rarr;</span></a>
+      <a href="/gallery/" class="ui-btn"><span>Gallery</span><span>&rarr;</span></a>
+      <a href="/interests/" class="ui-btn"><span>Interests</span><span>&rarr;</span></a>
+      <a href="/contact/" class="ui-btn"><span>Contact</span><span>&rarr;</span></a>
+      <a href="/" class="ui-btn" data-transition-label="ENTERING 3D OBSERVATORY"><span>3D Observatory</span><span>&rarr;</span></a>
+    </nav>
+  </aside>
 
-    <!-- ACTIVE ESSAY SUMMARY -->
-    <div class="essay-panel" id="essayPanel">
-      <div class="essay-meta" id="essayMeta"></div>
-      <h2 class="essay-title" id="essayTitle"></h2>
-      <p class="essay-desc" id="essayDesc"></p>
-      <div class="essay-actions">
-        <button class="open-book-btn" id="openBookBtn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          Open Booklet
+  <!-- Main Page Stage -->
+  <div id="page-stage">
+    <!-- TOP NAVIGATION -->
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo" data-transition-label="ENTERING 3D OBSERVATORY">S<span>.</span>Ganguly</a>
+
+        <ul class="nav-links" aria-label="Primary Navigation">
+          <li><a href="/home/" class="mag-target" data-mag="3">Home</a></li>
+          <li><a href="/research/" class="mag-target" data-mag="3">Research</a></li>
+          <li><a href="/cv/" class="mag-target" data-mag="3">About Me</a></li>
+          <li><a href="/blog/" class="active mag-target" data-mag="3">Blog</a></li>
+          <li><a href="/resources/" class="mag-target" data-mag="3">Resources</a></li>
+          <li><a href="/open_board/" class="mag-target" data-mag="3">open_board</a></li>
+          <li><a href="/courses/" class="mag-target" data-mag="3">Courses</a></li>
+          <li><a href="/gallery/" class="mag-target" data-mag="3">Gallery</a></li>
+          <li><a href="/interests/" class="mag-target" data-mag="3">Interests</a></li>
+          <li><a href="/contact/" class="mag-target" data-mag="3">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button id="theme-btn" type="button" class="ui-pill nav-theme-btn mag-target" data-mag="4.5" aria-label="Switch Light or Dark Theme">
+            <span class="theme-swatch" aria-hidden="true"></span>
+            <span id="theme-label">LIGHT</span>
+          </button>
+          <button id="menu-btn" type="button" class="ui-pill nav-menu-btn mag-target" data-mag="4" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <!-- PAGE HEADER -->
+      <header class="glass-sheet sheet-pad">
+        <div class="eyebrow">Notes, Expositions &amp; Essays</div>
+        <h1 class="page-title">My <em>Blog</em></h1>
+        <p class="page-subtitle">
+          Personal essays and expositions on condensed matter, symmetry, and quantum physics, presented as interactive readable booklets.
+        </p>
+      </header>
+
+      <!-- INTERACTIVE BOOKLET SHOWCASE -->
+      <section class="glass-sheet sheet-pad" aria-label="Interactive Booklet Shelf">
+        <!-- Filter Bar & Counter -->
+        <div class="blog-controls">
+          <div class="blog-filters" id="filterBar" role="group" aria-label="Filter essays by topic">
+            <button type="button" class="ui-btn filter-pill is-active mag-target" data-mag="3.5" data-filter="all">All Essays</button>
+            <button type="button" class="ui-btn filter-pill mag-target" data-mag="3.5" data-filter="intro">Condensed Matter</button>
+            <button type="button" class="ui-btn filter-pill mag-target" data-mag="3.5" data-filter="pillars">Pillars of Physics</button>
+            <button type="button" class="ui-btn filter-pill mag-target" data-mag="3.5" data-filter="quantum">Quantum Mind</button>
+          </div>
+          <div class="blog-counter" id="shelfCounter"><strong>01</strong> / 03</div>
+        </div>
+
+        <!-- 3D Coverflow Stage -->
+        <div class="shelf-shell">
+          <button type="button" class="ui-pill shelf-nav prev mag-target" data-mag="5" id="shelfPrev" aria-label="Previous article">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+
+          <div class="shelf-stage" id="shelfStage" aria-live="polite"></div>
+
+          <button type="button" class="ui-pill shelf-nav next mag-target" data-mag="5" id="shelfNext" aria-label="Next article">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <!-- Active Essay Dossier -->
+        <div class="essay-panel" id="essayPanel">
+          <div>
+            <div class="essay-meta" id="essayMeta"></div>
+            <h2 class="essay-title" id="essayTitle"></h2>
+            <p class="essay-desc" id="essayDesc"></p>
+          </div>
+          <div class="essay-actions">
+            <button type="button" class="ui-btn is-primary mag-target" data-mag="4" id="openBookBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Open Booklet
+            </button>
+            <a href="#" class="ui-btn mag-target" data-mag="4" id="downloadPdfLink" download>Download PDF</a>
+          </div>
+        </div>
+
+        <div class="shelf-footer-bar">
+          <div class="shelf-dots" id="shelfDots"></div>
+          <div class="swipe-hint">Swipe, click side covers, or use arrow keys &middot; Click center cover to read</div>
+        </div>
+      </section>
+
+      <!-- COMPLETE INDEX SHELF -->
+      <section class="glass-sheet sheet-pad" aria-label="Essay Catalogue">
+        <div class="eyebrow">Catalogue</div>
+        <div class="index-grid" id="indexGrid"></div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="glass-sheet site-footer">
+        <a href="/" class="nav-logo" data-transition-label="ENTERING 3D OBSERVATORY">S<span>.</span>Ganguly</a>
+        <ul class="footer-links">
+          <li><a href="/research/" class="ui-btn mag-target" data-mag="3">Research</a></li>
+          <li><a href="/publications/" class="ui-btn mag-target" data-mag="3">Publications</a></li>
+          <li><a href="/contact/" class="ui-btn mag-target" data-mag="3">Contact</a></li>
+        </ul>
+        <span class="footer-copy">&copy; 2026 Samriddha Ganguly</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 3D INTERACTIVE BOOK READER MODAL -->
+  <div class="book-modal" id="bookModal" role="dialog" aria-modal="true" aria-label="Book reader">
+    <div class="reader-topbar">
+      <div class="reader-title-wrap">
+        <div class="reader-sub" id="readerSub">Reading Mode</div>
+        <div class="reader-title" id="readerTitle"></div>
+      </div>
+      <div class="reader-toolbar">
+        <button type="button" class="reader-btn active mag-target" data-mag="3.5" id="soundToggleBtn" title="Toggle page-turn sound">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span class="btn-label">Sound On</span>
         </button>
-        <a href="#" class="pdf-dl-link" id="downloadPdfLink" download>Download PDF</a>
+        <a href="#" class="reader-btn mag-target" data-mag="3.5" id="readerDownloadBtn" download title="Download PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="btn-label">PDF</span>
+        </a>
+        <button type="button" class="reader-btn reader-close mag-target" data-mag="3.5" id="readerCloseBtn" aria-label="Close reader">&times;</button>
       </div>
     </div>
 
-    <div class="shelf-dots" id="shelfDots"></div>
-    <div class="swipe-hint">Swipe, click side covers, or use arrow keys · Click center cover to read</div>
-
-  </div>
-</section>
-
-<!-- 3D INTERACTIVE BOOK READER MODAL -->
-<div class="book-modal" id="bookModal" role="dialog" aria-modal="true" aria-label="Book reader">
-  <div class="reader-topbar">
-    <div class="reader-title-wrap">
-      <div class="reader-sub" id="readerSub">Reading Mode</div>
-      <div class="reader-title" id="readerTitle"></div>
-    </div>
-    <div class="reader-toolbar">
-      <button class="reader-btn active" id="soundToggleBtn" title="Toggle page-turn sound">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-        <span class="btn-label">Sound On</span>
+    <div class="reader-stage" id="readerStage">
+      <button type="button" class="reader-btn reader-arrow prev mag-target" data-mag="4" id="pagePrevBtn" aria-label="Previous page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
-      <a href="#" class="reader-btn" id="readerDownloadBtn" download title="Download PDF">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span class="btn-label">PDF</span>
-      </a>
-      <button class="reader-btn reader-close" id="readerCloseBtn" aria-label="Close reader">&times;</button>
-    </div>
-  </div>
 
-  <div class="reader-stage" id="readerStage">
-    <button class="reader-arrow prev" id="pagePrevBtn" aria-label="Previous page">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
+      <div class="book-wrapper" id="bookWrapper">
+        <div class="book-page-slot left-slot" id="leftSlot"></div>
+        <div class="book-page-slot right-slot" id="rightSlot"></div>
+        <div class="book-spine-shadow"></div>
+        <div class="flip-leaf" id="flipLeaf">
+          <div class="flip-face front" id="flipFront"></div>
+          <div class="flip-face back" id="flipBack"></div>
+        </div>
+      </div>
 
-    <div class="book-wrapper" id="bookWrapper">
-      <div class="book-page-slot left-slot" id="leftSlot"></div>
-      <div class="book-page-slot right-slot" id="rightSlot"></div>
-      <div class="book-spine-shadow"></div>
-      <div class="flip-leaf" id="flipLeaf">
-        <div class="flip-face front" id="flipFront"></div>
-        <div class="flip-face back" id="flipBack"></div>
+      <button type="button" class="reader-btn reader-arrow next mag-target" data-mag="4" id="pageNextBtn" aria-label="Next page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <div class="reader-loader" id="readerLoader">
+        <div class="reader-spinner"></div>
+        <span>Opening booklet...</span>
       </div>
     </div>
 
-    <button class="reader-arrow next" id="pageNextBtn" aria-label="Next page">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-    </button>
-
-    <div class="reader-loader" id="readerLoader">
-      <div class="spinner"></div>
-      <span>Opening booklet...</span>
+    <div class="reader-bottombar">
+      <span id="pageLabel">Page 1 / 1</span>
+      <input type="range" min="1" max="1" value="1" class="page-scrubber" id="pageScrubber" aria-label="Jump to page" />
     </div>
   </div>
 
-  <div class="reader-bottombar">
-    <span id="pageLabel">Page 1 / 1</span>
-    <input type="range" min="1" max="1" value="1" class="page-scrubber" id="pageScrubber" aria-label="Jump to page"/>
-  </div>
-</div>
+  <!-- =========================================================================
+       MATERIAL TEXTURES, MAGNETICS, BOOKLET SHELF, 3D READER & TRANSITIONS
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
 
-<footer>
-  <div class="footer-inner">
-    <a href="/" class="footer-logo">S<span>.</span>Ganguly</a>
-    <ul class="footer-links">
-      <li><a href="/research/">Research</a></li>
-      <li><a href="/publications/">Publications</a></li>
-      <li><a href="/contact/">Contact</a></li>
-    </ul>
-    <span class="footer-copy">© 2026 Samriddha Ganguly</span>
-  </div>
-</footer>
-
-<script>
-  if (window.pdfjsLib) {
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  }
-
-  // ───────── BLOG BOOKLET DATA ─────────
-  const ALL_POSTS = [
-    {
-      id: 'cmp',
-      category: 'intro',
-      categoryLabel: 'Why should I care? · 2026',
-      tag: 'Condensed Matter',
-      pagesCount: 7,
-      title: 'Why Should I Care About Condensed Matter Physics?',
-      desc: 'How simple wave interference and periodicity connect semiconductors, butterfly wings, the Hofstadter butterfly fractal, and magic-angle graphene, and why many core ideas in modern field theory began in condensed matter.',
-      pdfUrl: '/assets/cmp.pdf'
-    },
-    {
-      id: 'nambu',
-      category: 'pillars',
-      categoryLabel: 'Pillars of Physics · 2026',
-      tag: 'Pillars of Physics',
-      pagesCount: 5,
-      title: 'Yoichiro Nambu: Symmetry, Spontaneity, and the Unity of Physics',
-      desc: 'How Yoichiro Nambu brought spontaneous symmetry breaking from superconductors into relativistic field theory, spanning Nambu-Goldstone modes, the NJL model, early string theory, and Nambu mechanics.',
-      pdfUrl: '/assets/nambu.pdf'
-    },
-    {
-      id: 'quantumbrain',
-      category: 'quantum',
-      categoryLabel: 'Quantum Consciousness · 2026',
-      tag: 'Quantum Mind',
-      pagesCount: 15,
-      title: 'The Quantum Brain: Quantum Mechanics, Consciousness, and the Mind',
-      desc: 'An overview of three frameworks linking quantum physics and consciousness: Bohm and Hiley\'s implicate order, Penrose and Hameroff\'s Orch-OR, and Pribram\'s holonomic brain theory, alongside decoherence and experimental critiques.',
-      pdfUrl: '/assets/quantumbrain.pdf'
-    }
-  ];
-
-  // ───────── PAGE-TURN SOUND SYNTHESIZER (WEB AUDIO API) ─────────
-  let audioCtx = null;
-  let soundEnabled = true;
-
-  function playPageTurnSound() {
-    if (!soundEnabled) return;
-    try {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx) audioCtx = new AudioContext();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-
-      const now = audioCtx.currentTime;
-      const duration = 0.22;
-      const sampleRate = audioCtx.sampleRate;
-      const bufferSize = Math.floor(sampleRate * duration);
-      const buffer = audioCtx.createBuffer(1, bufferSize, sampleRate);
-      const data = buffer.getChannelData(0);
-
-      let lastOut = 0;
-      for (let i = 0; i < bufferSize; i++) {
-        const t = i / bufferSize;
-        const white = Math.random() * 2 - 1;
-        lastOut = (lastOut + 0.06 * white) / 1.06;
-        const env = Math.sin(Math.PI * t) * Math.pow(1 - t, 0.45) * (0.7 + 0.3 * Math.sin(t * Math.PI * 3));
-        data[i] = (white * 0.35 + lastOut * 2.2) * env * 0.26;
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       }
 
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = buffer;
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(1400, now);
-      filter.frequency.exponentialRampToValueAtTime(620, now + duration);
-      filter.Q.value = 0.9;
+      let currentThemeKey = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', currentThemeKey);
+      document.body.classList.toggle('light', currentThemeKey === 'light');
 
-      const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.01, now);
-      gain.gain.linearRampToValueAtTime(0.5, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      /* -----------------------------------------------------------------------
+         1. PROCEDURAL TEXTURE BACKDROP
+            DARK  = COBALT GLASS LED MATRIX
+            LIGHT = VERY SMALL, DENSE MICRO-TERRACOTTA TRUCHET WEAVE
+         ----------------------------------------------------------------------- */
+      const textureCanvas = document.getElementById('texture-backdrop');
 
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-      noise.start(now);
-      noise.stop(now + duration);
-    } catch (_) {}
-  }
-
-  // ───────── SHELF CAROUSEL STATE ─────────
-  let currentPosts = [...ALL_POSTS];
-  let activeIndex = 0;
-  let shelfCards = [];
-  let shelfDots = [];
-  const pdfDocCache = new Map();
-
-  const shelfStage = document.getElementById('shelfStage');
-  const shelfCounter = document.getElementById('shelfCounter');
-  const shelfDotsWrap = document.getElementById('shelfDots');
-  const essayPanel = document.getElementById('essayPanel');
-  const essayMeta = document.getElementById('essayMeta');
-  const essayTitle = document.getElementById('essayTitle');
-  const essayDesc = document.getElementById('essayDesc');
-  const openBookBtn = document.getElementById('openBookBtn');
-  const downloadPdfLink = document.getElementById('downloadPdfLink');
-  const filterBar = document.getElementById('filterBar');
-
-  function formatNum(n) {
-    return String(n + 1).padStart(2, '0');
-  }
-
-  function getCircularOffset(idx, active, len) {
-    if (len <= 1) return 0;
-    let diff = idx - active;
-    if (diff > len / 2) diff -= len;
-    if (diff < -len / 2) diff += len;
-    return diff;
-  }
-
-  async function loadPdfDocument(url) {
-    if (pdfDocCache.has(url)) return pdfDocCache.get(url);
-    const task = pdfjsLib.getDocument({ url, cMapPacked: true });
-    const doc = await task.promise;
-    pdfDocCache.set(url, doc);
-    return doc;
-  }
-
-  async function renderFirstPageCover(post, canvas, cachedImg) {
-    const cacheKey = 'sg_blog_cover_v2_' + post.id;
-    try {
-      const savedDataUrl = sessionStorage.getItem(cacheKey);
-      if (savedDataUrl) {
-        cachedImg.src = savedDataUrl;
-        cachedImg.classList.add('ready');
-        return;
+      function lerpVal(a, b, t) {
+        return a + (b - a) * t;
       }
-    } catch (_) {}
 
-    if (!window.pdfjsLib) return;
-    try {
-      const doc = await loadPdfDocument(post.pdfUrl);
-      const page = await doc.getPage(1);
-      const unscaled = page.getViewport({ scale: 1 });
-      const targetWidth = 440;
-      const scale = targetWidth / unscaled.width;
-      const viewport = page.getViewport({ scale });
+      function samplePalette(stops, t) {
+        const clamped = Math.max(0, Math.min(1, t));
+        for (let i = 0; i < stops.length - 1; i++) {
+          const s0 = stops[i];
+          const s1 = stops[i + 1];
+          if (clamped >= s0.p && clamped <= s1.p) {
+            const localT = (clamped - s0.p) / (s1.p - s0.p || 1);
+            return [
+              Math.round(lerpVal(s0.c[0], s1.c[0], localT)),
+              Math.round(lerpVal(s0.c[1], s1.c[1], localT)),
+              Math.round(lerpVal(s0.c[2], s1.c[2], localT))
+            ];
+          }
+        }
+        return stops[stops.length - 1].c;
+      }
 
-      canvas.width = Math.floor(viewport.width);
-      canvas.height = Math.floor(viewport.height);
-      const ctx = canvas.getContext('2d', { alpha: false });
-      ctx.fillStyle = '#fcfaf6';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      function hash2D(ix, iy) {
+        const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
+        return n - Math.floor(n);
+      }
 
-      await page.render({ canvasContext: ctx, viewport }).promise;
-      canvas.classList.add('ready');
+      function renderBackdropTexture(themeKey) {
+        const ctx = textureCanvas.getContext('2d');
+        if (!ctx) return;
 
-      try {
-        sessionStorage.setItem(cacheKey, canvas.toDataURL('image/jpeg', 0.84));
-      } catch (_) {}
-    } catch (_) {}
-  }
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const pxW = Math.floor(w * ratio);
+        const pxH = Math.floor(h * ratio);
+        textureCanvas.width = pxW;
+        textureCanvas.height = pxH;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  function buildShelf() {
-    shelfStage.innerHTML = '';
-    shelfDotsWrap.innerHTML = '';
-    shelfCards = [];
-    shelfDots = [];
+        if (themeKey === 'dark') {
+          const baseGrad = ctx.createLinearGradient(0, 0, 0, h);
+          baseGrad.addColorStop(0.0, '#020a24');
+          baseGrad.addColorStop(0.45, '#030e30');
+          baseGrad.addColorStop(0.82, '#071d5c');
+          baseGrad.addColorStop(1.0, '#0a297e');
+          ctx.fillStyle = baseGrad;
+          ctx.fillRect(0, 0, w, h);
 
-    currentPosts.forEach((post, idx) => {
-      const card = document.createElement('div');
-      card.className = 'book-card';
+          const cobaltStops = [
+            { p: 0.0,  c: [2, 10, 36] },
+            { p: 0.34, c: [10, 41, 126] },
+            { p: 0.68, c: [31, 104, 255] },
+            { p: 1.0,  c: [186, 214, 255] }
+          ];
 
-      const media = document.createElement('div');
-      media.className = 'book-cover-media';
+          const cell = w < 768 ? 14 : 16;
+          const dotR = w < 768 ? 2.3 : 2.8;
+          const cx = w * 0.5;
+          const cy = h * 0.45;
+          const maxDist = Math.hypot(cx, cy);
 
-      const placeholder = document.createElement('div');
-      placeholder.className = 'book-cover-placeholder';
-      placeholder.innerHTML = `
-        <span class="ph-tag">${post.tag}</span>
-        <div class="ph-title">${post.title}</div>
-        <span class="ph-author">Samriddha Ganguly</span>
-      `;
+          for (let y = cell * 0.5; y < h + cell; y += cell) {
+            const yn = y / h;
+            const [r, g, b] = samplePalette(cobaltStops, Math.pow(yn, 1.12));
+            const rowAlpha = 0.08 + Math.pow(yn, 1.5) * 0.28;
 
-      const cachedImg = document.createElement('img');
-      cachedImg.className = 'book-cover-img';
-      cachedImg.alt = post.title;
-      cachedImg.draggable = false;
+            for (let x = cell * 0.5; x < w + cell; x += cell) {
+              const distNorm = Math.hypot(x - cx, y - cy) / maxDist;
+              const centerDamp = 0.45 + 0.55 * Math.min(1, distNorm * 1.12);
+              const alpha = rowAlpha * centerDamp;
 
-      const canvas = document.createElement('canvas');
-      canvas.className = 'book-cover-canvas';
+              ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(x, y, dotR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
 
-      const badge = document.createElement('span');
-      badge.className = 'book-cover-badge';
-      badge.textContent = `${post.pagesCount} pages`;
-
-      const overlay = document.createElement('div');
-      overlay.className = 'book-open-overlay';
-      const openChip = document.createElement('button');
-      openChip.type = 'button';
-      openChip.className = 'book-open-chip';
-      openChip.textContent = 'Open Book';
-      openChip.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openBookReader(post);
-      });
-      overlay.appendChild(openChip);
-
-      media.appendChild(placeholder);
-      media.appendChild(cachedImg);
-      media.appendChild(canvas);
-      media.appendChild(badge);
-      media.appendChild(overlay);
-      card.appendChild(media);
-
-      card.addEventListener('click', () => {
-        if (didShelfDrag) return;
-        const offset = getCircularOffset(idx, activeIndex, currentPosts.length);
-        if (offset === 0) {
-          openBookReader(post);
+          const lowerWash = ctx.createRadialGradient(w * 0.5, h * 1.08, 20, w * 0.5, h * 1.08, Math.max(w, h) * 0.68);
+          lowerWash.addColorStop(0, 'rgba(31, 104, 255, 0.18)');
+          lowerWash.addColorStop(0.55, 'rgba(10, 41, 126, 0.08)');
+          lowerWash.addColorStop(1, 'rgba(2, 10, 36, 0)');
+          ctx.fillStyle = lowerWash;
+          ctx.fillRect(0, 0, w, h);
         } else {
-          goToShelf(idx);
+          const groundGrad = ctx.createLinearGradient(0, 0, 0, h);
+          groundGrad.addColorStop(0.0,  '#ebb190');
+          groundGrad.addColorStop(0.32, '#dd8259');
+          groundGrad.addColorStop(0.72, '#b65434');
+          groundGrad.addColorStop(1.0,  '#9c4126');
+          ctx.fillStyle = groundGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const tile = w < 768 ? 10 : 12;
+          const r = tile * 0.5;
+          const strokeW = w < 768 ? 1.35 : 1.6;
+          const period = 28;
+          const patPx = Math.round(period * tile * ratio);
+
+          function tracePeriodicTruchet(pctx, offsetX, offsetY) {
+            pctx.beginPath();
+            for (let row = -1; row <= period; row++) {
+              const wr = ((row % period) + period) % period;
+              const y = row * tile + offsetY;
+              for (let col = -1; col <= period; col++) {
+                const wc = ((col % period) + period) % period;
+                const x = col * tile + offsetX;
+                const flip = hash2D(wc * 1.37 + 17.3, wr * 2.13 + 9.1) < 0.5;
+                if (flip) {
+                  pctx.moveTo(x + r, y);
+                  pctx.arc(x, y, r, 0, Math.PI * 0.5, false);
+                  pctx.moveTo(x + r, y + tile);
+                  pctx.arc(x + tile, y + tile, r, Math.PI, Math.PI * 1.5, false);
+                } else {
+                  pctx.moveTo(x + tile, y + r);
+                  pctx.arc(x + tile, y, r, Math.PI * 0.5, Math.PI, false);
+                  pctx.moveTo(x, y + r);
+                  pctx.arc(x, y + tile, r, -Math.PI * 0.5, 0, false);
+                }
+              }
+            }
+          }
+
+          function buildPatternCanvas(offsetX, offsetY, strokeStyle, lineWidth) {
+            const pc = document.createElement('canvas');
+            pc.width = patPx;
+            pc.height = patPx;
+            const pctx = pc.getContext('2d');
+            pctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            pctx.lineCap = 'round';
+            pctx.lineJoin = 'round';
+            tracePeriodicTruchet(pctx, offsetX, offsetY);
+            pctx.strokeStyle = strokeStyle;
+            pctx.lineWidth = lineWidth;
+            pctx.stroke();
+            return pc;
+          }
+
+          const shadowTile = buildPatternCanvas(0, 0.75, 'rgba(59, 22, 12, 0.28)', strokeW + 0.35);
+          const ribbonMaskTile = buildPatternCanvas(0, 0, '#ffffff', strokeW);
+          const specularTile = buildPatternCanvas(0, -0.35, 'rgba(255, 245, 236, 0.22)', 0.55);
+
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+          const shadowPat = ctx.createPattern(shadowTile, 'repeat');
+          if (shadowPat) {
+            ctx.fillStyle = shadowPat;
+            ctx.fillRect(0, 0, pxW, pxH);
+          }
+
+          const ribbonLayer = document.createElement('canvas');
+          ribbonLayer.width = pxW;
+          ribbonLayer.height = pxH;
+          const rctx = ribbonLayer.getContext('2d');
+          const maskPat = rctx.createPattern(ribbonMaskTile, 'repeat');
+          if (maskPat) {
+            rctx.fillStyle = maskPat;
+            rctx.fillRect(0, 0, pxW, pxH);
+            rctx.globalCompositeOperation = 'source-in';
+            const arcGrad = rctx.createLinearGradient(0, 0, 0, pxH);
+            arcGrad.addColorStop(0.0,  '#fbe4d4');
+            arcGrad.addColorStop(0.32, '#f6d2ba');
+            arcGrad.addColorStop(0.72, '#e8a280');
+            arcGrad.addColorStop(1.0,  '#dd8259');
+            rctx.fillStyle = arcGrad;
+            rctx.fillRect(0, 0, pxW, pxH);
+
+            ctx.globalAlpha = 0.76;
+            ctx.drawImage(ribbonLayer, 0, 0);
+            ctx.globalAlpha = 1;
+          }
+
+          const specPat = ctx.createPattern(specularTile, 'repeat');
+          if (specPat) {
+            ctx.fillStyle = specPat;
+            ctx.fillRect(0, 0, pxW, pxH);
+          }
+
+          ctx.restore();
+
+          const kilnGlaze = ctx.createRadialGradient(w * 0.2, h * 0.14, 24, w * 0.3, h * 0.26, Math.max(w, h) * 0.78);
+          kilnGlaze.addColorStop(0, 'rgba(252, 231, 216, 0.26)');
+          kilnGlaze.addColorStop(0.5, 'rgba(246, 210, 186, 0.05)');
+          kilnGlaze.addColorStop(1, 'rgba(59, 22, 12, 0.16)');
+          ctx.fillStyle = kilnGlaze;
+          ctx.fillRect(0, 0, w, h);
+        }
+      }
+
+      renderBackdropTexture(currentThemeKey);
+
+      /* -----------------------------------------------------------------------
+         2. LIVE THEME SWITCHER (LIGHT <-> DARK) + SITE-EXTRAS SYNC
+         ----------------------------------------------------------------------- */
+      const themeBtn = document.getElementById('theme-btn');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(key) {
+        currentThemeKey = key === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', currentThemeKey);
+        document.body.classList.toggle('light', currentThemeKey === 'light');
+        localStorage.setItem('theme', currentThemeKey);
+        themeLabel.textContent = currentThemeKey === 'dark' ? 'LIGHT' : 'DARK';
+        renderBackdropTexture(currentThemeKey);
+      }
+
+      themeLabel.textContent = currentThemeKey === 'dark' ? 'LIGHT' : 'DARK';
+
+      themeBtn.addEventListener('click', (e) => {
+        if (window.SGExtras && typeof window.SGExtras.toggleTheme === 'function') {
+          window.SGExtras.toggleTheme(e);
+        } else {
+          const nextKey = currentThemeKey === 'dark' ? 'light' : 'dark';
+          document.documentElement.style.setProperty('--sg-tx', `${e.clientX || window.innerWidth / 2}px`);
+          document.documentElement.style.setProperty('--sg-ty', `${e.clientY || window.innerHeight / 2}px`);
+          if (document.startViewTransition && !prefersReducedMotion()) {
+            document.startViewTransition(() => applyTheme(nextKey));
+          } else {
+            applyTheme(nextKey);
+          }
         }
       });
 
-      shelfStage.appendChild(card);
-      shelfCards.push(card);
+      window.addEventListener('site-theme-changed', (e) => {
+        const nextKey = e.detail && e.detail.theme === 'light' ? 'light' : 'dark';
+        if (nextKey !== currentThemeKey) {
+          applyTheme(nextKey);
+        }
+      });
 
-      renderFirstPageCover(post, canvas, cachedImg);
+      /* -----------------------------------------------------------------------
+         3. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER
+         ----------------------------------------------------------------------- */
+      const magneticStates = new Map();
+      const canMagnet = () =>
+        window.matchMedia &&
+        window.matchMedia('(pointer: fine)').matches &&
+        !prefersReducedMotion();
 
-      const dot = document.createElement('button');
-      dot.className = 'shelf-dot';
-      dot.setAttribute('aria-label', 'Select ' + post.title);
-      dot.addEventListener('click', () => goToShelf(idx));
-      shelfDotsWrap.appendChild(dot);
-      shelfDots.push(dot);
-    });
+      let activeMagnetEl = null;
+      let magRafId = null;
+      let magLastTime = 0;
 
-    updateShelfPositions(0);
-    updateEssayPanel(false);
-  }
+      function ensureMagLoop() {
+        if (magRafId) return;
+        magLastTime = performance.now();
+        magRafId = requestAnimationFrame(stepMagneticButtons);
+      }
 
-  function updateShelfPositions(dragPx = 0) {
-    const len = currentPosts.length;
-    const isMobile = window.innerWidth <= 600;
-    const isTablet = window.innerWidth <= 900;
-    const baseSpacing = isMobile ? 210 : isTablet ? 270 : 320;
-    const dragFraction = len > 1 ? dragPx / baseSpacing : 0;
+      function stepMagneticButtons(now) {
+        const dt = Math.min((now - magLastTime) / 1000, 0.05);
+        magLastTime = now;
 
-    shelfCards.forEach((card, idx) => {
-      const rawOffset = getCircularOffset(idx, activeIndex, len);
-      const offset = rawOffset + dragFraction;
-      const absOff = Math.abs(offset);
+        const factor = 1 - Math.exp(-13 * dt);
+        magneticStates.forEach((st, el) => {
+          if (!el.isConnected) {
+            magneticStates.delete(el);
+            return;
+          }
+          st.cx += (st.tx - st.cx) * factor;
+          st.cy += (st.ty - st.cy) * factor;
+          if (Math.abs(st.cx) < 0.04 && Math.abs(st.cy) < 0.04 && st.tx === 0 && st.ty === 0) {
+            el.style.setProperty('--mag-x', '0px');
+            el.style.setProperty('--mag-y', '0px');
+            magneticStates.delete(el);
+          } else {
+            el.style.setProperty('--mag-x', `${st.cx.toFixed(2)}px`);
+            el.style.setProperty('--mag-y', `${st.cy.toFixed(2)}px`);
+          }
+        });
 
-      card.classList.toggle('is-active', rawOffset === 0 && dragPx === 0);
-      card.classList.toggle('is-side', Math.abs(rawOffset) === 1);
-
-      const translateX = offset * (isMobile ? 84 : isTablet ? 88 : 92);
-      const translateZ = -absOff * (isMobile ? 120 : 170);
-      const rotateY = Math.max(-28, Math.min(28, -offset * (isMobile ? 16 : 20)));
-      const scale = Math.max(0.68, 1 - absOff * 0.16);
-      const opacity = Math.max(0, 1 - absOff * 0.42);
-      const blur = absOff < 0.08 ? 0 : Math.min(3.5, absOff * 1.4);
-      const brightness = Math.max(0.58, 1 - absOff * 0.22);
-      const zIndex = Math.round(10 - absOff * 3);
-
-      card.style.transform = `translate3d(${translateX}%, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
-      card.style.opacity = opacity.toFixed(3);
-      card.style.filter = `blur(${blur.toFixed(2)}px) brightness(${brightness.toFixed(2)})`;
-      card.style.zIndex = String(zIndex);
-      card.style.pointerEvents = absOff <= 1.5 ? 'auto' : 'none';
-    });
-
-    shelfDots.forEach((d, idx) => d.classList.toggle('active', idx === activeIndex));
-  }
-
-  let panelTimer = null;
-  function updateEssayPanel(animate = true) {
-    const post = currentPosts[activeIndex];
-    shelfCounter.innerHTML = `<strong>${formatNum(activeIndex)}</strong> / ${String(currentPosts.length).padStart(2, '0')}`;
-
-    const apply = () => {
-      essayMeta.textContent = `${post.categoryLabel} · ${post.pagesCount} pages`;
-      essayTitle.textContent = post.title;
-      essayDesc.textContent = post.desc;
-      downloadPdfLink.href = post.pdfUrl;
-      essayPanel.classList.remove('switching');
-    };
-
-    if (!animate) {
-      apply();
-      return;
-    }
-
-    clearTimeout(panelTimer);
-    essayPanel.classList.add('switching');
-    panelTimer = setTimeout(apply, 120);
-  }
-
-  function goToShelf(newIdx) {
-    const len = currentPosts.length;
-    if (len <= 1) return;
-    activeIndex = ((newIdx % len) + len) % len;
-    updateShelfPositions(0);
-    updateEssayPanel(true);
-  }
-
-  document.getElementById('shelfPrev').addEventListener('click', () => goToShelf(activeIndex - 1));
-  document.getElementById('shelfNext').addEventListener('click', () => goToShelf(activeIndex + 1));
-  openBookBtn.addEventListener('click', () => openBookReader(currentPosts[activeIndex]));
-
-  // Shelf swipe / drag
-  let shelfDown = false;
-  let shelfStartX = 0;
-  let shelfStartY = 0;
-  let shelfDragX = 0;
-  let shelfStartTime = 0;
-  let didShelfDrag = false;
-  let shelfHorizontal = null;
-  let capturedPointerId = null;
-
-  shelfStage.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
-    if (e.target.closest('.book-open-chip')) return;
-    shelfDown = true;
-    didShelfDrag = false;
-    shelfHorizontal = null;
-    capturedPointerId = null;
-    shelfStartX = e.clientX;
-    shelfStartY = e.clientY;
-    shelfDragX = 0;
-    shelfStartTime = performance.now();
-  });
-
-  shelfStage.addEventListener('pointermove', (e) => {
-    if (!shelfDown) return;
-    const dx = e.clientX - shelfStartX;
-    const dy = e.clientY - shelfStartY;
-
-    if (shelfHorizontal === null) {
-      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
-        shelfHorizontal = Math.abs(dx) >= Math.abs(dy);
-        if (shelfHorizontal) {
-          shelfStage.classList.add('dragging');
-          try {
-            shelfStage.setPointerCapture(e.pointerId);
-            capturedPointerId = e.pointerId;
-          } catch (_) {}
+        if (magneticStates.size > 0) {
+          magRafId = requestAnimationFrame(stepMagneticButtons);
+        } else {
+          magRafId = null;
         }
       }
-    }
-    if (!shelfHorizontal) return;
-    if (Math.abs(dx) > 10) didShelfDrag = true;
-    shelfDragX = dx;
-    updateShelfPositions(shelfDragX);
-  });
 
-  function endShelfPointer() {
-    if (!shelfDown) return;
-    shelfDown = false;
-    shelfStage.classList.remove('dragging');
-    if (capturedPointerId !== null) {
-      try { shelfStage.releasePointerCapture(capturedPointerId); } catch (_) {}
-      capturedPointerId = null;
-    }
+      document.addEventListener('pointermove', (e) => {
+        if (!canMagnet()) return;
+        const target = e.target.closest('.mag-target');
 
-    if (shelfHorizontal && currentPosts.length > 1) {
-      const elapsed = Math.max(1, performance.now() - shelfStartTime);
-      const velocity = Math.abs(shelfDragX) / elapsed;
-      const threshold = window.innerWidth <= 600 ? 40 : 55;
-      if (shelfDragX < -threshold || (shelfDragX < -18 && velocity > 0.35)) {
-        goToShelf(activeIndex + 1);
-      } else if (shelfDragX > threshold || (shelfDragX > 18 && velocity > 0.35)) {
-        goToShelf(activeIndex - 1);
-      } else {
+        if (activeMagnetEl && activeMagnetEl !== target) {
+          const prev = magneticStates.get(activeMagnetEl);
+          if (prev) { prev.tx = 0; prev.ty = 0; }
+          activeMagnetEl = null;
+        }
+
+        if (target) {
+          activeMagnetEl = target;
+          const rect = target.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const relX = (e.clientX - rect.left) / rect.width;
+            const relY = (e.clientY - rect.top) / rect.height;
+            const nx = Math.max(-1, Math.min(1, (relX - 0.5) * 2));
+            const ny = Math.max(-1, Math.min(1, (relY - 0.5) * 2));
+            const strength = parseFloat(target.dataset.mag || '4');
+
+            target.style.setProperty('--mx', `${(relX * 100).toFixed(1)}%`);
+            target.style.setProperty('--my', `${(relY * 100).toFixed(1)}%`);
+
+            let st = magneticStates.get(target);
+            if (!st) {
+              st = { cx: 0, cy: 0, tx: 0, ty: 0 };
+              magneticStates.set(target, st);
+            }
+            st.tx = nx * strength;
+            st.ty = ny * (strength * 0.78);
+            ensureMagLoop();
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', () => {
+        magneticStates.forEach((st) => { st.tx = 0; st.ty = 0; });
+        activeMagnetEl = null;
+        if (magneticStates.size > 0) ensureMagLoop();
+      });
+
+      /* -----------------------------------------------------------------------
+         4. MOBILE DRAWER NAVIGATION
+         ----------------------------------------------------------------------- */
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const drawerClose = document.getElementById('drawer-close');
+      const bookModal = document.getElementById('bookModal');
+
+      function syncScrollLock() {
+        const locked = mobileDrawer.classList.contains('open') || bookModal.classList.contains('open');
+        document.body.classList.toggle('scroll-locked', locked);
+      }
+
+      function setDrawer(open) {
+        mobileDrawer.classList.toggle('open', open);
+        drawerBackdrop.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        drawerBackdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+        syncScrollLock();
+      }
+
+      menuBtn.addEventListener('click', () => setDrawer(!mobileDrawer.classList.contains('open')));
+      drawerClose.addEventListener('click', () => setDrawer(false));
+      drawerBackdrop.addEventListener('click', () => setDrawer(false));
+
+      /* -----------------------------------------------------------------------
+         5. BLOG BOOKLET DATA & PAGE-TURN SOUND SYNTHESIZER
+         ----------------------------------------------------------------------- */
+      const ALL_POSTS = [
+        {
+          id: 'cmp',
+          category: 'intro',
+          categoryLabel: 'Why should I care? · 2026',
+          tag: 'Condensed Matter',
+          pagesCount: 7,
+          title: 'Why Should I Care About Condensed Matter Physics?',
+          desc: 'How simple wave interference and periodicity connect semiconductors, butterfly wings, the Hofstadter butterfly fractal, and magic-angle graphene, and why many core ideas in modern field theory began in condensed matter.',
+          pdfUrl: '/assets/cmp.pdf'
+        },
+        {
+          id: 'nambu',
+          category: 'pillars',
+          categoryLabel: 'Pillars of Physics · 2026',
+          tag: 'Pillars of Physics',
+          pagesCount: 5,
+          title: 'Yoichiro Nambu: Symmetry, Spontaneity, and the Unity of Physics',
+          desc: 'How Yoichiro Nambu brought spontaneous symmetry breaking from superconductors into relativistic field theory, spanning Nambu-Goldstone modes, the NJL model, early string theory, and Nambu mechanics.',
+          pdfUrl: '/assets/nambu.pdf'
+        },
+        {
+          id: 'quantumbrain',
+          category: 'quantum',
+          categoryLabel: 'Quantum Consciousness · 2026',
+          tag: 'Quantum Mind',
+          pagesCount: 15,
+          title: 'The Quantum Brain: Quantum Mechanics, Consciousness, and the Mind',
+          desc: 'An overview of three frameworks linking quantum physics and consciousness: Bohm and Hiley\'s implicate order, Penrose and Hameroff\'s Orch-OR, and Pribram\'s holonomic brain theory, alongside decoherence and experimental critiques.',
+          pdfUrl: '/assets/quantumbrain.pdf'
+        }
+      ];
+
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      function playPageTurnSound() {
+        if (!soundEnabled) return;
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const duration = 0.22;
+          const sampleRate = audioCtx.sampleRate;
+          const bufferSize = Math.floor(sampleRate * duration);
+          const buffer = audioCtx.createBuffer(1, bufferSize, sampleRate);
+          const data = buffer.getChannelData(0);
+
+          let lastOut = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const t = i / bufferSize;
+            const white = Math.random() * 2 - 1;
+            lastOut = (lastOut + 0.06 * white) / 1.06;
+            const env = Math.sin(Math.PI * t) * Math.pow(1 - t, 0.45) * (0.7 + 0.3 * Math.sin(t * Math.PI * 3));
+            data[i] = (white * 0.35 + lastOut * 2.2) * env * 0.26;
+          }
+
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1400, now);
+          filter.frequency.exponentialRampToValueAtTime(620, now + duration);
+          filter.Q.value = 0.9;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.01, now);
+          gain.gain.linearRampToValueAtTime(0.5, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start(now);
+          noise.stop(now + duration);
+        } catch (_) {}
+      }
+
+      /* -----------------------------------------------------------------------
+         6. INTERACTIVE BOOKLET SHELF & CATALOGUE INDEX
+         ----------------------------------------------------------------------- */
+      let currentPosts = [...ALL_POSTS];
+      let activeIndex = 0;
+      let shelfCards = [];
+      let shelfDots = [];
+      let indexCards = [];
+      const pdfDocCache = new Map();
+
+      const shelfStage = document.getElementById('shelfStage');
+      const shelfCounter = document.getElementById('shelfCounter');
+      const shelfDotsWrap = document.getElementById('shelfDots');
+      const indexGrid = document.getElementById('indexGrid');
+      const essayPanel = document.getElementById('essayPanel');
+      const essayMeta = document.getElementById('essayMeta');
+      const essayTitle = document.getElementById('essayTitle');
+      const essayDesc = document.getElementById('essayDesc');
+      const openBookBtn = document.getElementById('openBookBtn');
+      const downloadPdfLink = document.getElementById('downloadPdfLink');
+      const filterBar = document.getElementById('filterBar');
+
+      function formatNum(n) {
+        return String(n + 1).padStart(2, '0');
+      }
+
+      function getCircularOffset(idx, active, len) {
+        if (len <= 1) return 0;
+        let diff = idx - active;
+        if (diff > len / 2) diff -= len;
+        if (diff < -len / 2) diff += len;
+        return diff;
+      }
+
+      async function loadPdfDocument(url) {
+        if (pdfDocCache.has(url)) return pdfDocCache.get(url);
+        const task = pdfjsLib.getDocument({ url, cMapPacked: true });
+        const doc = await task.promise;
+        pdfDocCache.set(url, doc);
+        return doc;
+      }
+
+      async function renderFirstPageCover(post, canvas, cachedImg) {
+        const cacheKey = 'sg_blog_cover_v2_' + post.id;
+        try {
+          const savedDataUrl = sessionStorage.getItem(cacheKey);
+          if (savedDataUrl) {
+            cachedImg.src = savedDataUrl;
+            cachedImg.classList.add('ready');
+            return;
+          }
+        } catch (_) {}
+
+        if (!window.pdfjsLib) return;
+        try {
+          const doc = await loadPdfDocument(post.pdfUrl);
+          const page = await doc.getPage(1);
+          const unscaled = page.getViewport({ scale: 1 });
+          const targetWidth = 440;
+          const scale = targetWidth / unscaled.width;
+          const viewport = page.getViewport({ scale });
+
+          canvas.width = Math.floor(viewport.width);
+          canvas.height = Math.floor(viewport.height);
+          const ctx = canvas.getContext('2d', { alpha: false });
+          ctx.fillStyle = '#fcfaf6';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          canvas.classList.add('ready');
+
+          try {
+            sessionStorage.setItem(cacheKey, canvas.toDataURL('image/jpeg', 0.84));
+          } catch (_) {}
+        } catch (_) {}
+      }
+
+      function buildIndexCatalogue() {
+        indexGrid.innerHTML = '';
+        indexCards = [];
+
+        ALL_POSTS.forEach((post, i) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'index-card mag-target';
+          card.dataset.mag = '3';
+          card.dataset.postId = post.id;
+          card.innerHTML = `
+            <div>
+              <div class="idx-top">
+                <span>${formatNum(i)} / ${post.tag}</span>
+                <span class="idx-pages">${post.pagesCount} pp.</span>
+              </div>
+              <div class="idx-title">${post.title}</div>
+            </div>
+            <div class="idx-foot">
+              <span>Read Booklet</span>
+              <span>&rarr;</span>
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            const matchIdx = currentPosts.findIndex((p) => p.id === post.id);
+            if (matchIdx !== -1) {
+              goToShelf(matchIdx);
+            }
+            openBookReader(post);
+          });
+          indexGrid.appendChild(card);
+          indexCards.push(card);
+        });
+      }
+
+      function syncIndexSelection() {
+        const activePostObj = currentPosts[activeIndex];
+        indexCards.forEach((c) => {
+          c.classList.toggle('is-selected', activePostObj && c.dataset.postId === activePostObj.id);
+        });
+      }
+
+      function buildShelf() {
+        shelfStage.innerHTML = '';
+        shelfDotsWrap.innerHTML = '';
+        shelfCards = [];
+        shelfDots = [];
+
+        currentPosts.forEach((post, idx) => {
+          const card = document.createElement('div');
+          card.className = 'book-card';
+
+          const media = document.createElement('div');
+          media.className = 'book-cover-media';
+
+          const placeholder = document.createElement('div');
+          placeholder.className = 'book-cover-placeholder';
+          placeholder.innerHTML = `
+            <span class="ph-tag">${post.tag}</span>
+            <div class="ph-title">${post.title}</div>
+            <span class="ph-author">Samriddha Ganguly</span>
+          `;
+
+          const cachedImg = document.createElement('img');
+          cachedImg.className = 'book-cover-img';
+          cachedImg.alt = post.title;
+          cachedImg.draggable = false;
+
+          const canvas = document.createElement('canvas');
+          canvas.className = 'book-cover-canvas';
+
+          const badge = document.createElement('span');
+          badge.className = 'book-cover-badge';
+          badge.textContent = `${post.pagesCount} pages`;
+
+          const overlay = document.createElement('div');
+          overlay.className = 'book-open-overlay';
+          const openChip = document.createElement('button');
+          openChip.type = 'button';
+          openChip.className = 'ui-btn book-open-chip mag-target';
+          openChip.dataset.mag = '3';
+          openChip.textContent = 'Open Booklet';
+          openChip.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openBookReader(post);
+          });
+          overlay.appendChild(openChip);
+
+          media.appendChild(placeholder);
+          media.appendChild(cachedImg);
+          media.appendChild(canvas);
+          media.appendChild(badge);
+          media.appendChild(overlay);
+          card.appendChild(media);
+
+          card.addEventListener('click', () => {
+            if (didShelfDrag) return;
+            const offset = getCircularOffset(idx, activeIndex, currentPosts.length);
+            if (offset === 0) {
+              openBookReader(post);
+            } else {
+              goToShelf(idx);
+            }
+          });
+
+          shelfStage.appendChild(card);
+          shelfCards.push(card);
+
+          renderFirstPageCover(post, canvas, cachedImg);
+
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'shelf-dot';
+          dot.setAttribute('aria-label', 'Select ' + post.title);
+          dot.addEventListener('click', () => goToShelf(idx));
+          shelfDotsWrap.appendChild(dot);
+          shelfDots.push(dot);
+        });
+
         updateShelfPositions(0);
+        updateEssayPanel(false);
+        syncIndexSelection();
       }
-    }
-    shelfDragX = 0;
-    setTimeout(() => { didShelfDrag = false; }, 60);
-  }
 
-  shelfStage.addEventListener('pointerup', endShelfPointer);
-  shelfStage.addEventListener('pointercancel', endShelfPointer);
+      function updateShelfPositions(dragPx = 0) {
+        const len = currentPosts.length;
+        const isMobile = window.innerWidth <= 600;
+        const isTablet = window.innerWidth <= 900;
+        const baseSpacing = isMobile ? 190 : isTablet ? 250 : 300;
+        const dragFraction = len > 1 ? dragPx / baseSpacing : 0;
 
-  // Category filter
-  filterBar.querySelectorAll('.filter-pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBar.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
-      currentPosts = filter === 'all'
-        ? [...ALL_POSTS]
-        : ALL_POSTS.filter(p => p.category === filter);
-      activeIndex = 0;
-      buildShelf();
-    });
-  });
+        shelfCards.forEach((card, idx) => {
+          const rawOffset = getCircularOffset(idx, activeIndex, len);
+          const offset = rawOffset + dragFraction;
+          const absOff = Math.abs(offset);
 
-  // ═══════════════════════════════════════════════════════
-  // 3D BOOK READER ENGINE
-  // ═══════════════════════════════════════════════════════
-  const bookModal = document.getElementById('bookModal');
-  const readerTitle = document.getElementById('readerTitle');
-  const readerSub = document.getElementById('readerSub');
-  const readerStage = document.getElementById('readerStage');
-  const bookWrapper = document.getElementById('bookWrapper');
-  const leftSlot = document.getElementById('leftSlot');
-  const rightSlot = document.getElementById('rightSlot');
-  const flipLeaf = document.getElementById('flipLeaf');
-  const flipFront = document.getElementById('flipFront');
-  const flipBack = document.getElementById('flipBack');
-  const readerLoader = document.getElementById('readerLoader');
-  const pagePrevBtn = document.getElementById('pagePrevBtn');
-  const pageNextBtn = document.getElementById('pageNextBtn');
-  const pageLabel = document.getElementById('pageLabel');
-  const pageScrubber = document.getElementById('pageScrubber');
-  const readerDownloadBtn = document.getElementById('readerDownloadBtn');
-  const soundToggleBtn = document.getElementById('soundToggleBtn');
-  const readerCloseBtn = document.getElementById('readerCloseBtn');
+          card.classList.toggle('is-active', rawOffset === 0 && dragPx === 0);
+          card.classList.toggle('is-side', Math.abs(rawOffset) === 1);
 
-  let activePdfDoc = null;
-  let activePost = null;
-  let totalPages = 1;
-  let currentPage = 1;
-  let isSingleMode = false;
-  let isFlipping = false;
-  let pageAspect = 0.707;
-  let pageCanvasCache = new Map();
-  let renderInFlight = new Map();
+          const translateX = offset * (isMobile ? 86 : isTablet ? 90 : 96);
+          const translateZ = -absOff * (isMobile ? 115 : 165);
+          const rotateY = Math.max(-28, Math.min(28, -offset * (isMobile ? 16 : 20)));
+          const scale = Math.max(0.68, 1 - absOff * 0.16);
+          const opacity = Math.max(0, 1 - absOff * 0.42);
+          const blur = absOff < 0.08 ? 0 : Math.min(3.2, absOff * 1.35);
+          const brightness = Math.max(0.6, 1 - absOff * 0.22);
+          const zIndex = Math.round(10 - absOff * 3);
 
-  function computeBookDimensions() {
-    isSingleMode = window.innerWidth <= 860;
-    const stageRect = readerStage.getBoundingClientRect();
-    const padX = isSingleMode ? 24 : 136;
-    const padY = isSingleMode ? 48 : 30;
-    const availW = Math.max(240, stageRect.width - padX);
-    const availH = Math.max(300, stageRect.height - padY);
+          card.style.transform = `translate3d(${translateX}%, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+          card.style.opacity = opacity.toFixed(3);
+          card.style.filter = `blur(${blur.toFixed(2)}px) brightness(${brightness.toFixed(2)})`;
+          card.style.zIndex = String(zIndex);
+          card.style.pointerEvents = absOff <= 1.5 ? 'auto' : 'none';
+        });
 
-    let pageH = availH;
-    let pageW = pageH * pageAspect;
-
-    if (isSingleMode) {
-      if (pageW > availW) {
-        pageW = availW;
-        pageH = pageW / pageAspect;
+        shelfDots.forEach((d, idx) => d.classList.toggle('active', idx === activeIndex));
       }
-      const w = Math.floor(pageW);
-      const h = Math.floor(pageH);
-      bookWrapper.classList.add('single-mode');
-      leftSlot.style.display = 'none';
-      rightSlot.style.width = `${w}px`;
-      rightSlot.style.height = `${h}px`;
-      bookWrapper.style.width = `${w}px`;
-      bookWrapper.style.height = `${h}px`;
-    } else {
-      if (pageW * 2 > availW) {
-        pageW = availW / 2;
-        pageH = pageW / pageAspect;
+
+      let panelTimer = null;
+      function updateEssayPanel(animate = true) {
+        const post = currentPosts[activeIndex];
+        shelfCounter.innerHTML = `<strong>${formatNum(activeIndex)}</strong> / ${String(currentPosts.length).padStart(2, '0')}`;
+
+        const apply = () => {
+          essayMeta.textContent = `${post.categoryLabel} · ${post.pagesCount} pages`;
+          essayTitle.textContent = post.title;
+          essayDesc.textContent = post.desc;
+          downloadPdfLink.href = post.pdfUrl;
+          essayPanel.classList.remove('switching');
+        };
+
+        if (!animate) {
+          apply();
+          return;
+        }
+
+        clearTimeout(panelTimer);
+        essayPanel.classList.add('switching');
+        panelTimer = setTimeout(apply, 115);
       }
-      const w = Math.floor(pageW);
-      const h = Math.floor(pageH);
-      bookWrapper.classList.remove('single-mode');
-      leftSlot.style.display = 'flex';
-      leftSlot.style.width = `${w}px`;
-      leftSlot.style.height = `${h}px`;
-      rightSlot.style.width = `${w}px`;
-      rightSlot.style.height = `${h}px`;
-      bookWrapper.style.width = `${w * 2}px`;
-      bookWrapper.style.height = `${h}px`;
-    }
-  }
 
-  async function getRenderedPageCanvas(pageNum) {
-    if (!activePdfDoc || pageNum < 1 || pageNum > totalPages) return null;
-    if (pageCanvasCache.has(pageNum)) return pageCanvasCache.get(pageNum);
-    if (renderInFlight.has(pageNum)) return renderInFlight.get(pageNum);
-
-    const job = (async () => {
-      const page = await activePdfDoc.getPage(pageNum);
-      const unscaled = page.getViewport({ scale: 1 });
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const slotW = parseFloat(rightSlot.style.width) || 440;
-      const scale = (slotW * dpr) / unscaled.width;
-      const viewport = page.getViewport({ scale });
-
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.floor(viewport.width);
-      canvas.height = Math.floor(viewport.height);
-      const ctx = canvas.getContext('2d', { alpha: false });
-      ctx.fillStyle = '#fcfaf6';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      await page.render({ canvasContext: ctx, viewport }).promise;
-      pageCanvasCache.set(pageNum, canvas);
-      renderInFlight.delete(pageNum);
-      return canvas;
-    })();
-
-    renderInFlight.set(pageNum, job);
-    return job;
-  }
-
-  function cloneCanvasNode(srcCanvas) {
-    if (!srcCanvas) return null;
-    const clone = document.createElement('canvas');
-    clone.width = srcCanvas.width;
-    clone.height = srcCanvas.height;
-    clone.getContext('2d').drawImage(srcCanvas, 0, 0);
-    return clone;
-  }
-
-  function setSlotContent(slot, srcCanvas, emptyText = '') {
-    slot.innerHTML = '';
-    if (srcCanvas) {
-      slot.appendChild(cloneCanvasNode(srcCanvas));
-    } else if (emptyText) {
-      const span = document.createElement('span');
-      span.className = 'page-empty-note';
-      span.textContent = emptyText;
-      slot.appendChild(span);
-    }
-  }
-
-  function getSpreadPages(page) {
-    if (isSingleMode) {
-      return { left: null, right: page };
-    }
-    if (page <= 1) {
-      return { left: null, right: 1 };
-    }
-    const left = page % 2 === 0 ? page : page - 1;
-    const right = left + 1 <= totalPages ? left + 1 : null;
-    return { left, right };
-  }
-
-  function canTurnPrev() {
-    return currentPage > 1;
-  }
-
-  function canTurnNext() {
-    if (isSingleMode) return currentPage < totalPages;
-    const { left, right } = getSpreadPages(currentPage);
-    const highestShown = right || left || 1;
-    return highestShown < totalPages;
-  }
-
-  function updateReaderChrome() {
-    const { left, right } = getSpreadPages(currentPage);
-    if (isSingleMode) {
-      pageLabel.textContent = `Page ${currentPage} / ${totalPages}`;
-      pageScrubber.value = currentPage;
-    } else {
-      if (!left && right === 1) {
-        pageLabel.textContent = `Cover (1) / ${totalPages}`;
-        pageScrubber.value = 1;
-      } else if (left && right) {
-        pageLabel.textContent = `Pages ${left}–${right} / ${totalPages}`;
-        pageScrubber.value = left;
-      } else {
-        pageLabel.textContent = `Page ${left} / ${totalPages}`;
-        pageScrubber.value = left;
+      function goToShelf(newIdx) {
+        const len = currentPosts.length;
+        if (len <= 1) return;
+        activeIndex = ((newIdx % len) + len) % len;
+        updateShelfPositions(0);
+        updateEssayPanel(true);
+        syncIndexSelection();
       }
-    }
 
-    const prevOk = canTurnPrev();
-    const nextOk = canTurnNext();
-    pagePrevBtn.disabled = !prevOk;
-    pageNextBtn.disabled = !nextOk;
-    leftSlot.classList.toggle('disabled', !prevOk);
-    rightSlot.classList.toggle('disabled', !nextOk);
-  }
+      document.getElementById('shelfPrev').addEventListener('click', () => goToShelf(activeIndex - 1));
+      document.getElementById('shelfNext').addEventListener('click', () => goToShelf(activeIndex + 1));
+      openBookBtn.addEventListener('click', () => openBookReader(currentPosts[activeIndex]));
 
-  function preRenderAllSequentially(docRef) {
-    let p = 1;
-    const step = async () => {
-      if (activePdfDoc !== docRef || !bookModal.classList.contains('open')) return;
-      while (p <= totalPages && pageCanvasCache.has(p)) p++;
-      if (p > totalPages) return;
-      try {
-        await getRenderedPageCanvas(p);
-      } catch (_) {}
-      p++;
-      setTimeout(step, 30);
-    };
-    setTimeout(step, 60);
-  }
+      // Shelf swipe / drag
+      let shelfDown = false;
+      let shelfStartX = 0;
+      let shelfStartY = 0;
+      let shelfDragX = 0;
+      let shelfStartTime = 0;
+      let didShelfDrag = false;
+      let shelfHorizontal = null;
+      let capturedPointerId = null;
 
-  async function renderCurrentSpread() {
-    const { left, right } = getSpreadPages(currentPage);
-    const [leftC, rightC] = await Promise.all([
-      left ? getRenderedPageCanvas(left) : Promise.resolve(null),
-      right ? getRenderedPageCanvas(right) : Promise.resolve(null)
-    ]);
+      shelfStage.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (e.target.closest('.book-open-chip')) return;
+        shelfDown = true;
+        didShelfDrag = false;
+        shelfHorizontal = null;
+        capturedPointerId = null;
+        shelfStartX = e.clientX;
+        shelfStartY = e.clientY;
+        shelfDragX = 0;
+        shelfStartTime = performance.now();
+      });
 
-    if (isSingleMode) {
-      setSlotContent(rightSlot, rightC);
-    } else {
-      setSlotContent(leftSlot, leftC, left === null ? activePost.title : '');
-      setSlotContent(rightSlot, rightC, right === null ? 'End of booklet' : '');
-    }
+      shelfStage.addEventListener('pointermove', (e) => {
+        if (!shelfDown) return;
+        const dx = e.clientX - shelfStartX;
+        const dy = e.clientY - shelfStartY;
 
-    updateReaderChrome();
-  }
+        if (shelfHorizontal === null) {
+          if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+            shelfHorizontal = Math.abs(dx) >= Math.abs(dy);
+            if (shelfHorizontal) {
+              shelfStage.classList.add('dragging');
+              try {
+                shelfStage.setPointerCapture(e.pointerId);
+                capturedPointerId = e.pointerId;
+              } catch (_) {}
+            }
+          }
+        }
+        if (!shelfHorizontal) return;
+        if (Math.abs(dx) > 10) didShelfDrag = true;
+        shelfDragX = dx;
+        updateShelfPositions(shelfDragX);
+      });
 
-  async function turnPage(direction) {
-    if (isFlipping || !activePdfDoc) return;
-    if (direction === 'prev' && !canTurnPrev()) return;
-    if (direction === 'next' && !canTurnNext()) return;
+      function endShelfPointer() {
+        if (!shelfDown) return;
+        shelfDown = false;
+        shelfStage.classList.remove('dragging');
+        if (capturedPointerId !== null) {
+          try { shelfStage.releasePointerCapture(capturedPointerId); } catch (_) {}
+          capturedPointerId = null;
+        }
 
-    let targetPage = currentPage;
-    if (isSingleMode) {
-      targetPage = direction === 'next' ? currentPage + 1 : currentPage - 1;
-    } else {
-      if (direction === 'next') {
-        targetPage = currentPage <= 1 ? 2 : currentPage + 2;
-      } else {
-        targetPage = currentPage <= 2 ? 1 : currentPage - 2;
+        if (shelfHorizontal && currentPosts.length > 1) {
+          const elapsed = Math.max(1, performance.now() - shelfStartTime);
+          const velocity = Math.abs(shelfDragX) / elapsed;
+          const threshold = window.innerWidth <= 600 ? 40 : 55;
+          if (shelfDragX < -threshold || (shelfDragX < -18 && velocity > 0.35)) {
+            goToShelf(activeIndex + 1);
+          } else if (shelfDragX > threshold || (shelfDragX > 18 && velocity > 0.35)) {
+            goToShelf(activeIndex - 1);
+          } else {
+            updateShelfPositions(0);
+          }
+        }
+        shelfDragX = 0;
+        setTimeout(() => { didShelfDrag = false; }, 60);
       }
-    }
 
-    if (targetPage === currentPage || targetPage < 1 || targetPage > totalPages) return;
+      shelfStage.addEventListener('pointerup', endShelfPointer);
+      shelfStage.addEventListener('pointercancel', endShelfPointer);
 
-    isFlipping = true;
-    playPageTurnSound();
+      // Category filter
+      filterBar.querySelectorAll('.filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const filter = btn.dataset.filter;
+          currentPosts = filter === 'all'
+            ? [...ALL_POSTS]
+            : ALL_POSTS.filter((p) => p.category === filter);
+          activeIndex = 0;
+          buildShelf();
+        });
+      });
 
-    const curSpread = getSpreadPages(currentPage);
-    const nextSpread = getSpreadPages(targetPage);
+      /* -----------------------------------------------------------------------
+         7. 3D BOOK READER ENGINE
+         ----------------------------------------------------------------------- */
+      const readerTitle = document.getElementById('readerTitle');
+      const readerSub = document.getElementById('readerSub');
+      const readerStage = document.getElementById('readerStage');
+      const bookWrapper = document.getElementById('bookWrapper');
+      const leftSlot = document.getElementById('leftSlot');
+      const rightSlot = document.getElementById('rightSlot');
+      const flipLeaf = document.getElementById('flipLeaf');
+      const flipFront = document.getElementById('flipFront');
+      const flipBack = document.getElementById('flipBack');
+      const readerLoader = document.getElementById('readerLoader');
+      const pagePrevBtn = document.getElementById('pagePrevBtn');
+      const pageNextBtn = document.getElementById('pageNextBtn');
+      const pageLabel = document.getElementById('pageLabel');
+      const pageScrubber = document.getElementById('pageScrubber');
+      const readerDownloadBtn = document.getElementById('readerDownloadBtn');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const readerCloseBtn = document.getElementById('readerCloseBtn');
 
-    const [curL, curR, nextL, nextR] = await Promise.all([
-      curSpread.left ? getRenderedPageCanvas(curSpread.left) : Promise.resolve(null),
-      curSpread.right ? getRenderedPageCanvas(curSpread.right) : Promise.resolve(null),
-      nextSpread.left ? getRenderedPageCanvas(nextSpread.left) : Promise.resolve(null),
-      nextSpread.right ? getRenderedPageCanvas(nextSpread.right) : Promise.resolve(null)
-    ]);
+      let activePdfDoc = null;
+      let activePost = null;
+      let totalPages = 1;
+      let currentPage = 1;
+      let isSingleMode = false;
+      let isFlipping = false;
+      let pageAspect = 0.707;
+      let pageCanvasCache = new Map();
+      let renderInFlight = new Map();
 
-    const slotW = rightSlot.style.width;
-    flipLeaf.classList.remove('animating');
-    flipLeaf.style.width = slotW;
+      function computeBookDimensions() {
+        isSingleMode = window.innerWidth <= 860;
+        const stageRect = readerStage.getBoundingClientRect();
+        const padX = isSingleMode ? 24 : 136;
+        const padY = isSingleMode ? 62 : 30;
+        const availW = Math.max(240, stageRect.width - padX);
+        const availH = Math.max(280, stageRect.height - padY);
 
-    if (isSingleMode) {
-      flipLeaf.style.left = '0px';
-      flipLeaf.style.transformOrigin = 'left center';
+        let pageH = availH;
+        let pageW = pageH * pageAspect;
 
-      if (direction === 'next') {
-        setSlotContent(rightSlot, nextR);
-        setSlotContent(flipFront, curR);
-        setSlotContent(flipBack, null);
-        flipLeaf.style.transform = 'rotateY(0deg)';
-        flipLeaf.classList.add('active');
-        void flipLeaf.offsetWidth;
-        flipLeaf.classList.add('animating');
-        flipLeaf.style.transform = 'rotateY(-180deg)';
-      } else {
-        setSlotContent(rightSlot, curR);
-        setSlotContent(flipFront, nextR);
-        setSlotContent(flipBack, null);
-        flipLeaf.style.transform = 'rotateY(-180deg)';
-        flipLeaf.classList.add('active');
-        void flipLeaf.offsetWidth;
-        flipLeaf.classList.add('animating');
-        flipLeaf.style.transform = 'rotateY(0deg)';
+        if (isSingleMode) {
+          if (pageW > availW) {
+            pageW = availW;
+            pageH = pageW / pageAspect;
+          }
+          const w = Math.floor(pageW);
+          const h = Math.floor(pageH);
+          bookWrapper.classList.add('single-mode');
+          leftSlot.style.display = 'none';
+          rightSlot.style.width = `${w}px`;
+          rightSlot.style.height = `${h}px`;
+          bookWrapper.style.width = `${w}px`;
+          bookWrapper.style.height = `${h}px`;
+        } else {
+          if (pageW * 2 > availW) {
+            pageW = availW / 2;
+            pageH = pageW / pageAspect;
+          }
+          const w = Math.floor(pageW);
+          const h = Math.floor(pageH);
+          bookWrapper.classList.remove('single-mode');
+          leftSlot.style.display = 'flex';
+          leftSlot.style.width = `${w}px`;
+          leftSlot.style.height = `${h}px`;
+          rightSlot.style.width = `${w}px`;
+          rightSlot.style.height = `${h}px`;
+          bookWrapper.style.width = `${w * 2}px`;
+          bookWrapper.style.height = `${h}px`;
+        }
       }
-    } else {
-      if (direction === 'next') {
-        flipLeaf.style.left = '50%';
-        flipLeaf.style.transformOrigin = 'left center';
-        setSlotContent(rightSlot, nextR, nextSpread.right === null ? 'End of booklet' : '');
-        setSlotContent(flipFront, curR);
-        setSlotContent(flipBack, nextL);
-        flipLeaf.style.transform = 'rotateY(0deg)';
-        flipLeaf.classList.add('active');
-        void flipLeaf.offsetWidth;
-        flipLeaf.classList.add('animating');
-        flipLeaf.style.transform = 'rotateY(-180deg)';
-      } else {
-        flipLeaf.style.left = '0px';
-        flipLeaf.style.transformOrigin = 'right center';
-        setSlotContent(leftSlot, nextL, nextSpread.left === null ? activePost.title : '');
-        setSlotContent(flipFront, curL);
-        setSlotContent(flipBack, nextR);
-        flipLeaf.style.transform = 'rotateY(0deg)';
-        flipLeaf.classList.add('active');
-        void flipLeaf.offsetWidth;
-        flipLeaf.classList.add('animating');
-        flipLeaf.style.transform = 'rotateY(180deg)';
+
+      async function getRenderedPageCanvas(pageNum) {
+        if (!activePdfDoc || pageNum < 1 || pageNum > totalPages) return null;
+        if (pageCanvasCache.has(pageNum)) return pageCanvasCache.get(pageNum);
+        if (renderInFlight.has(pageNum)) return renderInFlight.get(pageNum);
+
+        const job = (async () => {
+          const page = await activePdfDoc.getPage(pageNum);
+          const unscaled = page.getViewport({ scale: 1 });
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const slotW = parseFloat(rightSlot.style.width) || 440;
+          const scale = (slotW * dpr) / unscaled.width;
+          const viewport = page.getViewport({ scale });
+
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.floor(viewport.width);
+          canvas.height = Math.floor(viewport.height);
+          const ctx = canvas.getContext('2d', { alpha: false });
+          ctx.fillStyle = '#fcfaf6';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          pageCanvasCache.set(pageNum, canvas);
+          renderInFlight.delete(pageNum);
+          return canvas;
+        })();
+
+        renderInFlight.set(pageNum, job);
+        return job;
       }
-    }
 
-    let done = false;
-    const finishFlip = () => {
-      if (done) return;
-      done = true;
-      flipLeaf.removeEventListener('transitionend', finishFlip);
-      flipLeaf.classList.remove('active', 'animating');
-      currentPage = targetPage;
-      renderCurrentSpread();
-      isFlipping = false;
-    };
-
-    flipLeaf.addEventListener('transitionend', finishFlip);
-    setTimeout(finishFlip, 540);
-  }
-
-  async function openBookReader(post) {
-    activePost = post;
-    currentPage = 1;
-    pageCanvasCache.clear();
-    renderInFlight.clear();
-    isFlipping = false;
-
-    readerTitle.textContent = post.title;
-    readerSub.textContent = post.categoryLabel;
-    readerDownloadBtn.href = post.pdfUrl;
-
-    bookWrapper.classList.remove('ready');
-    readerLoader.classList.add('show');
-    bookModal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-
-    try {
-      activePdfDoc = await loadPdfDocument(post.pdfUrl);
-      totalPages = activePdfDoc.numPages;
-      pageScrubber.max = totalPages;
-      pageScrubber.value = 1;
-
-      const firstPage = await activePdfDoc.getPage(1);
-      const vp = firstPage.getViewport({ scale: 1 });
-      pageAspect = vp.width / vp.height;
-
-      await new Promise(r => requestAnimationFrame(r));
-      computeBookDimensions();
-      await renderCurrentSpread();
-
-      readerLoader.classList.remove('show');
-      bookWrapper.classList.add('ready');
-
-      preRenderAllSequentially(activePdfDoc);
-    } catch (_) {
-      readerLoader.classList.remove('show');
-      bookModal.classList.remove('open');
-      document.body.style.overflow = '';
-      window.open(post.pdfUrl, '_blank');
-    }
-  }
-
-  function closeBookReader() {
-    bookModal.classList.remove('open');
-    bookWrapper.classList.remove('ready');
-    document.body.style.overflow = '';
-    flipLeaf.classList.remove('active', 'animating');
-    isFlipping = false;
-  }
-
-  readerCloseBtn.addEventListener('click', closeBookReader);
-  pagePrevBtn.addEventListener('click', () => turnPage('prev'));
-  pageNextBtn.addEventListener('click', () => turnPage('next'));
-
-  leftSlot.addEventListener('click', () => {
-    if (!isSingleMode && canTurnPrev()) turnPage('prev');
-  });
-
-  rightSlot.addEventListener('click', (e) => {
-    if (isSingleMode) {
-      const rect = rightSlot.getBoundingClientRect();
-      if (e.clientX - rect.left < rect.width * 0.35) {
-        if (canTurnPrev()) turnPage('prev');
-      } else {
-        if (canTurnNext()) turnPage('next');
+      function cloneCanvasNode(srcCanvas) {
+        if (!srcCanvas) return null;
+        const clone = document.createElement('canvas');
+        clone.width = srcCanvas.width;
+        clone.height = srcCanvas.height;
+        clone.getContext('2d').drawImage(srcCanvas, 0, 0);
+        return clone;
       }
-    } else if (canTurnNext()) {
-      turnPage('next');
-    }
-  });
 
-  // Touch swipe inside book reader
-  let readerTouchStartX = 0;
-  let readerTouchStartY = 0;
-  readerStage.addEventListener('touchstart', (e) => {
-    if (e.touches.length !== 1) return;
-    readerTouchStartX = e.touches[0].clientX;
-    readerTouchStartY = e.touches[0].clientY;
-  }, { passive: true });
+      function setSlotContent(slot, srcCanvas, emptyText = '') {
+        slot.innerHTML = '';
+        if (srcCanvas) {
+          slot.appendChild(cloneCanvasNode(srcCanvas));
+        } else if (emptyText) {
+          const span = document.createElement('span');
+          span.className = 'page-empty-note';
+          span.textContent = emptyText;
+          slot.appendChild(span);
+        }
+      }
 
-  readerStage.addEventListener('touchend', (e) => {
-    if (e.changedTouches.length !== 1) return;
-    const dx = e.changedTouches[0].clientX - readerTouchStartX;
-    const dy = e.changedTouches[0].clientY - readerTouchStartY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-      if (dx < 0) turnPage('next');
-      else turnPage('prev');
-    }
-  }, { passive: true });
+      function getSpreadPages(page) {
+        if (isSingleMode) return { left: null, right: page };
+        if (page <= 1) return { left: null, right: 1 };
+        const left = page % 2 === 0 ? page : page - 1;
+        const right = left + 1 <= totalPages ? left + 1 : null;
+        return { left, right };
+      }
 
-  pageScrubber.addEventListener('change', (e) => {
-    if (isFlipping || !activePdfDoc) return;
-    let val = parseInt(e.target.value, 10);
-    if (!isSingleMode && val > 1 && val % 2 !== 0) val -= 1;
-    val = Math.max(1, Math.min(totalPages, val));
-    if (val === currentPage) return;
-    currentPage = val;
-    playPageTurnSound();
-    renderCurrentSpread();
-  });
+      function canTurnPrev() {
+        return currentPage > 1;
+      }
 
-  soundToggleBtn.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    soundToggleBtn.classList.toggle('active', soundEnabled);
-    soundToggleBtn.querySelector('.btn-label').textContent = soundEnabled ? 'Sound On' : 'Muted';
-  });
+      function canTurnNext() {
+        if (isSingleMode) return currentPage < totalPages;
+        const { left, right } = getSpreadPages(currentPage);
+        const highestShown = right || left || 1;
+        return highestShown < totalPages;
+      }
 
-  // Keyboard shortcuts
-  window.addEventListener('keydown', (e) => {
-    if (bookModal.classList.contains('open')) {
-      if (e.key === 'Escape') closeBookReader();
-      else if (e.key === 'ArrowRight') turnPage('next');
-      else if (e.key === 'ArrowLeft') turnPage('prev');
-      return;
-    }
-    if (e.key === 'ArrowRight') goToShelf(activeIndex + 1);
-    else if (e.key === 'ArrowLeft') goToShelf(activeIndex - 1);
-  });
+      function updateReaderChrome() {
+        const { left, right } = getSpreadPages(currentPage);
+        if (isSingleMode) {
+          pageLabel.textContent = `Page ${currentPage} / ${totalPages}`;
+          pageScrubber.value = currentPage;
+        } else {
+          if (!left && right === 1) {
+            pageLabel.textContent = `Cover (1) / ${totalPages}`;
+            pageScrubber.value = 1;
+          } else if (left && right) {
+            pageLabel.textContent = `Pages ${left}-${right} / ${totalPages}`;
+            pageScrubber.value = left;
+          } else {
+            pageLabel.textContent = `Page ${left} / ${totalPages}`;
+            pageScrubber.value = left;
+          }
+        }
 
-  // Resize handler
-  let resizeTimer = null;
-  window.addEventListener('resize', () => {
-    updateShelfPositions(0);
-    if (bookModal.classList.contains('open') && activePdfDoc) {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
+        const prevOk = canTurnPrev();
+        const nextOk = canTurnNext();
+        pagePrevBtn.disabled = !prevOk;
+        pageNextBtn.disabled = !nextOk;
+        leftSlot.classList.toggle('disabled', !prevOk);
+        rightSlot.classList.toggle('disabled', !nextOk);
+      }
+
+      function preRenderAllSequentially(docRef) {
+        let p = 1;
+        const step = async () => {
+          if (activePdfDoc !== docRef || !bookModal.classList.contains('open')) return;
+          while (p <= totalPages && pageCanvasCache.has(p)) p++;
+          if (p > totalPages) return;
+          try { await getRenderedPageCanvas(p); } catch (_) {}
+          p++;
+          setTimeout(step, 30);
+        };
+        setTimeout(step, 60);
+      }
+
+      async function renderCurrentSpread() {
+        const { left, right } = getSpreadPages(currentPage);
+        const [leftC, rightC] = await Promise.all([
+          left ? getRenderedPageCanvas(left) : Promise.resolve(null),
+          right ? getRenderedPageCanvas(right) : Promise.resolve(null)
+        ]);
+
+        if (isSingleMode) {
+          setSlotContent(rightSlot, rightC);
+        } else {
+          setSlotContent(leftSlot, leftC, left === null ? activePost.title : '');
+          setSlotContent(rightSlot, rightC, right === null ? 'End of booklet' : '');
+        }
+        updateReaderChrome();
+      }
+
+      async function turnPage(direction) {
+        if (isFlipping || !activePdfDoc) return;
+        if (direction === 'prev' && !canTurnPrev()) return;
+        if (direction === 'next' && !canTurnNext()) return;
+
+        let targetPage = currentPage;
+        if (isSingleMode) {
+          targetPage = direction === 'next' ? currentPage + 1 : currentPage - 1;
+        } else {
+          if (direction === 'next') {
+            targetPage = currentPage <= 1 ? 2 : currentPage + 2;
+          } else {
+            targetPage = currentPage <= 2 ? 1 : currentPage - 2;
+          }
+        }
+
+        if (targetPage === currentPage || targetPage < 1 || targetPage > totalPages) return;
+
+        isFlipping = true;
+        playPageTurnSound();
+
+        const curSpread = getSpreadPages(currentPage);
+        const nextSpread = getSpreadPages(targetPage);
+
+        const [curL, curR, nextL, nextR] = await Promise.all([
+          curSpread.left ? getRenderedPageCanvas(curSpread.left) : Promise.resolve(null),
+          curSpread.right ? getRenderedPageCanvas(curSpread.right) : Promise.resolve(null),
+          nextSpread.left ? getRenderedPageCanvas(nextSpread.left) : Promise.resolve(null),
+          nextSpread.right ? getRenderedPageCanvas(nextSpread.right) : Promise.resolve(null)
+        ]);
+
+        const slotW = rightSlot.style.width;
+        flipLeaf.classList.remove('animating');
+        flipLeaf.style.width = slotW;
+
+        if (isSingleMode) {
+          flipLeaf.style.left = '0px';
+          flipLeaf.style.transformOrigin = 'left center';
+
+          if (direction === 'next') {
+            setSlotContent(rightSlot, nextR);
+            setSlotContent(flipFront, curR);
+            setSlotContent(flipBack, null);
+            flipLeaf.style.transform = 'rotateY(0deg)';
+            flipLeaf.classList.add('active');
+            void flipLeaf.offsetWidth;
+            flipLeaf.classList.add('animating');
+            flipLeaf.style.transform = 'rotateY(-180deg)';
+          } else {
+            setSlotContent(rightSlot, curR);
+            setSlotContent(flipFront, nextR);
+            setSlotContent(flipBack, null);
+            flipLeaf.style.transform = 'rotateY(-180deg)';
+            flipLeaf.classList.add('active');
+            void flipLeaf.offsetWidth;
+            flipLeaf.classList.add('animating');
+            flipLeaf.style.transform = 'rotateY(0deg)';
+          }
+        } else {
+          if (direction === 'next') {
+            flipLeaf.style.left = '50%';
+            flipLeaf.style.transformOrigin = 'left center';
+            setSlotContent(rightSlot, nextR, nextSpread.right === null ? 'End of booklet' : '');
+            setSlotContent(flipFront, curR);
+            setSlotContent(flipBack, nextL);
+            flipLeaf.style.transform = 'rotateY(0deg)';
+            flipLeaf.classList.add('active');
+            void flipLeaf.offsetWidth;
+            flipLeaf.classList.add('animating');
+            flipLeaf.style.transform = 'rotateY(-180deg)';
+          } else {
+            flipLeaf.style.left = '0px';
+            flipLeaf.style.transformOrigin = 'right center';
+            setSlotContent(leftSlot, nextL, nextSpread.left === null ? activePost.title : '');
+            setSlotContent(flipFront, curL);
+            setSlotContent(flipBack, nextR);
+            flipLeaf.style.transform = 'rotateY(0deg)';
+            flipLeaf.classList.add('active');
+            void flipLeaf.offsetWidth;
+            flipLeaf.classList.add('animating');
+            flipLeaf.style.transform = 'rotateY(180deg)';
+          }
+        }
+
+        let done = false;
+        const finishFlip = () => {
+          if (done) return;
+          done = true;
+          flipLeaf.removeEventListener('transitionend', finishFlip);
+          flipLeaf.classList.remove('active', 'animating');
+          currentPage = targetPage;
+          renderCurrentSpread();
+          isFlipping = false;
+        };
+
+        flipLeaf.addEventListener('transitionend', finishFlip);
+        setTimeout(finishFlip, 540);
+      }
+
+      async function openBookReader(post) {
+        activePost = post;
+        currentPage = 1;
         pageCanvasCache.clear();
         renderInFlight.clear();
-        computeBookDimensions();
+        isFlipping = false;
+
+        readerTitle.textContent = post.title;
+        readerSub.textContent = post.categoryLabel;
+        readerDownloadBtn.href = post.pdfUrl;
+
+        bookWrapper.classList.remove('ready');
+        readerLoader.classList.add('show');
+        bookModal.classList.add('open');
+        syncScrollLock();
+
+        try {
+          activePdfDoc = await loadPdfDocument(post.pdfUrl);
+          totalPages = activePdfDoc.numPages;
+          pageScrubber.max = totalPages;
+          pageScrubber.value = 1;
+
+          const firstPage = await activePdfDoc.getPage(1);
+          const vp = firstPage.getViewport({ scale: 1 });
+          pageAspect = vp.width / vp.height;
+
+          await new Promise((r) => requestAnimationFrame(r));
+          computeBookDimensions();
+          await renderCurrentSpread();
+
+          readerLoader.classList.remove('show');
+          bookWrapper.classList.add('ready');
+
+          preRenderAllSequentially(activePdfDoc);
+        } catch (_) {
+          readerLoader.classList.remove('show');
+          bookModal.classList.remove('open');
+          syncScrollLock();
+          window.open(post.pdfUrl, '_blank', 'noopener,noreferrer');
+        }
+      }
+
+      function closeBookReader() {
+        bookModal.classList.remove('open');
+        bookWrapper.classList.remove('ready');
+        flipLeaf.classList.remove('active', 'animating');
+        isFlipping = false;
+        syncScrollLock();
+      }
+
+      readerCloseBtn.addEventListener('click', closeBookReader);
+      pagePrevBtn.addEventListener('click', () => turnPage('prev'));
+      pageNextBtn.addEventListener('click', () => turnPage('next'));
+
+      leftSlot.addEventListener('click', () => {
+        if (!isSingleMode && canTurnPrev()) turnPage('prev');
+      });
+
+      rightSlot.addEventListener('click', (e) => {
+        if (isSingleMode) {
+          const rect = rightSlot.getBoundingClientRect();
+          if (e.clientX - rect.left < rect.width * 0.35) {
+            if (canTurnPrev()) turnPage('prev');
+          } else {
+            if (canTurnNext()) turnPage('next');
+          }
+        } else if (canTurnNext()) {
+          turnPage('next');
+        }
+      });
+
+      let readerTouchStartX = 0;
+      let readerTouchStartY = 0;
+      readerStage.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        readerTouchStartX = e.touches[0].clientX;
+        readerTouchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      readerStage.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - readerTouchStartX;
+        const dy = e.changedTouches[0].clientY - readerTouchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) turnPage('next');
+          else turnPage('prev');
+        }
+      }, { passive: true });
+
+      pageScrubber.addEventListener('change', (e) => {
+        if (isFlipping || !activePdfDoc) return;
+        let val = parseInt(e.target.value, 10);
+        if (!isSingleMode && val > 1 && val % 2 !== 0) val -= 1;
+        val = Math.max(1, Math.min(totalPages, val));
+        if (val === currentPage) return;
+        currentPage = val;
+        playPageTurnSound();
         renderCurrentSpread();
-      }, 140);
-    }
-  });
+      });
 
-  // ───────── NAV & THEME TOGGLE ─────────
-  document.getElementById('menuBtn').addEventListener('click', () => {
-    document.querySelector('.nav-links').classList.toggle('open');
-  });
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggleBtn.classList.toggle('active', soundEnabled);
+        soundToggleBtn.querySelector('.btn-label').textContent = soundEnabled ? 'Sound On' : 'Muted';
+      });
 
-  const themeBtn = document.getElementById('themeBtn');
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light') {
-    document.body.classList.add('light');
-    themeBtn.textContent = 'DARK';
-  }
-  themeBtn.addEventListener('click', () => {
-    const isLight = document.body.classList.toggle('light');
-    themeBtn.textContent = isLight ? 'DARK' : 'LIGHT';
-    localStorage.setItem('theme', isLight ? 'light' : 'dark');
-  });
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (bookModal.classList.contains('open')) {
+          if (e.key === 'Escape') closeBookReader();
+          else if (e.key === 'ArrowRight') turnPage('next');
+          else if (e.key === 'ArrowLeft') turnPage('prev');
+          return;
+        }
+        if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+          setDrawer(false);
+          return;
+        }
+        if (e.key === 'ArrowRight') goToShelf(activeIndex + 1);
+        else if (e.key === 'ArrowLeft') goToShelf(activeIndex - 1);
+      });
 
-  buildShelf();
-</script>
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        updateShelfPositions(0);
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          renderBackdropTexture(currentThemeKey);
+          if (bookModal.classList.contains('open') && activePdfDoc) {
+            pageCanvasCache.clear();
+            renderInFlight.clear();
+            computeBookDimensions();
+            renderCurrentSpread();
+          }
+        }, 120);
+      });
+
+      /* -----------------------------------------------------------------------
+         8. OUTBOUND-ONLY INTERMEDIARY PHYSICS PAGE (OTHER-PAGE LINKS ONLY)
+         ----------------------------------------------------------------------- */
+      const pageStage = document.getElementById('page-stage');
+      const transitionVeil = document.getElementById('physics-transition-veil');
+      const glyphCanvas = document.getElementById('physics-glyph-canvas');
+      const loaderBar = document.getElementById('loader-bar');
+      const loaderLabel = document.getElementById('loader-label');
+      const loaderSub = document.getElementById('loader-sub');
+
+      let glyphRafId = null;
+      let glyphRunning = false;
+      let isNavigatingOut = false;
+      let navTimer = null;
+      let progressStartTime = 0;
+      let progressDuration = 1220;
+
+      function startPhysicsGlyph(durationMs) {
+        progressStartTime = performance.now();
+        progressDuration = durationMs || 1220;
+        if (loaderBar) loaderBar.style.width = '0%';
+        if (glyphRunning || !glyphCanvas) return;
+
+        const ctx = glyphCanvas.getContext('2d');
+        if (!ctx) return;
+        glyphRunning = true;
+
+        function drawFrame(now) {
+          if (!glyphRunning) return;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const cssSize = window.innerWidth >= 640 ? 172 : 144;
+          const targetPx = Math.floor(cssSize * dpr);
+          if (glyphCanvas.width !== targetPx || glyphCanvas.height !== targetPx) {
+            glyphCanvas.width = targetPx;
+            glyphCanvas.height = targetPx;
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
+          const easedP = 1 - Math.pow(1 - rawP, 2.4);
+          if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+
+          const t = now * 0.001;
+          const isLight = currentThemeKey === 'light';
+
+          const primary = isLight ? '#3b160c' : '#bad6ff';
+          const vivid = isLight ? '#9c4126' : '#1f68ff';
+          const mid = isLight ? '#dd8259' : '#6da3ff';
+          const dim = isLight ? 'rgba(59, 22, 12, 0.24)' : 'rgba(186, 214, 255, 0.22)';
+          const faint = isLight ? 'rgba(59, 22, 12, 0.12)' : 'rgba(186, 214, 255, 0.11)';
+
+          const cx = cssSize * 0.5;
+          const cy = cssSize * 0.5;
+          const R = cssSize * 0.34;
+
+          ctx.clearRect(0, 0, cssSize, cssSize);
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R + 9, 0, Math.PI * 2);
+          ctx.strokeStyle = faint;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          for (let k = 0; k < 12; k++) {
+            const ang = (k / 12) * Math.PI * 2;
+            const r0 = R + 6.5;
+            const r1 = k % 3 === 0 ? R + 12.5 : R + 9.5;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+            ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+            ctx.strokeStyle = k % 3 === 0 ? dim : faint;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.strokeStyle = dim;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - R);
+          ctx.lineTo(cx, cy + R);
+          ctx.strokeStyle = faint;
+          ctx.setLineDash([2.5, 3.5]);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, R, R * 0.27, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = faint;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          const tiltA = 0.44 + Math.sin(t * 0.85) * 0.08;
+          const tiltB = -0.44 + Math.sin(t * 0.85 + Math.PI) * 0.08;
+
+          [
+            { tilt: tiltA, col: primary, alpha: 0.62, ry: 0.36 },
+            { tilt: tiltB, col: vivid,   alpha: 0.82, ry: 0.36 }
+          ].forEach((orb) => {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(orb.tilt);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, R, R * orb.ry, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = orb.col;
+            ctx.globalAlpha = orb.alpha;
+            ctx.lineWidth = 1.25;
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          ctx.beginPath();
+          const samples = 64;
+          for (let i = 0; i <= samples; i++) {
+            const u = (i / samples) * 2 - 1;
+            const x = cx + u * (R * 0.88);
+            const env = Math.exp(-u * u * 3.2);
+            const y = cy + Math.sin(u * 11.5 - t * 5.0) * (R * 0.17) * env;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = mid;
+          ctx.globalAlpha = 0.92;
+          ctx.lineWidth = 1.45;
+          ctx.stroke();
+
+          const phi1 = t * 2.35;
+          const px1 = Math.cos(phi1) * R;
+          const py1 = Math.sin(phi1) * R * 0.36;
+          const rx1 = cx + px1 * Math.cos(tiltA) - py1 * Math.sin(tiltA);
+          const ry1 = cy + px1 * Math.sin(tiltA) + py1 * Math.cos(tiltA);
+
+          const phi2 = -t * 1.9 + Math.PI * 0.7;
+          const px2 = Math.cos(phi2) * R;
+          const py2 = Math.sin(phi2) * R * 0.36;
+          const rx2 = cx + px2 * Math.cos(tiltB) - py2 * Math.sin(tiltB);
+          const ry2 = cy + px2 * Math.sin(tiltB) + py2 * Math.cos(tiltB);
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(rx1, ry1);
+          ctx.strokeStyle = primary;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, 3.0, 0, Math.PI * 2);
+          ctx.fillStyle = primary;
+          ctx.globalAlpha = 0.95;
+          ctx.fill();
+
+          [
+            { x: rx1, y: ry1, col: primary, r: 3.6 },
+            { x: rx2, y: ry2, col: vivid,   r: 3.1 }
+          ].forEach((pt) => {
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r * 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = pt.col;
+            ctx.globalAlpha = 0.16;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r * 1.55, 0, Math.PI * 2);
+            ctx.strokeStyle = pt.col;
+            ctx.globalAlpha = 0.45;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fillStyle = pt.col;
+            ctx.globalAlpha = 1;
+            ctx.fill();
+          });
+
+          ctx.globalAlpha = 1;
+          glyphRafId = requestAnimationFrame(drawFrame);
+        }
+
+        glyphRafId = requestAnimationFrame(drawFrame);
+      }
+
+      function stopPhysicsGlyph() {
+        glyphRunning = false;
+        if (glyphRafId) {
+          cancelAnimationFrame(glyphRafId);
+          glyphRafId = null;
+        }
+      }
+
+      function inferRouteLabel(urlStr, explicitLabel) {
+        if (explicitLabel) return explicitLabel.toUpperCase();
+        try {
+          const parsed = new URL(urlStr, window.location.origin);
+          const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
+          if (!clean) return 'ENTERING 3D OBSERVATORY';
+          const map = {
+            home: 'OPENING HOME',
+            cv: 'OPENING CURRICULUM VITAE',
+            research: 'OPENING RESEARCH',
+            publications: 'OPENING PUBLICATIONS',
+            open_board: 'OPENING OPEN_BOARD',
+            resources: 'OPENING PHYSICS LIBRARY',
+            courses: 'OPENING COURSEWORK',
+            blog: 'OPENING ESSAYS',
+            gallery: 'OPENING GALLERY',
+            reading: 'OPENING READING SHELF',
+            interests: 'OPENING INTERESTS',
+            contact: 'OPENING CORRESPONDENCE'
+          };
+          const firstSeg = clean.split('/')[0].toLowerCase();
+          return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
+        } catch (e) {
+          return 'TRANSITIONING';
+        }
+      }
+
+      function normalizePath(pathname) {
+        return pathname.replace(/\/+$/, '') || '/';
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (link.target && link.target !== '_self') return;
+        if (link.hasAttribute('download')) return;
+
+        const rawHref = link.getAttribute('href') || '';
+        if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+          return;
+        }
+
+        try {
+          const dest = new URL(link.href, window.location.origin);
+          if (dest.origin === window.location.origin && normalizePath(dest.pathname) === normalizePath(window.location.pathname)) {
+            if (mobileDrawer.classList.contains('open')) setDrawer(false);
+            return;
+          }
+        } catch (err) {}
+
+        e.preventDefault();
+        if (isNavigatingOut) return;
+        isNavigatingOut = true;
+        if (mobileDrawer.classList.contains('open')) setDrawer(false);
+
+        const dwell = prefersReducedMotion() ? 300 : 1220;
+        const customLabel = link.getAttribute('data-transition-label') || '';
+        const textHint = (link.textContent || '').replace(/[→\s]+/g, ' ').trim();
+
+        loaderLabel.textContent = inferRouteLabel(link.href, customLabel);
+        loaderSub.textContent = textHint && textHint.length < 34 ? textHint : 'Samriddha Ganguly';
+
+        pageStage.classList.add('stage-hidden');
+        transitionVeil.classList.add('visible');
+        startPhysicsGlyph(dwell);
+
+        navTimer = setTimeout(() => {
+          window.location.href = link.href;
+        }, dwell);
+      });
+
+      window.addEventListener('pageshow', () => {
+        isNavigatingOut = false;
+        if (navTimer) {
+          clearTimeout(navTimer);
+          navTimer = null;
+        }
+        transitionVeil.classList.remove('visible');
+        pageStage.classList.remove('stage-hidden');
+        stopPhysicsGlyph();
+      });
+
+      /* -----------------------------------------------------------------------
+         9. SCROLL PROGRESS & INIT
+         ----------------------------------------------------------------------- */
+      const scrollProgress = document.getElementById('scroll-progress');
+      let scrollTicking = false;
+
+      function updateScrollProgress() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        scrollProgress.style.width = `${pct.toFixed(2)}%`;
+        scrollTicking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollProgress);
+        }
+      }, { passive: true });
+      updateScrollProgress();
+
+      buildIndexCatalogue();
+      buildShelf();
+    })();
+  </script>
 </body>
 </html>
