@@ -20,65 +20,84 @@
 
   <style>
     /* =========================================================================
-       DARK MODE:  BASALT ERROR DIFFUSION (#ABA8B6 -> #5A5866 -> #242530 -> #0A0A0C)
-       LIGHT MODE: ALABASTER BASALT       (#5A5866 -> #A8A6B4 -> #DFDEE6 -> #F4F3F7)
+       DARK MODE:  BASALT ERROR DIFFUSION (#ABA8B6 / #0A0A0C)
+       LIGHT MODE: ALABASTER BASALT       (#242530 / #F4F3F7)
        ========================================================================= */
     :root {
       --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-      --basalt-0: #0a0a0c;
-      --basalt-1: #242530;
-      --basalt-2: #5a5866;
-      --basalt-3: #aba8b6;
-
       --bg: #0a0a0c;
-      --text: #f1f0f5;
-      --text-muted: rgba(224, 222, 234, 0.8);
-      --text-dim: rgba(171, 168, 182, 0.68);
+      --surface: rgba(12, 12, 16, 0.78);
+      --surface-strong: rgba(12, 12, 16, 0.92);
+      --surface-hover: rgba(28, 28, 38, 0.9);
+      --surface-card: rgba(22, 22, 30, 0.72);
+      --surface-card-hover: rgba(34, 34, 46, 0.92);
 
-      --primary-ink: #0a0a0c;
-      --accent: #cbc8d8;
+      --text: #f3f2f7;
+      --text-muted: rgba(226, 224, 236, 0.8);
+      --text-dim: rgba(171, 168, 182, 0.66);
+
+      --accent: #d2cfe0;
       --accent-soft: rgba(171, 168, 182, 0.14);
-      --accent-border: rgba(171, 168, 182, 0.42);
+      --accent-border: rgba(210, 207, 224, 0.36);
 
-      --loader-bg: rgba(10, 10, 14, 0.88);
+      --border: rgba(171, 168, 182, 0.18);
+      --border-strong: rgba(224, 221, 236, 0.42);
+      --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+
+      --btn-primary-bg: #eceaf3;
+      --btn-primary-hover: #ffffff;
+      --btn-primary-text: #0a0a0c;
+      --btn-primary-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+      --dock-pill-bg: rgba(171, 168, 182, 0.14);
+      --dock-pill-border: rgba(210, 207, 224, 0.28);
+
+      --loader-bg: rgba(10, 10, 13, 0.9);
       --loader-track: rgba(171, 168, 182, 0.16);
-      --loader-fill: #cbc8d8;
+      --loader-fill: #d8d5e4;
 
-      --drawer-bg: rgba(12, 12, 16, 0.92);
-      --card-bg: rgba(24, 24, 34, 0.68);
-      --card-hover: rgba(36, 37, 48, 0.92);
-      --border: rgba(171, 168, 182, 0.2);
-      --border-hover: rgba(224, 222, 236, 0.48);
-
-      --shadow-drawer: 0 36px 90px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      --shadow-indent: inset 0 2px 6px rgba(0, 0, 0, 0.78), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+      --shadow-float: 0 18px 46px rgba(0, 0, 0, 0.62);
+      --shadow-drawer: 0 36px 92px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --shadow-indent: inset 0 2px 6px rgba(0, 0, 0, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
     }
 
     [data-theme="light"] {
       --bg: #f4f3f7;
-      --text: #12121a;
-      --text-muted: rgba(24, 24, 36, 0.8);
-      --text-dim: rgba(68, 66, 82, 0.68);
+      --surface: rgba(246, 245, 250, 0.8);
+      --surface-strong: rgba(248, 247, 251, 0.94);
+      --surface-hover: rgba(255, 255, 255, 0.96);
+      --surface-card: rgba(235, 234, 242, 0.72);
+      --surface-card-hover: rgba(255, 255, 255, 0.98);
 
-      --primary-ink: #f4f3f7;
-      --accent: #38364a;
+      --text: #111118;
+      --text-muted: rgba(24, 24, 36, 0.78);
+      --text-dim: rgba(66, 64, 80, 0.66);
+
+      --accent: #323142;
       --accent-soft: rgba(36, 37, 48, 0.08);
-      --accent-border: rgba(36, 37, 48, 0.34);
+      --accent-border: rgba(36, 37, 48, 0.3);
 
-      --loader-bg: rgba(244, 243, 247, 0.9);
+      --border: rgba(36, 37, 48, 0.14);
+      --border-strong: rgba(18, 18, 26, 0.36);
+      --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(20, 20, 30, 0.06);
+
+      --btn-primary-bg: #14141c;
+      --btn-primary-hover: #0a0a0e;
+      --btn-primary-text: #f4f3f7;
+      --btn-primary-shadow: 0 12px 28px rgba(16, 16, 26, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+      --dock-pill-bg: rgba(36, 37, 48, 0.08);
+      --dock-pill-border: rgba(36, 37, 48, 0.18);
+
+      --loader-bg: rgba(244, 243, 247, 0.92);
       --loader-track: rgba(36, 37, 48, 0.14);
       --loader-fill: #242530;
 
-      --drawer-bg: rgba(246, 245, 249, 0.94);
-      --card-bg: rgba(232, 230, 238, 0.66);
-      --card-hover: rgba(255, 255, 255, 0.96);
-      --border: rgba(36, 37, 48, 0.16);
-      --border-hover: rgba(18, 18, 26, 0.42);
-
-      --shadow-drawer: 0 30px 78px rgba(18, 18, 28, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --shadow-indent: inset 0 2px 5px rgba(24, 24, 38, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.92);
+      --shadow-float: 0 14px 36px rgba(18, 18, 28, 0.1);
+      --shadow-drawer: 0 30px 78px rgba(18, 18, 28, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      --shadow-indent: inset 0 2px 5px rgba(24, 24, 38, 0.1), inset 0 -1px 0 rgba(255, 255, 255, 0.94);
     }
 
     *, *::before, *::after {
@@ -101,7 +120,7 @@
       transition: background-color 0.45s ease, color 0.35s ease;
     }
 
-    /* ── LUCID KNOT + ORBITS PRELOADER ── */
+    /* ── LUCID 3D KNOT + ORBITS PRELOADER ── */
     #preloader {
       position: fixed;
       inset: 0;
@@ -117,9 +136,9 @@
       opacity: 1;
       visibility: visible;
       transition:
-        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0.72s ease;
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.7s ease;
     }
     #preloader.is-done {
       opacity: 0;
@@ -129,17 +148,16 @@
     }
 
     .loader-visual {
-      position: relative;
-      width: 156px;
-      height: 156px;
+      width: 152px;
+      height: 152px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     #loader-knot {
-      width: 156px;
-      height: 156px;
+      width: 152px;
+      height: 152px;
       display: block;
     }
 
@@ -195,7 +213,7 @@
       transition: width 0.12s linear;
     }
 
-    /* ── LIVE FLOYD-STEINBERG BASALT ERROR-DIFFUSION CANVAS ── */
+    /* ── SEAMLESS BINARY FLOYD-STEINBERG BASALT CANVAS ── */
     #basalt-canvas {
       position: fixed;
       inset: 0;
@@ -209,7 +227,22 @@
       image-rendering: crisp-edges;
     }
 
-    /* ── PAGE STAGE: BORDERLESS CONTROLS MANIFESTED DIRECTLY BY THE BASALT DITHER ── */
+    /* Whisper-soft atmospheric depth scrim: keeps hero typography razor-sharp with zero banding */
+    .atmosphere-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 76% 52% at 50% 46%, rgba(10, 10, 12, 0.74) 0%, rgba(10, 10, 12, 0.34) 55%, rgba(10, 10, 12, 0.06) 100%);
+      transition: background 0.45s ease;
+    }
+    [data-theme="light"] .atmosphere-scrim {
+      background:
+        radial-gradient(ellipse 76% 52% at 50% 46%, rgba(244, 243, 247, 0.84) 0%, rgba(244, 243, 247, 0.38) 56%, rgba(244, 243, 247, 0.04) 100%);
+    }
+
+    /* ── DESIGNER STAGE LAYOUT ── */
     .stage {
       position: relative;
       z-index: 10;
@@ -218,20 +251,20 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: calc(22px + env(safe-area-inset-top, 0px)) clamp(18px, 4.5vw, 48px) calc(22px + env(safe-area-inset-bottom, 0px));
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: calc(20px + env(safe-area-inset-top, 0px)) clamp(18px, 4.5vw, 48px) calc(22px + env(safe-area-inset-bottom, 0px));
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), filter 0.52s ease;
     }
 
     body.is-dissolving .stage,
     body.is-dissolving .drawer-panel,
     body.is-dissolving .drawer-backdrop {
       opacity: 0 !important;
+      transform: scale(0.985);
+      filter: blur(8px);
       pointer-events: none;
     }
 
-    /* ── TOP BAR ── */
+    /* ── ARCHITECTURAL TOP BAR ── */
     .top-bar {
       width: 100%;
       max-width: 1120px;
@@ -242,54 +275,77 @@
       gap: 12px;
     }
 
-    /* Every button has ZERO CSS border/shadow; its silhouette is formed by the Floyd-Steinberg field */
-    .dither-btn {
+    .glass-pill {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      border: none;
-      outline: none;
-      background: transparent;
+      gap: 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-float), var(--rim-light);
       color: var(--text);
-      font-family: var(--font-sans);
       text-decoration: none;
       cursor: pointer;
-      border-radius: 999px;
       transition:
-        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-        color 0.25s ease,
-        letter-spacing 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.24s ease,
+        border-color 0.24s ease,
+        box-shadow 0.28s ease,
+        color 0.22s ease;
+    }
+    .glass-pill:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1.5px);
+    }
+    .glass-pill:active {
+      transform: translateY(0) scale(0.98);
     }
 
-    .dither-btn:hover,
-    .dither-btn:focus-visible {
-      transform: translateY(-2px);
-    }
-    .dither-btn:active {
-      transform: translateY(1px) scale(0.98);
-    }
-
-    .top-tablet {
-      padding: 10px 20px;
+    .brand-pill {
+      padding: 9px 16px;
       font-size: 0.84rem;
       font-weight: 500;
       letter-spacing: -0.01em;
-    }
-    .theme-tablet {
-      padding: 10px 18px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      white-space: nowrap;
     }
 
-    /* ── CENTER SANCTUARY ── */
+    .brand-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-action-pill {
+      height: 36px;
+      padding: 0 15px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .top-action-pill:hover {
+      color: var(--text);
+    }
+
+    /* ── CENTER HERO SHOWCASE ── */
     .center-stage {
       width: 100%;
-      max-width: 920px;
+      max-width: 880px;
       margin: auto;
       padding: 36px 0 28px;
       display: flex;
@@ -298,98 +354,189 @@
       text-align: center;
     }
 
-    .hero-block {
-      margin-bottom: clamp(32px, 5.5vh, 54px);
-      max-width: 640px;
-      padding: 18px 24px;
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      margin-bottom: 22px;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--rim-light);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
 
     .hero-title {
       margin: 0;
       font-family: var(--font-sans);
       font-weight: 400;
-      font-size: clamp(2.4rem, 6.2vw, 4.75rem);
-      line-height: 1.03;
-      letter-spacing: -0.035em;
+      font-size: clamp(2.6rem, 6.4vw, 4.95rem);
+      line-height: 1.02;
+      letter-spacing: -0.038em;
       color: var(--text);
-    }
-
-    .hero-role {
-      display: block;
-      margin-top: 12px;
-      font-family: var(--font-mono);
-      font-weight: 400;
-      font-size: clamp(0.8rem, 1.5vw, 0.98rem);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
     }
 
     .hero-subtitle {
-      margin: 18px auto 0;
-      max-width: 480px;
-      font-size: clamp(0.92rem, 1.5vw, 1.04rem);
+      margin: 20px auto 0;
+      max-width: 500px;
+      font-size: clamp(0.94rem, 1.5vw, 1.06rem);
       font-weight: 300;
-      line-height: 1.66;
+      line-height: 1.68;
       color: var(--text-muted);
     }
 
-    .primary-wrap {
-      margin-bottom: clamp(26px, 4.6vh, 42px);
+    /* ── PRIMARY & SECONDARY ACTIONS ── */
+    .cta-row {
+      margin-top: clamp(28px, 4.6vh, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .primary-btn {
-      padding: 16px 40px;
-      font-size: 0.94rem;
+    .btn-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 48px;
+      padding: 0 30px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      box-shadow: var(--btn-primary-shadow);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
       font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--primary-ink);
+      letter-spacing: 0.005em;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.24s ease,
+        box-shadow 0.3s ease;
     }
-    .primary-btn:hover,
-    .primary-btn:focus-visible {
+    .btn-primary:hover {
+      background: var(--btn-primary-hover);
       transform: translateY(-2.5px);
-      letter-spacing: 0.035em;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 1);
     }
-    .primary-arrow {
+    [data-theme="light"] .btn-primary:hover {
+      box-shadow: 0 16px 34px rgba(16, 16, 26, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+    .btn-primary .arrow {
       font-family: var(--font-mono);
-      display: inline-block;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .primary-btn:hover .primary-arrow {
+    .btn-primary:hover .arrow {
       transform: translateX(4px);
     }
 
-    .section-row {
-      width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 18px 22px;
+    .btn-secondary {
+      height: 48px;
+      padding: 0 26px;
+      font-size: 0.89rem;
+      font-weight: 400;
+      color: var(--text);
     }
 
-    .section-btn {
-      padding: 13px 24px;
-      font-size: 0.85rem;
+    /* ── DESIGNER PORTFOLIO INDEX DOCK (WITH GLIDING PILL) ── */
+    .index-dock-wrap {
+      margin-top: clamp(32px, 5.5vh, 52px);
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .index-dock {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-float), var(--rim-light);
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .dock-slider {
+      position: absolute;
+      top: 6px;
+      left: 0;
+      height: calc(100% - 12px);
+      border-radius: 999px;
+      background: var(--dock-pill-bg);
+      border: 1px solid var(--dock-pill-border);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+
+    .dock-list {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .dock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
       font-weight: 400;
-      letter-spacing: 0.01em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.22s ease, transform 0.22s ease;
+    }
+    .dock-btn:hover,
+    .dock-btn.is-active {
       color: var(--text);
     }
-    .section-btn.is-active {
-      color: var(--text);
+    .dock-btn.is-active {
       font-weight: 500;
     }
 
-    .sec-idx {
+    .dock-idx {
       font-family: var(--font-mono);
-      font-size: 0.67rem;
-      letter-spacing: 0.08em;
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
       color: var(--text-dim);
-      transition: color 0.25s ease;
+      transition: color 0.22s ease;
     }
-    .section-btn:hover .sec-idx,
-    .section-btn.is-active .sec-idx {
-      color: var(--text);
+    .dock-btn:hover .dock-idx,
+    .dock-btn.is-active .dock-idx {
+      color: var(--accent);
     }
 
     /* ── MINIMAL ARCHIVAL FOOTER ── */
@@ -401,6 +548,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding-top: 10px;
       font-family: var(--font-mono);
       font-size: 0.65rem;
       letter-spacing: 0.1em;
@@ -413,7 +561,7 @@
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: rgba(10, 10, 12, 0.64);
+      background: rgba(8, 8, 12, 0.62);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       opacity: 0;
@@ -437,7 +585,7 @@
       width: min(calc(100vw - 24px), 580px);
       max-height: min(82dvh, 660px);
       border-radius: 18px;
-      background: var(--drawer-bg);
+      background: var(--surface-strong);
       backdrop-filter: blur(28px) saturate(140%);
       -webkit-backdrop-filter: blur(28px) saturate(140%);
       border: 1px solid var(--border);
@@ -459,7 +607,7 @@
     }
 
     .drawer-head {
-      padding: 18px 20px 14px;
+      padding: 18px 22px 14px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -498,7 +646,7 @@
       height: 34px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--card-bg);
+      background: var(--surface-card);
       box-shadow: var(--shadow-indent);
       color: var(--text-muted);
       font-family: var(--font-mono);
@@ -511,7 +659,7 @@
     }
     .drawer-icon-btn:hover {
       transform: translateY(-2px);
-      border-color: var(--border-hover);
+      border-color: var(--border-strong);
       color: var(--text);
     }
 
@@ -519,7 +667,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-bottom: 1px solid var(--border);
       overflow-x: auto;
       scrollbar-width: none;
@@ -545,7 +693,7 @@
     }
     .drawer-tab:hover {
       color: var(--text);
-      background: var(--card-bg);
+      background: var(--surface-card);
     }
     .drawer-tab.active {
       color: var(--text);
@@ -554,7 +702,7 @@
     }
 
     .drawer-body {
-      padding: 18px 20px;
+      padding: 18px 22px;
       overflow-y: auto;
       flex: 1;
       font-size: 0.89rem;
@@ -564,7 +712,7 @@
     }
 
     .drawer-foot {
-      padding: 12px 20px;
+      padding: 12px 22px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -599,9 +747,9 @@
     .mod-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
     .mod-card {
-      padding: 13px 15px;
+      padding: 14px 16px;
       border-radius: 12px;
-      background: var(--card-bg);
+      background: var(--surface-card);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-indent);
       text-decoration: none;
@@ -614,8 +762,8 @@
     }
     a.mod-card:hover {
       transform: translateY(-2px);
-      background: var(--card-hover);
-      border-color: var(--border-hover);
+      background: var(--surface-card-hover);
+      border-color: var(--border-strong);
     }
 
     .mod-card-kicker {
@@ -667,7 +815,7 @@
     .mod-chip {
       padding: 5px 11px;
       border-radius: 999px;
-      background: var(--card-bg);
+      background: var(--surface-card);
       border: 1px solid var(--border);
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -693,39 +841,67 @@
     }
 
     /* ── MOBILE RESPONSIVE ── */
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .loader-visual, #loader-knot {
         width: 132px;
         height: 132px;
       }
-      .top-tablet {
-        padding: 9px 15px;
+      .brand-pill {
+        padding: 8px 13px;
         font-size: 0.78rem;
       }
-      .theme-tablet {
-        padding: 9px 14px;
-        font-size: 0.64rem;
+      .top-action-pill {
+        height: 34px;
+        padding: 0 12px;
+        font-size: 0.63rem;
       }
       .center-stage {
-        padding: 24px 0 18px;
+        padding: 26px 0 20px;
       }
-      .hero-block {
-        margin-bottom: 26px;
-        padding: 14px 12px;
+      .hero-kicker {
+        font-size: 0.6rem;
+        margin-bottom: 16px;
+        padding: 5px 12px;
       }
-      .primary-wrap {
-        margin-bottom: 22px;
+      .cta-row {
+        width: 100%;
+        max-width: 340px;
+        margin-top: 24px;
       }
-      .primary-btn {
-        padding: 14px 32px;
-        font-size: 0.9rem;
+      .btn-primary,
+      .btn-secondary {
+        flex: 1 1 auto;
+        height: 44px;
+        padding: 0 18px;
+        font-size: 0.85rem;
       }
-      .section-row {
-        gap: 13px 14px;
+      .index-dock-wrap {
+        margin-top: 26px;
       }
-      .section-btn {
-        padding: 11px 18px;
-        font-size: 0.8rem;
+      .index-dock {
+        border-radius: 18px;
+        padding: 8px;
+        width: 100%;
+        max-width: 380px;
+      }
+      .dock-slider {
+        display: none;
+      }
+      .dock-list {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+      .dock-btn {
+        padding: 8px 13px;
+        font-size: 0.79rem;
+        background: var(--surface-card);
+        border: 1px solid var(--border);
+      }
+      .dock-btn.is-active {
+        border-color: var(--accent-border);
+        background: var(--accent-soft);
       }
       .bottom-bar {
         justify-content: center;
@@ -762,7 +938,7 @@
   <!-- Lucid 3D-Projected Knot & Orbits Preloader -->
   <div id="preloader" role="status" aria-live="polite" aria-label="Loading portfolio">
     <div class="loader-visual">
-      <canvas id="loader-knot" width="312" height="312" aria-hidden="true"></canvas>
+      <canvas id="loader-knot" width="304" height="304" aria-hidden="true"></canvas>
     </div>
     <div class="loader-meta">
       <div class="loader-row">
@@ -775,61 +951,82 @@
     </div>
   </div>
 
-  <!-- Live Floyd-Steinberg Basalt Error-Diffusion Canvas -->
+  <!-- Seamless Binary Floyd-Steinberg Basalt Error-Diffusion Canvas -->
   <canvas id="basalt-canvas" aria-hidden="true"></canvas>
+  <div class="atmosphere-scrim" aria-hidden="true"></div>
 
-  <!-- Borderless Stage (Controls & Hero Manifested by the Basalt Texture) -->
+  <!-- Designer Portfolio Stage -->
   <div class="stage">
     <header class="top-bar">
-      <a href="https://samriddhaganguly.github.io/" class="dither-btn top-tablet" data-dither="tablet">
+      <a href="https://samriddhaganguly.github.io/" class="glass-pill brand-pill">
+        <span class="brand-dot" aria-hidden="true"></span>
         <span>Samriddha's Portfolio</span>
       </a>
 
-      <button type="button" class="dither-btn theme-tablet" id="themeBtn" data-dither="tablet" aria-label="Toggle Light or Dark theme">
-        <span id="themeLabel">Light</span>
-      </button>
+      <div class="top-right">
+        <a href="/assets/Samriddha_Ganguly_CV.pdf" target="_blank" rel="noopener noreferrer" class="glass-pill top-action-pill">CV</a>
+        <button type="button" class="glass-pill top-action-pill" id="themeBtn" aria-label="Toggle Light or Dark theme">
+          <span id="themeLabel">Light</span>
+        </button>
+      </div>
     </header>
 
     <main class="center-stage">
-      <div class="hero-block" id="heroBlock">
-        <h1 class="hero-title" id="heroTitle">
-          Samriddha Ganguly
-          <span class="hero-role">BS-MS Physics</span>
-        </h1>
-        <p class="hero-subtitle">
-          Research in Quantum Matter. Physics geek and Overall Nerd!
-        </p>
-      </div>
+      <div class="hero-kicker">BS-MS Physics &middot; IISER Bhopal &middot; CEA Grenoble</div>
 
-      <div class="primary-wrap">
-        <a href="/home/" class="dither-btn primary-btn" id="enterHomeBtn" data-dither="primary">
+      <h1 class="hero-title">Samriddha Ganguly</h1>
+
+      <p class="hero-subtitle">
+        Research in Quantum Matter. Physics geek and Overall Nerd!
+      </p>
+
+      <div class="cta-row">
+        <a href="/home/" class="btn-primary magnetic" id="enterHomeBtn">
           <span>Enter Home</span>
-          <span class="primary-arrow" aria-hidden="true">&rarr;</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
         </a>
+        <button type="button" class="glass-pill btn-secondary magnetic" id="viewResearchBtn">
+          <span>View Research</span>
+        </button>
       </div>
 
-      <nav class="section-row" aria-label="Portfolio sections">
-        <button type="button" class="dither-btn section-btn" data-module="0" data-dither="outline">
-          <span class="sec-idx">01</span>
-          <span>Profile</span>
-        </button>
-        <button type="button" class="dither-btn section-btn" data-module="1" data-dither="outline">
-          <span class="sec-idx">02</span>
-          <span>Research</span>
-        </button>
-        <button type="button" class="dither-btn section-btn" data-module="2" data-dither="outline">
-          <span class="sec-idx">03</span>
-          <span>Publications</span>
-        </button>
-        <button type="button" class="dither-btn section-btn" data-module="3" data-dither="outline">
-          <span class="sec-idx">04</span>
-          <span>Archive</span>
-        </button>
-        <button type="button" class="dither-btn section-btn" data-module="4" data-dither="outline">
-          <span class="sec-idx">05</span>
-          <span>Contact</span>
-        </button>
-      </nav>
+      <div class="index-dock-wrap">
+        <nav class="index-dock" id="indexDock" aria-label="Portfolio sections">
+          <div class="dock-slider" id="dockSlider" aria-hidden="true"></div>
+          <ul class="dock-list" id="dockList">
+            <li>
+              <button type="button" class="dock-btn" data-module="0">
+                <span class="dock-idx">01</span>
+                <span>Profile</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="dock-btn" data-module="1">
+                <span class="dock-idx">02</span>
+                <span>Research</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="dock-btn" data-module="2">
+                <span class="dock-idx">03</span>
+                <span>Publications</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="dock-btn" data-module="3">
+                <span class="dock-idx">04</span>
+                <span>Archive</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="dock-btn" data-module="4">
+                <span class="dock-idx">05</span>
+                <span>Contact</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </main>
 
     <footer class="bottom-bar">
@@ -867,7 +1064,7 @@
       'use strict';
 
       /* ---------------------------------------------------------------------
-         0. CORE ENVIRONMENT & SAFE STORAGE (DECLARED FIRST TO AVOID TDZ)
+         0. SAFE INITIALIZATION STATE
          --------------------------------------------------------------------- */
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1213,7 +1410,7 @@
       const loaderState = {
         active: true,
         startTime: performance.now(),
-        minDuration: reducedMotion ? 320 : 1250,
+        minDuration: reducedMotion ? 320 : 1200,
         fontsLoaded: false,
         windowLoaded: document.readyState === 'complete',
         progress: 0
@@ -1227,15 +1424,12 @@
       ];
 
       function project3D(x, y, z, rotY, rotX, cx, cy, scale) {
-        // Rotate Y
         const cy1 = Math.cos(rotY), sy1 = Math.sin(rotY);
         const x1 = x * cy1 + z * sy1;
         const z1 = -x * sy1 + z * cy1;
-        // Rotate X
         const cx1 = Math.cos(rotX), sx1 = Math.sin(rotX);
         const y2 = y * cx1 - z1 * sx1;
         const z2 = y * sx1 + z1 * cx1;
-        // Perspective projection
         const persp = 4.6 / (4.6 - z2);
         return {
           x: cx + x1 * scale * persp,
@@ -1260,7 +1454,7 @@
         const rotY = t * 0.95;
         const rotX = 0.48 + Math.sin(t * 0.7) * 0.16;
 
-        // 1. Draw two tilted translucent 3D orbital rings
+        // Two counter-rotating 3D orbital rings
         const orbits = [
           { rx: 1.72, ry: 0.78, tiltZ: 0.42, tiltX: 0.95, speed: 1.8, phase: 0.4 },
           { rx: 1.56, ry: 0.72, tiltZ: -0.68, tiltX: -0.78, speed: -1.45, phase: 2.8 }
@@ -1276,13 +1470,9 @@
             const a = (i / segs) * Math.PI * 2;
             const lx = Math.cos(a) * orb.rx;
             const ly = Math.sin(a) * orb.ry;
-            // Tilt in 3D
             const tx = lx * cz - ly * sz;
             const ty0 = lx * sz + ly * cz;
-            const ty = ty0 * ctx2;
-            const tz = ty0 * stx2;
-
-            const p = project3D(tx, ty, tz, rotY * 0.45, rotX * 0.6, cx, cy, 62);
+            const p = project3D(tx, ty0 * ctx2, ty0 * stx2, rotY * 0.45, rotX * 0.6, cx, cy, 60);
             if (i === 0) loaderCtx.moveTo(p.x, p.y);
             else loaderCtx.lineTo(p.x, p.y);
           }
@@ -1290,63 +1480,48 @@
           loaderCtx.lineWidth = 1.6;
           loaderCtx.stroke();
 
-          // Orbiting luminous bead
           const ba = t * orb.speed + orb.phase;
           const bx = Math.cos(ba) * orb.rx;
           const by = Math.sin(ba) * orb.ry;
           const btx = bx * cz - by * sz;
           const bty0 = bx * sz + by * cz;
-          const bp = project3D(btx, bty0 * ctx2, bty0 * stx2, rotY * 0.45, rotX * 0.6, cx, cy, 62);
+          const bp = project3D(btx, bty0 * ctx2, bty0 * stx2, rotY * 0.45, rotX * 0.6, cx, cy, 60);
 
           loaderCtx.beginPath();
-          loaderCtx.arc(bp.x, bp.y, 4.4 * bp.persp, 0, Math.PI * 2);
+          loaderCtx.arc(bp.x, bp.y, 4.2 * bp.persp, 0, Math.PI * 2);
           loaderCtx.fillStyle = isLight ? '#242530' : '#f1f0f5';
           loaderCtx.fill();
 
           loaderCtx.beginPath();
-          loaderCtx.arc(bp.x, bp.y, 9.5 * bp.persp, 0, Math.PI * 2);
+          loaderCtx.arc(bp.x, bp.y, 9.2 * bp.persp, 0, Math.PI * 2);
           loaderCtx.fillStyle = isLight ? 'rgba(36, 37, 48, 0.16)' : 'rgba(203, 200, 216, 0.22)';
           loaderCtx.fill();
         });
 
-        // 2. Depth-sorted 3D trefoil knot ribbon segments
+        // Depth-sorted 3D trefoil knot ribbon
         const knotSegs = 130;
         const segments = [];
         for (let i = 0; i < knotSegs; i++) {
           const u0 = (i / knotSegs) * Math.PI * 2;
           const u1 = ((i + 1) / knotSegs) * Math.PI * 2;
-
           const r0 = 0.82 + 0.36 * Math.cos(3 * u0);
-          const p0 = project3D(
-            r0 * Math.cos(2 * u0),
-            r0 * Math.sin(2 * u0),
-            0.46 * Math.sin(3 * u0),
-            rotY, rotX, cx, cy, 62
-          );
-
+          const p0 = project3D(r0 * Math.cos(2 * u0), r0 * Math.sin(2 * u0), 0.46 * Math.sin(3 * u0), rotY, rotX, cx, cy, 60);
           const r1 = 0.82 + 0.36 * Math.cos(3 * u1);
-          const p1 = project3D(
-            r1 * Math.cos(2 * u1),
-            r1 * Math.sin(2 * u1),
-            0.46 * Math.sin(3 * u1),
-            rotY, rotX, cx, cy, 62
-          );
-
+          const p1 = project3D(r1 * Math.cos(2 * u1), r1 * Math.sin(2 * u1), 0.46 * Math.sin(3 * u1), rotY, rotX, cx, cy, 60);
           segments.push({ p0, p1, z: (p0.z + p1.z) * 0.5 });
         }
 
         segments.sort((a, b) => a.z - b.z);
-
         loaderCtx.lineCap = 'round';
+
         for (let i = 0; i < segments.length; i++) {
           const s = segments[i];
           const depth = Math.max(0, Math.min(1, (s.z + 1.35) / 2.7));
 
-          // Soft outer ribbon body
           loaderCtx.beginPath();
           loaderCtx.moveTo(s.p0.x, s.p0.y);
           loaderCtx.lineTo(s.p1.x, s.p1.y);
-          loaderCtx.lineWidth = 7.5 + depth * 5.0;
+          loaderCtx.lineWidth = 7.2 + depth * 4.8;
           if (isLight) {
             const shade = Math.round(135 - depth * 105);
             loaderCtx.strokeStyle = `rgba(${shade}, ${shade}, ${shade + 12}, ${(0.38 + depth * 0.56).toFixed(2)})`;
@@ -1356,11 +1531,10 @@
           }
           loaderCtx.stroke();
 
-          // Fine specular core highlight
           loaderCtx.beginPath();
           loaderCtx.moveTo(s.p0.x, s.p0.y);
           loaderCtx.lineTo(s.p1.x, s.p1.y);
-          loaderCtx.lineWidth = 1.6 + depth * 1.4;
+          loaderCtx.lineWidth = 1.5 + depth * 1.4;
           loaderCtx.strokeStyle = isLight
             ? `rgba(244, 243, 247, ${(0.18 + depth * 0.45).toFixed(2)})`
             : `rgba(245, 244, 252, ${(0.12 + depth * 0.55).toFixed(2)})`;
@@ -1373,9 +1547,8 @@
 
         const elapsed = nowMs - loaderState.startTime;
         const timeRatio = Math.min(1, elapsed / loaderState.minDuration);
-        const readyToFinish = (loaderState.fontsLoaded && loaderState.windowLoaded && basaltReady) || elapsed > 2200;
+        const readyToFinish = (loaderState.fontsLoaded && loaderState.windowLoaded && basaltReady) || elapsed > 2100;
 
-        // Smooth asymptotic progression up to 92% until ready, then glide cleanly to 100%
         const target = readyToFinish ? 1 : Math.min(0.92, timeRatio * 0.92);
         loaderState.progress += (target - loaderState.progress) * (readyToFinish ? 0.16 : 0.08);
         if (readyToFinish && loaderState.progress > 0.992) {
@@ -1395,18 +1568,14 @@
           loaderState.active = false;
           preloader.classList.add('is-done');
           setTimeout(() => {
-            if (preloader && preloader.parentNode) {
-              preloader.style.display = 'none';
-            }
-          }, 760);
+            if (preloader) preloader.style.display = 'none';
+          }, 740);
         }
       }
 
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => {
           loaderState.fontsLoaded = true;
-          rebuildHeroFields();
-          measureControls();
         });
       } else {
         loaderState.fontsLoaded = true;
@@ -1414,13 +1583,14 @@
 
       window.addEventListener('load', () => {
         loaderState.windowLoaded = true;
-        rebuildHeroFields();
-        measureControls();
       });
 
       /* ---------------------------------------------------------------------
-         4. DRAWER CONTROLLER
+         4. INDEX DOCK GLIDING PILL, MAGNETIC BUTTONS & DRAWER CONTROLLER
          --------------------------------------------------------------------- */
+      const indexDock = document.getElementById('indexDock');
+      const dockSlider = document.getElementById('dockSlider');
+      const dockBtns = document.querySelectorAll('.dock-btn');
       const drawerBackdrop = document.getElementById('drawerBackdrop');
       const drawerPanel = document.getElementById('drawerPanel');
       const drawerClose = document.getElementById('drawerClose');
@@ -1432,16 +1602,52 @@
       const dpBody = document.getElementById('dpBody');
       const dpTelemetry = document.getElementById('dpTelemetry');
       const dpFullLink = document.getElementById('dpFullLink');
-      const moduleBtns = document.querySelectorAll('[data-module]');
 
       let openModuleIdx = -1;
+
+      function moveDockSlider(btn) {
+        if (!btn || !indexDock || !dockSlider || window.innerWidth <= 760) {
+          if (dockSlider) dockSlider.style.opacity = '0';
+          return;
+        }
+        const dockRect = indexDock.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+        dockSlider.style.width = `${btnRect.width}px`;
+        dockSlider.style.transform = `translateX(${btnRect.left - dockRect.left}px)`;
+        dockSlider.style.opacity = '1';
+      }
+
+      dockBtns.forEach((btn) => {
+        btn.addEventListener('pointerenter', () => moveDockSlider(btn));
+      });
+
+      indexDock.addEventListener('pointerleave', () => {
+        const activeBtn = document.querySelector('.dock-btn.is-active');
+        moveDockSlider(activeBtn);
+      });
+
+      // Subtle magnetic hover pull on primary CTAs (desktop fine pointer)
+      if (window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.magnetic').forEach((btn) => {
+          btn.addEventListener('pointermove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width * 0.5)) * 0.12;
+            const dy = (e.clientY - (rect.top + rect.height * 0.5)) * 0.16;
+            btn.style.transform = `translate(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px)`;
+          }, { passive: true });
+          btn.addEventListener('pointerleave', () => {
+            btn.style.transform = '';
+          }, { passive: true });
+        });
+      }
 
       function openModule(idx, tabIdx = 0) {
         const mod = MODULES[idx];
         if (!mod) return;
         openModuleIdx = idx;
 
-        moduleBtns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+        dockBtns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+        moveDockSlider(dockBtns[idx]);
 
         dpCode.textContent = `${mod.code} / ${mod.name.toUpperCase()}`;
         dpTitle.textContent = mod.panelTitle;
@@ -1466,7 +1672,8 @@
 
       function closeModule() {
         openModuleIdx = -1;
-        moduleBtns.forEach((b) => b.classList.remove('is-active'));
+        dockBtns.forEach((b) => b.classList.remove('is-active'));
+        moveDockSlider(null);
         drawerBackdrop.classList.remove('open');
         drawerPanel.classList.remove('open');
       }
@@ -1476,12 +1683,18 @@
         openModule((openModuleIdx + dir + MODULES.length) % MODULES.length, 0);
       }
 
-      moduleBtns.forEach((btn) => {
+      dockBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const rect = btn.getBoundingClientRect();
-          spawnRipple(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 1.15);
+          spawnRipple(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 1.0);
           openModule(Number(btn.dataset.module), 0);
         });
+      });
+
+      document.getElementById('viewResearchBtn').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        spawnRipple(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 1.0);
+        openModule(1, 0);
       });
 
       drawerClose.addEventListener('click', closeModule);
@@ -1496,70 +1709,22 @@
       });
 
       /* ---------------------------------------------------------------------
-         5. REAL-TIME FLOYD-STEINBERG BASALT ERROR-DIFFUSION ENGINE
-            Exact Basalt 4-tone palette: #0A0A0C, #242530, #5A5866, #ABA8B6
+         5. SEAMLESS BINARY FLOYD-STEINBERG BASALT ENGINE
+            True 2-color serpentine error diffusion (#ABA8B6 & #0A0A0C in Dark,
+            #242530 & #F4F3F7 in Light): zero flat bands, zero bifurcations
          --------------------------------------------------------------------- */
       const canvas = document.getElementById('basalt-canvas');
       const ctx = canvas.getContext('2d', { alpha: false });
-      const heroBlock = document.getElementById('heroBlock');
-      const heroTitle = document.getElementById('heroTitle');
-
-      // Exact Basalt 4-color swatch (Dark Mode)
-      const DARK_R = new Uint8Array([10, 36, 90, 171]);
-      const DARK_G = new Uint8Array([10, 37, 88, 168]);
-      const DARK_B = new Uint8Array([12, 48, 102, 182]);
-
-      // Matching Alabaster-Basalt 4-color swatch (Light Mode)
-      const LIGHT_R = new Uint8Array([36, 126, 203, 244]);
-      const LIGHT_G = new Uint8Array([37, 124, 201, 243]);
-      const LIGHT_B = new Uint8Array([48, 140, 214, 247]);
-
-      const Q_VALS = [0.0, 0.23, 0.56, 1.0];
-      const T0 = 0.115;
-      const T1 = 0.395;
-      const T2 = 0.78;
-
-      const ditherEls = Array.from(document.querySelectorAll('[data-dither]'));
-      const controls = ditherEls.map((el) => ({
-        el,
-        kind: el.dataset.dither,
-        cx: 0,
-        cy: 0,
-        bx: 0,
-        by: 0,
-        r: 10,
-        minX: 0,
-        maxX: 0,
-        minY: 0,
-        maxY: 0,
-        hover: 0,
-        hoverTarget: 0
-      }));
-
-      controls.forEach((ctrl) => {
-        ctrl.el.addEventListener('pointerenter', () => {
-          ctrl.hoverTarget = 1;
-        }, { passive: true });
-        ctrl.el.addEventListener('pointerleave', () => {
-          ctrl.hoverTarget = 0;
-        }, { passive: true });
-        ctrl.el.addEventListener('focus', () => {
-          ctrl.hoverTarget = 1;
-        });
-        ctrl.el.addEventListener('blur', () => {
-          ctrl.hoverTarget = 0;
-        });
-      });
 
       let vw = 0, vh = 0, isMobile = false;
       let gw = 0, gh = 0, scaleX = 1, scaleY = 1;
       let imgData = null;
       let buf = new Float32Array(0);
       let baseGrad = new Float32Array(0);
-      let heroClearing = new Float32Array(0);
-      let heroGlyphAura = new Float32Array(0);
+      let microGrain = new Float32Array(0);
 
-      const ptr = { x: -9999, y: -9999, tx: -9999, ty: -9999, energy: 0, target: 0 };
+      // Velocity-driven pointer shimmer (fades completely at rest so no stuck dot patches)
+      const ptr = { x: -9999, y: -9999, tx: -9999, ty: -9999, energy: 0 };
       const ripples = [];
 
       function spawnRipple(clientX, clientY, strength) {
@@ -1569,10 +1734,10 @@
           t0: performance.now() * 0.001,
           strength
         });
-        if (ripples.length > 5) ripples.shift();
+        if (ripples.length > 4) ripples.shift();
       }
 
-      const exitState = { active: false, startTime: 0, duration: 600, url: '' };
+      const exitState = { active: false, startTime: 0, duration: 560, url: '' };
 
       function navigateWithBasaltDissolve(url) {
         if (exitState.active) return;
@@ -1604,129 +1769,19 @@
         document.body.classList.remove('is-dissolving');
       });
 
-      function sdPill(px, py, bx, by, r) {
-        const qx = (px < 0 ? -px : px) - bx + r;
-        const qy = (py < 0 ? -py : py) - by + r;
-        const ox = qx > 0 ? qx : 0;
-        const oy = qy > 0 ? qy : 0;
-        const inner = qx > qy ? qx : qy;
-        return Math.hypot(ox, oy) + (inner < 0 ? inner : 0) - r;
-      }
-
-      function rebuildHeroFields() {
-        if (!gw || !gh) return;
-        heroClearing.fill(0);
-        heroGlyphAura.fill(0);
-
-        const hRect = heroBlock.getBoundingClientRect();
-        const hcx = (hRect.left + hRect.width * 0.5) * scaleX;
-        const hcy = (hRect.top + hRect.height * 0.52) * scaleY;
-        const hrx = Math.max(24, hRect.width * 0.68 * scaleX);
-        const hry = Math.max(18, hRect.height * 0.85 * scaleY);
-        const invRx2 = 1 / (hrx * hrx);
-        const invRy2 = 1 / (hry * hry);
-
-        for (let y = 0; y < gh; y++) {
-          const dy = y - hcy;
-          const dy2 = dy * dy * invRy2;
-          if (dy2 > 2.2) continue;
-          const rowOff = y * gw;
-          for (let x = 0; x < gw; x++) {
-            const dx = x - hcx;
-            const d2 = dx * dx * invRx2 + dy2;
-            if (d2 < 2.2) {
-              heroClearing[rowOff + x] = Math.exp(-d2 * 1.45);
-            }
-          }
-        }
-
-        const off = document.createElement('canvas');
-        off.width = gw;
-        off.height = gh;
-        const octx = off.getContext('2d');
-        const tRect = heroTitle.getBoundingClientRect();
-        const computedSize = parseFloat(getComputedStyle(heroTitle).fontSize) || 48;
-
-        octx.fillStyle = '#000';
-        octx.fillRect(0, 0, gw, gh);
-        octx.fillStyle = '#fff';
-        octx.textAlign = 'center';
-        octx.textBaseline = 'top';
-        octx.font = `400 ${(computedSize * scaleY).toFixed(1)}px "IBM Plex Sans", sans-serif`;
-        octx.fillText('Samriddha Ganguly', (tRect.left + tRect.width * 0.5) * scaleX, tRect.top * scaleY);
-
-        const raw = octx.getImageData(0, 0, gw, gh).data;
-        const tmp = new Float32Array(gw * gh);
-        for (let i = 0, p = 0; i < tmp.length; i++, p += 4) {
-          tmp[i] = raw[p] / 255;
-        }
-
-        const rad = 4;
-        const horiz = new Float32Array(gw * gh);
-        for (let y = 0; y < gh; y++) {
-          const row = y * gw;
-          for (let x = 0; x < gw; x++) {
-            let sum = 0;
-            let cnt = 0;
-            const x0 = x - rad < 0 ? 0 : x - rad;
-            const x1 = x + rad >= gw ? gw - 1 : x + rad;
-            for (let k = x0; k <= x1; k++) {
-              sum += tmp[row + k];
-              cnt++;
-            }
-            horiz[row + x] = sum / cnt;
-          }
-        }
-        for (let x = 0; x < gw; x++) {
-          for (let y = 0; y < gh; y++) {
-            let sum = 0;
-            let cnt = 0;
-            const y0 = y - rad < 0 ? 0 : y - rad;
-            const y1 = y + rad >= gh ? gh - 1 : y + rad;
-            for (let k = y0; k <= y1; k++) {
-              sum += horiz[k * gw + x];
-              cnt++;
-            }
-            heroGlyphAura[y * gw + x] = sum / cnt;
-          }
-        }
-      }
-
-      function measureControls() {
-        if (!gw || !gh) return;
-        const pad = isMobile ? 16 : 22;
-        for (let i = 0; i < controls.length; i++) {
-          const c = controls[i];
-          const rect = c.el.getBoundingClientRect();
-          c.bx = rect.width * 0.5 * scaleX;
-          c.by = rect.height * 0.5 * scaleY;
-          c.cx = (rect.left + rect.width * 0.5) * scaleX;
-          c.cy = (rect.top + rect.height * 0.5) * scaleY;
-          c.r = Math.min(c.bx, c.by);
-
-          const p = c.kind === 'primary' ? pad + 8 : pad;
-          c.minX = Math.max(0, Math.floor(c.cx - c.bx - p));
-          c.maxX = Math.min(gw - 1, Math.ceil(c.cx + c.bx + p));
-          c.minY = Math.max(0, Math.floor(c.cy - c.by - p));
-          c.maxY = Math.min(gh - 1, Math.ceil(c.cy + c.by + p));
-        }
-      }
-
       function resizeBasalt(force) {
         const nw = window.innerWidth;
         const nh = window.innerHeight;
-        if (!force && Math.abs(nw - vw) < 2 && Math.abs(nh - vh) < 90) {
-          measureControls();
-          return;
-        }
+        if (!force && Math.abs(nw - vw) < 2 && Math.abs(nh - vh) < 90) return;
 
         vw = nw;
         vh = nh;
-        isMobile = vw <= 720;
+        isMobile = vw <= 760;
 
-        let pitch = isMobile ? 2.4 : (vw <= 1180 ? 2.5 : 2.6);
+        // Crisp 2.2-2.5px dither pixel pitch matching Basalt grain at smooth 50-60fps
+        let pitch = isMobile ? 2.2 : (vw <= 1180 ? 2.3 : 2.4);
         const est = (vw / pitch) * (vh / pitch);
-        const maxPx = isMobile ? 56000 : 128000;
+        const maxPx = isMobile ? 62000 : 148000;
         if (est > maxPx) {
           pitch *= Math.sqrt(est / maxPx);
         }
@@ -1744,24 +1799,32 @@
         imgData = ctx.createImageData(gw, gh);
         buf = new Float32Array(gw * gh);
         baseGrad = new Float32Array(gh);
-        heroClearing = new Float32Array(gw * gh);
-        heroGlyphAura = new Float32Array(gw * gh);
+        microGrain = new Float32Array(gw * gh);
 
+        // Seamless continuous Basalt luminance profile (top pale pewter -> bottom obsidian)
         for (let y = 0; y < gh; y++) {
           const ny = y / Math.max(1, gh - 1);
-          const shaped = Math.pow(1 - ny, 1.32);
-          baseGrad[y] = 0.015 + shaped * 0.945;
+          baseGrad[y] = Math.max(0, Math.min(1, 0.96 * Math.pow(1 - ny, 1.42) - 0.012));
         }
 
-        rebuildHeroFields();
-        measureControls();
+        // Tiny deterministic micro-jitter (+-0.014) eliminates synthetic worm lines cleanly
+        for (let i = 0; i < microGrain.length; i++) {
+          const h = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+          microGrain[i] = ((h - Math.floor(h)) - 0.5) * 0.028;
+        }
+
         basaltReady = true;
       }
 
       window.addEventListener('pointermove', (e) => {
-        ptr.tx = e.clientX * scaleX;
-        ptr.ty = e.clientY * scaleY;
-        ptr.target = 1;
+        const nx = e.clientX * scaleX;
+        const ny = e.clientY * scaleY;
+        const dist = Math.hypot(nx - ptr.tx, ny - ptr.ty);
+        ptr.tx = nx;
+        ptr.ty = ny;
+        if (dist > 0.3) {
+          ptr.energy = Math.min(1, ptr.energy + Math.min(0.35, dist * 0.035));
+        }
       }, { passive: true });
 
       window.addEventListener('pointerdown', (e) => {
@@ -1769,23 +1832,10 @@
         ptr.ty = e.clientY * scaleY;
         ptr.x = ptr.tx;
         ptr.y = ptr.ty;
-        ptr.target = 1;
+        ptr.energy = 0.7;
         if (!e.target.closest('.drawer-panel')) {
-          spawnRipple(e.clientX, e.clientY, 1.0);
+          spawnRipple(e.clientX, e.clientY, 0.9);
         }
-      }, { passive: true });
-
-      window.addEventListener('pointerup', (e) => {
-        if (e.pointerType === 'touch') ptr.target = 0;
-      }, { passive: true });
-
-      window.addEventListener('pointerleave', () => {
-        ptr.target = 0;
-      }, { passive: true });
-
-      window.addEventListener('scroll', () => {
-        measureControls();
-        rebuildHeroFields();
       }, { passive: true });
 
       function renderBasalt(nowMs) {
@@ -1793,63 +1843,53 @@
 
         const t = nowMs * 0.001;
         const isLight = currentTheme === 'light';
-        const palR = isLight ? LIGHT_R : DARK_R;
-        const palG = isLight ? LIGHT_G : DARK_G;
-        const palB = isLight ? LIGHT_B : DARK_B;
+
+        // Exact 2-tone Basalt ink & paper endpoints (zero flat midtone bands!)
+        const loR = isLight ? 36  : 10;
+        const loG = isLight ? 37  : 10;
+        const loB = isLight ? 48  : 12;
+
+        const hiR = isLight ? 244 : 171;
+        const hiG = isLight ? 243 : 168;
+        const hiB = isLight ? 247 : 182;
 
         let dissolve = 0;
         if (exitState.active) {
           const ep = Math.min(1, (nowMs - exitState.startTime) / exitState.duration);
           dissolve = ep * ep * (3 - 2 * ep);
         }
-        const uiPresence = 1 - dissolve;
 
-        ptr.x += (ptr.tx - ptr.x) * 0.14;
-        ptr.y += (ptr.ty - ptr.y) * 0.14;
-        ptr.energy += (ptr.target - ptr.energy) * 0.07;
-
-        for (let i = 0; i < controls.length; i++) {
-          const c = controls[i];
-          const active = c.el.classList.contains('is-active') ? 1 : 0;
-          const targetH = Math.max(c.hoverTarget, active);
-          c.hover += (targetH - c.hover) * 0.12;
-        }
+        // Smooth cursor tracking & natural rest decay
+        ptr.x += (ptr.tx - ptr.x) * 0.16;
+        ptr.y += (ptr.ty - ptr.y) * 0.16;
+        ptr.energy *= 0.92;
 
         for (let i = ripples.length - 1; i >= 0; i--) {
-          if (t - ripples[i].t0 > 2.4) ripples.splice(i, 1);
+          if (t - ripples[i].t0 > 2.2) ripples.splice(i, 1);
         }
 
         const flowT = reducedMotion ? 0 : t;
-        const hasPtr = ptr.energy > 0.015;
-        const pRad = isMobile ? 42 : 68;
+        const hasPtr = ptr.energy > 0.02;
+        const pRad = isMobile ? 38 : 60;
         const pRad2 = pRad * pRad;
         const invPRad2 = 1 / pRad2;
         const hasRip = ripples.length > 0;
         const total = gw * gh;
 
-        // 1. Continuous scalar Basalt luminance field
+        // 1. Synthesize unbroken, soothing continuous Basalt luminance field
         for (let y = 0; y < gh; y++) {
           const rowOff = y * gw;
           const ny = y / gh;
-          const gBase = isLight ? (1.0 - baseGrad[y] * 0.68) : baseGrad[y];
-          const waveY = Math.sin(ny * 4.2 - flowT * 0.34);
+          const gBase = isLight ? (0.64 + (1 - baseGrad[y]) * 0.355) : baseGrad[y];
+          const waveY = Math.sin(ny * 3.8 - flowT * 0.28);
 
           for (let x = 0; x < gw; x++) {
             const idx = rowOff + x;
             const nx = x / gw;
 
-            const tide = (waveY * Math.cos(nx * 3.1 + flowT * 0.22) + Math.sin((nx - ny) * 5.0 + flowT * 0.18) * 0.5) * 0.028;
-            let v = gBase + tide;
-
-            const clear = heroClearing[idx] * uiPresence;
-            if (clear > 0.002) {
-              const targetClear = isLight ? 0.95 : 0.04;
-              v = v + (targetClear - v) * clear * 0.86;
-            }
-            const gAura = heroGlyphAura[idx] * uiPresence;
-            if (gAura > 0.01) {
-              v += (isLight ? -0.14 : 0.16) * gAura;
-            }
+            // Gentle, hypnotic Basalt tide (+-0.026)
+            const tide = (waveY * Math.cos(nx * 2.8 + flowT * 0.18) + Math.sin((nx + ny) * 4.4 - flowT * 0.14) * 0.5) * 0.024;
+            let v = gBase + tide + microGrain[idx];
 
             if (hasPtr) {
               const dx = x - ptr.x;
@@ -1857,7 +1897,7 @@
               const d2 = dx * dx + dy * dy;
               if (d2 < pRad2) {
                 const f = 1 - d2 * invPRad2;
-                v += (isLight ? -0.15 : 0.17) * f * f * ptr.energy;
+                v += (isLight ? -0.14 : 0.14) * f * f * ptr.energy;
               }
             }
 
@@ -1865,97 +1905,18 @@
               for (let k = 0; k < ripples.length; k++) {
                 const rp = ripples[k];
                 const age = t - rp.t0;
-                const rad = age * (isMobile ? 95 : 135);
+                const rad = age * (isMobile ? 92 : 132);
                 const dist = Math.hypot(x - rp.x, y - rp.y);
                 const band = Math.abs(dist - rad);
-                if (band < 18) {
-                  const env = (1 - band / 18) * Math.exp(-age * 1.45) * rp.strength;
-                  const ring = Math.cos((dist - rad) * 0.22);
-                  v += (isLight ? -0.22 : 0.24) * env * ring;
+                if (band < 16) {
+                  const env = (1 - band / 16) * Math.exp(-age * 1.5) * rp.strength;
+                  const ring = Math.cos((dist - rad) * 0.24);
+                  v += (isLight ? -0.16 : 0.18) * env * ring;
                 }
               }
             }
 
             buf[idx] = v;
-          }
-        }
-
-        // 2. Sculpt button cavities & outlines directly into the luminance field
-        if (uiPresence > 0.01) {
-          for (let k = 0; k < controls.length; k++) {
-            const c = controls[k];
-            const h = c.hover;
-            const kind = c.kind;
-            const minY = c.minY, maxY = c.maxY;
-            const minX = c.minX, maxX = c.maxX;
-
-            for (let y = minY; y <= maxY; y++) {
-              const rowOff = y * gw;
-              const dy = y - c.cy;
-
-              for (let x = minX; x <= maxX; x++) {
-                const dx = x - c.cx;
-                const d = sdPill(dx, dy, c.bx, c.by, c.r);
-                const idx = rowOff + x;
-                let v = buf[idx];
-
-                if (kind === 'primary') {
-                  const fillTarget = isLight ? 0.07 : (0.93 + h * 0.06);
-                  const collarTarget = isLight ? 0.96 : 0.02;
-                  const outerRimTarget = isLight ? 0.22 : (0.64 + h * 0.28);
-
-                  if (d <= 0.5) {
-                    const edgeSoft = d > -2.5 ? (0.5 - d) / 3.0 : 1.0;
-                    const subtleGrain = Math.sin(dx * 0.14 - flowT * 1.1) * 0.035;
-                    v = v + (fillTarget + subtleGrain - v) * edgeSoft * uiPresence;
-                  } else if (d < 4.0) {
-                    const env = 1 - Math.abs(d - 2.0) / 2.2;
-                    if (env > 0) v = v + (collarTarget - v) * env * 0.85 * uiPresence;
-                  } else if (d < 14.0 + h * 8.0) {
-                    const span = 10.0 + h * 8.0;
-                    const f = 1 - (d - 4.0) / span;
-                    const wave = 0.65 + 0.35 * Math.cos(d * 0.65 - flowT * (1.8 + h * 2.2));
-                    v = v + (outerRimTarget - v) * f * f * wave * (0.48 + h * 0.34) * uiPresence;
-                  }
-                } else if (kind === 'tablet') {
-                  const pocketTarget = isLight ? 0.96 : 0.03;
-                  const rimTarget = isLight ? 0.14 : (0.46 + h * 0.42);
-
-                  if (d < -1.0) {
-                    v = v + (pocketTarget - v) * 0.94 * uiPresence;
-                  } else if (d < 3.5 + h * 1.5) {
-                    const rimW = 3.5 + h * 1.5;
-                    const f = 1 - Math.abs(d - 0.8) / rimW;
-                    if (f > 0) v = v + (rimTarget - v) * f * 0.92 * uiPresence;
-                  } else if (d < 10.0 + h * 6.0) {
-                    const f = 1 - (d - 3.5) / (6.5 + h * 6.0);
-                    v += (isLight ? -0.18 : -0.22) * f * f * (0.45 + h * 0.4) * uiPresence;
-                  }
-                } else {
-                  const pocketTarget = isLight ? 0.95 : (0.025 + h * 0.06);
-                  const rimTarget = isLight ? (0.12 - h * 0.08) : (0.76 + h * 0.24);
-                  const rimThick = 2.6 + h * 1.6;
-
-                  if (d < -1.2) {
-                    v = v + (pocketTarget - v) * 0.9 * uiPresence;
-                  } else if (d < rimThick + 1.2) {
-                    const distFromEdge = Math.abs(d - 0.6);
-                    const f = Math.max(0, 1 - distFromEdge / (rimThick + 0.6));
-                    const angular = 0.84 + 0.16 * Math.cos(Math.atan2(dy, dx) * 4.0 - flowT * (1.2 + h * 2.4));
-                    v = v + (rimTarget - v) * Math.pow(f, 0.9) * angular * (0.86 + h * 0.14) * uiPresence;
-                  } else if (d < 13.0 + h * 8.0) {
-                    const span = 10.0 + h * 8.0;
-                    const f = 1 - (d - (rimThick + 1.2)) / span;
-                    if (f > 0) {
-                      const wave = 0.55 + 0.45 * Math.cos(d * 0.7 - flowT * (1.5 + h * 2.0));
-                      v += (isLight ? -0.26 : 0.28) * f * f * wave * (0.38 + h * 0.45) * uiPresence;
-                    }
-                  }
-                }
-
-                buf[idx] = v;
-              }
-            }
           }
         }
 
@@ -1966,7 +1927,7 @@
           }
         }
 
-        // 3. Serpentine Floyd-Steinberg error diffusion pass
+        // 2. Pure Binary Serpentine Floyd-Steinberg Error Diffusion
         const data = imgData.data;
 
         for (let y = 0; y < gh; y++) {
@@ -1982,18 +1943,15 @@
               if (oldVal < 0) oldVal = 0;
               else if (oldVal > 1) oldVal = 1;
 
-              let q;
-              if (oldVal < T0) q = 0;
-              else if (oldVal < T1) q = 1;
-              else if (oldVal < T2) q = 2;
-              else q = 3;
-
-              const err = oldVal - Q_VALS[q];
+              const isHi = oldVal >= 0.5;
+              const err = oldVal - (isHi ? 1.0 : 0.0);
 
               const p = idx << 2;
-              data[p]     = palR[q];
-              data[p + 1] = palG[q];
-              data[p + 2] = palB[q];
+              if (isHi) {
+                data[p] = hiR; data[p + 1] = hiG; data[p + 2] = hiB;
+              } else {
+                data[p] = loR; data[p + 1] = loG; data[p + 2] = loB;
+              }
               data[p + 3] = 255;
 
               if (x + 1 < gw) buf[idx + 1] += err * 0.4375;
@@ -2010,18 +1968,15 @@
               if (oldVal < 0) oldVal = 0;
               else if (oldVal > 1) oldVal = 1;
 
-              let q;
-              if (oldVal < T0) q = 0;
-              else if (oldVal < T1) q = 1;
-              else if (oldVal < T2) q = 2;
-              else q = 3;
-
-              const err = oldVal - Q_VALS[q];
+              const isHi = oldVal >= 0.5;
+              const err = oldVal - (isHi ? 1.0 : 0.0);
 
               const p = idx << 2;
-              data[p]     = palR[q];
-              data[p + 1] = palG[q];
-              data[p + 2] = palB[q];
+              if (isHi) {
+                data[p] = hiR; data[p + 1] = hiG; data[p + 2] = hiB;
+              } else {
+                data[p] = loR; data[p + 1] = loG; data[p + 2] = loB;
+              }
               data[p + 3] = 255;
 
               if (x > 0) buf[idx - 1] += err * 0.4375;
@@ -2038,7 +1993,7 @@
       }
 
       /* ---------------------------------------------------------------------
-         6. MAIN ANIMATION LOOP & LIFECYCLE
+         6. MAIN ANIMATION LOOP & RESPONSIVE LIFECYCLE
          --------------------------------------------------------------------- */
       let isHidden = document.hidden;
       let lastBasaltFrame = 0;
@@ -2076,6 +2031,7 @@
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
           resizeBasalt(false);
+          if (openModuleIdx !== -1) moveDockSlider(dockBtns[openModuleIdx]);
           if (reducedMotion) renderBasalt(performance.now());
         }, 120);
       }, { passive: true });
@@ -2087,7 +2043,7 @@
         }, 200);
       }, { passive: true });
 
-      // Initialize immediately and paint first Basalt frame beneath the preloader
+      // Initialize immediately and paint first frame beneath the preloader
       resizeBasalt(true);
       renderBasalt(performance.now());
       requestAnimationFrame(loop);
