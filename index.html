@@ -113,10 +113,10 @@
       --intermediary-bar: #9c4126;
       --intermediary-rule: rgba(59, 22, 12, 0.14);
 
-      --bg-surface: rgba(250, 229, 213, 0.86);
+      --bg-surface: rgba(250, 229, 213, 0.88);
       --bg-surface-strong: rgba(252, 237, 226, 0.94);
-      --bg-well: rgba(242, 206, 182, 0.82);
-      --bg-well-hover: rgba(235, 190, 161, 0.92);
+      --bg-well: rgba(242, 206, 182, 0.84);
+      --bg-well-hover: rgba(235, 190, 161, 0.94);
       --bg-well-active: rgba(156, 65, 38, 0.22);
       --bg-card: rgba(221, 130, 89, 0.17);
       --blur-tint: rgba(59, 22, 12, 0.34);
@@ -126,7 +126,7 @@
       --accent-ice: #f6d2ba;
       --accent-rgb: 156, 65, 38;
       --accent-ice-rgb: 246, 210, 186;
-      --accent2: #6d2a17;
+      --accent2: #5d2312;
 
       --text: #3b160c;
       --text-muted: #652b1a;
@@ -159,9 +159,9 @@
         inset 0 1px 0 rgba(255, 245, 238, 0.88),
         0 0 0 1px rgba(59, 22, 12, 0.2);
       --panel-top-rule: linear-gradient(90deg, transparent, #3b160c 16%, #9c4126 48%, #dd8259 78%, #f6d2ba 94%, transparent);
-      --vignette-edge: rgba(59, 22, 12, 0.36);
+      --vignette-edge: rgba(59, 22, 12, 0.34);
       --swatch-next: #1f68ff;
-      --title-glow: 0 1px 16px rgba(246, 210, 186, 0.72);
+      --title-glow: 0 1px 14px rgba(246, 210, 186, 0.85);
     }
 
     *, *::before, *::after {
@@ -255,7 +255,6 @@
       pointer-events: auto;
     }
 
-    /* Subtle architectural hairline frame for intermediary page feel */
     #physics-transition-veil::before {
       content: '';
       position: absolute;
@@ -455,7 +454,6 @@
       pointer-events: none;
     }
 
-    /* Indented Magnetic Button Base */
     .ui-btn,
     .ui-pill {
       --mag-x: 0px;
@@ -555,7 +553,6 @@
       transition: background-color 0.35s ease;
     }
 
-    /* Recessed Minimalist Cards */
     .card-link {
       --mag-x: 0px;
       --mag-y: 0px;
@@ -814,7 +811,7 @@
        MAIN PAGE STAGE (CONCEALED UNTIL INTERMEDIARY PAGE COMPLETES)
        ========================================================================= -->
   <div id="page-stage" class="stage-hidden">
-    <!-- Layer 0: Procedural Cobalt Glass (Dark) / Terracotta Truchet Arcs (Light) -->
+    <!-- Layer 0: Procedural Cobalt Glass (Dark) / Dense Micro-Terracotta Truchet (Light) -->
     <canvas id="texture-backdrop" aria-hidden="true"></canvas>
 
     <!-- Layer 1: Background 3D Stage (core & non-focused structures) -->
@@ -968,7 +965,7 @@
   </div>
 
   <!-- =========================================================================
-       DUAL-STAGE THREE.JS ENGINE, TERRACOTTA / COBALT TEXTURES & INTERMEDIARY UI
+       DUAL-STAGE THREE.JS ENGINE, DENSE TERRACOTTA / COBALT & INTERMEDIARY UI
        ========================================================================= -->
   <script>
     (function () {
@@ -1041,7 +1038,6 @@
           }
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-          // Update calibrated progress bar smoothly (ease-out cubic)
           const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
           const easedP = 1 - Math.pow(1 - rawP, 2.4);
           if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
@@ -1049,7 +1045,6 @@
           const t = now * 0.001;
           const isLight = currentThemeKey === 'light';
 
-          // Terracotta palette in light mode; Cobalt Glass palette in dark mode
           const primary = isLight ? '#3b160c' : '#bad6ff';
           const vivid = isLight ? '#9c4126' : '#1f68ff';
           const mid = isLight ? '#dd8259' : '#6da3ff';
@@ -1062,7 +1057,7 @@
 
           ctx.clearRect(0, 0, cssSize, cssSize);
 
-          // 1. Subtle outer calibration ring with 12 angular ticks
+          // 1. Outer calibration ring with 12 ticks
           ctx.beginPath();
           ctx.arc(cx, cy, R + 9, 0, Math.PI * 2);
           ctx.strokeStyle = faint;
@@ -1081,7 +1076,7 @@
             ctx.stroke();
           }
 
-          // 2. Primary Bloch Sphere Meridian Circle
+          // 2. Primary Bloch Meridian Circle
           ctx.beginPath();
           ctx.arc(cx, cy, R, 0, Math.PI * 2);
           ctx.strokeStyle = dim;
@@ -1154,7 +1149,6 @@
           const rx2 = cx + px2 * Math.cos(tiltB) - py2 * Math.sin(tiltB);
           const ry2 = cy + px2 * Math.sin(tiltB) + py2 * Math.cos(tiltB);
 
-          // State vector line from origin to primary node
           ctx.beginPath();
           ctx.moveTo(cx, cy);
           ctx.lineTo(rx1, ry1);
@@ -1163,14 +1157,12 @@
           ctx.lineWidth = 1.15;
           ctx.stroke();
 
-          // Central Origin Node
           ctx.beginPath();
           ctx.arc(cx, cy, 3.0, 0, Math.PI * 2);
           ctx.fillStyle = primary;
           ctx.globalAlpha = 0.95;
           ctx.fill();
 
-          // Two Phase-Locked Precessing Nodes with Concentric Halos
           [
             { x: rx1, y: ry1, col: primary, r: 3.6 },
             { x: rx2, y: ry2, col: vivid,   r: 3.1 }
@@ -1218,7 +1210,6 @@
         if (loaderLabel) loaderLabel.textContent = labelText || 'TRANSITIONING';
         if (loaderSub) loaderSub.textContent = subText || 'Samriddha Ganguly';
 
-        // Hide the landing page stage so this renders as a clean intermediary page
         pageStage.classList.add('stage-hidden');
         transitionVeil.classList.add('visible');
         startPhysicsGlyph(durationMs);
@@ -1227,7 +1218,6 @@
       function revealMainPage() {
         if (isNavigatingOut) return;
         transitionVeil.classList.remove('visible');
-        // Reveal main page slightly after intermediary begins parting for a crisp handoff
         dismissTimer = setTimeout(() => {
           pageStage.classList.remove('stage-hidden');
           setTimeout(() => {
@@ -1274,12 +1264,10 @@
         }, dwell);
       }
 
-      // Immediately start initial intermediary page animation on script parse
       const initialDwell = prefersReducedMotion() ? 450 : 1650;
       const initialStart = performance.now();
       startPhysicsGlyph(initialDwell);
 
-      // Intercept all same-tab out-of-page links
       document.addEventListener('click', (e) => {
         if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         const link = e.target.closest('a[href]');
@@ -1298,7 +1286,6 @@
         navigateWithTransition(link.href, customLabel, textHint && textHint.length < 32 ? textHint : 'Samriddha Ganguly');
       });
 
-      // Handle browser Back/Forward cache cleanly (also shows a crisp return intermediary beat)
       window.addEventListener('pageshow', (ev) => {
         if (navTimer) {
           clearTimeout(navTimer);
@@ -1315,7 +1302,9 @@
       });
 
       /* -----------------------------------------------------------------------
-         3. PROCEDURAL TEXTURE BACKDROP: COBALT GLASS (DARK) & TERRACOTTA (LIGHT)
+         3. PROCEDURAL TEXTURE BACKDROP
+            DARK  = COBALT GLASS LED MATRIX
+            LIGHT = VERY SMALL, DENSE MICRO-TERRACOTTA TRUCHET WEAVE
          ----------------------------------------------------------------------- */
       const textureCanvas = document.getElementById('texture-backdrop');
 
@@ -1352,8 +1341,10 @@
         const w = window.innerWidth;
         const h = window.innerHeight;
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
-        textureCanvas.width = Math.floor(w * ratio);
-        textureCanvas.height = Math.floor(h * ratio);
+        const pxW = Math.floor(w * ratio);
+        const pxH = Math.floor(h * ratio);
+        textureCanvas.width = pxW;
+        textureCanvas.height = pxH;
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
         if (themeKey === 'dark') {
@@ -1403,77 +1394,110 @@
           ctx.fillStyle = lowerWash;
           ctx.fillRect(0, 0, w, h);
         } else {
-          // TERRACOTTA: Seamless embossed Truchet arcs using exact Terracotta palette
-          // Stops: #3B160C (0%), #9C4126 (34%), #DD8259 (68%), #F6D2BA (100%)
+          // TERRACOTTA: Very small, dense embossed micro-Truchet pattern
+          // Palette: #3B160C (0%), #9C4126 (34%), #DD8259 (68%), #F6D2BA (100%)
           const groundGrad = ctx.createLinearGradient(0, 0, 0, h);
-          groundGrad.addColorStop(0.0,  '#ebb190'); // Sunlit upper clay for crisp dark title contrast
-          groundGrad.addColorStop(0.32, '#dd8259'); // Exact Terracotta 68% stop
-          groundGrad.addColorStop(0.72, '#b65434'); // Rich mid burnt sienna
-          groundGrad.addColorStop(1.0,  '#9c4126'); // Exact Terracotta 34% stop
+          groundGrad.addColorStop(0.0,  '#ebb190');
+          groundGrad.addColorStop(0.32, '#dd8259');
+          groundGrad.addColorStop(0.72, '#b65434');
+          groundGrad.addColorStop(1.0,  '#9c4126');
           ctx.fillStyle = groundGrad;
           ctx.fillRect(0, 0, w, h);
 
-          // Truchet quarter-circle tile geometry
-          const tile = w < 768 ? 30 : 38;
+          // Ultra-dense micro-tile parameters (12px desktop / 10px mobile)
+          const tile = w < 768 ? 10 : 12;
           const r = tile * 0.5;
-          const strokeW = w < 768 ? 3.2 : 3.9;
-          const cols = Math.ceil(w / tile) + 1;
-          const rows = Math.ceil(h / tile) + 1;
+          const strokeW = w < 768 ? 1.35 : 1.6;
+          const period = 28; // 28x28 tile seamless periodic block
+          const patPx = Math.round(period * tile * ratio);
 
-          // Helper to trace the entire seamless Truchet arc network in a single path (zero overlap seams)
-          function traceTruchetPath(offsetX, offsetY) {
-            ctx.beginPath();
-            for (let row = -1; row <= rows; row++) {
+          function tracePeriodicTruchet(pctx, offsetX, offsetY) {
+            pctx.beginPath();
+            for (let row = -1; row <= period; row++) {
+              const wr = ((row % period) + period) % period;
               const y = row * tile + offsetY;
-              for (let col = -1; col <= cols; col++) {
+              for (let col = -1; col <= period; col++) {
+                const wc = ((col % period) + period) % period;
                 const x = col * tile + offsetX;
-                const flip = hash2D(col * 1.37 + 17.3, row * 2.13 + 9.1) < 0.5;
+                const flip = hash2D(wc * 1.37 + 17.3, wr * 2.13 + 9.1) < 0.5;
                 if (flip) {
-                  // Top-left & bottom-right quarter circles
-                  ctx.moveTo(x + r, y);
-                  ctx.arc(x, y, r, 0, Math.PI * 0.5, false);
-
-                  ctx.moveTo(x + r, y + tile);
-                  ctx.arc(x + tile, y + tile, r, Math.PI, Math.PI * 1.5, false);
+                  pctx.moveTo(x + r, y);
+                  pctx.arc(x, y, r, 0, Math.PI * 0.5, false);
+                  pctx.moveTo(x + r, y + tile);
+                  pctx.arc(x + tile, y + tile, r, Math.PI, Math.PI * 1.5, false);
                 } else {
-                  // Top-right & bottom-left quarter circles
-                  ctx.moveTo(x + tile, y + r);
-                  ctx.arc(x + tile, y, r, Math.PI * 0.5, Math.PI, false);
-
-                  ctx.moveTo(x, y + r);
-                  ctx.arc(x, y + tile, r, -Math.PI * 0.5, 0, false);
+                  pctx.moveTo(x + tile, y + r);
+                  pctx.arc(x + tile, y, r, Math.PI * 0.5, Math.PI, false);
+                  pctx.moveTo(x, y + r);
+                  pctx.arc(x, y + tile, r, -Math.PI * 0.5, 0, false);
                 }
               }
             }
           }
 
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
+          function buildPatternCanvas(offsetX, offsetY, strokeStyle, lineWidth) {
+            const pc = document.createElement('canvas');
+            pc.width = patPx;
+            pc.height = patPx;
+            const pctx = pc.getContext('2d');
+            pctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            pctx.lineCap = 'round';
+            pctx.lineJoin = 'round';
+            tracePeriodicTruchet(pctx, offsetX, offsetY);
+            pctx.strokeStyle = strokeStyle;
+            pctx.lineWidth = lineWidth;
+            pctx.stroke();
+            return pc;
+          }
 
-          // Pass 1: Recessed ceramic underside shadow (#3B160C) for sculpted tile depth
-          traceTruchetPath(0, 1.8);
-          ctx.strokeStyle = 'rgba(59, 22, 12, 0.24)';
-          ctx.lineWidth = strokeW + 0.9;
-          ctx.stroke();
+          const shadowTile = buildPatternCanvas(0, 0.75, 'rgba(59, 22, 12, 0.28)', strokeW + 0.35);
+          const ribbonMaskTile = buildPatternCanvas(0, 0, '#ffffff', strokeW);
+          const specularTile = buildPatternCanvas(0, -0.35, 'rgba(255, 245, 236, 0.22)', 0.55);
 
-          // Pass 2: Main luminous Terracotta Truchet ribbon gradient (consistent lighter polarity)
-          const arcGrad = ctx.createLinearGradient(0, 0, 0, h);
-          arcGrad.addColorStop(0.0,  '#fbe4d4'); // Pale cream clay highlight
-          arcGrad.addColorStop(0.32, '#f6d2ba'); // Exact Terracotta 100% stop
-          arcGrad.addColorStop(0.72, '#e8a280'); // Warm terracotta highlight
-          arcGrad.addColorStop(1.0,  '#dd8259'); // Exact Terracotta 68% stop
-          traceTruchetPath(0, 0);
-          ctx.strokeStyle = arcGrad;
-          ctx.lineWidth = strokeW;
-          ctx.stroke();
+          // Composite the three passes in exact device pixels for razor-sharp micro-curves
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
 
-          // Pass 3: Delicate specular ridge along upper lip of each terracotta arc
-          traceTruchetPath(0, -0.7);
-          ctx.strokeStyle = 'rgba(255, 245, 236, 0.28)';
-          ctx.lineWidth = 1.0;
-          ctx.stroke();
+          // Pass 1: Recessed ceramic underside shadow (#3B160C)
+          const shadowPat = ctx.createPattern(shadowTile, 'repeat');
+          if (shadowPat) {
+            ctx.fillStyle = shadowPat;
+            ctx.fillRect(0, 0, pxW, pxH);
+          }
 
-          // Soft directional kiln glaze (top-left light falloff)
+          // Pass 2: Full-viewport Terracotta vertical gradient clipped to the dense micro-arcs
+          const ribbonLayer = document.createElement('canvas');
+          ribbonLayer.width = pxW;
+          ribbonLayer.height = pxH;
+          const rctx = ribbonLayer.getContext('2d');
+          const maskPat = rctx.createPattern(ribbonMaskTile, 'repeat');
+          if (maskPat) {
+            rctx.fillStyle = maskPat;
+            rctx.fillRect(0, 0, pxW, pxH);
+            rctx.globalCompositeOperation = 'source-in';
+            const arcGrad = rctx.createLinearGradient(0, 0, 0, pxH);
+            arcGrad.addColorStop(0.0,  '#fbe4d4');
+            arcGrad.addColorStop(0.32, '#f6d2ba');
+            arcGrad.addColorStop(0.72, '#e8a280');
+            arcGrad.addColorStop(1.0,  '#dd8259');
+            rctx.fillStyle = arcGrad;
+            rctx.fillRect(0, 0, pxW, pxH);
+
+            ctx.globalAlpha = 0.76;
+            ctx.drawImage(ribbonLayer, 0, 0);
+            ctx.globalAlpha = 1;
+          }
+
+          // Pass 3: Fine upper specular highlight lip
+          const specPat = ctx.createPattern(specularTile, 'repeat');
+          if (specPat) {
+            ctx.fillStyle = specPat;
+            ctx.fillRect(0, 0, pxW, pxH);
+          }
+
+          ctx.restore();
+
+          // Soft directional kiln glaze (top-left light source)
           const kilnGlaze = ctx.createRadialGradient(w * 0.2, h * 0.14, 24, w * 0.3, h * 0.26, Math.max(w, h) * 0.78);
           kilnGlaze.addColorStop(0, 'rgba(252, 231, 216, 0.26)');
           kilnGlaze.addColorStop(0.5, 'rgba(246, 210, 186, 0.05)');
@@ -1871,7 +1895,7 @@
       ];
 
       /* -----------------------------------------------------------------------
-         6. DUAL THREE.JS SCENES (CLEAN STAGE — NO FLOOR GRID, ORBITS OR SPECKS)
+         6. DUAL THREE.JS SCENES (CLEAN STAGE: NO FLOOR GRID, ORBITS OR SPECKS)
          ----------------------------------------------------------------------- */
       const bgContainer = document.getElementById('webgl-bg');
       const fgContainer = document.getElementById('webgl-fg');
@@ -2569,7 +2593,6 @@
       mPrevBtn.addEventListener('click', () => cycleModule(-1));
       mNextBtn.addEventListener('click', () => cycleModule(1));
 
-      // Swipe-down gesture on mobile bottom sheet handle
       let sheetTouchStartY = null;
       sheetDragHandle.addEventListener('touchstart', (e) => {
         if (e.touches && e.touches.length === 1) {
@@ -2609,7 +2632,6 @@
         }
       }, { passive: true });
 
-      // Pointer / Touch Drag & Tap on Unified Interaction Layer
       interactionStage.addEventListener('pointerdown', (e) => {
         if (isNavigatingOut) return;
         isPointerDown = true;
@@ -3009,7 +3031,6 @@
         if (focusedIndex !== -1) computeFocusCamera(focusedIndex);
       });
 
-      // Start WebGL loop in background while intermediary page completes its deliberate dwell
       let startedLoop = false;
       function finishInitialLoad() {
         if (!startedLoop) {
