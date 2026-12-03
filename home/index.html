@@ -2,21 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="google-site-verification" content="C_Im14mGfPaQwH1G1sTvueh9C_huqQwkSxNMBVBDMaA" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
-  <title>Samriddha Ganguly</title>
+  <title>About Me: Samriddha Ganguly</title>
   <meta property="og:title" content="Samriddha Ganguly">
   <meta property="og:description" content="Research in condensed matter, topology, and quantum systems.">
-  <meta property="og:url" content="https://samriddhaganguly.github.io/">
+  <meta property="og:url" content="https://samriddhaganguly.github.io/cv/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/style.css"/>
+  <script src="/script.js"></script>
+  <script src="/site-extras.js" defer></script>
+
   <style>
     /* =========================================================================
-       TAME IMPALA "CURRENTS" THEME
+       TAME IMPALA "CURRENTS" THEME — EXACT HOME PAGE PALETTE + TOPOLOGICAL TORUS
        Dark Mode:  Monochrome Obsidian & Liquid Chrome Glass
        Light Mode: Monochrome Alabaster & Smoked Silver Glass
        ========================================================================= */
@@ -34,11 +36,11 @@
       --radius: 20px;
       --radius-sm: 13px;
 
-      /* Dark Mode: Monochrome Obsidian & Chrome */
+      /* Dark Mode: Monochrome Obsidian & Chrome (Exact Home Page Match) */
       --bg: #07060a;
       --glass-bg: rgba(11, 10, 15, 0.64);
       --glass-bg-hover: rgba(20, 18, 28, 0.82);
-      --glass-strong: rgba(8, 7, 12, 0.90);
+      --glass-strong: rgba(8, 7, 12, 0.92);
       --glass-border: rgba(255, 255, 255, 0.14);
       --glass-border-hover: rgba(255, 255, 255, 0.38);
       --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
@@ -54,6 +56,8 @@
       --accent-border: rgba(255, 255, 255, 0.28);
       --accent2: #b8b2cc;
       --accent3: #d8d4e6;
+      --stream-crimson: #ee2a56;
+      --stream-amber: #f8a626;
       --stream-glow: rgba(230, 52, 92, 0.35);
 
       --btn-solid-bg: rgba(246, 246, 250, 0.92);
@@ -70,7 +74,7 @@
     }
 
     body.light {
-      /* Light Mode: Monochrome Alabaster & Silver */
+      /* Light Mode: Monochrome Alabaster & Silver (Exact Home Page Match) */
       --bg: #f3f2f6;
       --glass-bg: rgba(255, 255, 255, 0.72);
       --glass-bg-hover: rgba(255, 255, 255, 0.92);
@@ -90,6 +94,8 @@
       --accent-border: rgba(24, 22, 34, 0.24);
       --accent2: #524c66;
       --accent3: #383448;
+      --stream-crimson: #d41c4a;
+      --stream-amber: #dc7c0c;
       --stream-glow: rgba(212, 42, 82, 0.24);
 
       --btn-solid-bg: #15141c;
@@ -110,9 +116,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -126,7 +130,7 @@
       transition: background-color 0.45s ease, color 0.35s ease;
     }
 
-    /* HYPER-DENSE CURRENTS ASCII CANVAS */
+    /* HYPER-DENSE CURRENTS + TOPOLOGICAL TORUS ASCII CANVAS */
     #ascii-bg {
       position: fixed;
       inset: 0;
@@ -144,15 +148,15 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 84% 76% at 50% 42%, rgba(7, 6, 10, 0.16) 15%, rgba(7, 6, 10, 0.64) 100%);
+        radial-gradient(ellipse 84% 76% at 50% 42%, rgba(7, 6, 10, 0.14) 15%, rgba(7, 6, 10, 0.62) 100%);
       transition: background 0.45s ease;
     }
     body.light .ascii-vignette {
       background:
-        radial-gradient(ellipse 88% 80% at 50% 44%, rgba(243, 242, 246, 0.20) 20%, rgba(226, 224, 236, 0.56) 100%);
+        radial-gradient(ellipse 88% 80% at 50% 44%, rgba(243, 242, 246, 0.12) 20%, rgba(226, 224, 236, 0.46) 100%);
     }
 
-    main, section, footer {
+    header, main, section, footer {
       position: relative;
       z-index: 5;
     }
@@ -172,6 +176,29 @@
         box-shadow 0.34s ease;
     }
 
+    .glass-card {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+    }
+    .glass-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mx) var(--my), var(--glass-spot), transparent 68%);
+      opacity: 0;
+      transition: opacity 0.32s ease;
+      pointer-events: none;
+    }
+    .glass-card:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
+    }
+    .glass-card:hover::after { opacity: 1; }
+
     .btn-primary,
     .btn-outline,
     .lucid-btn {
@@ -182,13 +209,13 @@
       gap: 0.5rem;
       border-radius: 999px !important;
       font-family: var(--font-body) !important;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 500;
       letter-spacing: 0.01em;
       text-decoration: none;
       cursor: pointer;
       overflow: hidden;
-      padding: 0.74rem 1.52rem;
+      padding: 0.7rem 1.42rem;
       backdrop-filter: blur(18px) saturate(150%);
       -webkit-backdrop-filter: blur(18px) saturate(150%);
       transition:
@@ -253,12 +280,11 @@
       box-shadow: var(--shadow-hover), 0 0 22px var(--stream-glow), var(--glass-rim);
     }
     .btn-primary:active,
-    .btn-outline:active,
-    .lucid-btn:active {
+    .btn-outline:active {
       transform: scale(0.96);
     }
 
-    /* FLOATING REACTIVE GLASS NAVIGATION */
+    /* FLOATING REACTIVE GLASS NAVIGATION (EXACT HOME PAGE MATCH) */
     .top-nav-wrap {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top, 0px));
@@ -305,10 +331,7 @@
       z-index: 0;
     }
 
-    nav.top-nav > * {
-      position: relative;
-      z-index: 1;
-    }
+    nav.top-nav > * { position: relative; z-index: 1; }
 
     .nav-logo {
       font-family: var(--font-display) !important;
@@ -377,9 +400,7 @@
     }
     .nav-links li a::after { display: none !important; }
     .nav-links li a:hover,
-    .nav-links li a.active {
-      color: var(--text) !important;
-    }
+    .nav-links li a.active { color: var(--text) !important; }
 
     .nav-right {
       display: flex;
@@ -478,10 +499,117 @@
       border-color: var(--glass-border);
     }
 
-    /* SECTION SHELLS */
+    /* PAGE HEADER */
+    .page-header {
+      background: transparent !important;
+      border-bottom: none !important;
+      padding: calc(104px + env(safe-area-inset-top, 0px)) var(--pad) 1.6rem !important;
+      overflow: visible;
+    }
+    .bg-blob { display: none; }
+
+    .page-header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .header-glass-card {
+      padding: clamp(1.75rem, 4vw, 2.9rem);
+      border-radius: 26px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.78fr);
+      gap: 2rem;
+      align-items: center;
+    }
+    .header-glass-card:hover {
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--shadow-hover), var(--glass-rim);
+    }
+
+    .page-eyebrow {
+      font-family: var(--font-mono) !important;
+      font-size: 0.67rem !important;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted) !important;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.84rem;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim);
+      margin-bottom: 1.05rem;
+    }
+
+    .page-title {
+      font-family: var(--font-display) !important;
+      font-size: clamp(2.55rem, 5.5vw, 4.35rem) !important;
+      font-weight: 400 !important;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin: 0 0 0.85rem !important;
+      color: var(--text);
+    }
+    .page-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent2);
+    }
+
+    .page-subtitle {
+      font-family: var(--font-body) !important;
+      font-size: clamp(0.93rem, 1.48vw, 1.02rem) !important;
+      font-weight: 300;
+      color: var(--text-muted) !important;
+      line-height: 1.76;
+      max-width: 620px;
+      margin: 0 !important;
+    }
+
+    /* Integrated Download CV card */
+    .cv-download {
+      padding: 1.35rem 1.45rem;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cv-download::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--text), var(--accent2), transparent);
+    }
+    .cv-download strong {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .cv-download p {
+      font-size: 0.84rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .cv-download .btn-primary { width: 100%; }
+
+    /* MAIN SECTION & TWO-COLUMN LAYOUT */
     .section {
       background: transparent !important;
-      padding: clamp(3.6rem, 7.6vw, 6.2rem) var(--pad) !important;
+      padding: clamp(1.2rem, 3vw, 2.4rem) var(--pad) clamp(3rem, 6vw, 5rem) !important;
       border: none !important;
     }
     .section-inner {
@@ -489,468 +617,469 @@
       margin: 0 auto;
     }
 
-    .section-header-glass {
-      display: inline-block;
-      margin-bottom: 2rem;
-    }
-    .section-label {
-      font-family: var(--font-mono) !important;
-      font-size: 0.67rem !important;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-muted) !important;
-      margin-bottom: 0.45rem;
-      display: inline-flex;
-      align-items: center;
-      padding: 0.28rem 0.82rem;
-      border-radius: 999px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: var(--glass-rim);
-    }
-    .section-heading {
-      font-family: var(--font-display) !important;
-      font-size: clamp(1.95rem, 3.8vw, 2.8rem) !important;
-      font-weight: 400 !important;
-      letter-spacing: -0.025em;
-      line-height: 1.12;
-      margin: 0.45rem 0 0 !important;
-      color: var(--text);
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.34);
-    }
-    body.light .section-heading {
-      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.82);
-    }
-    .section-heading em {
-      font-style: italic;
-      font-weight: 300;
-      color: var(--accent2);
-    }
-
-    /* HERO */
-    #hero {
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      padding: calc(94px + env(safe-area-inset-top, 0px)) var(--pad) 3.6rem;
-      background: transparent !important;
-    }
-
-    .hero-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      width: 100%;
+    .cv-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(230px, 290px);
-      gap: clamp(1.8rem, 4.8vw, 4.2rem);
-      align-items: center;
-    }
-
-    .hero-card {
-      padding: clamp(1.65rem, 3.6vw, 2.8rem);
-      border-radius: 26px;
-    }
-    .hero-card:hover {
-      border-color: var(--glass-border-hover);
-      box-shadow: var(--shadow-hover), var(--glass-rim);
-    }
-
-    .hero-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      color: var(--text-muted);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 1.1rem;
-      display: inline-flex;
-      align-items: center;
-      padding: 0.3rem 0.84rem;
-      border-radius: 999px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg);
-      box-shadow: var(--glass-rim);
-    }
-
-    .hero-name {
-      font-family: var(--font-display) !important;
-      font-size: clamp(2.75rem, 5.8vw, 4.8rem) !important;
-      font-weight: 400 !important;
-      letter-spacing: -0.03em;
-      line-height: 1.02;
-      margin: 0 0 0.85rem;
-      color: var(--text);
-    }
-    .hero-name em {
-      font-style: italic;
-      font-weight: 300;
-      color: var(--accent2);
-      display: block;
-    }
-
-    .hero-degree {
-      font-family: var(--font-display);
-      font-size: clamp(1.04rem, 1.8vw, 1.24rem);
-      font-weight: 500;
-      color: var(--text);
-      margin: 0 0 0.32rem;
-    }
-
-    .hero-inst {
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      color: var(--text-dim);
-      letter-spacing: 0.04em;
-      margin: 0 0 1.4rem;
-    }
-
-    .hero-bio {
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      font-weight: 300;
-      color: var(--text-muted);
-      line-height: 1.8;
-      max-width: 560px;
-      margin: 0 0 1.85rem;
-    }
-
-    .hero-ctas {
-      display: flex;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.65rem;
-    }
-
-    .hero-socials {
-      display: flex;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-    .hero-socials a {
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg);
-      box-shadow: var(--glass-rim);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.22s ease,
-                  color 0.22s ease,
-                  background-color 0.22s ease,
-                  box-shadow 0.28s ease;
-    }
-    .hero-socials a:hover {
-      border-color: var(--glass-border-hover);
-      color: var(--text);
-      background: var(--glass-bg-hover);
-      transform: translateY(-4px) scale(1.06);
-      box-shadow: var(--shadow-hover), var(--glass-rim);
-    }
-
-    /* Floating Chrome Glass Portrait */
-    .hero-photo-wrap {
-      justify-self: end;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.75rem;
-    }
-
-    .hero-photo-frame {
-      width: 244px;
-      height: 302px;
-      position: relative;
-      border-radius: 24px;
-      padding: 8px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(145%);
-      -webkit-backdrop-filter: blur(22px) saturate(145%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-glass), var(--glass-rim);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.38s ease;
-      transform-style: preserve-3d;
-    }
-    .hero-photo-frame:hover {
-      border-color: var(--glass-border-hover);
-      box-shadow: var(--shadow-hover), var(--glass-rim);
-    }
-    .hero-photo-frame img {
-      width: 100%;
-      height: 100%;
-      border-radius: 16px;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .hero-photo-frame:hover img { transform: scale(1.025); }
-
-    .hero-coords {
-      font-family: var(--font-mono);
-      font-size: 0.63rem;
-      color: var(--text-muted);
-      letter-spacing: 0.05em;
-      padding: 0.34rem 0.84rem;
-      border-radius: 999px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .hero-photo-wrap:hover .hero-coords {
-      border-color: var(--glass-border-hover);
-      transform: translateY(-2px);
-    }
-
-    /* RESEARCH FOCUS (2x2 BENTO WITH LIFT & SPOTLIGHT) */
-    .focus-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-
-    .focus-card {
-      padding: 1.95rem 1.85rem;
-      border-radius: var(--radius);
-      position: relative;
-      overflow: hidden;
-      --mx: 50%;
-      --my: 50%;
-    }
-    .focus-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(280px circle at var(--mx) var(--my), var(--glass-spot), transparent 68%);
-      opacity: 0;
-      transition: opacity 0.32s ease;
-      pointer-events: none;
-    }
-    .focus-card:hover {
-      background: var(--glass-bg-hover);
-      border-color: var(--glass-border-hover);
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-hover), var(--glass-rim);
-    }
-    .focus-card:hover::after { opacity: 1; }
-
-    .fc-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.05rem;
-    }
-    .fc-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.28rem;
-      color: var(--text);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .focus-card:hover .fc-icon { transform: scale(1.1) rotate(6deg); }
-    .fc-num {
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      color: var(--text-dim);
-      letter-spacing: 0.14em;
-    }
-    .fc-title {
-      font-family: var(--font-display);
-      font-size: 1.19rem;
-      font-weight: 500;
-      margin: 0 0 0.65rem;
-      line-height: 1.3;
-      color: var(--text);
-    }
-    .fc-desc {
-      font-family: var(--font-body);
-      font-size: 0.88rem;
-      font-weight: 300;
-      color: var(--text-muted);
-      line-height: 1.74;
-      margin: 0;
-    }
-
-    /* NEWS & QUICK ACCESS */
-    .news-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: clamp(1.8rem, 4.2vw, 3.25rem);
+      grid-template-columns: 276px minmax(0, 1fr);
+      gap: clamp(1.4rem, 3vw, 2.4rem);
       align-items: start;
     }
 
-    .news-panel {
-      border-radius: var(--radius);
-      padding: 0.6rem 1.45rem;
-    }
-    .news-panel:hover { border-color: var(--glass-border-hover); }
-
-    .news-item {
-      display: grid;
-      grid-template-columns: 82px 1fr;
-      gap: 1.1rem;
-      padding: 1.08rem 0.7rem;
-      margin: 0 -0.7rem;
-      border-bottom: 1px solid var(--glass-border);
-      border-radius: 13px;
-      transition: background-color 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .news-item:last-child { border-bottom: none; }
-    .news-item:hover {
-      background: var(--glass-bg-hover);
-      transform: translateX(6px);
-    }
-    .news-date {
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      color: var(--accent2);
-      letter-spacing: 0.06em;
-      padding-top: 2px;
-      white-space: nowrap;
-    }
-    .news-text {
-      font-family: var(--font-body);
-      font-size: 0.89rem;
-      font-weight: 300;
-      color: var(--text-muted);
-      line-height: 1.66;
-    }
-    .news-text a {
-      color: var(--text);
-      text-decoration: none;
-      border-bottom: 1px solid var(--glass-border-hover);
-      transition: border-color 0.2s ease, opacity 0.2s ease;
-    }
-    .news-text a:hover { border-bottom-color: var(--text); }
-
-    .quick-links {
+    /* SIDEBAR */
+    .cv-sidebar {
+      position: sticky;
+      top: calc(78px + env(safe-area-inset-top, 0px));
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 1rem;
     }
-    .ql-item {
+
+    .cv-sidebar-block {
+      border-radius: var(--radius);
+      padding: 1.25rem 1.3rem;
+    }
+
+    .cv-sidebar-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--accent2);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .cv-contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .cv-contact-list li {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      padding: 1.05rem 1.25rem;
-      border-radius: var(--radius-sm);
-      text-decoration: none;
-      color: inherit;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      word-break: break-word;
     }
-    .ql-item:hover {
-      background: var(--glass-bg-hover);
-      border-color: var(--glass-border-hover);
-      transform: translateY(-3px) translateX(4px);
-      box-shadow: var(--shadow-hover), var(--glass-rim);
+    .cv-contact-list li svg {
+      color: var(--accent2);
+      flex-shrink: 0;
+      opacity: 0.88;
     }
-    .ql-icon {
-      font-family: var(--font-mono);
-      font-size: 1.02rem;
+    .cv-contact-list a {
       color: var(--text);
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: inline-flex;
+      text-decoration: none;
+      font-size: 0.8rem;
+      border-bottom: 1px solid var(--glass-border);
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .cv-contact-list a:hover { border-bottom-color: var(--text); }
+
+    .skill-pills,
+    .lang-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+    .skill-pill,
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 0.26rem 0.66rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--glass-border);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: default;
+    }
+    .skill-pill:hover,
+    .tag:hover {
+      border-color: var(--glass-border-hover);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .tag.tag-dim {
+      background: transparent;
+      color: var(--text-dim);
+    }
+
+    .glance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    .glance-cell {
+      padding: 0.75rem 0.7rem;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .glance-val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .glance-key {
+      font-family: var(--font-mono);
+      font-size: 0.57rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .sidebar-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .sidebar-links .btn-outline {
+      padding: 0.52rem 0.75rem !important;
+      font-size: 0.74rem !important;
+    }
+
+    /* STICKY GLASS PILL TAB BAR */
+    .cv-tabs-wrap {
+      position: sticky;
+      top: calc(74px + env(safe-area-inset-top, 0px));
+      z-index: 35;
+      margin-bottom: 1.6rem;
+    }
+
+    .cv-tabs {
+      display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .cv-tabs::-webkit-scrollbar { display: none; }
+
+    .cv-tab {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      padding: 0.52rem 1.05rem;
+      border-radius: 999px;
+      color: var(--text-muted);
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+    .cv-tab:hover {
+      color: var(--text);
+      background: var(--glass-bg-hover);
+    }
+    .cv-tab.active {
+      color: var(--btn-solid-text);
+      background: var(--btn-solid-bg);
+      border-color: var(--btn-solid-border);
+      box-shadow: var(--btn-solid-shadow);
+    }
+
+    /* CV PANELS */
+    .cv-panel { display: none; }
+    .cv-panel.active {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      animation: panelFade 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .panel-section-label::after {
+      content: attr(data-count);
+      font-size: 0.56rem;
+      color: var(--text);
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      flex-shrink: 0;
-      transition: transform 0.28s ease;
+      border-radius: 999px;
+      padding: 0.14rem 0.6rem;
     }
-    .ql-item:hover .ql-icon { transform: scale(1.08); }
-    .ql-info { flex: 1; min-width: 0; }
-    .ql-label {
+
+    /* EXPERIENCE TIMELINE */
+    .exp-timeline {
+      position: relative;
+      padding-left: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .exp-timeline::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 14px;
+      bottom: 14px;
+      width: 1.5px;
+      background: linear-gradient(180deg, var(--text), var(--accent2), transparent);
+    }
+    .exp-node-wrap { position: relative; }
+    .exp-node {
+      position: absolute;
+      left: -1.5rem;
+      top: 1.7rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--text);
+      box-shadow: 0 0 10px var(--stream-glow);
+      z-index: 2;
+    }
+    .exp-node.node-dim {
+      border-color: var(--accent2);
+      box-shadow: none;
+    }
+
+    .exp-card { border-radius: var(--radius); }
+    .exp-card-header {
+      padding: 1.45rem 1.65rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .exp-card-title {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 500;
+      line-height: 1.28;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+    .exp-card-place {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--accent2);
+      line-height: 1.45;
+    }
+    .exp-card-date {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      padding: 0.26rem 0.72rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      height: fit-content;
+      flex-shrink: 0;
+    }
+
+    .exp-card-body {
+      padding: 0 1.65rem 1.35rem;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.78;
+    }
+    .exp-card-body p { margin: 0; }
+    .exp-card-body ul { margin: 0; padding-left: 1.15rem; }
+    .exp-card-body li { margin-bottom: 0.42rem; }
+    .exp-card-body li:last-child { margin-bottom: 0; }
+
+    .exp-card-footer {
+      padding: 0.85rem 1.65rem;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      background: color-mix(in srgb, var(--glass-strong) 45%, transparent);
+    }
+
+    .exp-badge {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.07em;
+      padding: 0.22rem 0.66rem;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      color: var(--text-dim);
+    }
+    .exp-badge.primary {
+      border-color: var(--accent-border);
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+    .exp-badge.muted {
+      border-color: var(--glass-border);
+      color: var(--text-muted);
+    }
+
+    .exp-card-toggle {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.09em;
+      color: var(--text-dim);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0.35rem 0 0;
+      margin-top: 0.55rem;
+      transition: color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .exp-card-toggle:hover { color: var(--text); }
+    .exp-card-toggle .toggle-icon {
+      transition: transform 0.26s ease;
+      display: inline-block;
+    }
+    .exp-card-toggle.open .toggle-icon { transform: rotate(180deg); }
+
+    .exp-card-extra {
+      display: none;
+      margin-top: 0.8rem;
+      padding: 0.85rem 1rem;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid var(--glass-border);
+      border-left: 2px solid var(--accent2);
+    }
+    .exp-card-extra.open { display: block; }
+
+    /* EDUCATION */
+    .edu-card {
+      border-radius: var(--radius);
+      padding: 1.65rem 1.75rem;
+    }
+    .edu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .edu-degree {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.28;
+      color: var(--text);
+    }
+    .edu-grade {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 0.24rem 0.78rem;
+      white-space: nowrap;
+      height: fit-content;
+    }
+    .edu-inst {
+      font-size: 0.88rem;
+      color: var(--accent2);
+      margin-bottom: 0.25rem;
+    }
+    .edu-date {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.9rem;
+    }
+    .edu-courses-label {
       font-family: var(--font-mono);
       font-size: 0.61rem;
       color: var(--text-dim);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 0.12rem;
+      margin-bottom: 0.55rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--glass-border);
     }
-    .ql-title {
-      font-family: var(--font-display);
-      font-size: 0.96rem;
-      font-weight: 500;
-      color: var(--text);
-      line-height: 1.3;
-    }
-    .ql-arrow {
+    .edu-tag-wrap { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+    .edu-tag {
       font-family: var(--font-mono);
-      font-size: 0.9rem;
-      color: var(--text-dim);
-      transition: transform 0.24s ease, color 0.22s ease;
-    }
-    .ql-item:hover .ql-arrow {
-      color: var(--text);
-      transform: translateX(5px);
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--glass-border);
     }
 
-    /* PUBLICATIONS SNIPPET */
-    .pub-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
-    }
-    .pub-item-home {
-      display: grid;
-      grid-template-columns: 72px 1fr;
-      gap: 1.2rem;
-      padding: 1.6rem 1.75rem;
+    /* PUBLICATIONS */
+    .pub-card {
       border-radius: var(--radius);
+      padding: 1.6rem 1.75rem;
     }
-    .pub-item-home:hover {
-      background: var(--glass-bg-hover);
-      border-color: var(--glass-border-hover);
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-hover), var(--glass-rim);
-    }
-    .pub-yr {
+    .pub-year {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.68rem;
+      font-weight: 500;
       color: var(--accent2);
-      padding-top: 3px;
+      display: inline-block;
+      padding: 0.2rem 0.62rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 0.7rem;
     }
-    .pub-ti {
+    .pub-title {
       font-family: var(--font-display);
-      font-size: 1.13rem;
+      font-size: 1.15rem;
       font-weight: 500;
       line-height: 1.38;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
       color: var(--text);
     }
-    .pub-au {
+    .pub-authors {
       font-size: 0.86rem;
       font-weight: 300;
       color: var(--text-muted);
-      margin-bottom: 0.28rem;
+      margin-bottom: 0.35rem;
+      line-height: 1.5;
     }
-    .pub-au strong { color: var(--text); font-weight: 500; }
-    .pub-ve {
+    .pub-authors strong { color: var(--text); font-weight: 500; }
+    .pub-venue {
       font-family: var(--font-mono);
       font-size: 0.71rem;
       color: var(--text-dim);
+      margin-bottom: 0.9rem;
+      line-height: 1.5;
     }
-    .pub-badges-row {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-      margin-top: 0.75rem;
-    }
+    .pub-badges { display: flex; gap: 0.45rem; flex-wrap: wrap; }
     .badge {
       font-family: var(--font-mono);
       font-size: 0.62rem;
@@ -960,316 +1089,152 @@
       border: 1px solid var(--glass-border);
       color: var(--text-muted);
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
       transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
     .badge:hover { transform: translateY(-2px); border-color: var(--glass-border-hover); color: var(--text); }
     .badge-primary { border-color: var(--accent-border); color: var(--text); background: var(--accent-soft); }
     a.badge-primary:hover { background: var(--text); color: var(--bg); }
 
-    /* READING WIDGET */
-    .reading-widget-grid {
+    /* AWARDS */
+    .award-grid {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: clamp(1.8rem, 4.2vw, 3.25rem);
-      align-items: start;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.05rem;
     }
-
-    .rw-book-card {
-      display: flex;
-      gap: 1.4rem;
-      align-items: flex-start;
-      padding: 1.6rem;
+    .award-card {
       border-radius: var(--radius);
-    }
-    .rw-book-card:hover {
-      background: var(--glass-bg-hover);
-      border-color: var(--glass-border-hover);
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-hover), var(--glass-rim);
-    }
-
-    .rw-book-3d {
-      width: 68px;
-      height: 94px;
-      flex-shrink: 0;
-      perspective: 420px;
-    }
-    .rw-book-inner {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(145deg, #252230, #0c0b10);
-      border-radius: 2px 6px 6px 2px;
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      box-shadow: -5px 6px 16px rgba(0, 0, 0, 0.44), inset -2px 0 5px rgba(0, 0, 0, 0.36);
-      transform: rotateY(-18deg);
-      animation: rw-float 4.4s ease-in-out infinite;
+      padding: 1.45rem 1.55rem;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .award-top {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 0.5rem 0.4rem;
-      transition: transform 0.35s ease;
+      gap: 0.6rem;
     }
-    .rw-book-card:hover .rw-book-inner {
-      animation-play-state: paused;
-      transform: rotateY(-6deg) translateY(-3px) scale(1.04);
-    }
-    @keyframes rw-float {
-      0%, 100% { transform: rotateY(-18deg) translateY(0); }
-      50% { transform: rotateY(-18deg) translateY(-4px); }
-    }
-    .rw-book-title {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 0.48rem;
-      color: #f4f4f8;
-      text-align: center;
-      line-height: 1.3;
-    }
-    .rw-book-deco {
-      width: 28px;
-      height: 1px;
-      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.6), transparent);
-    }
-    .rw-book-author {
+    .award-year {
       font-family: var(--font-mono);
-      font-size: 0.4rem;
-      color: rgba(210, 210, 224, 0.74);
-      text-align: center;
-      letter-spacing: 0.06em;
-    }
-
-    .rw-book-info { flex: 1; }
-    .rw-book-name {
-      font-family: var(--font-display);
-      font-size: 1.06rem;
-      font-weight: 500;
-      line-height: 1.3;
-      margin-bottom: 0.16rem;
-      color: var(--text);
-    }
-    .rw-book-by {
-      font-size: 0.8rem;
+      font-size: 0.64rem;
       color: var(--accent2);
-      margin-bottom: 0.55rem;
+      letter-spacing: 0.14em;
     }
-    .rw-book-note {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      font-style: italic;
-      line-height: 1.64;
-      margin-bottom: 0.85rem;
-    }
-    .rw-prog-wrap { display: flex; align-items: center; gap: 0.65rem; }
-    .rw-prog-bar {
-      flex: 1;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--glass-border);
-      overflow: hidden;
-    }
-    .rw-prog-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(to right, var(--accent2), var(--text));
-      width: var(--prog);
-    }
-    .rw-prog-label {
-      font-family: var(--font-mono);
-      font-size: 0.63rem;
-      color: var(--text-dim);
-    }
-
-    .rw-paper-panel {
-      border-radius: var(--radius);
-      padding: 0.5rem 1.35rem;
-    }
-    .rw-paper-panel:hover { border-color: var(--glass-border-hover); }
-    .rw-paper-item {
-      display: grid;
-      grid-template-columns: 10px 1fr auto;
-      gap: 0.85rem;
-      align-items: center;
-      padding: 0.9rem 0.7rem;
-      margin: 0 -0.7rem;
-      border-bottom: 1px solid var(--glass-border);
-      border-radius: 13px;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
-    }
-    .rw-paper-item:last-child { border-bottom: none; }
-    .rw-paper-item:hover {
-      transform: translateX(6px);
-      background: var(--glass-bg-hover);
-    }
-    .rw-paper-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-    }
-    .rw-dot-reading {
-      background: var(--text);
-      box-shadow: 0 0 8px var(--glass-border-hover);
-      animation: pulse-dot 2.2s infinite;
-    }
-    .rw-dot-queue { background: var(--text-dim); }
-    @keyframes pulse-dot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.55; }
-    }
-    .rw-paper-title {
+    .award-name {
       font-family: var(--font-display);
-      font-size: 0.95rem;
+      font-size: 1.04rem;
       font-weight: 500;
       line-height: 1.35;
       color: var(--text);
     }
-    .rw-paper-author {
+    .award-amount {
       font-family: var(--font-mono);
-      font-size: 0.62rem;
-      color: var(--text-dim);
-      margin-top: 0.16rem;
-    }
-    .rw-paper-status {
-      font-family: var(--font-mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.08em;
-      padding: 0.22rem 0.6rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding: 0.2rem 0.6rem;
       border-radius: 999px;
-      border: 1px solid;
-      white-space: nowrap;
+      border: 1px solid var(--glass-border);
+      width: fit-content;
     }
-    .rw-status-reading {
+    .award-amount.notable {
       color: var(--text);
       border-color: var(--accent-border);
       background: var(--accent-soft);
     }
-    .rw-status-queue {
-      color: var(--text-dim);
-      border-color: var(--glass-border);
-    }
 
-    /* COURSES WIDGET */
-    .cw-widget {
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .cw-widget:hover {
-      border-color: var(--glass-border-hover);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover), var(--glass-rim);
-    }
-    .cw-top {
-      padding: 1.45rem 1.7rem 1.05rem;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .cw-label {
-      font-family: var(--font-mono);
-      font-size: 0.63rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 0.35rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .cw-label::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--text);
-      animation: pulse-dot 2s infinite;
-    }
-    .cw-sem-title {
-      font-family: var(--font-display);
-      font-size: 1.16rem;
-      font-weight: 500;
-      color: var(--text);
-    }
-    .cw-sem-title em { color: var(--accent2); font-style: italic; }
-    .cw-divider {
-      height: 1px;
-      background: var(--glass-border);
-      margin: 0 1.7rem;
-    }
-    .cw-course-list { padding: 0.45rem 0; }
-    .cw-row {
+    /* POSITIONS */
+    .pos-grid {
       display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.84rem 1.7rem;
-      border-bottom: 1px solid var(--glass-border);
-      transition: background-color 0.2s ease, padding-left 0.24s ease;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.05rem;
     }
-    .cw-row:last-child { border-bottom: none; }
-    .cw-row:hover {
-      background: var(--glass-bg-hover);
-      padding-left: 2.1rem;
-    }
-    .cw-code {
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      letter-spacing: 0.06em;
-      color: var(--accent2);
-      min-width: 68px;
-    }
-    .cw-name {
-      font-family: var(--font-body);
-      font-size: 0.91rem;
-      font-weight: 400;
-      color: var(--text);
-    }
-    .cw-credits {
-      font-family: var(--font-mono);
-      font-size: 0.63rem;
-      color: var(--text-dim);
-      padding: 0.18rem 0.56rem;
-      border-radius: 999px;
-      border: 1px solid var(--glass-border);
-    }
-    .cw-footer-row {
-      padding: 1.05rem 1.7rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      border-top: 1px solid var(--glass-border);
-      background: color-mix(in srgb, var(--glass-strong) 55%, transparent);
-    }
-    .cw-progress-wrap {
+    .pos-card {
+      border-radius: var(--radius);
+      padding: 1.4rem 1.55rem;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
-      flex: 1;
+      gap: 0.35rem;
     }
-    .cw-progress-label {
+    .pos-role {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .pos-org {
+      font-size: 0.84rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .pos-date {
       font-family: var(--font-mono);
-      font-size: 0.61rem;
+      font-size: 0.62rem;
+      color: var(--accent2);
       letter-spacing: 0.08em;
-      color: var(--text-dim);
+      margin-top: 0.35rem;
+    }
+
+    /* PROJECTS */
+    .proj-card {
+      border-radius: var(--radius);
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      text-decoration: none;
+      color: inherit;
+    }
+    .proj-tag-side {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--accent2);
+      letter-spacing: 0.18em;
       text-transform: uppercase;
+      writing-mode: vertical-lr;
+      transform: rotate(180deg);
       display: flex;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: center;
+      border-left: 1px solid var(--glass-border);
+      background: var(--accent-soft);
     }
-    .cw-progress-bar {
-      height: 4px;
-      border-radius: 999px;
-      background: var(--glass-border);
-      overflow: hidden;
+    .proj-body { padding: 1.5rem 1.65rem; }
+    .proj-title {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+      color: var(--text);
     }
-    .cw-progress-fill {
-      height: 100%;
-      width: 90%;
-      border-radius: 999px;
-      background: linear-gradient(to right, var(--accent2), var(--text));
+    .proj-role {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent2);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.65rem;
     }
+    .proj-desc {
+      font-size: 0.87rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.76;
+    }
+    .proj-action {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text);
+      letter-spacing: 0.12em;
+      padding: 1.5rem 1.35rem;
+      border-left: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+    .proj-card:hover .proj-action { background: var(--accent-soft); }
 
     /* FOOTER */
     footer {
@@ -1318,8 +1283,8 @@
     /* SCROLL REVEAL */
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(16px);
+      transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.visible {
       opacity: 1;
@@ -1330,90 +1295,73 @@
     @media (max-width: 980px) {
       .nav-links-wrap { display: none; }
       .nav-hamburger { display: inline-flex !important; }
-      .hero-inner {
+      .header-glass-card {
         grid-template-columns: 1fr;
-        gap: 1.6rem;
+        gap: 1.4rem;
       }
-      .hero-photo-wrap {
-        order: -1;
-        justify-self: start;
-        flex-direction: row;
-        align-items: center;
-        gap: 1rem;
-      }
-      .hero-photo-frame {
-        width: 108px;
-        height: 132px;
-        padding: 5px;
-        border-radius: 16px;
-        flex-shrink: 0;
-      }
-      .hero-photo-frame img { border-radius: 11px; }
-      .focus-grid,
-      .news-grid,
-      .reading-widget-grid {
+      .cv-layout {
         grid-template-columns: 1fr;
+        gap: 1.8rem;
+      }
+      .cv-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+      }
+      .cv-tabs-wrap {
+        top: calc(64px + env(safe-area-inset-top, 0px));
       }
     }
 
     @media (max-width: 680px) {
-      #hero {
-        min-height: auto;
-        padding-top: calc(82px + env(safe-area-inset-top, 0px));
-        padding-bottom: 2.2rem;
+      .page-header {
+        padding-top: calc(84px + env(safe-area-inset-top, 0px)) !important;
       }
-      .hero-card {
-        padding: 1.35rem 1.2rem;
+      .header-glass-card {
+        padding: 1.4rem 1.2rem;
         border-radius: 20px;
       }
-      .hero-name {
-        font-size: clamp(2.25rem, 10.5vw, 3.2rem) !important;
+      .cv-sidebar { grid-template-columns: 1fr; }
+      .award-grid,
+      .pos-grid { grid-template-columns: 1fr; }
+      .exp-timeline { padding-left: 1.15rem; }
+      .exp-node {
+        left: -1.15rem;
+        top: 1.55rem;
+        width: 9px;
+        height: 9px;
       }
-      .hero-bio {
-        font-size: 0.91rem;
-        line-height: 1.72;
-      }
-      .hero-ctas a { flex: 1 1 auto; }
-      .hero-photo-wrap {
+      .exp-card-header,
+      .edu-card-header {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 0.55rem;
+        gap: 0.5rem;
+        padding: 1.25rem 1.25rem 0.75rem;
       }
-      .news-item,
-      .pub-item-home {
-        grid-template-columns: 1fr;
-        gap: 0.35rem;
+      .edu-card { padding: 1.3rem 1.25rem; }
+      .edu-card-header { padding: 0; }
+      .exp-card-body { padding: 0 1.25rem 1.2rem; }
+      .exp-card-footer { padding: 0.8rem 1.25rem; }
+      .exp-card-date { white-space: normal; }
+      .proj-card { grid-template-columns: 1fr; }
+      .proj-tag-side {
+        writing-mode: horizontal-tb;
+        transform: none;
+        padding: 0.55rem 1.25rem;
+        justify-content: flex-start;
+        border-left: none;
+        border-bottom: 1px solid var(--glass-border);
       }
-      .pub-item-home { padding: 1.25rem 1.2rem; }
-      .rw-book-card {
-        flex-direction: column;
-        gap: 1.05rem;
+      .proj-body { padding: 1.25rem; }
+      .proj-action {
+        border-left: none;
+        border-top: 1px solid var(--glass-border);
+        padding: 0.85rem 1.25rem;
+        justify-content: flex-end;
       }
-      .rw-paper-item {
-        grid-template-columns: 8px 1fr;
-        gap: 0.65rem;
-      }
-      .rw-paper-status {
-        grid-column: 2;
-        justify-self: start;
-        margin-top: 0.25rem;
-      }
-      .cw-top,
-      .cw-row,
-      .cw-footer-row {
-        padding-left: 1.15rem;
-        padding-right: 1.15rem;
-      }
-      .cw-divider { margin: 0 1.15rem; }
-      .cw-row { grid-template-columns: auto 1fr; }
-      .cw-credits {
-        grid-column: 2;
-        justify-self: start;
-      }
-      .cw-footer-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 1rem;
+      .cv-tab {
+        padding: 0.46rem 0.88rem;
+        font-size: 0.6rem;
       }
       .footer-inner {
         border-radius: 20px;
@@ -1423,28 +1371,14 @@
     }
 
     @media (hover: none) {
-      .focus-card:hover,
-      .ql-item:hover,
-      .pub-item-home:hover,
-      .news-item:hover,
-      .rw-book-card:hover,
-      .rw-paper-item:hover,
-      .cw-widget:hover {
-        transform: none;
-      }
-      .focus-card:active,
-      .ql-item:active,
-      .pub-item-home:active {
-        transform: scale(0.985);
-      }
+      .glass-card:hover { transform: none; }
+      .glass-card:active { transform: scale(0.985); }
     }
   </style>
-  <script src="/script.js"></script>
-  <script src="/site-extras.js" defer></script>
 </head>
 <body>
 
-<!-- HYPER-DENSE TAME IMPALA "CURRENTS" VORTEX-SHEDDING ASCII CANVAS -->
+<!-- ULTRA-DENSE "CURRENTS" VORTEX-SHEDDING + 3D TOPOLOGICAL TORUS ASCII CANVAS -->
 <canvas id="ascii-bg" aria-hidden="true"></canvas>
 <div class="ascii-vignette" aria-hidden="true"></div>
 
@@ -1456,9 +1390,9 @@
     <div class="nav-links-wrap" id="navLinksWrap">
       <div class="nav-hover-pill" id="navHoverPill" aria-hidden="true"></div>
       <ul class="nav-links" id="desktopNavLinks">
-        <li><a href="/home/" class="active">Home</a></li>
+        <li><a href="/home/">Home</a></li>
         <li><a href="/research/">Research</a></li>
-        <li><a href="/cv/">About Me</a></li>
+        <li><a href="/cv/" class="active">About Me</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/resources/">Resources</a></li>
         <li><a href="/open_board/">open_board</a></li>
@@ -1480,9 +1414,9 @@
 
 <!-- MOBILE NAVIGATION GLASS SHEET -->
 <div class="mobile-nav-sheet" id="mobileNavSheet" aria-label="Mobile Navigation">
-  <a href="/home/" class="active">Home</a>
+  <a href="/home/">Home</a>
   <a href="/research/">Research</a>
-  <a href="/cv/">About Me</a>
+  <a href="/cv/" class="active">About Me</a>
   <a href="/blog/">Blog</a>
   <a href="/resources/">Resources</a>
   <a href="/open_board/">open_board</a>
@@ -1492,374 +1426,458 @@
   <a href="/contact/">Contact</a>
 </div>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-inner">
-    <div class="hero-card lucid-glass">
-      <div class="hero-eyebrow">Quantum Condensed Matter Physics</div>
-      <h1 class="hero-name kinetic-title">
-        Samriddha<em>Ganguly</em>
-      </h1>
-      <p class="hero-degree">BS-MS Physics Student</p>
-      <p class="hero-inst">IISER Bhopal &nbsp;&middot;&nbsp; 2022-2027 (Expected) &nbsp;&middot;&nbsp; CGPA 3.8/4.0</p>
-      <p class="hero-bio">
-        Working at the intersection of topology, geometry, and quantum matter.
-        My research focuses on unconventional superconductivity, proximitized pairing in heterostructures, quantum magnetism, and engineered quantum materials, combining analytical and numerical methods toward experimentally relevant predictions.
-      </p>
-      <div class="hero-ctas">
-        <a href="/research/" class="btn-primary">View Research &rarr;</a>
-        <a href="/cv/" class="btn-outline">Curriculum Vitae</a>
-      </div>
-      <div class="hero-socials">
-        <a href="mailto:samriddha22@iiserb.ac.in" title="Email">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16v16H4z" stroke-linejoin="round"/><path d="M4 4l8 9 8-9"/></svg>
-        </a>
-        <a href="https://github.com/samriddhaganguly" target="_blank" title="GitHub">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-        </a>
-        <a href="https://scholar.google.com/citations?user=A7Ec0RYAAAAJ&hl=en" target="_blank" title="Google Scholar">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 100 14 7 7 0 000-14z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/samriddha-ganguly-3360bb16a/" target="_blank" title="LinkedIn">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="hero-photo-wrap">
-      <div class="hero-photo-frame" id="heroPhotoFrame">
-        <img src="/assets/photo.jpg" alt="Samriddha Ganguly"/>
-      </div>
-      <div class="hero-coords">23.2599&deg; N, 77.4126&deg; E &middot; Bhopal, India</div>
-    </div>
-  </div>
-</section>
-
-<!-- RESEARCH FOCUS -->
-<section id="research-focus" class="section">
-  <div class="section-inner">
-    <div class="section-header-glass">
-      <div class="section-label">Research Areas</div>
-      <h2 class="section-heading kinetic-title">What I Work <em>On</em></h2>
-    </div>
-
-    <div class="focus-grid">
-      <div class="focus-card lucid-glass reveal">
-        <div class="fc-top">
-          <span class="fc-icon">&#11041;</span>
-          <span class="fc-num">01</span>
-        </div>
-        <h3 class="fc-title">Topological Phases &amp; Magnonics</h3>
-        <p class="fc-desc">I study topological band structures in magnetic systems, including symmetry-protected Dirac nodal-line magnons in layered antiferromagnets and chiral edge modes in bosonic Chern insulators. I also investigate how periodic driving induces Floquet topological phase transitions.</p>
-      </div>
-      <div class="focus-card lucid-glass reveal">
-        <div class="fc-top">
-          <span class="fc-icon">&#9673;</span>
-          <span class="fc-num">02</span>
-        </div>
-        <h3 class="fc-title">Unconventional &amp; Non-Equilibrium Superconductivity</h3>
-        <p class="fc-desc">I work on quasi-2D Ising superconductivity, finite-momentum pairing, and proximity effects in naturally layered misfit compounds like (PbS)<sub>1.13</sub>TaS<sub>2</sub> and superconductor-ferromagnetic insulator bilayers. This combines crystal growth and low-temperature characterization with Lawrence-Doniach and quasiclassical Keldysh modeling of spin-driven non-equilibrium phenomena.</p>
-      </div>
-      <div class="focus-card lucid-glass reveal">
-        <div class="fc-top">
-          <span class="fc-icon">&#8645;</span>
-          <span class="fc-num">03</span>
-        </div>
-        <h3 class="fc-title">Open Quantum Systems &amp; Decoherence</h3>
-        <p class="fc-desc">I investigate how coupling to thermal environments degrades coherence and entanglement in topological many-body systems. Using Born-Markov and Lindblad master equations, I distinguish channels constrained by band topology, such as the suppression of elastic backscattering, from unavoidable dynamical relaxation and pure dephasing.</p>
-      </div>
-      <div class="focus-card lucid-glass reveal">
-        <div class="fc-top">
-          <span class="fc-icon">&#8767;</span>
-          <span class="fc-num">04</span>
-        </div>
-        <h3 class="fc-title">Field-Theoretic &amp; Computational Methods</h3>
-        <p class="fc-desc">I combine analytical many-body frameworks with numerical modeling in Python and Mathematica. My computational work spans exact lattice diagonalization for topological spectra, numerical solvers for non-equilibrium Keldysh kinetic equations, Lawrence-Doniach free-energy modeling, and Markov Chain Monte Carlo simulations of statistical spin models.</p>
-      </div>
-    </div>
-
-    <div style="margin-top:2rem;">
-      <a href="/research/" class="btn-outline">Full Research Overview &rarr;</a>
-    </div>
-  </div>
-</section>
-
-<!-- NEWS + QUICK ACCESS -->
-<section id="news-section" class="section">
-  <div class="section-inner">
-    <div class="news-grid">
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="header-glass-card lucid-glass">
       <div>
-        <div class="section-header-glass">
-          <div class="section-label">Updates</div>
-          <h2 class="section-heading kinetic-title">Recent <em>News</em></h2>
-        </div>
-
-        <div class="news-panel lucid-glass reveal">
-          <div class="news-item">
-            <span class="news-date">Dec 2026</span>
-            <span class="news-text">Presenting a poster on <em>Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</em> at the <a href="https://gdr-meso-ple-26.sciencesconf.org/program?lang=en" target="_blank">GDR 2426 Physique Quantique M&eacute;soscopique</a> plenary meeting in Aussois, France.</span>
-          </div>
-          <div class="news-item">
-            <span class="news-date">Aug 2026</span>
-            <span class="news-text">Arrived at PHELIQS, CEA-IRIG Grenoble to work with Prof. Julia Meyer and Prof. Manuel Houzet on quasiclassical Keldysh theory of spin-driven non-equilibrium dynamics and stimulated superconductivity in superconductor-ferromagnetic insulator bilayers.</span>
-          </div>
-          <div class="news-item">
-            <span class="news-date">May 2026</span>
-            <span class="news-text">Started my MS thesis under Prof. Ravi Prakash Singh (IISER Bhopal) and Profs. Julia Meyer and Manuel Houzet (CEA-IRIG Grenoble) on quasi-2D Ising superconductivity, crystal growth, and finite-momentum pairing in the misfit layered compound (PbS)<sub>1.13</sub>TaS<sub>2</sub>.</span>
-          </div>
-          <div class="news-item">
-            <span class="news-date">Feb 2026</span>
-            <span class="news-text">Working with Dr. Nirmal Ganguli on Floquet-induced topological phase transitions, with a manuscript currently in preparation.</span>
-          </div>
-          <div class="news-item">
-            <span class="news-date">Feb 2026</span>
-            <span class="news-text">Paper published in <em>Journal of Physics: Condensed Matter</em>: <a href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</a>.</span>
-          </div>
-          <div class="news-item">
-            <span class="news-date">Dec 2025</span>
-            <span class="news-text">Poster presentation at <a href="https://sites.google.com/view/qmec-2025/home" target="_blank">QMEC 2025</a> on topological magnon nodal lines in layered antiferromagnets. The poster was also accepted at the 12th National Conference on Material Science, IIST Trivandrum.</span>
-          </div>
-        </div>
+        <div class="page-eyebrow">Academic Record</div>
+        <h1 class="page-title kinetic-title">Curriculum <em>Vit&aelig;</em></h1>
+        <p class="page-subtitle">Final-year BS-MS Physics student at IISER Bhopal working on unconventional and non-equilibrium superconductivity, topological magnonics, and open quantum systems.</p>
       </div>
 
-      <div>
-        <div class="section-header-glass">
-          <div class="section-label">Quick Access</div>
-          <h2 class="section-heading kinetic-title">Explore <em>Portfolio</em></h2>
+      <div class="cv-download">
+        <div>
+          <strong>Download Full CV</strong>
+          <p>Complete curriculum vit&aelig; in PDF format, updated November 2026.</p>
         </div>
-
-        <div class="quick-links">
-          <a href="/publications/" class="ql-item lucid-glass reveal">
-            <span class="ql-icon">&#9672;</span>
-            <div class="ql-info">
-              <div class="ql-label">Publications</div>
-              <div class="ql-title">2 peer-reviewed papers</div>
-            </div>
-            <span class="ql-arrow">&rarr;</span>
-          </a>
-          <a href="/resources/" class="ql-item lucid-glass reveal">
-            <span class="ql-icon">&part;</span>
-            <div class="ql-info">
-              <div class="ql-label">Library</div>
-              <div class="ql-title">Physics Resources</div>
-            </div>
-            <span class="ql-arrow">&rarr;</span>
-          </a>
-          <a href="/blog/" class="ql-item lucid-glass reveal">
-            <span class="ql-icon">&#10022;</span>
-            <div class="ql-info">
-              <div class="ql-label">Blog</div>
-              <div class="ql-title">Interesting stuff to me which I write for you guys</div>
-            </div>
-            <span class="ql-arrow">&rarr;</span>
-          </a>
-          <a href="/gallery/" class="ql-item lucid-glass reveal">
-            <span class="ql-icon">&#9723;</span>
-            <div class="ql-info">
-              <div class="ql-label">Gallery</div>
-              <div class="ql-title">Stuff from academic visits and life</div>
-            </div>
-            <span class="ql-arrow">&rarr;</span>
-          </a>
-          <a href="/cv/" class="ql-item lucid-glass reveal">
-            <span class="ql-icon">&#8863;</span>
-            <div class="ql-info">
-              <div class="ql-label">Curriculum Vitae</div>
-              <div class="ql-title">Full academic record</div>
-            </div>
-            <span class="ql-arrow">&rarr;</span>
-          </a>
-        </div>
+        <a href="/assets/Samriddha_Ganguly_CV.pdf" class="btn-primary" download>&darr; Download PDF</a>
       </div>
     </div>
   </div>
-</section>
+</header>
 
-<!-- PUBLICATIONS SNIPPET -->
-<section id="pub-snippet" class="section">
+<section class="section">
   <div class="section-inner">
-    <div class="section-header-glass">
-      <div class="section-label">Selected Publications</div>
-      <h2 class="section-heading kinetic-title">Recent <em>Work</em></h2>
-    </div>
-
-    <div class="pub-stack">
-      <div class="pub-item-home lucid-glass reveal">
-        <div class="pub-yr">2026</div>
-        <div>
-          <div class="pub-ti">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</div>
-          <div class="pub-au"><strong>Samriddha Ganguly</strong></div>
-          <div class="pub-ve">Journal of Physics: Condensed Matter, 38, 075801 (2026) &middot; Focus Issue on Topological Physics</div>
-          <div class="pub-badges-row">
-            <a class="badge badge-primary" href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank">DOI</a>
-            <span class="badge">Focus Issue</span>
-            <span class="badge">Condensed Matter</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="pub-item-home lucid-glass reveal">
-        <div class="pub-yr">2025</div>
-        <div>
-          <div class="pub-ti">A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning</div>
-          <div class="pub-au">Mayukh Biswas; Aditya Narayan; Debaudh Ghosh; <strong>Samriddha Ganguly</strong>; Raj Rakshit; Chirabrata Bhaumik</div>
-          <div class="pub-ve">IEEE Sensors Letters, 10(1) (2025)</div>
-          <div class="pub-badges-row">
-            <a class="badge badge-primary" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank">DOI</a>
-            <span class="badge">IEEE</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div style="margin-top:1.9rem;">
-      <a href="/publications/" class="btn-outline">All Publications &rarr;</a>
-    </div>
-  </div>
-</section>
-
-<!-- READING WIDGET -->
-<section id="reading-widget" class="section">
-  <div class="section-inner">
-    <div class="reading-widget-grid">
-
-      <!-- NON-ACADEMIC -->
-      <div class="rw-col reveal">
-        <div class="section-header-glass">
-          <div class="section-label">Currently Reading</div>
-          <h2 class="section-heading kinetic-title">On the <em>Shelf</em></h2>
+    <div class="cv-layout">
+      <!-- SIDEBAR -->
+      <aside class="cv-sidebar">
+        <div class="cv-sidebar-block lucid-glass glass-card">
+          <div class="cv-sidebar-label">Contact</div>
+          <ul class="cv-contact-list">
+            <li>
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 4l10 9 10-9"/></svg>
+              <a href="mailto:samriddha22@iiserb.ac.in">samriddha22@iiserb.ac.in</a>
+            </li>
+            <li>
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+              +91-9830606317
+            </li>
+            <li>
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              IISER Bhopal / CEA Grenoble
+            </li>
+          </ul>
         </div>
 
-        <div class="rw-book-card lucid-glass">
-          <div class="rw-book-3d">
-            <div class="rw-book-inner">
-              <div class="rw-book-title">The Master<br>&amp; Margarita</div>
-              <div class="rw-book-deco"></div>
-              <div class="rw-book-author">Bulgakov</div>
+        <div class="cv-sidebar-block lucid-glass glass-card">
+          <div class="cv-sidebar-label">At a Glance</div>
+          <div class="glance-grid">
+            <div class="glance-cell">
+              <span class="glance-val">2</span>
+              <span class="glance-key">Publications</span>
+            </div>
+            <div class="glance-cell">
+              <span class="glance-val">5</span>
+              <span class="glance-key">Fellowships</span>
+            </div>
+            <div class="glance-cell">
+              <span class="glance-val">9.48/10</span>
+              <span class="glance-key">CGPA</span>
+            </div>
+            <div class="glance-cell">
+              <span class="glance-val">AIR 5</span>
+              <span class="glance-key">ISC Rank</span>
             </div>
           </div>
-          <div class="rw-book-info">
-            <div class="rw-book-name">The Master and Margarita</div>
-            <div class="rw-book-by">Mikhail Bulgakov</div>
-            <div class="rw-book-note">"The Devil visits Soviet Moscow. Chaos and beauty."</div>
-            <div class="rw-prog-wrap">
-              <div class="rw-prog-bar">
-                <div class="rw-prog-fill" style="--prog:10%;"></div>
+        </div>
+
+        <div class="cv-sidebar-block lucid-glass glass-card">
+          <div class="cv-sidebar-label">Programming</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">MATLAB</span>
+            <span class="skill-pill">Mathematica</span>
+            <span class="skill-pill">C / C++</span>
+            <span class="skill-pill">Java</span>
+            <span class="skill-pill">LaTeX</span>
+            <span class="skill-pill">Linux / Bash</span>
+          </div>
+        </div>
+
+        <div class="cv-sidebar-block lucid-glass glass-card">
+          <div class="cv-sidebar-label">Languages</div>
+          <div class="lang-grid">
+            <span class="tag">Bengali</span>
+            <span class="tag">English</span>
+            <span class="tag">Hindi</span>
+            <span class="tag tag-dim">Spanish (Elem.)</span>
+            <span class="tag tag-dim">German (Elem.)</span>
+          </div>
+        </div>
+
+        <div class="cv-sidebar-block lucid-glass glass-card">
+          <div class="cv-sidebar-label">Quick Links</div>
+          <div class="sidebar-links">
+            <a href="/publications/" class="btn-outline">Publications</a>
+            <a href="/research/" class="btn-outline">Research</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <main id="cvMain">
+        <!-- STICKY GLASS PILL TABS -->
+        <div class="cv-tabs-wrap">
+          <div class="cv-tabs lucid-glass" role="tablist" aria-label="CV Sections">
+            <button class="cv-tab active" data-panel="experience" role="tab" aria-selected="true">Experience</button>
+            <button class="cv-tab" data-panel="education" role="tab" aria-selected="false">Education</button>
+            <button class="cv-tab" data-panel="publications" role="tab" aria-selected="false">Publications</button>
+            <button class="cv-tab" data-panel="awards" role="tab" aria-selected="false">Awards</button>
+            <button class="cv-tab" data-panel="positions" role="tab" aria-selected="false">Positions</button>
+            <button class="cv-tab" data-panel="projects" role="tab" aria-selected="false">Projects</button>
+          </div>
+        </div>
+
+        <!-- EXPERIENCE PANEL -->
+        <div class="cv-panel active" id="panel-experience">
+          <div class="panel-section-label" data-count="CURRENT">Research &amp; Thesis</div>
+
+          <div class="exp-timeline">
+            <!-- Current -->
+            <div class="exp-node-wrap">
+              <span class="exp-node" aria-hidden="true"></span>
+              <div class="exp-card lucid-glass glass-card reveal">
+                <div class="exp-card-header">
+                  <div>
+                    <div class="exp-card-title">MS Thesis &amp; Visiting Research Intern</div>
+                    <div class="exp-card-place">IISER Bhopal (Prof. Ravi Prakash Singh) &amp; PHELIQS, CEA-IRIG Grenoble (Profs. Julia Meyer &amp; Manuel Houzet)</div>
+                  </div>
+                  <div class="exp-card-date">May 2026 &ndash; Present</div>
+                </div>
+                <div class="exp-card-body">
+                  <ul>
+                    <li>Studying quasi-2D Ising superconductivity in the misfit layered compound (PbS)<sub>1.13</sub>TaS<sub>2</sub> via two-zone CVT crystal growth, powder XRD, SQUID magnetometry, and Lawrence-Doniach modeling of finite-momentum pairing.</li>
+                    <li>At CEA-IRIG Grenoble (Sep &ndash; Dec 2026), working on an energy-resolved quasiclassical Keldysh theory of spin-driven non-equilibrium dynamics and stimulated superconductivity in superconductor-ferromagnetic insulator bilayers.</li>
+                  </ul>
+                  <button class="exp-card-toggle" onclick="toggleExtra(this)">
+                    Show posters &amp; output <span class="toggle-icon">&#9662;</span>
+                  </button>
+                  <div class="exp-card-extra">
+                    <p>Presenting a poster on spin accumulation, electronic heating, and pairing in driven magnet-superconductor bilayers at GDR 2426 Physique Quantique M&eacute;soscopique (Aussois, France, Dec 2026).</p>
+                  </div>
+                </div>
+                <div class="exp-card-footer">
+                  <span class="exp-badge primary">Ongoing</span>
+                  <span class="exp-badge muted">Keldysh Theory</span>
+                  <span class="exp-badge muted">Ising SC</span>
+                  <span class="exp-badge">CVT Growth</span>
+                </div>
               </div>
-              <span class="rw-prog-label">10%</span>
+            </div>
+
+            <!-- IISER Ganguli -->
+            <div class="exp-node-wrap">
+              <span class="exp-node node-dim" aria-hidden="true"></span>
+              <div class="exp-card lucid-glass glass-card reveal">
+                <div class="exp-card-header">
+                  <div>
+                    <div class="exp-card-title">Research Intern</div>
+                    <div class="exp-card-place">IISER Bhopal, under Dr. Nirmal Ganguli</div>
+                  </div>
+                  <div class="exp-card-date">Jun 2025 &ndash; Present</div>
+                </div>
+                <div class="exp-card-body">
+                  <ul>
+                    <li>Currently investigating Floquet-induced topological phase transitions in condensed matter systems, with a manuscript in preparation.</li>
+                    <li>Studied symmetry-protected Dirac nodal-line magnon phases in layered honeycomb collinear antiferromagnets with interlayer spin canting.</li>
+                    <li>Presented posters at QMEC 2025 and the 12th National Conference on Material Science, IIST Trivandrum.</li>
+                  </ul>
+                  <button class="exp-card-toggle" onclick="toggleExtra(this)">
+                    Show posters &amp; output <span class="toggle-icon">&#9662;</span>
+                  </button>
+                  <div class="exp-card-extra">
+                    <p>Preprint on Floquet-induced topological phase transitions in preparation for arXiv and journal submission.</p>
+                  </div>
+                </div>
+                <div class="exp-card-footer">
+                  <span class="exp-badge primary">2 Posters</span>
+                  <span class="exp-badge muted">Topological Magnons</span>
+                  <span class="exp-badge muted">Floquet Theory</span>
+                  <span class="exp-badge">QMEC 2025</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- TCS -->
+            <div class="exp-node-wrap">
+              <span class="exp-node" aria-hidden="true"></span>
+              <div class="exp-card lucid-glass glass-card reveal">
+                <div class="exp-card-header">
+                  <div>
+                    <div class="exp-card-title">TCS Research and Innovation Fellow</div>
+                    <div class="exp-card-place">TCS Innovation Labs, IIT Kharagpur Research Park</div>
+                  </div>
+                  <div class="exp-card-date">May &ndash; Jul 2025 &middot; Kolkata</div>
+                </div>
+                <div class="exp-card-body">
+                  <ul>
+                    <li>Worked in the Acoustic and Quantum Sensing Lab on industrial R&amp;D problems involving pipeline diagnostics and ball mill wear analysis.</li>
+                    <li>Modeled acoustic sensing data and applied deep learning for pipeline leak identification, resulting in a publication in IEEE Sensors Letters.</li>
+                  </ul>
+                </div>
+                <div class="exp-card-footer">
+                  <span class="exp-badge primary">IEEE Publication</span>
+                  <span class="exp-badge muted">Deep Learning</span>
+                  <span class="exp-badge">Acoustic Sensing</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Berkeley -->
+            <div class="exp-node-wrap">
+              <span class="exp-node node-dim" aria-hidden="true"></span>
+              <div class="exp-card lucid-glass glass-card reveal">
+                <div class="exp-card-header">
+                  <div>
+                    <div class="exp-card-title">UC Berkeley REYES Research Fellow</div>
+                    <div class="exp-card-place">Temple University (Remote), under Dr. Martha Constantinou</div>
+                  </div>
+                  <div class="exp-card-date">Jul &ndash; Aug 2024</div>
+                </div>
+                <div class="exp-card-body">
+                  <p>Conducted research on hadron structure using numerical simulations of Quantum Chromodynamics (QCD) through the UC Berkeley REYES program.</p>
+                </div>
+                <div class="exp-card-footer">
+                  <span class="exp-badge primary">UC Berkeley REYES</span>
+                  <span class="exp-badge muted">Lattice QCD</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- IISc -->
+            <div class="exp-node-wrap">
+              <span class="exp-node" aria-hidden="true"></span>
+              <div class="exp-card lucid-glass glass-card reveal">
+                <div class="exp-card-header">
+                  <div>
+                    <div class="exp-card-title">INSA&ndash;IASc&ndash;NASI Summer Research Fellow</div>
+                    <div class="exp-card-place">Indian Institute of Science (IISc), Bengaluru, Dept. of Mathematics</div>
+                  </div>
+                  <div class="exp-card-date">May &ndash; Jul 2024 &middot; Bangalore</div>
+                </div>
+                <div class="exp-card-body">
+                  <p>Worked under Dr. Arvind Ayyer on the theory of Markov processes, focusing on Markov Chain Monte Carlo (MCMC) simulations of the 1D Ising model.</p>
+                </div>
+                <div class="exp-card-footer">
+                  <span class="exp-badge primary">IISc Bengaluru</span>
+                  <span class="exp-badge muted">MCMC</span>
+                  <span class="exp-badge">Ising Model</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- RAWS -->
+            <div class="exp-node-wrap">
+              <span class="exp-node node-dim" aria-hidden="true"></span>
+              <div class="exp-card lucid-glass glass-card reveal">
+                <div class="exp-card-header">
+                  <div>
+                    <div class="exp-card-title">RAWS Winter Scholar</div>
+                    <div class="exp-card-place">IUCAA&ndash;NCRA TIFR, Pune</div>
+                  </div>
+                  <div class="exp-card-date">Dec 2023 &middot; Pune</div>
+                </div>
+                <div class="exp-card-body">
+                  <p>Attended the Radio Astronomy Winter School (RAWS 2023), covering fundamentals of radio astronomy with hands-on observational experiments.</p>
+                </div>
+                <div class="exp-card-footer">
+                  <span class="exp-badge muted">NCRA-TIFR</span>
+                  <span class="exp-badge">Radio Astronomy</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div style="margin-top:1.4rem;">
-          <a href="/reading/" class="btn-outline" style="font-size:0.78rem;padding:0.6rem 1.25rem;">Full Bookshelf &rarr;</a>
-        </div>
-      </div>
-
-      <!-- ACADEMIC -->
-      <div class="rw-col reveal">
-        <div class="section-header-glass">
-          <div class="section-label">Academic Stack</div>
-          <h2 class="section-heading kinetic-title">On the <em>Desk</em></h2>
-        </div>
-
-        <div class="rw-paper-panel lucid-glass">
-          <div class="rw-paper-item">
-            <div class="rw-paper-dot rw-dot-reading"></div>
-            <div>
-              <div class="rw-paper-title">Bogoliubov Quasiparticles in Superconducting Qubits</div>
-              <div class="rw-paper-author">Glazman, Catelani &middot; SciPost Physics Lecture Notes 2021</div>
+        <!-- EDUCATION PANEL -->
+        <div class="cv-panel" id="panel-education">
+          <div class="edu-card lucid-glass glass-card reveal">
+            <div class="edu-card-header">
+              <div class="edu-degree">BS&ndash;MS Dual Degree, Physics Major</div>
+              <div class="edu-grade">CGPA 9.48 / 10</div>
             </div>
-            <span class="rw-paper-status rw-status-reading">Reading</span>
-          </div>
-
-          <div class="rw-paper-item">
-            <div class="rw-paper-dot rw-dot-reading"></div>
-            <div>
-              <div class="rw-paper-title">Nonequilibrium physics of brain dynamics</div>
-              <div class="rw-paper-author">Nartallo-Kaluarachchi et al. &middot; Physics Reports 2026</div>
+            <div class="edu-inst">Indian Institute of Science Education and Research (IISER) Bhopal</div>
+            <div class="edu-date">Dec 2022 &ndash; May 2027 (Expected)</div>
+            <div class="edu-courses-label">Relevant Coursework</div>
+            <div class="edu-tag-wrap">
+              <span class="edu-tag">Quantum Field Theory</span>
+              <span class="edu-tag">Advanced Quantum Mechanics</span>
+              <span class="edu-tag">Condensed Matter Physics</span>
+              <span class="edu-tag">Magnetism &amp; Superconductivity</span>
+              <span class="edu-tag">Decoherence &amp; Open Quantum Systems</span>
+              <span class="edu-tag">Statistical Mechanics</span>
+              <span class="edu-tag">Electrodynamics</span>
+              <span class="edu-tag">Group Theory</span>
+              <span class="edu-tag">Differentiable Manifolds &amp; Lie Groups</span>
+              <span class="edu-tag">Mathematical Methods</span>
+              <span class="edu-tag">Complex Variables</span>
+              <span class="edu-tag">Numerical Methods</span>
             </div>
-            <span class="rw-paper-status rw-status-reading">Reading</span>
           </div>
 
-          <div class="rw-paper-item">
-            <div class="rw-paper-dot rw-dot-queue"></div>
-            <div>
-              <div class="rw-paper-title">Quantum Cognition</div>
-              <div class="rw-paper-author">Pothos, Busemeyer &middot; Annual Review of Psychology 2022</div>
+          <div class="edu-card lucid-glass glass-card reveal">
+            <div class="edu-card-header">
+              <div class="edu-degree">Higher Secondary (ISC, Class XII)</div>
+              <div class="edu-grade">98.75%</div>
             </div>
-            <span class="rw-paper-status rw-status-queue">Queue</span>
+            <div class="edu-inst">St. Xavier's Institution, Kolkata</div>
+            <div class="edu-date">May 2020 &ndash; Apr 2022</div>
           </div>
 
-          <div class="rw-paper-item">
-            <div class="rw-paper-dot rw-dot-queue"></div>
-            <div>
-              <div class="rw-paper-title">Dynamical Systems in Neuroscience</div>
-              <div class="rw-paper-author">Eugene M. Izhikevich &middot; Textbook 2007</div>
+          <div class="edu-card lucid-glass glass-card reveal">
+            <div class="edu-card-header">
+              <div class="edu-degree">Secondary (ICSE, Class X)</div>
+              <div class="edu-grade">98%</div>
             </div>
-            <span class="rw-paper-status rw-status-queue">Queue</span>
+            <div class="edu-inst">St. Xavier's Institution, Kolkata</div>
+            <div class="edu-date">Jun 2011 &ndash; Apr 2020</div>
           </div>
         </div>
 
-        <div style="margin-top:1.4rem;">
-          <a href="/reading/#academic" class="btn-outline" style="font-size:0.78rem;padding:0.6rem 1.25rem;">Full Reading Stack &rarr;</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- COURSES WIDGET -->
-<section class="section" id="courses-widget">
-  <div class="section-inner">
-    <div class="section-header-glass">
-      <div class="section-label">Academic Record</div>
-      <h2 class="section-heading kinetic-title">Current <em>Coursework</em></h2>
-    </div>
-
-    <div class="cw-widget lucid-glass reveal">
-      <div class="cw-top">
-        <div>
-          <div class="cw-label">Upcoming &middot; 2026-2027 Semester II</div>
-          <div class="cw-sem-title">Semester <em>X</em> &middot; BS-MS Physics</div>
-        </div>
-      </div>
-
-      <div class="cw-divider"></div>
-
-      <div class="cw-course-list">
-        <div class="cw-row">
-          <span class="cw-code">PHY599B</span>
-          <span class="cw-name">MS Thesis (Part II)</span>
-          <span class="cw-credits">14 cr</span>
-        </div>
-        <div class="cw-row">
-          <span class="cw-code">PHY626</span>
-          <span class="cw-name">Electronic Structure of Materials</span>
-          <span class="cw-credits">4 cr</span>
-        </div>
-        <div class="cw-row">
-          <span class="cw-code">PHY614</span>
-          <span class="cw-name">Advanced Condensed Matter Physics</span>
-          <span class="cw-credits">4 cr</span>
-        </div>
-      </div>
-
-      <div class="cw-footer-row">
-        <div class="cw-progress-wrap">
-          <div class="cw-progress-label">
-            <span>Programme Progress</span>
-            <span>Sem 10 of 10 &middot; 22 cr</span>
+        <!-- PUBLICATIONS PANEL -->
+        <div class="cv-panel" id="panel-publications">
+          <div class="pub-card lucid-glass glass-card reveal">
+            <div class="pub-year">2026</div>
+            <div class="pub-title">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</div>
+            <div class="pub-authors"><strong>Samriddha Ganguly</strong></div>
+            <div class="pub-venue">Journal of Physics: Condensed Matter, 38, 075801 (2026) &middot; Focus Issue on Topological Physics</div>
+            <div class="pub-badges">
+              <a class="badge badge-primary" href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank">DOI &#8599;</a>
+              <span class="badge">Focus Issue</span>
+              <span class="badge">Solo Author</span>
+            </div>
           </div>
-          <div class="cw-progress-bar">
-            <div class="cw-progress-fill"></div>
+
+          <div class="pub-card lucid-glass glass-card reveal">
+            <div class="pub-year">2025</div>
+            <div class="pub-title">A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning</div>
+            <div class="pub-authors">Mayukh Biswas; Aditya Narayan; Debaudh Ghosh; <strong>Samriddha Ganguly</strong>; Raj Rakshit; Chirabrata Bhaumik</div>
+            <div class="pub-venue">IEEE Sensors Letters, 10(1) (2025) &middot; doi:10.1109/LSENS.2025.3638602</div>
+            <div class="pub-badges">
+              <a class="badge badge-primary" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank">DOI &#8599;</a>
+              <span class="badge">IEEE</span>
+            </div>
           </div>
         </div>
-        <a href="/courses/" class="btn-outline" style="font-size:0.78rem;padding:0.58rem 1.25rem;white-space:nowrap;">
-          Full Course Record &rarr;
-        </a>
-      </div>
+
+        <!-- AWARDS PANEL -->
+        <div class="cv-panel" id="panel-awards">
+          <div class="award-grid">
+            <div class="award-card lucid-glass glass-card reveal">
+              <div class="award-top">
+                <div class="award-year">2025</div>
+                <div class="award-amount notable">&#8377;50,000</div>
+              </div>
+              <div class="award-name">TCS Research and Innovation Fellowship</div>
+            </div>
+            <div class="award-card lucid-glass glass-card reveal">
+              <div class="award-top">
+                <div class="award-year">2024</div>
+                <div class="award-amount">&#8377;25,000</div>
+              </div>
+              <div class="award-name">INSA&ndash;IASc&ndash;NASI Summer Research Fellowship</div>
+            </div>
+            <div class="award-card lucid-glass glass-card reveal">
+              <div class="award-top">
+                <div class="award-year">2023</div>
+                <div class="award-amount">&#8377;5,000</div>
+              </div>
+              <div class="award-name">CNR Rao Education Foundation Prize (Highest First-Semester CPI, IISER Bhopal)</div>
+            </div>
+            <div class="award-card lucid-glass glass-card reveal">
+              <div class="award-top">
+                <div class="award-year">2022</div>
+                <div class="award-amount notable">&#8377;3,00,000</div>
+              </div>
+              <div class="award-name">DST INSPIRE Fellowship (Govt. of India)</div>
+            </div>
+            <div class="award-card lucid-glass glass-card reveal">
+              <div class="award-top">
+                <div class="award-year">2022</div>
+                <div class="award-amount">&mdash;</div>
+              </div>
+              <div class="award-name">Academic Excellence in Higher Secondary (AIR 5, ISC Examination)</div>
+            </div>
+            <div class="award-card lucid-glass glass-card reveal">
+              <div class="award-top">
+                <div class="award-year">2020</div>
+                <div class="award-amount notable">&#8377;40,000</div>
+              </div>
+              <div class="award-name">JBNSTS Junior Fellowship (Govt. of West Bengal)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POSITIONS PANEL -->
+        <div class="cv-panel" id="panel-positions">
+          <div class="pos-grid">
+            <div class="pos-card lucid-glass glass-card reveal">
+              <div class="pos-role">Secretary, Science Council</div>
+              <div class="pos-org">IISER Bhopal</div>
+              <div class="pos-date">2024 &ndash; 2025</div>
+            </div>
+            <div class="pos-card lucid-glass glass-card reveal">
+              <div class="pos-role">Student Mentor</div>
+              <div class="pos-org">Student Development Council, IISER Bhopal</div>
+              <div class="pos-date">2023 &ndash; Present</div>
+            </div>
+            <div class="pos-card lucid-glass glass-card reveal">
+              <div class="pos-role">Quiz Club Core Committee</div>
+              <div class="pos-org">IISER Bhopal (Gold Medal, Inter-IISER Cultural Meet 2025)</div>
+              <div class="pos-date">2023 &ndash; Present</div>
+            </div>
+            <div class="pos-card lucid-glass glass-card reveal">
+              <div class="pos-role">Peer Counselor</div>
+              <div class="pos-org">Counselling Cell, IISER Bhopal</div>
+              <div class="pos-date">2023 &ndash; 2024</div>
+            </div>
+            <div class="pos-card lucid-glass glass-card reveal">
+              <div class="pos-role">Departmental Representative</div>
+              <div class="pos-org">Dept. of Mathematics, IISER Bhopal</div>
+              <div class="pos-date">2023 &ndash; 2024</div>
+            </div>
+            <div class="pos-card lucid-glass glass-card reveal">
+              <div class="pos-role">Math Circle Volunteer</div>
+              <div class="pos-org">Math Circle, IISER Bhopal</div>
+              <div class="pos-date">2023 &ndash; 2024</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECTS PANEL -->
+        <div class="cv-panel" id="panel-projects">
+          <a href="https://openboard-web.vercel.app/" target="_blank" class="proj-card lucid-glass glass-card reveal">
+            <div class="proj-tag-side">PROJECT</div>
+            <div class="proj-body">
+              <div class="proj-title">open_board</div>
+              <div class="proj-role">Co-Founder &amp; Lead Developer</div>
+              <div class="proj-desc">Peer-to-peer interdisciplinary seminar platform where students present projects and research to non-specialist audiences in live sessions.</div>
+            </div>
+            <div class="proj-action">OPEN &#8599;</div>
+          </a>
+
+          <a href="https://physicsiiserb.vercel.app/" target="_blank" class="proj-card lucid-glass glass-card reveal">
+            <div class="proj-tag-side">PLATFORM</div>
+            <div class="proj-body">
+              <div class="proj-title">A Hitchhiker's Guide to Physics @ IISERB</div>
+              <div class="proj-role">Lead Developer</div>
+              <div class="proj-desc">Departmental resource hub for physics majors at IISER Bhopal, featuring course guides, timetables, shared notes, and a domain-restricted student forum.</div>
+            </div>
+            <div class="proj-action">VISIT &#8599;</div>
+          </a>
+        </div>
+      </main>
     </div>
   </div>
 </section>
@@ -1879,7 +1897,7 @@
 
 <script>
   /* -------------------------------------------------------------------------
-     1. REACTIVE GLASS HEADER + MOBILE SHEET + SCROLL REVEAL + THEME
+     1. REACTIVE GLASS HEADER + MOBILE SHEET + SCROLL REVEAL + THEME + TABS
      ------------------------------------------------------------------------- */
   const topNav = document.getElementById('topNav');
   const navLinksWrap = document.getElementById('navLinksWrap');
@@ -1931,19 +1949,7 @@
     }
   });
 
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 45);
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.08 });
-  reveals.forEach(r => observer.observe(r));
-
-  // Theme toggle
+  // Theme toggle (exact home page sync with SGExtras)
   const themeBtn = document.getElementById('themeBtn');
   function applyTheme(isLight) {
     document.body.classList.toggle('light', isLight);
@@ -1965,8 +1971,15 @@
     if (document.body.classList.contains('light') !== isLight) applyTheme(isLight);
   });
 
-  // Cursor spotlight on research cards
-  document.querySelectorAll('.focus-card').forEach(card => {
+  // Expandable detail toggle
+  function toggleExtra(btn) {
+    btn.classList.toggle('open');
+    const extra = btn.nextElementSibling;
+    extra.classList.toggle('open');
+  }
+
+  // Cursor spotlight on glass cards
+  document.querySelectorAll('.glass-card').forEach(card => {
     card.addEventListener('pointermove', e => {
       const rect = card.getBoundingClientRect();
       card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
@@ -1974,17 +1987,43 @@
     }, { passive: true });
   });
 
-  // Subtle 3D tilt on hero portrait (desktop only)
-  const heroFrame = document.getElementById('heroPhotoFrame');
-  if (heroFrame && window.matchMedia('(hover: hover)').matches) {
-    heroFrame.addEventListener('pointermove', e => {
-      const r = heroFrame.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      heroFrame.style.transform = `perspective(700px) rotateY(${nx * 8}deg) rotateX(${-ny * 8}deg) translateY(-5px)`;
-    }, { passive: true });
-    heroFrame.addEventListener('pointerleave', () => { heroFrame.style.transform = ''; });
+  // Reliable scroll reveal (never stays blank on PC or mobile)
+  const reveals = document.querySelectorAll('.reveal');
+  function revealPanel(panel) {
+    if (!panel) return;
+    panel.querySelectorAll('.reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 45);
+    });
   }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 45);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.04 });
+  reveals.forEach(r => observer.observe(r));
+  revealPanel(document.querySelector('.cv-panel.active'));
+
+  // Tab switching
+  const tabs = document.querySelectorAll('.cv-tab');
+  const panels = document.querySelectorAll('.cv-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      const panel = document.getElementById('panel-' + tab.dataset.panel);
+      panel.classList.add('active');
+      revealPanel(panel);
+    });
+  });
 
   /* -------------------------------------------------------------------------
      2. KINETIC ASCII-DECODE TITLE EFFECT
@@ -2039,32 +2078,23 @@
       requestAnimationFrame(step);
     }
 
-    const titles = document.querySelectorAll('.kinetic-title');
-    const titleObs = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          decodeTitle(entry.target, entry.target.classList.contains('hero-name') ? 680 : 520);
-          titleObs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.25 });
-
-    titles.forEach(t => {
-      titleObs.observe(t);
+    const title = document.querySelector('.kinetic-title');
+    if (title) {
+      decodeTitle(title, 680);
       if (window.matchMedia('(hover: hover)').matches) {
-        t.addEventListener('mouseenter', () => decodeTitle(t, 360));
+        title.addEventListener('mouseenter', () => decodeTitle(title, 360));
       }
-    });
+    }
   })();
 
   /* =========================================================================
-     3. HYPER-DENSE TAME IMPALA "CURRENTS" VORTEX-SHEDDING ASCII ENGINE
-        - Potential flow streamlines: psi(s, n) = n * (1 - R^2 / (s^2 + n^2))
-        - Diagonal laminar lines flowing top-left -> bottom-right
-        - 3D glossy metallic silver sphere rendered in dense ASCII
-        - Turbulent von Karman vortex shedding & wavy eddies in the wake
-        - Iconic crimson-magenta -> amber central streamline
-        - Tight micro-radius cursor deflection
+     3. ULTRA-DENSE "CURRENTS" VORTEX-SHEDDING + 3D TOPOLOGICAL CHROME TORUS
+        - Exact Home Page Currents potential flow + von Karman wake + iconic
+          crimson-magenta -> amber central streamline
+        - Replaces the Home Page chrome sphere with a raymarched 3D Metallic
+          Chrome Torus (genus-1 Brillouin/topological manifold) so the
+          streamlines deflect around and pass through its center
+        - Denser ASCII grid & richer, saturated Light Mode palette
      ========================================================================= */
   (() => {
     const canvas = document.getElementById('ascii-bg');
@@ -2080,19 +2110,18 @@
       return t * t * (3 - 2 * t);
     }
 
-    // Diagonal flow basis (top-left -> bottom-right, ~48 deg like the album cover)
+    // Diagonal flow basis (top-left -> bottom-right, matching Home Page)
     const ANGLE = 0.84;
     const COS_A = Math.cos(ANGLE);
     const SIN_A = Math.sin(ANGLE);
 
     let width = 0, height = 0, dpr = 1;
-    let cols = 0, rows = 0, cellW = 5.8, cellH = 7.4, fontSize = 7.0;
+    let cols = 0, rows = 0, cellW = 4.9, cellH = 6.2, fontSize = 6.2;
     let isMobile = false;
 
-    // 9 batched color buckets for crisp, ultra-fast rendering
+    // 9 batched color buckets (exact Home Page structure, richer Light Mode saturation)
     const buckets = Array.from({ length: 9 }, () => ({ ch: [], x: [], y: [] }));
 
-    // Tight, precise cursor interaction
     const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, energy: 0, target: 0 };
     let scrollProg = 0;
     let smoothScroll = 0;
@@ -2114,16 +2143,16 @@
       isMobile = width <= 680;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      // Very, very dense monospace grid so the parallel Currents lines look razor-sharp
+      // Denser monospace grid than home page for razor-sharp streamlines & torus chrome
       if (isMobile) {
-        fontSize = 6.2; cellW = 6.2; cellH = 7.6;
+        fontSize = 5.6; cellW = 5.4; cellH = 6.7;
       } else if (width <= 1100) {
-        fontSize = 6.6; cellW = 6.0; cellH = 7.4;
+        fontSize = 5.9; cellW = 5.1; cellH = 6.4;
       } else {
-        fontSize = 6.8; cellW = 5.6; cellH = 7.0;
+        fontSize = 6.1; cellW = 4.7; cellH = 6.0;
       }
 
-      const maxCells = isMobile ? 5400 : 23500;
+      const maxCells = isMobile ? 6800 : 30000;
       const est = (width / cellW) * (height / cellH);
       if (est > maxCells) {
         const s = Math.sqrt(est / maxCells);
@@ -2168,6 +2197,56 @@
       }
     });
 
+    // Fast analytic raymarcher for a 3D rotating glossy chrome torus
+    // Returns shade in [0, 1] if hit, or -1 if ray passes outside/through the torus hole
+    function traceChromeTorus(nx, ny, cX, sX, cY, sY) {
+      const R_MAJ = 0.72;
+      const R_MIN = 0.30;
+      let z = 1.65;
+
+      for (let step = 0; step < 12; step++) {
+        // Rotate (nx, ny, z) into torus local frame
+        const x1 = nx * cY + z * sY;
+        const z1 = -nx * sY + z * cY;
+        const y2 = ny * cX - z1 * sX;
+        const z2 = ny * sX + z1 * cX;
+
+        const qx = Math.hypot(x1, z2) - R_MAJ;
+        const d = Math.hypot(qx, y2) - R_MIN;
+
+        if (d < 0.012) {
+          // Exact analytical normal in torus local space
+          const rXZ = Math.hypot(x1, z2) || 1e-4;
+          const lnx = (x1 / rXZ) * qx;
+          const lny = y2;
+          const lnz = (z2 / rXZ) * qx;
+          const invLen = 1 / (Math.hypot(lnx, lny, lnz) || 1);
+          const ux = lnx * invLen;
+          const uy = lny * invLen;
+          const uz = lnz * invLen;
+
+          // Rotate normal back to camera space
+          const ny1 = uy * cX + uz * sX;
+          const nz1 = -uy * sX + uz * cX;
+          const wnx = ux * cY - nz1 * sY;
+          const wny = ny1;
+          const wnz = ux * sY + nz1 * cY;
+
+          // Studio chrome lighting matching Home Page sphere
+          const diff1 = clamp(wnx * -0.45 + wny * -0.58 + wnz * 0.68, 0, 1);
+          const spec1 = Math.pow(clamp(wnx * -0.32 + wny * -0.46 + wnz * 0.83, 0, 1), 16);
+          const spec2 = Math.pow(clamp(wnx * 0.28 + wny * -0.50 + wnz * 0.82, 0, 1), 24) * 0.65;
+          const rim = Math.pow(clamp(1 - Math.abs(wnz), 0, 1), 2.2) * 0.40;
+
+          return clamp(0.14 + diff1 * 0.54 + spec1 * 0.96 + spec2 + rim, 0, 1);
+        }
+
+        z -= d;
+        if (z < -1.45) return -1;
+      }
+      return -1;
+    }
+
     let lastFrame = 0;
     function render(nowMs) {
       const t = nowMs * 0.001;
@@ -2185,19 +2264,27 @@
       }
 
       const minDim = Math.min(width, height);
-      // Chrome sphere positioned like the Currents cover (lower-center-right, gently gliding on scroll)
-      const sphereX = width * (isMobile ? 0.56 : 0.58) + Math.sin(t * 0.45) * 8;
-      const sphereY = height * (0.62 - smoothScroll * 0.14) + Math.cos(t * 0.38) * 6;
-      const sphereR = minDim * (isMobile ? 0.155 : 0.175);
-      const sphereR2 = sphereR * sphereR;
+      // 3D Topological Chrome Torus positioned like the Currents cover centerpiece
+      const centerX = width * (isMobile ? 0.55 : 0.61) + Math.sin(t * 0.42) * 8;
+      const centerY = height * (0.58 - smoothScroll * 0.14) + Math.cos(t * 0.36) * 6;
+      const flowR = minDim * (isMobile ? 0.17 : 0.195);
+      const flowR2 = flowR * flowR;
+      const boundR = flowR * 1.12;
+      const boundR2 = boundR * boundR;
+      const invFlowR = 1 / Math.max(1, flowR);
 
-      // Tight micro-cursor vortex radius
+      // Smooth 3D tumbling angles for the torus
+      const angX = 0.72 + Math.sin(t * 0.28) * 0.22;
+      const angY = t * 0.36 + smoothScroll * 0.9;
+      const cX = Math.cos(angX), sX = Math.sin(angX);
+      const cY = Math.cos(angY), sY = Math.sin(angY);
+
       const touchR = isMobile ? 32 : 48;
       const touchR2 = touchR * touchR;
       const hasPointer = pointer.energy > 0.02;
 
-      // Spatial frequency of the parallel laminar streamlines
-      const lineFreq = isMobile ? 0.26 : 0.22;
+      // Slightly higher streamline frequency for denser Currents waves
+      const lineFreq = isMobile ? 0.29 : 0.25;
 
       for (let r = 0; r < rows; r++) {
         const y = (r + 0.5) * cellH;
@@ -2205,69 +2292,55 @@
         for (let c = 0; c < cols; c++) {
           const x = (c + 0.5) * cellW;
 
-          const dx = x - sphereX;
-          const dy = y - sphereY;
+          const dx = x - centerX;
+          const dy = y - centerY;
           const dist2 = dx * dx + dy * dy;
 
-          // ── 1. GLOSSY 3D METALLIC SILVER SPHERE ──
-          if (dist2 < sphereR2) {
-            const nx = dx / sphereR;
-            const ny = dy / sphereR;
-            const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+          // ── 1. GLOSSY 3D METALLIC CHROME TORUS (CV / TOPOLOGY CENTERPIECE) ──
+          if (dist2 < boundR2) {
+            const shade = traceChromeTorus(dx * invFlowR, dy * invFlowR, cX, sX, cY, sY);
+            if (shade >= 0) {
+              let ch = '.';
+              let bucket = 6; // dark chrome
+              if (shade > 0.85) {
+                ch = '@';
+                bucket = 8; // crisp specular highlight
+              } else if (shade > 0.66) {
+                ch = '#';
+                bucket = 7; // polished silver
+              } else if (shade > 0.45) {
+                ch = '+';
+                bucket = 7;
+              } else if (shade > 0.27) {
+                ch = ':';
+                bucket = 6;
+              } else {
+                ch = '.';
+                bucket = 6;
+              }
 
-            // Key studio light (upper-left) + secondary rim light (lower-right)
-            const diff1 = clamp(nx * -0.45 + ny * -0.58 + nz * 0.68, 0, 1);
-            const spec1 = Math.pow(clamp(nx * -0.32 + ny * -0.46 + nz * 0.83, 0, 1), 16);
-            const spec2 = Math.pow(clamp(nx * 0.25 + ny * -0.52 + nz * 0.82, 0, 1), 28) * 0.65;
-            const rim = Math.pow(1 - nz, 2.4) * 0.35;
-
-            const shade = clamp(0.14 + diff1 * 0.52 + spec1 * 0.95 + spec2 + rim, 0, 1);
-
-            let ch = '.';
-            let bucket = 6; // dark chrome
-            if (shade > 0.86) {
-              ch = '@';
-              bucket = 8; // pure white specular highlight
-            } else if (shade > 0.68) {
-              ch = '#';
-              bucket = 7; // bright polished silver
-            } else if (shade > 0.46) {
-              ch = '+';
-              bucket = 7;
-            } else if (shade > 0.28) {
-              ch = ':';
-              bucket = 6;
-            } else {
-              ch = '.';
-              bucket = 6;
+              const b = buckets[bucket];
+              b.ch.push(ch);
+              b.x.push(x);
+              b.y.push(y);
+              continue;
             }
-
-            const b = buckets[bucket];
-            b.ch.push(ch);
-            b.x.push(x);
-            b.y.push(y);
-            continue;
           }
 
           // ── 2. POTENTIAL FLOW + VON KARMAN VORTEX SHEDDING STREAMLINES ──
-          // Rotate into flow coordinates: s = along diagonal flow, n = perpendicular to flow
           const s = dx * COS_A + dy * SIN_A;
           const n = -dx * SIN_A + dy * COS_A;
 
-          // Exact 2D potential flow stream function around cylinder/sphere
-          const psiLaminar = n * (1 - sphereR2 / Math.max(sphereR2 * 1.01, dist2));
+          const psiLaminar = n * (1 - flowR2 / Math.max(flowR2 * 1.01, dist2));
 
-          // Turbulent wake turbulence downstream (s > -0.15 * sphereR) and near/below sphere
-          const wakeStart = smoothstep(-sphereR * 0.35, sphereR * 0.95, s);
-          const wakeSpread = Math.exp(-(n * n) / (2 * Math.pow(sphereR * (1.25 + Math.max(0, s) / (sphereR * 1.8)), 2)));
+          const wakeStart = smoothstep(-flowR * 0.35, flowR * 0.95, s);
+          const wakeSpread = Math.exp(-(n * n) / (2 * Math.pow(flowR * (1.25 + Math.max(0, s) / (flowR * 1.8)), 2)));
           const wakeEnv = wakeStart * wakeSpread;
 
-          // Animated wavy von Karman eddies in the wake
-          const eddy1 = Math.sin(s * 0.036 - t * 2.2 + Math.sin(n * 0.045) * 1.6) * sphereR * 0.44;
-          const eddy2 = Math.cos(s * 0.062 - t * 3.1 - n * 0.052) * sphereR * 0.22;
+          const eddy1 = Math.sin(s * 0.036 - t * 2.2 + Math.sin(n * 0.045) * 1.6) * flowR * 0.44;
+          const eddy2 = Math.cos(s * 0.062 - t * 3.1 - n * 0.052) * flowR * 0.22;
           let psi = psiLaminar + wakeEnv * (eddy1 + eddy2);
 
-          // Tight localized cursor deflection
           if (hasPointer) {
             const pdx = x - pointer.x;
             const pdy = y - pointer.y;
@@ -2280,35 +2353,29 @@
 
           // ── 3. ICONIC CENTRAL CRIMSON -> AMBER STREAMLINE (psi ~ 0) ──
           const distCenter = Math.abs(psi);
-          const centerBand = sphereR * (s > sphereR * 0.6 ? 0.20 : 0.11);
+          const centerBand = flowR * (s > flowR * 0.6 ? 0.21 : 0.115);
 
           let ch = '';
           let bucket = -1;
 
           if (distCenter < centerBand) {
             const core = 1 - distCenter / centerBand;
-            ch = core > 0.55 ? '#' : '=';
-            // Transitions from vivid crimson-magenta upstream to warm amber-gold in the downstream curl
-            if (s > sphereR * 1.15) {
-              bucket = 5; // Amber-gold tail
-            } else {
-              bucket = 4; // Crimson-magenta central stream
-            }
+            ch = core > 0.52 ? '#' : '=';
+            bucket = s > flowR * 1.15 ? 5 : 4;
           } else {
-            // ── 4. DENSE PARALLEL LAMINAR & TURBULENT STREAMLINE RIDGES ──
+            // ── 4. HYPER-DENSE PARALLEL LAMINAR & TURBULENT STREAMLINE RIDGES ──
             const wave = Math.sin(psi * lineFreq - t * 0.55);
-            // Upper-right subtle depth fade (like the dark top-right corner of the album cover)
-            const cornerFade = 1 - smoothstep(0.15, 0.95, (x / width) * 0.75 + (1 - y / height) * 0.65) * 0.48;
+            const cornerFade = 1 - smoothstep(0.15, 0.95, (x / width) * 0.75 + (1 - y / height) * 0.65) * 0.44;
 
-            if (wave > 0.52) {
-              ch = wave > 0.84 ? '=' : (wakeEnv > 0.25 ? '~' : '/');
-              bucket = cornerFade > 0.72 ? 3 : 2; // Crisp bright silver-lavender ridge
-            } else if (wave > 0.05) {
+            if (wave > 0.48) {
+              ch = wave > 0.82 ? '=' : (wakeEnv > 0.25 ? '~' : '/');
+              bucket = cornerFade > 0.70 ? 3 : 2;
+            } else if (wave > -0.02) {
               ch = ':';
-              bucket = 1; // Mid violet-slate slope
-            } else if (wave > -0.45) {
+              bucket = 1;
+            } else if (wave > -0.55) {
               ch = '·';
-              bucket = 0; // Deep plum/charcoal trough
+              bucket = 0;
             }
           }
 
@@ -2328,26 +2395,26 @@
 
       const palette = isLight
         ? [
-            'rgba(96, 84, 126, 0.16)',   // 0: Soft lavender trough
-            'rgba(84, 72, 118, 0.30)',   // 1: Mid plum-slate streamline
-            'rgba(58, 48, 86, 0.44)',    // 2: Deeper streamline crest
-            'rgba(34, 28, 52, 0.56)',    // 3: Crisp primary streamline ridge
-            'rgba(212, 34, 78, 0.72)',   // 4: Currents crimson-magenta center stream
-            'rgba(222, 134, 22, 0.76)',  // 5: Currents amber-gold downstream curl
-            'rgba(62, 60, 74, 0.52)',    // 6: Sphere dark chrome
-            'rgba(128, 126, 142, 0.68)', // 7: Sphere mid polished silver
-            'rgba(255, 255, 255, 0.96)'  // 8: Sphere specular highlight
+            'rgba(108, 72, 168, 0.34)',  // 0: Saturated lavender-violet trough
+            'rgba(92, 52, 158, 0.54)',   // 1: Saturated Currents purple slope
+            'rgba(66, 36, 128, 0.70)',   // 2: Deep royal-violet crest
+            'rgba(34, 20, 68, 0.84)',    // 3: Razor-sharp dark violet-ink ridge
+            'rgba(226, 22, 74, 0.92)',   // 4: Vivid saturated crimson-magenta stream
+            'rgba(232, 126, 12, 0.94)',  // 5: Vivid saturated amber-gold curl
+            'rgba(48, 44, 64, 0.76)',    // 6: Torus dark gunmetal chrome
+            'rgba(104, 98, 128, 0.86)',  // 7: Torus mid metallic silver-slate
+            'rgba(22, 18, 36, 0.96)'     // 8: High-contrast crisp specular edge
           ]
         : [
-            'rgba(82, 62, 118, 0.24)',   // 0: Deep violet trough
-            'rgba(126, 102, 168, 0.40)', // 1: Currents purple streamline
-            'rgba(176, 162, 206, 0.56)', // 2: Pale lavender-silver crest
-            'rgba(232, 228, 242, 0.72)', // 3: Crisp silver-white streamline ridge
-            'rgba(238, 42, 86, 0.86)',   // 4: Currents crimson-magenta center stream
-            'rgba(248, 166, 38, 0.88)',  // 5: Currents amber-gold downstream curl
-            'rgba(88, 88, 98, 0.58)',    // 6: Sphere dark chrome
-            'rgba(182, 184, 194, 0.80)', // 7: Sphere polished silver
-            'rgba(255, 255, 255, 0.98)'  // 8: Sphere incandescent specular
+            'rgba(82, 62, 118, 0.28)',   // 0: Deep violet trough
+            'rgba(126, 102, 168, 0.44)', // 1: Currents purple streamline
+            'rgba(176, 162, 206, 0.60)', // 2: Pale lavender-silver crest
+            'rgba(232, 228, 242, 0.76)', // 3: Crisp silver-white streamline ridge
+            'rgba(238, 42, 86, 0.88)',   // 4: Currents crimson-magenta center stream
+            'rgba(248, 166, 38, 0.90)',  // 5: Currents amber-gold downstream curl
+            'rgba(88, 88, 98, 0.62)',    // 6: Torus dark chrome
+            'rgba(182, 184, 194, 0.84)', // 7: Torus polished silver
+            'rgba(255, 255, 255, 0.98)'  // 8: Torus incandescent specular
           ];
 
       for (let b = 0; b < 9; b++) {
