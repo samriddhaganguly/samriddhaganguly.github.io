@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="C_Im14mGfPaQwH1G1sTvueh9C_huqQwkSxNMBVBDMaA" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Samriddha's Portfolio</title>
+  <title>Samriddha Ganguly's Portfolio</title>
   <meta name="description" content="Samriddha Ganguly, BS-MS Physics at IISER Bhopal and CEA Grenoble. Research in unconventional superconductivity, topology, and quantum materials." />
   <meta property="og:title" content="Samriddha Ganguly" />
   <meta property="og:description" content="Research in condensed matter, topology, and quantum systems." />
@@ -16,106 +16,72 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="/site-extras.js" defer></script>
 
   <style>
     /* =========================================================================
-       DARK MODE:  INTERSTELLAR TESSERACT + TRANSLUCENT COBALT-AZURE KNOT
-       LIGHT MODE: WARM ALABASTER TESSERACT + VIBRANT COBALT-AZURE KNOT
+       DARK MODE:  HONED LAPIS LAZULI (ULTRAMARINE STONE, CALCITE & PYRITE)
+       LIGHT MODE: TRAVERTINE SANDSTONE (LIMESTONE GRAIN, LAPIS & OCHRE VEINS)
        ========================================================================= */
     :root {
       --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-      --bg: #070605;
-      --bg-well: rgba(10, 12, 18, 0.8);
-      --bg-panel: rgba(12, 16, 28, 0.82);
-      --bg-panel-hover: rgba(16, 26, 52, 0.94);
-      --bg-drawer: rgba(9, 12, 22, 0.9);
-      --bg-card: rgba(18, 28, 54, 0.48);
+      --bg: #060b1d;
+      --drawer-bg: rgba(7, 13, 33, 0.9);
+      --card-bg: rgba(12, 22, 54, 0.56);
+      --card-bg-hover: rgba(19, 34, 80, 0.78);
+      --recess-bg: rgba(5, 9, 24, 0.72);
 
-      --text: #f3f6fc;
-      --text-muted: rgba(218, 226, 244, 0.86);
-      --text-dim: rgba(172, 186, 214, 0.7);
+      --text: #f0f4ff;
+      --text-muted: rgba(210, 222, 248, 0.82);
+      --text-dim: rgba(154, 174, 218, 0.62);
 
-      /* Electric Cobalt-Azure matching the knot */
-      --accent: #3896ff;
-      --accent-bright: #82c8ff;
-      --accent-soft: rgba(24, 122, 255, 0.16);
-      --accent-border: rgba(96, 182, 255, 0.48);
-      --accent-glow: rgba(20, 114, 255, 0.38);
+      --accent: #e5b962;         /* Pyrite gold */
+      --accent-lapis: #5d8eff;   /* Lapis lazuli highlight */
+      --accent-soft: rgba(229, 185, 98, 0.13);
+      --accent-border: rgba(229, 185, 98, 0.42);
 
-      --border: rgba(216, 214, 208, 0.22);
-      --border-strong: rgba(112, 188, 255, 0.56);
-      --sheen: rgba(220, 238, 255, 0.26);
+      --border: rgba(176, 198, 244, 0.18);
+      --border-hover: rgba(229, 185, 98, 0.52);
 
-      --shadow-indent:
-        inset 0 2px 6px rgba(0, 1, 5, 0.92),
-        inset 0 -1px 0 rgba(214, 226, 250, 0.16),
-        0 1px 0 rgba(255, 255, 255, 0.04);
-      --shadow-lift:
-        0 16px 36px rgba(0, 2, 10, 0.84),
-        0 4px 20px var(--accent-glow),
-        inset 0 1px 0 rgba(222, 240, 255, 0.36);
-      --shadow-drawer:
-        0 34px 86px rgba(0, 2, 8, 0.9),
-        inset 0 1px 0 rgba(206, 226, 255, 0.18);
+      --hero-veil: radial-gradient(ellipse 58% 46% at 50% 42%, rgba(6, 11, 29, 0.72) 0%, rgba(6, 11, 29, 0.28) 62%, transparent 100%);
+      --btn-pocket: rgba(5, 10, 27, 0.58);
+      --btn-pocket-hover: rgba(10, 20, 52, 0.72);
+      --btn-primary-pocket: rgba(13, 27, 74, 0.66);
+      --btn-primary-hover: rgba(20, 40, 106, 0.78);
 
-      /* Nearly transparent glass Enter Home button tinted with the knot's blue tones */
-      --btn-home-bg: linear-gradient(135deg, rgba(22, 118, 255, 0.2) 0%, rgba(10, 62, 212, 0.26) 100%);
-      --btn-home-hover: linear-gradient(135deg, rgba(44, 140, 255, 0.34) 0%, rgba(16, 84, 238, 0.4) 100%);
-      --btn-home-border: rgba(114, 192, 255, 0.52);
-      --btn-home-shadow:
-        inset 0 2px 8px rgba(4, 24, 98, 0.48),
-        inset 0 -1px 0 rgba(164, 218, 255, 0.38),
-        0 6px 24px rgba(10, 66, 212, 0.26);
-      --btn-home-text: #eef6ff;
+      --shadow-drawer: 0 32px 84px rgba(1, 3, 12, 0.84), inset 0 1px 0 rgba(210, 224, 255, 0.16);
+      --shadow-card: inset 0 2px 6px rgba(1, 3, 12, 0.75), inset 0 -1px 0 rgba(200, 218, 255, 0.1);
     }
 
     [data-theme="light"] {
-      --bg: #f3f1ec;
-      --bg-well: rgba(246, 244, 240, 0.86);
-      --bg-panel: rgba(255, 255, 255, 0.88);
-      --bg-panel-hover: rgba(255, 255, 255, 0.98);
-      --bg-drawer: rgba(250, 249, 246, 0.94);
-      --bg-card: rgba(14, 42, 112, 0.045);
+      --bg: #f1ece2;
+      --drawer-bg: rgba(246, 242, 234, 0.94);
+      --card-bg: rgba(235, 228, 216, 0.62);
+      --card-bg-hover: rgba(255, 253, 249, 0.94);
+      --recess-bg: rgba(226, 218, 204, 0.66);
 
-      --text: #111520;
-      --text-muted: rgba(22, 28, 44, 0.84);
-      --text-dim: rgba(54, 62, 82, 0.68);
+      --text: #151b2c;
+      --text-muted: rgba(26, 34, 54, 0.8);
+      --text-dim: rgba(68, 72, 86, 0.64);
 
-      --accent: #0f62fe;
-      --accent-bright: #0043ce;
-      --accent-soft: rgba(15, 98, 254, 0.1);
-      --accent-border: rgba(15, 98, 254, 0.38);
-      --accent-glow: rgba(15, 98, 254, 0.22);
+      --accent: #1d3f9e;         /* Deep lapis ink on sandstone */
+      --accent-lapis: #9f6d24;   /* Raw ochre pyrite */
+      --accent-soft: rgba(29, 63, 158, 0.09);
+      --accent-border: rgba(29, 63, 158, 0.34);
 
-      --border: rgba(26, 22, 18, 0.18);
-      --border-strong: rgba(15, 98, 254, 0.48);
-      --sheen: rgba(255, 255, 255, 0.84);
+      --border: rgba(44, 38, 30, 0.16);
+      --border-hover: rgba(29, 63, 158, 0.44);
 
-      --shadow-indent:
-        inset 0 2px 5px rgba(24, 20, 14, 0.15),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.96),
-        0 1px 0 rgba(255, 255, 255, 0.86);
-      --shadow-lift:
-        0 14px 32px rgba(20, 22, 34, 0.18),
-        0 4px 16px var(--accent-glow),
-        inset 0 1px 0 rgba(255, 255, 255, 0.94);
-      --shadow-drawer:
-        0 28px 72px rgba(18, 20, 32, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      --hero-veil: radial-gradient(ellipse 60% 48% at 50% 42%, rgba(241, 236, 226, 0.82) 0%, rgba(241, 236, 226, 0.34) 64%, transparent 100%);
+      --btn-pocket: rgba(244, 240, 232, 0.66);
+      --btn-pocket-hover: rgba(252, 249, 243, 0.84);
+      --btn-primary-pocket: rgba(240, 236, 228, 0.76);
+      --btn-primary-hover: rgba(255, 253, 248, 0.9);
 
-      /* Nearly transparent blue-tinted glass on light mode */
-      --btn-home-bg: linear-gradient(135deg, rgba(15, 98, 254, 0.12) 0%, rgba(10, 68, 214, 0.18) 100%);
-      --btn-home-hover: linear-gradient(135deg, rgba(15, 98, 254, 0.22) 0%, rgba(10, 68, 214, 0.28) 100%);
-      --btn-home-border: rgba(15, 98, 254, 0.44);
-      --btn-home-shadow:
-        inset 0 2px 6px rgba(10, 44, 150, 0.14),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.86),
-        0 6px 18px rgba(15, 98, 254, 0.14);
-      --btn-home-text: #0a2d88;
+      --shadow-drawer: 0 28px 72px rgba(32, 26, 18, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-card: inset 0 2px 5px rgba(40, 32, 22, 0.1), inset 0 -1px 0 rgba(255, 255, 255, 0.9);
     }
 
     *, *::before, *::after {
@@ -127,20 +93,19 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
-      height: 100dvh;
-      overflow: hidden;
+      min-height: 100%;
+      min-height: 100dvh;
       background-color: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
       transition: background-color 0.45s ease, color 0.35s ease;
-      user-select: none;
     }
 
-    /* ── 3D INTERSTELLAR TESSERACT ASCII CANVAS ── */
-    #tesseract-ascii {
+    /* ── LAYER 0: PROCEDURAL MINERAL STONE TEXTURE (LAPIS / SANDSTONE) ── */
+    #mineral-texture {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -150,331 +115,242 @@
       display: block;
     }
 
-    /* Focused readability halo behind upper title + subtle atmospheric depth around center knot */
-    .ambient-vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 46% 17% at 50% 12%, rgba(7, 6, 5, 0.82) 0%, rgba(7, 6, 5, 0.28) 68%, transparent 100%),
-        radial-gradient(circle at 50% 53%, rgba(6, 16, 46, 0.44) 0%, rgba(5, 10, 28, 0.18) 28%, transparent 50%);
-      transition: background 0.45s ease;
-    }
-    [data-theme="light"] .ambient-vignette {
-      background:
-        radial-gradient(ellipse 48% 17% at 50% 12%, rgba(243, 241, 236, 0.92) 0%, rgba(243, 241, 236, 0.4) 68%, transparent 100%),
-        radial-gradient(circle at 50% 53%, rgba(243, 241, 236, 0.44) 0%, rgba(243, 241, 236, 0.12) 30%, transparent 52%);
-    }
-
-    /* ── 3D KNOT WEBGL STAGE ── */
-    #knot-canvas {
+    /* ── LAYER 1: ULTRA-DENSE INTERFERING ASCII STRINGS THAT MANIFEST THE UI ── */
+    #ascii-manifest {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 2;
+      z-index: 1;
+      pointer-events: none;
       display: block;
-      cursor: grab;
-      touch-action: none;
-    }
-    #knot-canvas:active {
-      cursor: grabbing;
     }
 
-    /* ── SURFACE-MOUNTED 3D KNOT NODES ── */
-    #knot-nodes-layer {
+    /* Soft localized mineral clearing behind hero typography */
+    .mineral-veil {
       position: fixed;
       inset: 0;
-      z-index: 12;
+      z-index: 2;
       pointer-events: none;
-      overflow: hidden;
+      background: var(--hero-veil);
+      transition: background 0.45s ease;
     }
 
-    /* ── MAGNETIC INDENTED-TO-LIFT BUTTON SYSTEM ── */
-    .m-btn {
+    /* ── LAYER 2: PAGE STAGE (BORDERLESS TYPOGRAPHY MANIFESTED BY ASCII) ── */
+    .stage {
+      position: relative;
+      z-index: 10;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(20px + env(safe-area-inset-top, 0px)) clamp(18px, 4.5vw, 48px) calc(22px + env(safe-area-inset-bottom, 0px));
+      transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    body.is-dissolving .stage,
+    body.is-dissolving .drawer-panel,
+    body.is-dissolving .drawer-backdrop {
+      opacity: 0 !important;
+      transform: scale(0.98);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Manifested ASCII Controls: no standard CSS border, shaped by the ASCII field */
+    .manifest-control {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      border-radius: 999px;
-      background: var(--bg-well);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-indent);
+      gap: 10px;
+      border: none;
+      outline: none;
+      background: var(--btn-pocket);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       color: var(--text);
       font-family: var(--font-sans);
-      font-size: 0.82rem;
-      font-weight: 500;
       text-decoration: none;
       cursor: pointer;
-      overflow: hidden;
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border-radius: 999px;
       transition:
         transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-        background 0.25s ease,
-        border-color 0.25s ease,
-        color 0.22s ease;
-    }
-    .m-btn::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 22%, var(--sheen) 50%, transparent 78%);
-      transform: translateX(-140%);
-      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-    .m-btn:hover {
-      transform: translateY(-2.5px);
-      background: var(--bg-panel-hover);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-lift);
-    }
-    .m-btn:hover::before {
-      transform: translateX(140%);
-    }
-    .m-btn:active {
-      transform: translateY(1px) scale(0.97);
-      box-shadow: var(--shadow-indent);
+        background-color 0.28s ease,
+        color 0.24s ease;
     }
 
-    /* Nearly transparent blue-tinted glass Enter Home button */
-    .m-btn-home {
-      background: var(--btn-home-bg);
-      border-color: var(--btn-home-border);
-      box-shadow: var(--btn-home-shadow);
-      color: var(--btn-home-text);
-      backdrop-filter: blur(14px) saturate(185%);
-      -webkit-backdrop-filter: blur(14px) saturate(185%);
+    .manifest-control:hover,
+    .manifest-control:focus-visible,
+    .manifest-control.is-active {
+      background: var(--btn-pocket-hover);
+      transform: translateY(-2px);
     }
-    .m-btn-home:hover {
-      background: var(--btn-home-hover);
-      border-color: rgba(146, 212, 255, 0.76);
-      color: var(--btn-home-text);
-      box-shadow:
-        0 14px 34px rgba(16, 98, 255, 0.36),
-        inset 0 1px 0 rgba(204, 234, 255, 0.56);
+    .manifest-control:active {
+      transform: translateY(1px) scale(0.98);
     }
 
-    /* Knot surface node button */
-    .knot-node {
-      position: absolute;
-      top: 0;
-      left: 0;
-      pointer-events: auto;
-      padding: 6px 13px 6px 9px;
-      border-radius: 999px;
-      background: var(--bg-well);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-indent);
-      backdrop-filter: blur(18px) saturate(170%);
-      -webkit-backdrop-filter: blur(18px) saturate(170%);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 0.77rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      white-space: nowrap;
-      will-change: transform, opacity;
-      transition:
-        background-color 0.24s ease,
-        border-color 0.24s ease,
-        box-shadow 0.28s ease,
-        color 0.22s ease;
-    }
-
-    .knot-node:hover,
-    .knot-node.is-target,
-    .knot-node.is-active {
-      background: var(--bg-panel-hover);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-lift);
-    }
-
-    .knot-node-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-      flex-shrink: 0;
-      transition: transform 0.25s ease, background-color 0.25s ease;
-    }
-    .knot-node:hover .knot-node-dot,
-    .knot-node.is-active .knot-node-dot {
-      transform: scale(1.28);
-      background: var(--accent-bright);
-      box-shadow: 0 0 12px var(--accent-bright);
-    }
-
-    .knot-node-idx {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      color: var(--text-dim);
-      letter-spacing: 0.04em;
-    }
-
-    /* ── MINIMAL TOP BAR ── */
-    .top-bar {
-      position: fixed;
-      top: calc(16px + env(safe-area-inset-top, 0px));
-      left: 0;
-      right: 0;
-      z-index: 25;
-      padding: 0 clamp(14px, 4vw, 36px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      pointer-events: none;
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-
-    .top-bar > * {
-      pointer-events: auto;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 15px;
-      border-radius: 999px;
-      background: var(--bg-well);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-indent);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
+    .brand-control {
+      padding: 10px 20px;
+      font-size: 0.86rem;
       font-weight: 500;
       letter-spacing: -0.01em;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: border-color 0.24s ease, background-color 0.24s ease;
-    }
-    .brand:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-panel-hover);
-    }
-    .brand-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .top-pill {
-      height: 35px;
-      padding: 0 14px;
+    .theme-control {
+      padding: 10px 18px;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .theme-control:hover {
+      color: var(--text);
     }
 
-    .top-home-btn {
-      height: 35px;
-      padding: 0 16px;
-      font-size: 0.8rem;
-    }
-
-    /* ── MINIMALIST UPPER IDENTITY HEADER ── */
-    .hero-header {
-      position: fixed;
-      top: calc(66px + env(safe-area-inset-top, 0px));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      width: min(calc(100vw - 32px), 680px);
+    /* ── CENTER SANCTUARY: HERO + PRIMARY PORTAL + 5 RESONANT SECTION NODES ── */
+    .center-hub {
+      width: 100%;
+      max-width: 960px;
+      margin: auto;
+      padding: 36px 0 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.45s ease, filter 0.45s ease;
     }
 
-    .hero-name {
+    .hero-block {
+      margin-bottom: clamp(30px, 5.5vh, 52px);
+      max-width: 620px;
+    }
+
+    .hero-title {
       margin: 0;
       font-family: var(--font-sans);
       font-weight: 400;
-      font-size: clamp(1.85rem, 4.2vw, 3.1rem);
-      letter-spacing: -0.025em;
-      line-height: 1.1;
+      font-size: clamp(2.45rem, 6vw, 4.55rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
       color: var(--text);
-      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.94);
-    }
-    [data-theme="light"] .hero-name {
-      text-shadow: 0 2px 22px rgba(243, 241, 236, 0.98);
     }
 
-    .hero-meta {
-      margin: 7px 0 0;
+    .hero-role {
+      display: block;
+      margin-top: 10px;
       font-family: var(--font-mono);
-      font-size: clamp(0.66rem, 1.25vw, 0.76rem);
-      letter-spacing: 0.08em;
+      font-weight: 400;
+      font-size: clamp(0.84rem, 1.6vw, 1.04rem);
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.94);
-    }
-    [data-theme="light"] .hero-meta {
-      text-shadow: 0 1px 16px rgba(243, 241, 236, 0.98);
+      color: var(--accent);
     }
 
-    /* ── SUBTLE BOTTOM PROMPT ── */
-    .bottom-hud {
-      position: fixed;
-      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 15;
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 15px;
-      border-radius: 999px;
-      background: var(--bg-well);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-indent);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+    .hero-subtitle {
+      margin: 18px auto 0;
+      max-width: 500px;
+      font-size: clamp(0.94rem, 1.55vw, 1.05rem);
+      font-weight: 300;
+      line-height: 1.66;
+      color: var(--text-muted);
+    }
+
+    /* Primary Portal: Enter Home (strongest ASCII interference locus) */
+    .primary-portal-wrap {
+      margin-bottom: clamp(28px, 5vh, 46px);
+    }
+
+    .primary-portal {
+      padding: 16px 38px;
+      background: var(--btn-primary-pocket);
+      font-size: 0.96rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .primary-portal:hover,
+    .primary-portal:focus-visible {
+      background: var(--btn-primary-hover);
+      transform: translateY(-3px);
+    }
+
+    .portal-arrow {
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      color: var(--accent);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .primary-portal:hover .portal-arrow {
+      transform: translateX(4px);
+    }
+
+    /* 5 Section Nodes manifested in a spacious constellation */
+    .module-constellation {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px 24px;
+    }
+
+    .module-node {
+      padding: 13px 24px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .node-code {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
       letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    /* ── BOTTOM FOOTER LINE ── */
+    .bottom-bar {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-dim);
-      pointer-events: none;
-      white-space: nowrap;
-      transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
-    /* ── BLURRED GLASS INSPECTION OVERLAY & DRAWER ── */
+    /* ── HONED STONE INSPECTION DRAWER / MODAL ── */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: rgba(4, 5, 10, 0.62);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(4, 7, 18, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.32s ease, visibility 0.32s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
     [data-theme="light"] .drawer-backdrop {
-      background: rgba(240, 238, 232, 0.66);
+      background: rgba(236, 230, 218, 0.68);
     }
     .drawer-backdrop.open {
       opacity: 1;
@@ -489,10 +365,10 @@
       z-index: 45;
       width: min(calc(100vw - 24px), 580px);
       max-height: min(82dvh, 660px);
-      border-radius: 20px;
-      background: var(--bg-drawer);
-      backdrop-filter: blur(32px) saturate(175%);
-      -webkit-backdrop-filter: blur(32px) saturate(175%);
+      border-radius: 18px;
+      background: var(--drawer-bg);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-drawer);
       display: flex;
@@ -500,9 +376,8 @@
       overflow: hidden;
       opacity: 0;
       visibility: hidden;
-      user-select: text;
       transition:
-        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.28s ease,
         visibility 0.28s ease;
     }
@@ -524,7 +399,7 @@
 
     .drawer-kicker {
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.67rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
@@ -533,7 +408,7 @@
     .drawer-title {
       margin: 4px 0 0;
       font-family: var(--font-sans);
-      font-size: 1.32rem;
+      font-size: 1.34rem;
       font-weight: 500;
       letter-spacing: -0.015em;
       color: var(--text);
@@ -550,10 +425,23 @@
     .drawer-icon-btn {
       width: 34px;
       height: 34px;
-      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--recess-bg);
+      box-shadow: var(--shadow-card);
+      color: var(--text-muted);
       font-family: var(--font-mono);
       font-size: 0.88rem;
-      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+    .drawer-icon-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      color: var(--text);
     }
 
     .drawer-tabs {
@@ -586,13 +474,12 @@
     }
     .drawer-tab:hover {
       color: var(--text);
-      background: var(--bg-card);
+      background: var(--card-bg);
     }
     .drawer-tab.active {
       color: var(--accent);
       border-color: var(--accent-border);
       background: var(--accent-soft);
-      box-shadow: var(--shadow-indent);
     }
 
     .drawer-body {
@@ -631,36 +518,33 @@
       text-transform: uppercase;
       letter-spacing: 0.1em;
       white-space: nowrap;
-      transition: opacity 0.2s ease;
     }
     .drawer-foot-link:hover {
       text-decoration: underline;
     }
 
-    /* Drawer Cards */
+    /* Module Cards inside Drawer */
     .mod-stack { display: flex; flex-direction: column; gap: 10px; }
     .mod-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
     .mod-card {
       padding: 13px 15px;
       border-radius: 12px;
-      background: var(--bg-well);
+      background: var(--card-bg);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-indent);
+      box-shadow: var(--shadow-card);
       text-decoration: none;
       color: inherit;
       display: block;
       transition:
-        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.24s ease,
-        background-color 0.24s ease,
-        box-shadow 0.26s ease;
+        background-color 0.24s ease;
     }
     a.mod-card:hover {
-      transform: translateY(-2.5px);
-      background: var(--bg-panel-hover);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-lift);
+      transform: translateY(-2px);
+      background: var(--card-bg-hover);
+      border-color: var(--border-hover);
     }
 
     .mod-card-kicker {
@@ -712,9 +596,8 @@
     .mod-chip {
       padding: 5px 11px;
       border-radius: 999px;
-      background: var(--bg-well);
+      background: var(--recess-bg);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-indent);
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--text);
@@ -732,20 +615,19 @@
       font-family: var(--font-mono);
       font-size: 0.69rem;
       text-decoration: none;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s ease;
     }
     .mod-doi-btn:hover {
       transform: translateY(-2px);
-      box-shadow: var(--shadow-lift);
     }
 
-    /* ── FLUID ASCII WAVE DISSOLVE TRANSITION ── */
+    /* ── FLUID ASCII INTERFERENCE DISSOLVE TRANSITION ── */
     #dissolve-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 95;
+      z-index: 90;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.16s ease;
@@ -755,48 +637,43 @@
       pointer-events: auto;
     }
 
-    body.is-dissolving .top-bar,
-    body.is-dissolving .hero-header,
-    body.is-dissolving .bottom-hud,
-    body.is-dissolving #knot-nodes-layer,
-    body.is-dissolving .drawer-panel,
-    body.is-dissolving .drawer-backdrop {
-      opacity: 0 !important;
-      filter: blur(8px);
-      pointer-events: none;
-    }
-
     /* ── MOBILE RESPONSIVE ── */
     @media (max-width: 720px) {
-      .brand {
-        padding: 6px 11px;
+      .brand-control {
+        padding: 8px 14px;
         font-size: 0.78rem;
-        gap: 7px;
       }
-      .hero-header {
-        top: calc(64px + env(safe-area-inset-top, 0px));
+      .theme-control {
+        padding: 8px 13px;
+        font-size: 0.64rem;
       }
-      .knot-node {
-        padding: 5px 10px 5px 8px;
-        font-size: 0.71rem;
-        gap: 6px;
+      .center-hub {
+        padding: 24px 0 20px;
       }
-      .knot-node-idx {
+      .hero-block {
+        margin-bottom: 28px;
+      }
+      .primary-portal-wrap {
+        margin-bottom: 24px;
+      }
+      .primary-portal {
+        padding: 14px 30px;
+        font-size: 0.9rem;
+      }
+      .module-constellation {
+        gap: 14px 14px;
+      }
+      .module-node {
+        padding: 11px 17px;
+        font-size: 0.8rem;
+      }
+      .bottom-bar {
+        justify-content: center;
+        text-align: center;
+        font-size: 0.6rem;
+      }
+      .bottom-bar .hide-sm {
         display: none;
-      }
-      .top-pill {
-        height: 32px;
-        padding: 0 10px;
-        font-size: 0.62rem;
-      }
-      .top-home-btn {
-        height: 32px;
-        padding: 0 12px;
-        font-size: 0.74rem;
-      }
-      .bottom-hud {
-        font-size: 0.59rem;
-        padding: 5px 12px;
       }
       .drawer-panel {
         top: auto;
@@ -805,7 +682,7 @@
         right: 0;
         width: 100%;
         max-height: 82dvh;
-        border-radius: 20px 20px 0 0;
+        border-radius: 18px 18px 0 0;
         border-left: none;
         border-right: none;
         border-bottom: none;
@@ -819,55 +696,77 @@
         grid-template-columns: 1fr;
       }
     }
-
-    @media (max-width: 390px) {
-      .brand {
-        font-size: 0.72rem;
-        padding: 6px 10px;
-      }
-      .top-home-btn {
-        padding: 0 10px;
-        font-size: 0.7rem;
-      }
-    }
   </style>
 </head>
 <body>
-  <!-- 3D Interstellar Tesseract ASCII Background (Sepia, Bronze, Ivory-Gold & Steel-Teal) -->
-  <canvas id="tesseract-ascii" aria-hidden="true"></canvas>
-  <div class="ambient-vignette" aria-hidden="true"></div>
+  <!-- Procedural Honed Stone Surface (Lapis Lazuli Dark / Travertine Sandstone Light) -->
+  <canvas id="mineral-texture" aria-hidden="true"></canvas>
 
-  <!-- Translucent Electric Cobalt-Azure Glass 3D Torus Knot -->
-  <canvas id="knot-canvas" aria-label="Interactive 3D topological knot"></canvas>
+  <!-- Ultra-Dense Interfering ASCII Strings Manifesting the Interactive Controls -->
+  <canvas id="ascii-manifest" aria-hidden="true"></canvas>
+  <div class="mineral-veil" aria-hidden="true"></div>
 
-  <!-- Surface-Anchored Interactive Knot Nodes -->
-  <div id="knot-nodes-layer" aria-label="Portfolio sections on knot surface"></div>
+  <!-- Main Stage -->
+  <div class="stage">
+    <header class="top-bar">
+      <a href="https://samriddhaganguly.github.io/" class="manifest-control brand-control" data-manifest="subtle">
+        <span>Samriddha's Portfolio</span>
+      </a>
 
-  <!-- Minimal Top Bar -->
-  <header class="top-bar">
-    <a href="https://samriddhaganguly.github.io/" class="brand">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span>Samriddha's Portfolio</span>
-    </a>
+      <button type="button" class="manifest-control theme-control" id="themeBtn" data-manifest="subtle" aria-label="Toggle Light or Dark theme">
+        <span id="themeLabel">Light</span>
+      </button>
+    </header>
 
-    <div class="top-actions">
-      <button type="button" class="m-btn top-pill magnetic" id="themeBtn" aria-label="Toggle Light or Dark theme">Light</button>
-      <a href="/home/" class="m-btn m-btn-home top-home-btn magnetic" id="homeBtn">Enter Home &rarr;</a>
-    </div>
-  </header>
+    <main class="center-hub">
+      <div class="hero-block">
+        <h1 class="hero-title">
+          Samriddha Ganguly
+          <span class="hero-role">BS-MS Physics</span>
+        </h1>
+        <p class="hero-subtitle">
+          Research in Quantum Matter. Physics geek and Overall Nerd!
+        </p>
+      </div>
 
-  <!-- Minimal Identity Header -->
-  <main class="hero-header">
-    <h1 class="hero-name">Samriddha Ganguly</h1>
-    <p class="hero-meta">BS-MS Physics &middot; IISER Bhopal &amp; CEA Grenoble</p>
-  </main>
+      <div class="primary-portal-wrap">
+        <a href="/home/" class="manifest-control primary-portal" id="enterHomeBtn" data-manifest="primary">
+          <span>Enter Home</span>
+          <span class="portal-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
 
-  <!-- Minimal Bottom Prompt -->
-  <div class="bottom-hud" id="bottomHud">
-    <span>Select a node on the knot</span>
+      <nav class="module-constellation" aria-label="Portfolio sections">
+        <button type="button" class="manifest-control module-node" data-module="0" data-manifest="node">
+          <span class="node-code">01</span>
+          <span>Profile</span>
+        </button>
+        <button type="button" class="manifest-control module-node" data-module="1" data-manifest="node">
+          <span class="node-code">02</span>
+          <span>Research</span>
+        </button>
+        <button type="button" class="manifest-control module-node" data-module="2" data-manifest="node">
+          <span class="node-code">03</span>
+          <span>Publications</span>
+        </button>
+        <button type="button" class="manifest-control module-node" data-module="3" data-manifest="node">
+          <span class="node-code">04</span>
+          <span>Archive</span>
+        </button>
+        <button type="button" class="manifest-control module-node" data-module="4" data-manifest="node">
+          <span class="node-code">05</span>
+          <span>Contact</span>
+        </button>
+      </nav>
+    </main>
+
+    <footer class="bottom-bar">
+      <span>IISER Bhopal &middot; CEA Grenoble</span>
+      <span class="hide-sm">23.26&deg; N, 77.41&deg; E &middot; 45.19&deg; N, 5.72&deg; E</span>
+    </footer>
   </div>
 
-  <!-- Blurred Glass Inspection Screen -->
+  <!-- Honed Mineral Inspection Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
   <section class="drawer-panel" id="drawerPanel" role="dialog" aria-modal="true" aria-labelledby="dpTitle">
     <div class="drawer-head">
@@ -876,9 +775,9 @@
         <h2 class="drawer-title" id="dpTitle">Samriddha Ganguly</h2>
       </div>
       <div class="drawer-head-actions">
-        <button type="button" class="m-btn drawer-icon-btn" id="drawerPrev" aria-label="Previous section">&larr;</button>
-        <button type="button" class="m-btn drawer-icon-btn" id="drawerNext" aria-label="Next section">&rarr;</button>
-        <button type="button" class="m-btn drawer-icon-btn" id="drawerClose" aria-label="Close panel">&times;</button>
+        <button type="button" class="drawer-icon-btn" id="drawerPrev" aria-label="Previous section">&larr;</button>
+        <button type="button" class="drawer-icon-btn" id="drawerNext" aria-label="Next section">&rarr;</button>
+        <button type="button" class="drawer-icon-btn" id="drawerClose" aria-label="Close panel">&times;</button>
       </div>
     </div>
 
@@ -891,7 +790,7 @@
     </div>
   </section>
 
-  <!-- Smooth ASCII Dissolve Transition Canvas -->
+  <!-- Smooth ASCII String Dissolve Overlay -->
   <canvas id="dissolve-canvas" aria-hidden="true"></canvas>
 
   <script>
@@ -899,7 +798,7 @@
       'use strict';
 
       /* ---------------------------------------------------------------------
-         1. PORTFOLIO CONTENT MODULES (ANCHORED ON THE 3D KNOT SURFACE)
+         1. EXACT PORTFOLIO CONTENT MODULES
          --------------------------------------------------------------------- */
       const MODULES = [
         {
@@ -909,8 +808,6 @@
           telemetry: 'IISER BHOPAL · CEA GRENOBLE',
           fullUrl: '/cv/',
           fullLabel: 'Full CV',
-          uParam: 0.35,
-          phiParam: 0.4,
           tabs: [
             {
               label: 'Overview',
@@ -988,8 +885,6 @@
           telemetry: '4Hb-TaS2 · (PbS)1.13TaS2',
           fullUrl: '/research/',
           fullLabel: 'Research Page',
-          uParam: 1.60,
-          phiParam: 1.5,
           tabs: [
             {
               label: 'Superconductivity',
@@ -1044,8 +939,6 @@
           telemetry: '2 PEER-REVIEWED ARTICLES',
           fullUrl: '/publications/',
           fullLabel: 'All Publications',
-          uParam: 2.86,
-          phiParam: 2.6,
           tabs: [
             {
               label: 'JPCM (2026)',
@@ -1079,8 +972,6 @@
           telemetry: 'PORTFOLIO DIRECTORY',
           fullUrl: '/resources/',
           fullLabel: 'Physics Library',
-          uParam: 4.12,
-          phiParam: 0.9,
           tabs: [
             {
               label: 'Academic',
@@ -1137,13 +1028,11 @@
           telemetry: 'BHOPAL · GRENOBLE',
           fullUrl: '/contact/',
           fullLabel: 'Contact Page',
-          uParam: 5.38,
-          phiParam: 2.1,
           tabs: [
             {
               label: 'Channels',
               html: `
-                <p class="mod-card-text" style="margin-bottom:12px;">Open to discussions on condensed matter physics, collaborations, and invited talks.</p>
+                <p class="mod-card-text" style="margin-bottom:12px;">Open to discussions on research in condensed matter physics, collaborations, and invited talks.</p>
                 <div class="mod-grid-2">
                   <a href="mailto:samriddha22@iiserb.ac.in" class="mod-card">
                     <div class="mod-card-kicker">Email</div>
@@ -1187,19 +1076,108 @@
       ];
 
       /* ---------------------------------------------------------------------
-         2. THEME CONTROLLER
+         2. PROCEDURAL MINERAL STONE TEXTURE GENERATOR
+            Dark Mode: Honed Lapis Lazuli (ultramarine stone + calcite + pyrite)
+            Light Mode: Honed Travertine Sandstone (limestone strata + mineral flecks)
+         --------------------------------------------------------------------- */
+      const mineralCanvas = document.getElementById('mineral-texture');
+      const mineralCtx = mineralCanvas.getContext('2d', { alpha: false });
+
+      function renderMineralStone(theme) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const scale = 0.5; // Soft organic mineral resolution
+        const sw = Math.max(160, Math.floor(w * scale));
+        const sh = Math.max(160, Math.floor(h * scale));
+
+        mineralCanvas.width = sw;
+        mineralCanvas.height = sh;
+        mineralCanvas.style.width = `${w}px`;
+        mineralCanvas.style.height = `${h}px`;
+
+        const img = mineralCtx.createImageData(sw, sh);
+        const data = img.data;
+        const isLight = theme === 'light';
+
+        // Deterministic fast noise for sedimentary strata & crystalline inclusions
+        for (let y = 0; y < sh; y++) {
+          const ny = y / sh;
+          for (let x = 0; x < sw; x++) {
+            const nx = x / sw;
+
+            // Warped mineral strata (lapis / travertine stone banding)
+            const warp =
+              Math.sin(nx * 5.2 + ny * 3.1) * 0.45 +
+              Math.cos(nx * 9.6 - ny * 7.4) * 0.25 +
+              Math.sin((nx - ny) * 14.0) * 0.12;
+            const band = 0.5 + 0.5 * Math.sin((ny * 6.5 + nx * 2.2 + warp * 1.4) * Math.PI);
+
+            // Fine mineral vein
+            const veinRaw = Math.abs(Math.sin((nx * 3.4 - ny * 4.8 + warp * 1.9) * Math.PI));
+            const vein = Math.pow(1 - veinRaw, 12.0);
+
+            // Crystalline stone micro-grain
+            const h1 = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+            const grain = (h1 - Math.floor(h1)) - 0.5;
+
+            // Rare pyrite / quartz micro-specks
+            const h2 = Math.sin(x * 41.17 + y * 97.31) * 19283.71;
+            const speck = (h2 - Math.floor(h2)) > 0.9965 ? 1 : 0;
+
+            const idx = (y * sw + x) * 4;
+
+            if (isLight) {
+              // Honed Travertine Sandstone: creamy limestone base, warm sand strata, faint calcite & ochre specks
+              let r = 240 - band * 16 + vein * 14 + grain * 11;
+              let g = 234 - band * 18 + vein * 13 + grain * 10;
+              let b = 222 - band * 21 + vein * 12 + grain * 9;
+
+              if (speck) {
+                r -= 34;
+                g -= 36;
+                b -= 24;
+              }
+              data[idx] = Math.max(0, Math.min(255, r));
+              data[idx + 1] = Math.max(0, Math.min(255, g));
+              data[idx + 2] = Math.max(0, Math.min(255, b));
+              data[idx + 3] = 255;
+            } else {
+              // Honed Lapis Lazuli: deep ultramarine core, cobalt-blue mineral pockets, pale calcite vein, golden pyrite fleck
+              let r = 6 + band * 10 + vein * 28 + grain * 6;
+              let g = 11 + band * 18 + vein * 38 + grain * 7;
+              let b = 30 + band * 44 + vein * 54 + grain * 12;
+
+              if (speck) {
+                // Authentic golden pyrite inclusion in lapis lazuli
+                r = 216;
+                g = 176;
+                b = 92;
+              }
+              data[idx] = Math.max(0, Math.min(255, r));
+              data[idx + 1] = Math.max(0, Math.min(255, g));
+              data[idx + 2] = Math.max(0, Math.min(255, b));
+              data[idx + 3] = 255;
+            }
+          }
+        }
+
+        mineralCtx.putImageData(img, 0, 0);
+      }
+
+      /* ---------------------------------------------------------------------
+         3. THEME CONTROLLER
          --------------------------------------------------------------------- */
       let currentTheme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
       const themeBtn = document.getElementById('themeBtn');
-      const themeListeners = [];
+      const themeLabel = document.getElementById('themeLabel');
 
       function applyTheme(next) {
         currentTheme = next === 'light' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', currentTheme);
         document.body.classList.toggle('light', currentTheme === 'light');
         localStorage.setItem('theme', currentTheme);
-        themeBtn.textContent = currentTheme === 'light' ? 'Dark' : 'Light';
-        themeListeners.forEach((fn) => fn(currentTheme));
+        themeLabel.textContent = currentTheme === 'light' ? 'Dark' : 'Light';
+        renderMineralStone(currentTheme);
       }
 
       applyTheme(currentTheme);
@@ -1218,23 +1196,6 @@
       });
 
       /* ---------------------------------------------------------------------
-         3. MAGNETIC BUTTON MICRO-INTERACTION
-         --------------------------------------------------------------------- */
-      if (window.matchMedia('(pointer: fine)').matches) {
-        document.querySelectorAll('.magnetic').forEach((btn) => {
-          btn.addEventListener('pointermove', (e) => {
-            const rect = btn.getBoundingClientRect();
-            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
-            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.2;
-            btn.style.transform = `translate(${dx.toFixed(1)}px, ${(dy - 2.5).toFixed(1)}px)`;
-          }, { passive: true });
-          btn.addEventListener('pointerleave', () => {
-            btn.style.transform = '';
-          }, { passive: true });
-        });
-      }
-
-      /* ---------------------------------------------------------------------
          4. DRAWER CONTROLLER
          --------------------------------------------------------------------- */
       const drawerBackdrop = document.getElementById('drawerBackdrop');
@@ -1248,16 +1209,16 @@
       const dpBody = document.getElementById('dpBody');
       const dpTelemetry = document.getElementById('dpTelemetry');
       const dpFullLink = document.getElementById('dpFullLink');
+      const moduleBtns = document.querySelectorAll('[data-module]');
 
       let openModuleIdx = -1;
-      let nodeButtons = [];
 
-      function renderDrawer(idx, tabIdx = 0) {
+      function openModule(idx, tabIdx = 0) {
         const mod = MODULES[idx];
         if (!mod) return;
         openModuleIdx = idx;
 
-        nodeButtons.forEach((btn, i) => btn.classList.toggle('is-active', i === idx));
+        moduleBtns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
 
         dpCode.textContent = `${mod.code} / ${mod.name.toUpperCase()}`;
         dpTitle.textContent = mod.panelTitle;
@@ -1267,12 +1228,12 @@
 
         dpTabs.innerHTML = '';
         mod.tabs.forEach((t, ti) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = `drawer-tab ${ti === tabIdx ? 'active' : ''}`;
-          b.textContent = t.label;
-          b.addEventListener('click', () => renderDrawer(idx, ti));
-          dpTabs.appendChild(b);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `drawer-tab ${ti === tabIdx ? 'active' : ''}`;
+          btn.textContent = t.label;
+          btn.addEventListener('click', () => openModule(idx, ti));
+          dpTabs.appendChild(btn);
         });
 
         dpBody.innerHTML = mod.tabs[tabIdx].html;
@@ -1280,38 +1241,43 @@
         drawerPanel.classList.add('open');
       }
 
-      function closeDrawer() {
+      function closeModule() {
         openModuleIdx = -1;
-        nodeButtons.forEach((btn) => btn.classList.remove('is-active', 'is-target'));
+        moduleBtns.forEach((b) => b.classList.remove('is-active'));
         drawerBackdrop.classList.remove('open');
         drawerPanel.classList.remove('open');
       }
 
-      drawerClose.addEventListener('click', closeDrawer);
-      drawerBackdrop.addEventListener('click', closeDrawer);
+      function stepModule(dir) {
+        if (openModuleIdx === -1) return;
+        openModule((openModuleIdx + dir + MODULES.length) % MODULES.length, 0);
+      }
+
+      moduleBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const rect = btn.getBoundingClientRect();
+          spawnWave(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 1.25);
+          openModule(Number(btn.dataset.module), 0);
+        });
+      });
+
+      drawerClose.addEventListener('click', closeModule);
+      drawerBackdrop.addEventListener('click', closeModule);
+      drawerPrev.addEventListener('click', () => stepModule(-1));
+      drawerNext.addEventListener('click', () => stepModule(1));
 
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeDrawer();
-        else if (openModuleIdx !== -1 && e.key === 'ArrowRight') {
-          dispatchParticleToNode((openModuleIdx + 1) % MODULES.length, true);
-        } else if (openModuleIdx !== -1 && e.key === 'ArrowLeft') {
-          dispatchParticleToNode((openModuleIdx - 1 + MODULES.length) % MODULES.length, true);
-        }
-      });
-
-      drawerPrev.addEventListener('click', () => {
-        if (openModuleIdx !== -1) dispatchParticleToNode((openModuleIdx - 1 + MODULES.length) % MODULES.length, true);
-      });
-      drawerNext.addEventListener('click', () => {
-        if (openModuleIdx !== -1) dispatchParticleToNode((openModuleIdx + 1) % MODULES.length, true);
+        if (e.key === 'Escape') closeModule();
+        else if (openModuleIdx !== -1 && e.key === 'ArrowRight') stepModule(1);
+        else if (openModuleIdx !== -1 && e.key === 'ArrowLeft') stepModule(-1);
       });
 
       /* ---------------------------------------------------------------------
-         5. SMOOTH ASCII WAVE DISSOLVE FOR ALL INTERNAL PAGE LINKS
+         5. FLUID ASCII INTERFERENCE DISSOLVE TRANSITION (INTERNAL LINKS)
          --------------------------------------------------------------------- */
       const dissolveCanvas = document.getElementById('dissolve-canvas');
       const dissolveCtx = dissolveCanvas.getContext('2d');
-      const DISSOLVE_RAMP = ' .,:;|-=+*#%@';
+      const DISSOLVE_RAMP = ' .,:;~-=+*#%@';
       let isDissolving = false;
 
       function dissolveTo(url) {
@@ -1322,8 +1288,8 @@
         const h = window.innerHeight;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const mobile = w <= 680;
-        const cw = mobile ? 9 : 8;
-        const ch = mobile ? 12 : 11;
+        const cw = mobile ? 8.5 : 7.6;
+        const ch = mobile ? 11.2 : 10.2;
         const cols = Math.ceil(w / cw);
         const rows = Math.ceil(h / ch);
 
@@ -1334,19 +1300,19 @@
         dissolveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         dissolveCtx.textAlign = 'center';
         dissolveCtx.textBaseline = 'middle';
-        dissolveCtx.font = `500 ${mobile ? 8.5 : 8}px "IBM Plex Mono", monospace`;
+        dissolveCtx.font = `500 ${mobile ? 8.2 : 7.8}px "IBM Plex Mono", monospace`;
 
         document.body.classList.add('is-dissolving');
         dissolveCanvas.classList.add('active');
 
         const isLight = currentTheme === 'light';
-        const bgHex = isLight ? '#f3f1ec' : '#070605';
+        const bgHex = isLight ? '#f1ece2' : '#060b1d';
         const tones = isLight
-          ? ['rgba(104, 88, 68, 0.5)', 'rgba(15, 98, 254, 0.82)', 'rgba(20, 18, 16, 0.92)']
-          : ['rgba(152, 130, 102, 0.55)', 'rgba(56, 150, 255, 0.88)', 'rgba(244, 238, 224, 0.96)'];
+          ? ['rgba(130, 114, 94, 0.5)', 'rgba(29, 63, 158, 0.85)', 'rgba(159, 109, 36, 0.94)']
+          : ['rgba(68, 110, 224, 0.56)', 'rgba(176, 202, 250, 0.88)', 'rgba(248, 214, 128, 0.96)'];
 
         const start = performance.now();
-        const dur = 540;
+        const dur = 560;
 
         function step(now) {
           const p = Math.min(1, (now - start) / dur);
@@ -1358,18 +1324,18 @@
           dissolveCtx.fillRect(0, 0, w, h);
           dissolveCtx.globalAlpha = 1;
 
-          const front = -0.2 + ease * 1.6;
+          const front = -0.22 + ease * 1.64;
           for (let r = 0; r < rows; r++) {
             const ny = r / rows;
             const py = (r + 0.5) * ch;
             for (let c = 0; c < cols; c++) {
               const nx = c / cols;
-              const wave = nx * 0.62 + ny * 0.38 + Math.sin(ny * 7.5 + p * 6) * 0.045;
+              const wave = nx * 0.58 + ny * 0.42 + Math.sin(ny * 8.5 + p * 6.5) * 0.05;
               const d = Math.abs(wave - front);
-              if (d < 0.22) {
-                const band = 1 - d / 0.22;
-                const hsh = Math.abs(Math.sin(c * 17.3 + r * 31.7 + p * 18) * 43758.5) % 1;
-                if (hsh < band * 0.9) {
+              if (d < 0.24) {
+                const band = 1 - d / 0.24;
+                const hsh = Math.abs(Math.sin(c * 19.3 + r * 37.1 + p * 18) * 43758.5) % 1;
+                if (hsh < band * 0.92) {
                   const idx = Math.min(DISSOLVE_RAMP.length - 1, Math.max(1, Math.floor(band * (DISSOLVE_RAMP.length - 1))));
                   dissolveCtx.fillStyle = tones[band > 0.72 ? 2 : (band > 0.4 ? 1 : 0)];
                   dissolveCtx.fillText(DISSOLVE_RAMP[idx], (c + 0.5) * cw, py);
@@ -1410,970 +1376,467 @@
       });
 
       /* ---------------------------------------------------------------------
-         6. AUTHENTIC INTERSTELLAR TESSERACT ASCII ENGINE
-            True Interstellar palette: dark umber, sepia-bronze, dusty ochre,
-            sunlit cream-ivory strings, and cool steel-teal light shafts
+         6. ULTRA-DENSE ASCII STRING INTERFERENCE MANIFESTATION ENGINE
+            Dense flowing ASCII strings whose constructive interference,
+            compression, and tonal shifts physically manifest every button.
          --------------------------------------------------------------------- */
-      const tessCanvas = document.getElementById('tesseract-ascii');
-      const tessCtx = tessCanvas.getContext('2d', { alpha: false });
+      const asciiCanvas = document.getElementById('ascii-manifest');
+      const asciiCtx = asciiCanvas.getContext('2d', { alpha: true });
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Exact Interstellar Tesseract film palette (Dark Mode)
-      const DARK_TESS = [
-        'rgba(62, 50, 38, 0.52)',    // 0: Deep umber shadow beam
-        'rgba(104, 86, 66, 0.72)',   // 1: Warm bronze-sepia mid string
-        'rgba(154, 134, 108, 0.84)', // 2: Dusty taupe-ochre beam
-        'rgba(216, 202, 178, 0.92)', // 3: Bright sunlit cream-ivory ribbon
-        'rgba(248, 242, 228, 0.98)', // 4: Blazing pale-gold highlight string
-        'rgba(92, 134, 146, 0.78)',  // 5: Deep steel-teal architectural glint
-        'rgba(154, 206, 218, 0.90)'  // 6: Bright icy cyan-teal window shaft
+      // Flowing mineral string glyphs (from delicate wisps to dense woven crests)
+      const STRING_RAMP = ' .,:;-~=+x*#%@';
+      const RIM_RAMP = '.:;-=+*#%@&';
+
+      // Dark Mode: Lapis Lazuli + Calcite Veins + Pyrite Gold Manifestation
+      const DARK_PALETTE = [
+        'rgba(46, 78, 174, 0.36)',   // 0: Deep ultramarine trough string
+        'rgba(74, 118, 232, 0.56)',  // 1: Lapis lazuli body string
+        'rgba(122, 162, 250, 0.74)', // 2: Luminous cobalt interference wave
+        'rgba(190, 212, 252, 0.86)', // 3: Pale calcite mineral vein
+        'rgba(238, 245, 255, 0.96)', // 4: Sharp calcite crest (manifested rim)
+        'rgba(218, 174, 86, 0.86)',  // 5: Warm pyrite gold constructive ridge
+        'rgba(250, 218, 134, 0.98)', // 6: Blazing pyrite gold (primary portal / hover)
+        'rgba(154, 196, 255, 0.92)'  // 7: Interactive cursor wave resonance
       ];
 
-      // Calibrated Interstellar Tesseract palette for Light Mode (warm paper ink)
-      const LIGHT_TESS = [
-        'rgba(164, 150, 132, 0.34)', // 0: Soft sandstone shadow
-        'rgba(128, 108, 86, 0.52)',  // 1: Warm taupe string
-        'rgba(92, 74, 54, 0.68)',    // 2: Bronze-sepia beam
-        'rgba(58, 44, 30, 0.82)',    // 3: Deep espresso string
-        'rgba(32, 24, 16, 0.92)',    // 4: Crisp dark umber highlight
-        'rgba(62, 102, 114, 0.66)',  // 5: Steel-teal shaft
-        'rgba(38, 92, 110, 0.82)'    // 6: Deep cyan-slate reflection
+      // Light Mode: Travertine Sandstone + Lapis Cobalt + Raw Ochre Manifestation
+      const LIGHT_PALETTE = [
+        'rgba(166, 150, 128, 0.34)', // 0: Soft sandstone grain string
+        'rgba(132, 114, 92, 0.52)',  // 1: Warm travertine body string
+        'rgba(82, 96, 146, 0.68)',   // 2: Slate-lapis interference wave
+        'rgba(38, 68, 158, 0.82)',   // 3: Deep lapis mineral vein
+        'rgba(18, 42, 124, 0.95)',   // 4: Sharp lapis crest (manifested rim)
+        'rgba(158, 110, 34, 0.84)',  // 5: Burnished ochre constructive ridge
+        'rgba(182, 122, 22, 0.98)',  // 6: Bright ochre-gold (primary portal / hover)
+        'rgba(26, 58, 154, 0.92)'    // 7: Interactive cursor wave resonance
       ];
 
-      const RAMP_H = ' .:-=+#W';
-      const RAMP_V = ' .:|I#HM';
-      const RAMP_X = ' .:+*#%@';
+      const buckets = Array.from({ length: 8 }, () => ({ ch: [], x: [], y: [] }));
 
-      let tw = 0, th = 0, tdpr = 1;
-      let tCols = 0, tRows = 0, tcw = 6.3, tch = 8.4, tfs = 7.2;
-      let isMobile = false;
+      // Register every DOM control that should be manifested by the ASCII strings
+      const manifestEls = Array.from(document.querySelectorAll('[data-manifest]'));
+      const controls = manifestEls.map((el) => ({
+        el,
+        kind: el.dataset.manifest, // 'primary', 'node', 'subtle'
+        cx: 0,
+        cy: 0,
+        bx: 0,
+        by: 0,
+        r: 20,
+        minX: 0,
+        maxX: 0,
+        minY: 0,
+        maxY: 0,
+        hover: 0,
+        hoverTarget: 0
+      }));
 
-      const ptr = { nx: 0, ny: 0, tx: 0, ty: 0 };
-      const tBuckets = Array.from({ length: 7 }, () => ({ ch: [], x: [], y: [] }));
+      controls.forEach((ctrl) => {
+        ctrl.el.addEventListener('pointerenter', () => {
+          ctrl.hoverTarget = 1;
+        }, { passive: true });
+        ctrl.el.addEventListener('pointerleave', () => {
+          ctrl.hoverTarget = 0;
+        }, { passive: true });
+        ctrl.el.addEventListener('focus', () => {
+          ctrl.hoverTarget = 1;
+        });
+        ctrl.el.addEventListener('blur', () => {
+          ctrl.hoverTarget = 0;
+        });
+      });
 
-      // Fast deterministic 1D hash so every parallel time-string has distinct
-      // organic luminance (matching the irregular bookshelf light ribbons)
-      function hash1(n) {
-        const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
-        return s - Math.floor(s);
+      function measureControls() {
+        const aura = isMobile ? 48 : 66;
+        for (let i = 0; i < controls.length; i++) {
+          const c = controls[i];
+          const rect = c.el.getBoundingClientRect();
+          c.bx = rect.width * 0.5;
+          c.by = rect.height * 0.5;
+          c.cx = rect.left + c.bx;
+          c.cy = rect.top + c.by;
+          c.r = Math.min(c.bx, c.by);
+          const pad = c.kind === 'primary' ? aura + 18 : aura;
+          c.minX = rect.left - pad;
+          c.maxX = rect.right + pad;
+          c.minY = rect.top - pad;
+          c.maxY = rect.bottom + pad;
+        }
       }
 
-      function initTesseractGrid(force) {
-        const nw = window.innerWidth;
-        const nh = window.innerHeight;
-        if (!force && Math.abs(nw - tw) < 2 && Math.abs(nh - th) < 90) return;
+      // Signed distance to a pill/rounded capsule centered at (0, 0)
+      function sdPill(px, py, bx, by, r) {
+        const qx = (px < 0 ? -px : px) - bx + r;
+        const qy = (py < 0 ? -py : py) - by + r;
+        const ox = qx > 0 ? qx : 0;
+        const oy = qy > 0 ? qy : 0;
+        const inner = qx > qy ? qx : qy;
+        return Math.hypot(ox, oy) + (inner < 0 ? inner : 0) - r;
+      }
 
-        tw = nw;
-        th = nh;
-        isMobile = tw <= 680;
-        tdpr = Math.min(window.devicePixelRatio || 1, 2);
+      let vw = 0, vh = 0, vdpr = 1;
+      let cols = 0, rows = 0, cw = 6.2, ch = 8.4, fs = 7.4;
+      let isMobile = false;
 
-        if (isMobile) {
-          tfs = 6.4;
-          tcw = 6.9;
-          tch = 9.0;
-        } else if (tw <= 1080) {
-          tfs = 6.9;
-          tcw = 6.6;
-          tch = 8.7;
-        } else {
-          tfs = 7.2;
-          tcw = 6.3;
-          tch = 8.4;
-        }
+      const ptr = { x: -9999, y: -9999, tx: -9999, ty: -9999, energy: 0, target: 0 };
+      const waves = [];
 
-        const est = (tw / tcw) * (th / tch);
-        const maxCells = isMobile ? 3500 : 12600;
-        if (est > maxCells) {
-          const s = Math.sqrt(est / maxCells);
-          tcw *= s;
-          tch *= s;
-        }
-
-        tCols = Math.ceil(tw / tcw);
-        tRows = Math.ceil(th / tch);
-
-        tessCanvas.width = Math.floor(tw * tdpr);
-        tessCanvas.height = Math.floor(th * tdpr);
-        tessCanvas.style.width = `${tw}px`;
-        tessCanvas.style.height = `${th}px`;
-        tessCtx.setTransform(tdpr, 0, 0, tdpr, 0, 0);
-        tessCtx.textAlign = 'center';
-        tessCtx.textBaseline = 'middle';
+      function spawnWave(x, y, strength) {
+        waves.push({ x, y, t0: performance.now() * 0.001, strength });
+        if (waves.length > 5) waves.shift();
       }
 
       window.addEventListener('pointermove', (e) => {
-        ptr.tx = (e.clientX / Math.max(1, tw)) * 2 - 1;
-        ptr.ty = (e.clientY / Math.max(1, th)) * 2 - 1;
+        ptr.tx = e.clientX;
+        ptr.ty = e.clientY;
+        ptr.target = 1;
       }, { passive: true });
 
-      const TESS_S = 2.4;
-      const TESS_HS = 1.2;
-      const BEAM_W = 0.37;
+      window.addEventListener('pointerdown', (e) => {
+        ptr.tx = e.clientX;
+        ptr.ty = e.clientY;
+        ptr.x = e.clientX;
+        ptr.y = e.clientY;
+        ptr.target = 1;
+        if (!e.target.closest('.drawer-panel')) {
+          spawnWave(e.clientX, e.clientY, 1.0);
+        }
+      }, { passive: true });
 
-      function tesseractDE(px, py, pz) {
-        let lx = px % TESS_S; if (lx < 0) lx += TESS_S; lx -= TESS_HS;
-        let ly = py % TESS_S; if (ly < 0) ly += TESS_S; ly -= TESS_HS;
-        let lz = pz % TESS_S; if (lz < 0) lz += TESS_S; lz -= TESS_HS;
+      window.addEventListener('pointerup', (e) => {
+        if (e.pointerType === 'touch') ptr.target = 0;
+      }, { passive: true });
 
-        const ax = lx < 0 ? -lx : lx;
-        const ay = ly < 0 ? -ly : ly;
-        const az = lz < 0 ? -lz : lz;
+      window.addEventListener('pointerleave', () => {
+        ptr.target = 0;
+      }, { passive: true });
 
-        const dZ = (ax > ay ? ax : ay) - BEAM_W;
-        const dX = (ay > az ? ay : az) - BEAM_W;
-        const dY = (az > ax ? az : ax) - BEAM_W;
+      window.addEventListener('scroll', measureControls, { passive: true });
 
-        let d = dX < dY ? dX : dY;
-        if (dZ < d) d = dZ;
-        return d;
+      function resizeGrid(force) {
+        const nw = window.innerWidth;
+        const nh = window.innerHeight;
+        if (!force && Math.abs(nw - vw) < 2 && Math.abs(nh - vh) < 90) {
+          measureControls();
+          return;
+        }
+
+        vw = nw;
+        vh = nh;
+        isMobile = vw <= 720;
+        vdpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        // Ultra-dense string grid tuned for razor-crisp button manifestation on PC & Mobile
+        if (isMobile) {
+          fs = 6.6;
+          cw = 6.8;
+          ch = 8.8;
+        } else if (vw <= 1100) {
+          fs = 7.0;
+          cw = 6.5;
+          ch = 8.6;
+        } else {
+          fs = 7.3;
+          cw = 6.1;
+          ch = 8.3;
+        }
+
+        const est = (vw / cw) * (vh / ch);
+        const maxCells = isMobile ? 4800 : 18000;
+        if (est > maxCells) {
+          const s = Math.sqrt(est / maxCells);
+          cw *= s;
+          ch *= s;
+        }
+
+        cols = Math.ceil(vw / cw);
+        rows = Math.ceil(vh / ch);
+
+        asciiCanvas.width = Math.floor(vw * vdpr);
+        asciiCanvas.height = Math.floor(vh * vdpr);
+        asciiCanvas.style.width = `${vw}px`;
+        asciiCanvas.style.height = `${vh}px`;
+        asciiCtx.setTransform(vdpr, 0, 0, vdpr, 0, 0);
+        asciiCtx.textAlign = 'center';
+        asciiCtx.textBaseline = 'middle';
+
+        renderMineralStone(currentTheme);
+        measureControls();
       }
 
-      function renderTesseract(nowMs) {
+      function renderInterferenceField(nowMs) {
         const t = nowMs * 0.001;
         const isLight = currentTheme === 'light';
-        const palette = isLight ? LIGHT_TESS : DARK_TESS;
-        const bg = isLight ? '#f3f1ec' : '#070605';
+        const palette = isLight ? LIGHT_PALETTE : DARK_PALETTE;
 
-        ptr.nx += (ptr.tx - ptr.nx) * 0.055;
-        ptr.ny += (ptr.ty - ptr.ny) * 0.055;
+        ptr.x += (ptr.tx - ptr.x) * 0.14;
+        ptr.y += (ptr.ty - ptr.y) * 0.14;
+        ptr.energy += (ptr.target - ptr.energy) * 0.08;
 
-        for (let b = 0; b < 7; b++) {
-          tBuckets[b].ch.length = 0;
-          tBuckets[b].x.length = 0;
-          tBuckets[b].y.length = 0;
+        for (let i = 0; i < controls.length; i++) {
+          const c = controls[i];
+          const isActiveNode = c.el.classList.contains('is-active') ? 1 : 0;
+          const targetH = Math.max(c.hoverTarget, isActiveNode);
+          c.hover += (targetH - c.hover) * 0.14;
         }
 
-        // Camera positioned obliquely inside the 3D tesseract lattice
-        const drift = reducedMotion ? 0 : t * 0.2;
-        const roX = 0.24 + Math.sin(t * 0.11) * 0.08 + ptr.nx * 0.20;
-        const roY = 0.18 + Math.cos(t * 0.09) * 0.08 - ptr.ny * 0.16;
-        const roZ = drift;
+        for (let i = waves.length - 1; i >= 0; i--) {
+          if (t - waves[i].t0 > 2.2) waves.splice(i, 1);
+        }
 
-        // Canted Interstellar roll (~22 deg) + oblique diagonal perspective
-        const roll = 0.39 + ptr.nx * 0.04;
-        const yaw = 0.58 + ptr.nx * 0.11;
-        const pitch = -0.34 + ptr.ny * 0.09;
+        for (let b = 0; b < 8; b++) {
+          buckets[b].ch.length = 0;
+          buckets[b].x.length = 0;
+          buckets[b].y.length = 0;
+        }
 
-        const cr = Math.cos(roll), sr = Math.sin(roll);
-        const cy = Math.cos(yaw), sy = Math.sin(yaw);
-        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const flowT = reducedMotion ? 0 : t;
+        const pRad = isMobile ? 115 : 175;
+        const pRad2 = pRad * pRad;
+        const invPRad2 = 1 / pRad2;
+        const hasPtr = ptr.energy > 0.015;
+        const hasWaves = waves.length > 0;
+        const sRampMax = STRING_RAMP.length - 1;
+        const rRampMax = RIM_RAMP.length - 1;
+        const ctrlLen = controls.length;
 
-        const aspect = tw / Math.max(1, th);
-        const maxSteps = isMobile ? 16 : 22;
-        const maxDist = 14.5;
+        // Global interfering string frequencies
+        const ky1 = isMobile ? 0.135 : 0.118;
+        const kx1 = isMobile ? 0.019 : 0.015;
+        const ky2 = isMobile ? 0.092 : 0.078;
+        const kx2 = isMobile ? 0.031 : 0.025;
 
-        for (let r = 0; r < tRows; r++) {
-          const yPx = (r + 0.5) * tch;
-          const ndcY = 1 - (yPx / th) * 2;
+        for (let r = 0; r < rows; r++) {
+          const y = (r + 0.5) * ch;
+          const ny = y / vh;
 
-          for (let c = 0; c < tCols; c++) {
-            const xPx = (c + 0.5) * tcw;
-            const ndcX = ((xPx / tw) * 2 - 1) * aspect;
+          for (let c = 0; c < cols; c++) {
+            const x = (c + 0.5) * cw;
+            const nx = x / vw;
 
-            const rx0 = ndcX * cr - ndcY * sr;
-            const ry0 = ndcX * sr + ndcY * cr;
-            const rz0 = 1.06;
+            // 1. MULTI-STRING MINERAL WAVE INTERFERENCE (3 intersecting harmonic string families)
+            const bend = Math.sin(x * 0.0085 - flowT * 0.42 + Math.cos(y * 0.011 + flowT * 0.25) * 1.45);
+            const strA = Math.cos(y * ky1 + x * kx1 + bend * 2.1 - flowT * 0.72);
+            const strB = Math.cos(y * ky2 - x * kx2 + bend * 1.6 + flowT * 0.54);
+            const strC = Math.sin((x * 0.022 + y * 0.044) - flowT * 0.46);
 
-            const ry1 = ry0 * cp - rz0 * sp;
-            const rz1 = ry0 * sp + rz0 * cp;
-            const rdX0 = rx0 * cy + rz1 * sy;
-            const rdZ0 = -rx0 * sy + rz1 * cy;
-            const rdY0 = ry1;
+            // Constructive interference of the three string strata
+            const rawField = strA * 0.48 + strB * 0.34 + strC * 0.18;
+            let density = 0.5 + 0.5 * rawField;
+            // Sharpen into crisp flowing parallel & crossing ASCII strings
+            density = Math.pow(density, 1.38);
 
-            const invLen = 1 / Math.hypot(rdX0, rdY0, rdZ0);
-            const rdX = rdX0 * invLen;
-            const rdY = rdY0 * invLen;
-            const rdZ = rdZ0 * invLen;
+            // Mineral vein modulation (organic pyrite/calcite shimmer)
+            const vein = 0.5 + 0.5 * Math.sin(nx * 6.8 - ny * 4.4 + bend * 1.15);
 
-            let dist = 0.18;
-            let hit = false;
-            let px = 0, py = 0, pz = 0;
+            // 2. BUTTON MANIFESTATION VIA CONSTRUCTIVE STRING INTERFERENCE
+            let rimSignal = 0;
+            let haloSignal = 0;
+            let insidePocket = 0;
+            let goldBias = 0;
 
-            for (let s = 0; s < maxSteps; s++) {
-              px = roX + rdX * dist;
-              py = roY + rdY * dist;
-              pz = roZ + rdZ * dist;
-              const d = tesseractDE(px, py, pz);
-              if (d < 0.016) {
-                hit = true;
-                break;
+            for (let k = 0; k < ctrlLen; k++) {
+              const ctrl = controls[k];
+              if (x < ctrl.minX || x > ctrl.maxX || y < ctrl.minY || y > ctrl.maxY) continue;
+
+              const dx = x - ctrl.cx;
+              const dy = y - ctrl.cy;
+              const d = sdPill(dx, dy, ctrl.bx, ctrl.by, ctrl.r);
+
+              const isPrimary = ctrl.kind === 'primary';
+              const isSubtle = ctrl.kind === 'subtle';
+              const hBoost = ctrl.hover;
+
+              if (d < -6) {
+                // Quiet recessed interior pocket so button text stays 100% sharp
+                insidePocket = Math.max(insidePocket, 0.86 - hBoost * 0.22);
+                // Fine horizontal standing wave inside hovered/primary button
+                const innerWave = 0.5 + 0.5 * Math.cos(dy * 0.42 + dx * 0.04 - flowT * 2.4);
+                rimSignal = Math.max(rimSignal, innerWave * (0.14 + hBoost * 0.26));
+                if (isPrimary || hBoost > 0.2) {
+                  goldBias = Math.max(goldBias, isPrimary ? 0.55 : hBoost * 0.6);
+                }
+              } else if (d <= 9.5) {
+                // CONSTRUCTIVE INTERFERENCE RIM: ASCII strings condense & lock onto the button silhouette
+                const rimCenter = isPrimary ? 2.2 : 1.5;
+                const rimWidth = (isPrimary ? 7.8 : 6.4) + hBoost * 2.6;
+                const distFromRim = Math.abs(d - rimCenter);
+                if (distFromRim < rimWidth) {
+                  const rimEnv = 1 - distFromRim / rimWidth;
+                  const angularRipple = 0.78 + 0.22 * Math.cos(Math.atan2(dy, dx) * 6.0 - flowT * (1.8 + hBoost * 3.0));
+                  const strength = (isSubtle ? 0.72 : (isPrimary ? 1.12 : 0.94)) + hBoost * 0.35;
+                  const val = Math.pow(rimEnv, 1.15) * angularRipple * strength;
+                  if (val > rimSignal) rimSignal = val;
+
+                  if (isPrimary) {
+                    goldBias = Math.max(goldBias, 0.75 + hBoost * 0.25);
+                  } else if (hBoost > 0.08) {
+                    goldBias = Math.max(goldBias, hBoost * 0.95);
+                  } else if (!isSubtle) {
+                    goldBias = Math.max(goldBias, 0.26 * rimEnv);
+                  }
+                }
+              } else {
+                // INTERFERENCE HALO radiating outward between buttons
+                const reach = isPrimary ? 76 : (isSubtle ? 42 : 58);
+                if (d < reach) {
+                  const falloff = 1 - d / reach;
+                  const ringWave = 0.5 + 0.5 * Math.cos(d * (isPrimary ? 0.26 : 0.29) - flowT * (1.6 + hBoost * 2.2));
+                  const hVal = falloff * falloff * ringWave * ((isPrimary ? 0.78 : (isSubtle ? 0.38 : 0.56)) + hBoost * 0.45);
+                  haloSignal += hVal;
+                  if (isPrimary || hBoost > 0.15) {
+                    goldBias = Math.max(goldBias, hVal * (isPrimary ? 0.85 : hBoost));
+                  }
+                }
               }
-              dist += d;
-              if (dist > maxDist) break;
             }
 
-            if (!hit) continue;
+            // 3. POINTER & CLICK INTERFERENCE WAVES
+            let ptrSpark = 0;
+            if (hasPtr) {
+              const pdx = x - ptr.x;
+              const pdy = y - ptr.y;
+              const d2 = pdx * pdx + pdy * pdy;
+              if (d2 < pRad2) {
+                const f = 1 - d2 * invPRad2;
+                const dist = Math.sqrt(d2);
+                const ripple = 0.5 + 0.5 * Math.cos(dist * 0.12 - flowT * 4.2);
+                ptrSpark = f * f * ptr.energy * (0.45 + 0.55 * ripple);
+              }
+            }
 
-            // Cell indices & local coordinates
-            const cellX = Math.floor(px / TESS_S);
-            const cellY = Math.floor(py / TESS_S);
-            const cellZ = Math.floor(pz / TESS_S);
+            if (hasWaves) {
+              for (let wIdx = 0; wIdx < waves.length; wIdx++) {
+                const wv = waves[wIdx];
+                const age = t - wv.t0;
+                const rad = age * (isMobile ? 220 : 300);
+                const dist = Math.hypot(x - wv.x, y - wv.y);
+                const band = Math.abs(dist - rad);
+                if (band < 56) {
+                  const env = (1 - band / 56) * Math.exp(-age * 1.45) * wv.strength;
+                  ptrSpark = Math.max(ptrSpark, env);
+                }
+              }
+            }
 
-            let lx = px % TESS_S; if (lx < 0) lx += TESS_S; lx -= TESS_HS;
-            let ly = py % TESS_S; if (ly < 0) ly += TESS_S; ly -= TESS_HS;
-            let lz = pz % TESS_S; if (lz < 0) lz += TESS_S; lz -= TESS_HS;
+            // 4. COMBINE FIELD, BUTTON MANIFESTATION & HERO READABILITY
+            let intensity = density * (1 - insidePocket * 0.82) + haloSignal * 0.65 + rimSignal + ptrSpark * 0.55;
 
-            const ax = lx < 0 ? -lx : lx;
-            const ay = ly < 0 ? -ly : ly;
-            const az = lz < 0 ? -lz : lz;
+            // Gentle clearing directly behind the central hero text so it reads cleanly
+            const hDx = (nx - 0.5) * 2.1;
+            const hDy = (ny - 0.34) * 3.8;
+            const hDist2 = hDx * hDx + hDy * hDy;
+            if (hDist2 < 1.0 && rimSignal < 0.15) {
+              const calm = 0.32 + 0.68 * hDist2;
+              intensity *= calm;
+            }
 
-            const dZ = ax > ay ? ax : ay;
-            const dX = ay > az ? ay : az;
-            const dY = az > ax ? az : ax;
+            intensity = Math.max(0, Math.min(1, intensity));
+            if (intensity < 0.14) continue;
 
-            let faceShade = 0.72;
-            let stripe = 0.5;
-            let ramp = RAMP_H;
-            let isTealShaft = false;
-
-            const isHub = (Math.abs(dX - dY) < 0.068) || (Math.abs(dY - dZ) < 0.068) || (Math.abs(dZ - dX) < 0.068);
-            const cellKey = cellX * 13 + cellY * 37 + cellZ * 17;
-
-            if (isHub) {
-              // Cross-woven bookshelf hub intersection
-              const h1 = hash1(Math.floor(lx * 24) + cellKey);
-              const h2 = hash1(Math.floor(ly * 24) + cellKey * 2);
-              const grid = (Math.cos(lx * 38) > 0.25 || Math.cos(ly * 38) > 0.25) ? 1.0 : 0.35;
-              stripe = (0.35 + 0.65 * Math.max(h1, h2)) * grid;
-              faceShade = 0.96;
-              ramp = RAMP_X;
-            } else if (dX <= dY && dX <= dZ) {
-              // Horizontal/oblique beam along X with distinct parallel time-strings
-              const uCoord = ay > az ? lz : ly;
-              const strId = Math.floor(uCoord * 28.0) + cellKey;
-              const strH = hash1(strId);
-              const micro = 0.5 + 0.5 * Math.cos(uCoord * 56.0);
-              const slice = hash1(Math.floor(px * 2.4) + strId * 0.5) > 0.76 ? 0.22 : 0;
-              faceShade = ay > az ? (ly > 0 ? 1.0 : 0.36) : (lz > 0 ? 0.88 : 0.44);
-              stripe = Math.min(1, (strH * 0.78 + micro * 0.22) + slice);
-              isTealShaft = (strH > 0.86 && hash1(cellKey + 9.3) > 0.62 && ndcY > -0.15);
-              ramp = RAMP_H;
-            } else if (dY <= dX && dY <= dZ) {
-              // Vertical column beam along Y with dense parallel strings
-              const uCoord = ax > az ? lz : lx;
-              const strId = Math.floor(uCoord * 28.0) + cellKey * 3;
-              const strH = hash1(strId);
-              const micro = 0.5 + 0.5 * Math.cos(uCoord * 56.0);
-              const slice = hash1(Math.floor(py * 2.4) + strId * 0.5) > 0.76 ? 0.22 : 0;
-              faceShade = ax > az ? (lx > 0 ? 0.94 : 0.38) : (lz > 0 ? 0.80 : 0.42);
-              stripe = Math.min(1, (strH * 0.78 + micro * 0.22) + slice);
-              isTealShaft = (strH > 0.87 && hash1(cellKey + 4.7) > 0.60 && ndcY > -0.1);
-              ramp = RAMP_V;
+            // Select glyph from dense rim ramp on manifested buttons, or flowing string ramp elsewhere
+            let chOut;
+            if (rimSignal > 0.32) {
+              const rIdx = Math.min(rRampMax, Math.max(1, Math.floor(intensity * rRampMax)));
+              chOut = RIM_RAMP[rIdx];
             } else {
-              // Deep receding Z-beam
-              const uCoord = ax > ay ? ly : lx;
-              const strId = Math.floor(uCoord * 26.0) + cellKey * 5;
-              const strH = hash1(strId);
-              const micro = 0.5 + 0.5 * Math.cos(uCoord * 52.0);
-              const rib = Math.cos(pz * 12.0) > 0.75 ? 0.2 : 0;
-              faceShade = ax > ay ? (lx > 0 ? 0.88 : 0.38) : (ly > 0 ? 0.98 : 0.36);
-              stripe = Math.min(1, (strH * 0.76 + micro * 0.24) + rib);
-              isTealShaft = (strH > 0.85 && hash1(cellKey + 1.9) > 0.64);
-              ramp = ax > ay ? RAMP_V : RAMP_H;
+              const sIdx = Math.min(sRampMax, Math.max(1, Math.floor(intensity * sRampMax)));
+              chOut = STRING_RAMP[sIdx];
             }
 
-            const fog = Math.max(0, 1 - dist / maxDist);
-            const lit = (0.08 + stripe * 0.92) * faceShade;
-            const lum = Math.min(1, lit * (0.28 + fog * 0.72));
-
-            if (lum < 0.07) continue;
-
-            const chIdx = Math.min(ramp.length - 1, Math.max(1, Math.floor(lum * (ramp.length - 1))));
+            // Assign mineral tonal bucket
             let bIdx = 0;
-
-            if (isTealShaft && lum > 0.42) {
-              bIdx = lum > 0.68 ? 6 : 5; // Cool steel-teal / cyan light slit
+            if (goldBias > 0.56 && (rimSignal > 0.25 || haloSignal > 0.28)) {
+              bIdx = 6; // Blazing pyrite gold / bright ochre (manifested primary & hovered rim)
+            } else if (goldBias > 0.22 && (rimSignal > 0.2 || haloSignal > 0.24)) {
+              bIdx = 5; // Warm pyrite gold / raw ochre interference crest
+            } else if (rimSignal > 0.42) {
+              bIdx = 4; // Crisp calcite / deep lapis manifested contour
+            } else if (ptrSpark > 0.34) {
+              bIdx = 7; // Pointer harmonic wave
+            } else if (vein > 0.84 && intensity > 0.62) {
+              bIdx = 5; // Natural pyrite mineral vein fleck in the stone field
+            } else if (intensity > 0.72) {
+              bIdx = 3; // Calcite / deep lapis vein
+            } else if (intensity > 0.48) {
+              bIdx = 2; // Luminous cobalt / slate-lapis wave
+            } else if (intensity > 0.28) {
+              bIdx = 1; // Lapis / travertine stratum
             } else {
-              bIdx = Math.min(4, Math.floor(lum * 5)); // Warm umber -> bronze -> sepia -> ivory-gold
+              bIdx = 0; // Deep stone shadow string
             }
 
-            const b = tBuckets[bIdx];
-            b.ch.push(ramp[chIdx]);
-            b.x.push(xPx);
-            b.y.push(yPx);
+            const b = buckets[bIdx];
+            b.ch.push(chOut);
+            b.x.push(x);
+            b.y.push(y);
           }
         }
 
-        tessCtx.fillStyle = bg;
-        tessCtx.fillRect(0, 0, tw, th);
-        tessCtx.font = `400 ${tfs}px "IBM Plex Mono", monospace`;
+        asciiCtx.clearRect(0, 0, vw, vh);
+        asciiCtx.font = `500 ${fs}px "IBM Plex Mono", monospace`;
 
-        for (let b = 0; b < 7; b++) {
-          const list = tBuckets[b];
+        for (let b = 0; b < 8; b++) {
+          const list = buckets[b];
           const len = list.ch.length;
           if (!len) continue;
-          tessCtx.fillStyle = palette[b];
+          asciiCtx.fillStyle = palette[b];
           for (let i = 0; i < len; i++) {
-            tessCtx.fillText(list.ch[i], list.x[i], list.y[i]);
+            asciiCtx.fillText(list.ch[i], list.x[i], list.y[i]);
           }
         }
       }
 
       /* ---------------------------------------------------------------------
-         7. EXACT REFERENCE TRANSLUCENT COBALT-AZURE 3D KNOT (3-PASS GLASS)
-            Plump glossy translucent royal-azure body, luminous ice-blue Fresnel
-            rim, internal self-overlap translucency, subtle frosted sheen
+         7. ANIMATION LOOP & RESPONSIVE SYNC
          --------------------------------------------------------------------- */
-      let dispatchParticleToNode = function (idx) {
-        renderDrawer(idx, 0);
-      };
+      let isHidden = document.hidden;
+      let lastFrame = 0;
 
-      function createGlowTexture(innerRgba, midRgba) {
-        const c = document.createElement('canvas');
-        c.width = 128;
-        c.height = 128;
-        const gctx = c.getContext('2d');
-        const grad = gctx.createRadialGradient(64, 64, 2, 64, 64, 64);
-        grad.addColorStop(0, innerRgba);
-        grad.addColorStop(0.3, midRgba);
-        grad.addColorStop(0.68, 'rgba(42, 138, 255, 0.14)');
-        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        gctx.fillStyle = grad;
-        gctx.fillRect(0, 0, 128, 128);
-        const tex = new window.THREE.CanvasTexture(c);
-        tex.needsUpdate = true;
-        return tex;
+      document.addEventListener('visibilitychange', () => {
+        isHidden = document.hidden;
+        if (!isHidden && !reducedMotion) {
+          lastFrame = performance.now();
+          requestAnimationFrame(loop);
+        }
+      });
+
+      function loop(nowMs) {
+        if (isHidden) return;
+        const interval = isMobile ? 34 : 22;
+        if (nowMs - lastFrame >= interval) {
+          lastFrame = nowMs;
+          renderInterferenceField(nowMs);
+        }
+        requestAnimationFrame(loop);
       }
 
-      const KNOT_VERT = `
-        varying vec3 vNormal;
-        varying vec3 vViewDir;
-        varying vec2 vUv;
-
-        void main() {
-          vUv = uv;
-          vec4 worldPos = modelMatrix * vec4(position, 1.0);
-          vNormal = normalize(mat3(modelMatrix) * normal);
-          vViewDir = normalize(cameraPosition - worldPos.xyz);
-          gl_Position = projectionMatrix * viewMatrix * worldPos;
-        }
-      `;
-
-      const KNOT_FRAG = `
-        uniform vec3 uCoreColor;
-        uniform vec3 uBodyColor;
-        uniform vec3 uRimColor;
-        uniform vec3 uSpecColor;
-        uniform float uOpacity;
-        uniform float uRimBoost;
-        uniform float uTime;
-
-        varying vec3 vNormal;
-        varying vec3 vViewDir;
-        varying vec2 vUv;
-
-        void main() {
-          vec3 N = normalize(vNormal);
-          if (!gl_FrontFacing) N = -N;
-          vec3 V = normalize(vViewDir);
-
-          float NdotV = max(dot(N, V), 0.0);
-          float fresnel = pow(1.0 - NdotV, 1.85);
-          float sharpRim = pow(1.0 - NdotV, 3.4);
-
-          // Studio softbox lighting matching reference highlights on upper-left & rim
-          vec3 L1 = normalize(vec3(-0.35, 0.78, 0.85));
-          vec3 L2 = normalize(vec3(0.72, -0.25, 0.62));
-          vec3 L3 = normalize(vec3(0.0, -0.85, 0.5));
-          vec3 H1 = normalize(L1 + V);
-          vec3 H2 = normalize(L2 + V);
-
-          float diff1 = max(dot(N, L1), 0.0);
-          float diff2 = max(dot(N, L2), 0.0);
-          float diff3 = max(dot(N, L3), 0.0);
-
-          float specSoft = pow(max(dot(N, H1), 0.0), 16.0) * 0.28;
-          float specSharp = pow(max(dot(N, H1), 0.0), 68.0) * 0.85;
-          float specBack = pow(max(dot(N, H2), 0.0), 28.0) * 0.36;
-
-          // Subtle silky translucent internal texture along the tube (like reference photo)
-          float silk = 0.5 + 0.5 * sin(vUv.x * 42.0 + sin(vUv.y * 14.0) * 1.4 - uTime * 0.32);
-          float frost = 0.5 + 0.5 * cos(vUv.y * 28.0 - vUv.x * 16.0);
-
-          // Rich royal-cobalt core -> vivid cerulean-azure body -> icy powdery-blue Fresnel rim
-          vec3 col = mix(uCoreColor, uBodyColor, clamp(diff1 * 0.58 + diff2 * 0.28 + diff3 * 0.14 + silk * 0.10, 0.0, 1.0));
-          col = mix(col, uRimColor, clamp(fresnel * 0.88 + frost * fresnel * 0.14, 0.0, 1.0));
-          col += uSpecColor * (specSharp + specSoft + specBack + sharpRim * uRimBoost);
-
-          // Translucent interior where back lobes show softly through, denser bright rim
-          float alpha = clamp(uOpacity * (0.48 + fresnel * 0.52 + specSharp * 0.22), 0.0, 0.96);
-          gl_FragColor = vec4(col, alpha);
-        }
-      `;
-
-      // Subtle glowing edge-rim halo pass for the luminous translucent glass outline
-      const RIM_FRAG = `
-        uniform vec3 uRimColor;
-        uniform float uStrength;
-        varying vec3 vNormal;
-        varying vec3 vViewDir;
-
-        void main() {
-          vec3 N = normalize(vNormal);
-          vec3 V = normalize(vViewDir);
-          float rim = pow(1.0 - max(dot(N, V), 0.0), 3.1);
-          gl_FragColor = vec4(uRimColor * rim * uStrength, rim * uStrength);
-        }
-      `;
-
-      function initThreeKnot() {
-        const knotCanvas = document.getElementById('knot-canvas');
-        const nodesLayer = document.getElementById('knot-nodes-layer');
-        if (!window.THREE || !knotCanvas) return;
-
-        const THREE = window.THREE;
-        const renderer = new THREE.WebGLRenderer({
-          canvas: knotCanvas,
-          antialias: true,
-          alpha: true,
-          powerPreference: 'high-performance'
-        });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(window.innerWidth, window.innerHeight);
-
-        const scene = new THREE.Scene();
-        const FOV = 38;
-        const camera = new THREE.PerspectiveCamera(FOV, window.innerWidth / window.innerHeight, 0.1, 120);
-
-        // Plump, sculpted (2,3) torus knot proportions matching reference screenshot
-        const R = 1.76;
-        const r = 0.70;
-        const tubeR = 0.61;
-        const BOUNDING_R = R + r + tubeR + 0.18;
-
-        const knotGroup = new THREE.Group();
-        scene.add(knotGroup);
-
-        function updateCameraForViewport() {
-          const w = window.innerWidth;
-          const h = window.innerHeight;
-          const aspect = w / Math.max(1, h);
-          const mobile = w <= 720;
-
-          camera.aspect = aspect;
-          camera.updateProjectionMatrix();
-
-          const halfFovRad = THREE.MathUtils.degToRad(FOV * 0.5);
-          const tanHalfV = Math.tan(halfFovRad);
-          const tanHalfH = tanHalfV * aspect;
-
-          const fillV = mobile ? 0.60 : 0.66;
-          const fillH = mobile ? 0.76 : 0.74;
-
-          const distV = BOUNDING_R / (fillV * tanHalfV);
-          const distH = BOUNDING_R / (fillH * tanHalfH);
-          const camZ = Math.max(distV, distH) + BOUNDING_R * 0.18;
-
-          camera.position.set(0, 0, camZ);
-          camera.lookAt(0, 0, 0);
-
-          knotGroup.position.y = mobile ? -0.15 : -0.20;
-          renderer.setSize(w, h);
-        }
-        updateCameraForViewport();
-
-        function knotPoint(u, target) {
-          const cu = Math.cos(3 * u);
-          const su = Math.sin(3 * u);
-          const rad = R + r * cu;
-          target.set(
-            rad * Math.cos(2 * u),
-            rad * Math.sin(2 * u),
-            r * su * 1.06
-          );
-          return target;
-        }
-
-        const _p1 = new THREE.Vector3();
-        const _p2 = new THREE.Vector3();
-        const _T = new THREE.Vector3();
-        const _N = new THREE.Vector3();
-        const _B = new THREE.Vector3();
-
-        function knotFrame(u, outPos, outN, outB) {
-          const eps = 0.002;
-          knotPoint(u, outPos);
-          knotPoint(u + eps, _p1);
-          knotPoint(u - eps, _p2);
-
-          _T.subVectors(_p1, _p2).normalize();
-          _N.copy(_p1).add(_p2).addScaledVector(outPos, -2);
-          _N.addScaledVector(_T, -_N.dot(_T)).normalize();
-          _B.crossVectors(_T, _N).normalize();
-
-          outN.copy(_N);
-          outB.copy(_B);
-        }
-
-        function knotSurfacePoint(u, phi, offset, outVec) {
-          const pos = new THREE.Vector3();
-          const N = new THREE.Vector3();
-          const B = new THREE.Vector3();
-          knotFrame(u, pos, N, B);
-          const rad = tubeR + offset;
-          outVec.copy(pos)
-            .addScaledVector(N, Math.cos(phi) * rad)
-            .addScaledVector(B, Math.sin(phi) * rad);
-          return outVec;
-        }
-
-        // Ultra-smooth high-resolution geometry (260 x 56 desktop)
-        const uSegs = window.innerWidth <= 680 ? 180 : 260;
-        const vSegs = window.innerWidth <= 680 ? 36 : 56;
-
-        const positions = [];
-        const normals = [];
-        const uvs = [];
-        const indices = [];
-
-        const cPos = new THREE.Vector3();
-        const cN = new THREE.Vector3();
-        const cB = new THREE.Vector3();
-        const sNorm = new THREE.Vector3();
-
-        for (let i = 0; i <= uSegs; i++) {
-          const uFrac = i / uSegs;
-          const u = uFrac * Math.PI * 2;
-          knotFrame(u, cPos, cN, cB);
-
-          for (let j = 0; j <= vSegs; j++) {
-            const vFrac = j / vSegs;
-            const phi = vFrac * Math.PI * 2;
-            const cp = Math.cos(phi);
-            const sp = Math.sin(phi);
-
-            sNorm.set(0, 0, 0).addScaledVector(cN, cp).addScaledVector(cB, sp).normalize();
-            positions.push(
-              cPos.x + sNorm.x * tubeR,
-              cPos.y + sNorm.y * tubeR,
-              cPos.z + sNorm.z * tubeR
-            );
-            normals.push(sNorm.x, sNorm.y, sNorm.z);
-            uvs.push(uFrac, vFrac);
-          }
-        }
-
-        const stride = vSegs + 1;
-        for (let i = 0; i < uSegs; i++) {
-          for (let j = 0; j < vSegs; j++) {
-            const a = i * stride + j;
-            const b = (i + 1) * stride + j;
-            const c = (i + 1) * stride + (j + 1);
-            const d = i * stride + (j + 1);
-            indices.push(a, b, d);
-            indices.push(b, c, d);
-          }
-        }
-
-        const knotGeom = new THREE.BufferGeometry();
-        knotGeom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-        knotGeom.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
-        knotGeom.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-        knotGeom.setIndex(indices);
-
-        // Exact translucent cobalt-azure glass uniforms from reference image
-        const glassUniforms = {
-          uCoreColor: { value: new THREE.Color(0x0636c4) },
-          uBodyColor: { value: new THREE.Color(0x1674ff) },
-          uRimColor: { value: new THREE.Color(0x7acbff) },
-          uSpecColor: { value: new THREE.Color(0xeef8ff) },
-          uOpacity: { value: 0.78 },
-          uRimBoost: { value: 0.28 },
-          uTime: { value: 0 }
-        };
-
-        // Pass 1: Inner translucent back-wall volume (enables glowing lobe overlap)
-        const backGlassMat = new THREE.ShaderMaterial({
-          vertexShader: KNOT_VERT,
-          fragmentShader: KNOT_FRAG,
-          uniforms: {
-            uCoreColor: glassUniforms.uCoreColor,
-            uBodyColor: glassUniforms.uBodyColor,
-            uRimColor: glassUniforms.uRimColor,
-            uSpecColor: glassUniforms.uSpecColor,
-            uOpacity: { value: 0.48 },
-            uRimBoost: { value: 0.14 },
-            uTime: glassUniforms.uTime
-          },
-          side: THREE.BackSide,
-          transparent: true,
-          depthWrite: false
-        });
-
-        // Pass 2: Polished translucent outer glass surface
-        const frontGlassMat = new THREE.ShaderMaterial({
-          vertexShader: KNOT_VERT,
-          fragmentShader: KNOT_FRAG,
-          uniforms: glassUniforms,
-          side: THREE.FrontSide,
-          transparent: true,
-          depthWrite: true
-        });
-
-        // Pass 3: Soft icy-azure luminous Fresnel bloom rim
-        const rimGlowMat = new THREE.ShaderMaterial({
-          vertexShader: KNOT_VERT,
-          fragmentShader: RIM_FRAG,
-          uniforms: {
-            uRimColor: { value: new THREE.Color(0x88d4ff) },
-            uStrength: { value: 0.45 }
-          },
-          side: THREE.FrontSide,
-          transparent: true,
-          depthWrite: false,
-          blending: THREE.AdditiveBlending
-        });
-
-        const backMesh = new THREE.Mesh(knotGeom, backGlassMat);
-        backMesh.renderOrder = 1;
-        knotGroup.add(backMesh);
-
-        const frontMesh = new THREE.Mesh(knotGeom, frontGlassMat);
-        frontMesh.renderOrder = 2;
-        knotGroup.add(frontMesh);
-
-        const rimMesh = new THREE.Mesh(knotGeom, rimGlowMat);
-        rimMesh.scale.setScalar(1.003);
-        rimMesh.renderOrder = 3;
-        knotGroup.add(rimMesh);
-
-        // Surface Node Anchors
-        const nodeAnchors = [];
-        const nodeMarkerGeo = new THREE.SphereGeometry(0.046, 16, 16);
-        const nodeMarkerMat = new THREE.MeshBasicMaterial({ color: 0xc2e6ff });
-
-        nodesLayer.innerHTML = '';
-        nodeButtons = [];
-
-        MODULES.forEach((mod, i) => {
-          const localPos = new THREE.Vector3();
-          knotSurfacePoint(mod.uParam, mod.phiParam, 0.024, localPos);
-
-          const marker = new THREE.Mesh(nodeMarkerGeo, nodeMarkerMat.clone());
-          marker.position.copy(localPos);
-          marker.renderOrder = 4;
-          knotGroup.add(marker);
-
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'knot-node';
-          btn.innerHTML = `<span class="knot-node-dot" aria-hidden="true"></span><span class="knot-node-idx">${mod.code}</span><span>${mod.name}</span>`;
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            dispatchParticleToNode(i, false);
-          });
-          nodesLayer.appendChild(btn);
-          nodeButtons.push(btn);
-
-          nodeAnchors.push({
-            idx: i,
-            u: mod.uParam,
-            phi: mod.phiParam,
-            localPos,
-            marker,
-            btn
-          });
-        });
-
-        // Sleek Optical Transport Bead + Smooth Tapered Geodesic Trail
-        const darkGlowTex = createGlowTexture('rgba(240, 250, 255, 0.96)', 'rgba(98, 186, 255, 0.5)');
-        const lightGlowTex = createGlowTexture('rgba(15, 98, 254, 0.92)', 'rgba(56, 148, 255, 0.36)');
-
-        const beadMat = new THREE.MeshBasicMaterial({ color: 0xf4fbff });
-        const particleCore = new THREE.Mesh(new THREE.SphereGeometry(0.048, 20, 20), beadMat);
-        particleCore.renderOrder = 5;
-
-        const glowSpriteMat = new THREE.SpriteMaterial({
-          map: darkGlowTex,
-          transparent: true,
-          opacity: 0.82,
-          depthWrite: false,
-          blending: THREE.AdditiveBlending
-        });
-        const particleGlow = new THREE.Sprite(glowSpriteMat);
-        particleGlow.scale.set(0.38, 0.38, 1);
-        particleGlow.renderOrder = 5;
-        particleCore.add(particleGlow);
-        knotGroup.add(particleCore);
-
-        const TRAIL_COUNT = 56;
-        const trailPositions = new Float32Array(TRAIL_COUNT * 3);
-        const trailColors = new Float32Array(TRAIL_COUNT * 3);
-        const trailGeo = new THREE.BufferGeometry();
-        trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPositions, 3));
-        trailGeo.setAttribute('color', new THREE.BufferAttribute(trailColors, 3));
-
-        const trailMat = new THREE.LineBasicMaterial({
-          vertexColors: true,
-          transparent: true,
-          opacity: 0.9,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false
-        });
-        const trailLine = new THREE.Line(trailGeo, trailMat);
-        trailLine.renderOrder = 4;
-        knotGroup.add(trailLine);
-
-        function updateTrailPalette(isLight) {
-          const head = isLight ? new THREE.Color(0x0043ce) : new THREE.Color(0xedf8ff);
-          const mid = isLight ? new THREE.Color(0x2878ff) : new THREE.Color(0x52adff);
-          const tail = isLight ? new THREE.Color(0xdce8fa) : new THREE.Color(0x000000);
-          const tmp = new THREE.Color();
-
-          for (let i = 0; i < TRAIL_COUNT; i++) {
-            const frac = i / (TRAIL_COUNT - 1);
-            if (frac < 0.35) {
-              tmp.copy(head).lerp(mid, frac / 0.35);
-            } else {
-              tmp.copy(mid).lerp(tail, Math.pow((frac - 0.35) / 0.65, 1.35));
-            }
-            trailColors[i * 3] = tmp.r;
-            trailColors[i * 3 + 1] = tmp.g;
-            trailColors[i * 3 + 2] = tmp.b;
-          }
-          trailGeo.attributes.color.needsUpdate = true;
-          trailMat.blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
-          trailMat.opacity = isLight ? 0.78 : 0.92;
-        }
-
-        const particle = {
-          u: MODULES[0].uParam,
-          phi: MODULES[0].phiParam,
-          traveling: false,
-          startU: 0,
-          targetU: 0,
-          startPhi: 0,
-          targetPhi: 0,
-          startTime: 0,
-          duration: 500,
-          pendingIdx: -1,
-          immediateDrawer: false
-        };
-
-        const trailHistory = Array.from({ length: TRAIL_COUNT }, () => new THREE.Vector3());
-        const _pPos = new THREE.Vector3();
-        knotSurfacePoint(particle.u, particle.phi, 0.026, _pPos);
-        trailHistory.forEach((v) => v.copy(_pPos));
-
-        function shortestAngleDelta(from, to) {
-          let d = (to - from) % (Math.PI * 2);
-          if (d > Math.PI) d -= Math.PI * 2;
-          if (d < -Math.PI) d += Math.PI * 2;
-          return d;
-        }
-
-        dispatchParticleToNode = function (idx, immediate) {
-          const anchor = nodeAnchors[idx];
-          if (!anchor) return;
-
-          nodeButtons.forEach((b, i) => b.classList.toggle('is-target', i === idx));
-
-          particle.traveling = true;
-          particle.startU = particle.u;
-          particle.targetU = particle.u + shortestAngleDelta(particle.u, anchor.u);
-          particle.startPhi = particle.phi;
-          particle.targetPhi = anchor.phi;
-          particle.startTime = performance.now();
-          particle.duration = immediate ? 300 : 500;
-          particle.pendingIdx = idx;
-          particle.immediateDrawer = immediate;
-
-          if (immediate) {
-            renderDrawer(idx, 0);
-          }
-        };
-
-        function syncThreeTheme(theme) {
-          const isLight = theme === 'light';
-          if (isLight) {
-            glassUniforms.uCoreColor.value.setHex(0x052fa8);
-            glassUniforms.uBodyColor.value.setHex(0x1066f5);
-            glassUniforms.uRimColor.value.setHex(0x74c6ff);
-            glassUniforms.uSpecColor.value.setHex(0xffffff);
-            glassUniforms.uOpacity.value = 0.86;
-            glassUniforms.uRimBoost.value = 0.16;
-            backGlassMat.uniforms.uOpacity.value = 0.50;
-            rimGlowMat.uniforms.uStrength.value = 0.14;
-            rimGlowMat.blending = THREE.NormalBlending;
-            beadMat.color.setHex(0x003bb8);
-            glowSpriteMat.map = lightGlowTex;
-            glowSpriteMat.blending = THREE.NormalBlending;
-            glowSpriteMat.opacity = 0.58;
-            nodeAnchors.forEach((a) => a.marker.material.color.setHex(0x0f62fe));
-          } else {
-            glassUniforms.uCoreColor.value.setHex(0x0636c4);
-            glassUniforms.uBodyColor.value.setHex(0x1674ff);
-            glassUniforms.uRimColor.value.setHex(0x7acbff);
-            glassUniforms.uSpecColor.value.setHex(0xeef8ff);
-            glassUniforms.uOpacity.value = 0.78;
-            glassUniforms.uRimBoost.value = 0.28;
-            backGlassMat.uniforms.uOpacity.value = 0.48;
-            rimGlowMat.uniforms.uStrength.value = 0.45;
-            rimGlowMat.blending = THREE.AdditiveBlending;
-            beadMat.color.setHex(0xf4fbff);
-            glowSpriteMat.map = darkGlowTex;
-            glowSpriteMat.blending = THREE.AdditiveBlending;
-            glowSpriteMat.opacity = 0.82;
-            nodeAnchors.forEach((a) => a.marker.material.color.setHex(0xc2e6ff));
-          }
-          updateTrailPalette(isLight);
-        }
-        syncThreeTheme(currentTheme);
-        themeListeners.push(syncThreeTheme);
-
-        // Smooth Drag / Orbit Interaction (initial angle mirrors reference silhouette)
-        let isDragging = false;
-        let lastX = 0, lastY = 0;
-        let rotY = 0.62, rotX = 0.34;
-        let velY = 0, velX = 0;
-
-        knotCanvas.addEventListener('pointerdown', (e) => {
-          isDragging = true;
-          lastX = e.clientX;
-          lastY = e.clientY;
-        });
-
-        window.addEventListener('pointermove', (e) => {
-          if (!isDragging) return;
-          const dx = e.clientX - lastX;
-          const dy = e.clientY - lastY;
-          lastX = e.clientX;
-          lastY = e.clientY;
-          velY = dx * 0.0052;
-          velX = dy * 0.0052;
-          rotY += velY;
-          rotX = Math.max(-1.15, Math.min(1.15, rotX + velX));
-        }, { passive: true });
-
-        window.addEventListener('pointerup', () => {
-          isDragging = false;
-        }, { passive: true });
-
-        window.addEventListener('resize', () => {
-          updateCameraForViewport();
-        }, { passive: true });
-
-        const _proj = new THREE.Vector3();
-        let lastTessFrame = 0;
-        let isHidden = document.hidden;
-
-        document.addEventListener('visibilitychange', () => {
-          isHidden = document.hidden;
-          if (!isHidden) requestAnimationFrame(tick);
-        });
-
-        function tick(nowMs) {
-          if (isHidden) return;
-          requestAnimationFrame(tick);
-
-          const tessInterval = isMobile ? 42 : 26;
-          if (nowMs - lastTessFrame >= tessInterval) {
-            lastTessFrame = nowMs;
-            renderTesseract(nowMs);
-          }
-
-          if (!isDragging) {
-            rotY += (reducedMotion ? 0 : 0.0024) + velY;
-            rotX = Math.max(-1.15, Math.min(1.15, rotX + velX));
-            velY *= 0.93;
-            velX *= 0.93;
-          }
-
-          knotGroup.rotation.y = rotY;
-          knotGroup.rotation.x = rotX + Math.sin(nowMs * 0.00045) * 0.035;
-          glassUniforms.uTime.value = nowMs * 0.001;
-
-          if (particle.traveling) {
-            const p = Math.min(1, (nowMs - particle.startTime) / particle.duration);
-            const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-            particle.u = particle.startU + (particle.targetU - particle.startU) * ease;
-            particle.phi = particle.startPhi + (particle.targetPhi - particle.startPhi) * ease;
-
-            if (p >= 1) {
-              particle.traveling = false;
-              particle.u = ((particle.targetU % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-              const arrivedIdx = particle.pendingIdx;
-              particle.pendingIdx = -1;
-              if (arrivedIdx !== -1 && !particle.immediateDrawer) {
-                renderDrawer(arrivedIdx, 0);
-              }
-            }
-          } else if (openModuleIdx === -1 && !reducedMotion) {
-            particle.u = (particle.u + 0.0036) % (Math.PI * 2);
-            particle.phi = (particle.phi + 0.0075) % (Math.PI * 2);
-          }
-
-          knotSurfacePoint(particle.u, particle.phi, 0.026, _pPos);
-          particleCore.position.copy(_pPos);
-          const glowScale = 0.36 + Math.sin(nowMs * 0.005) * 0.04 + (particle.traveling ? 0.14 : 0);
-          particleGlow.scale.set(glowScale, glowScale, 1);
-
-          for (let i = TRAIL_COUNT - 1; i > 0; i--) {
-            trailHistory[i].copy(trailHistory[i - 1]);
-          }
-          trailHistory[0].copy(_pPos);
-
-          const posArr = trailGeo.attributes.position.array;
-          for (let i = 0; i < TRAIL_COUNT; i++) {
-            posArr[i * 3] = trailHistory[i].x;
-            posArr[i * 3 + 1] = trailHistory[i].y;
-            posArr[i * 3 + 2] = trailHistory[i].z;
-          }
-          trailGeo.attributes.position.needsUpdate = true;
-
-          knotGroup.updateMatrixWorld();
-          renderer.render(scene, camera);
-
-          const vw = window.innerWidth;
-          const vh = window.innerHeight;
-          const camZ = camera.position.z;
-
-          for (let i = 0; i < nodeAnchors.length; i++) {
-            const anchor = nodeAnchors[i];
-            _proj.copy(anchor.localPos).applyMatrix4(knotGroup.matrixWorld);
-            const camDist = _proj.distanceTo(camera.position);
-            _proj.project(camera);
-
-            const sx = (_proj.x * 0.5 + 0.5) * vw;
-            const sy = (-_proj.y * 0.5 + 0.5) * vh;
-
-            const padX = isMobile ? 48 : 74;
-            const padTop = isMobile ? 120 : 126;
-            const padBot = 68;
-            const cx = Math.max(padX, Math.min(vw - padX, sx));
-            const cy = Math.max(padTop, Math.min(vh - padBot, sy));
-
-            const depthFactor = Math.max(0, Math.min(1, 1 - (camDist - (camZ - 3.0)) / 6.0));
-            const scale = 0.88 + depthFactor * 0.14;
-            const opacity = 0.74 + depthFactor * 0.26;
-
-            anchor.btn.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
-            anchor.btn.style.opacity = opacity.toFixed(2);
-            anchor.btn.style.zIndex = String(Math.round(depthFactor * 20) + 1);
-          }
-        }
-
-        requestAnimationFrame(tick);
-      }
-
-      /* ---------------------------------------------------------------------
-         8. BOOTSTRAP
-         --------------------------------------------------------------------- */
       let resizeTimer = 0;
       window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => initTesseractGrid(false), 120);
+        resizeTimer = setTimeout(() => resizeGrid(false), 120);
       }, { passive: true });
 
       window.addEventListener('orientationchange', () => {
-        setTimeout(() => initTesseractGrid(true), 200);
+        setTimeout(() => resizeGrid(true), 200);
       }, { passive: true });
 
-      initTesseractGrid(true);
-      renderTesseract(performance.now());
+      resizeGrid(true);
 
-      window.addEventListener('load', initThreeKnot);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          measureControls();
+          if (reducedMotion) renderInterferenceField(performance.now());
+        });
+      }
+      window.addEventListener('load', measureControls);
+
+      if (reducedMotion) {
+        renderInterferenceField(performance.now());
+      } else {
+        requestAnimationFrame(loop);
+      }
     })();
   </script>
 </body>
