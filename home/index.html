@@ -1,1152 +1,2658 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8"/>
+  <meta charset="UTF-8" />
   <meta name="google-site-verification" content="C_Im14mGfPaQwH1G1sTvueh9C_huqQwkSxNMBVBDMaA" />
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Samriddha Ganguly</title>
-  <meta property="og:title" content="Samriddha Ganguly">
-  <meta property="og:description" content="Research in condensed matter, topology, and quantum systems.">
-  <meta property="og:url" content="https://samriddhaganguly.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link rel="stylesheet" href="/style.css"/>
+  <meta name="description" content="Samriddha Ganguly, BS-MS Physics at IISER Bhopal and CEA Grenoble. Research in condensed matter, topology, and quantum systems." />
+  <meta property="og:title" content="Samriddha Ganguly" />
+  <meta property="og:description" content="Research in condensed matter, topology, and quantum systems." />
+  <meta property="og:url" content="https://samriddhaganguly.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
+
+  <!-- Instant pre-paint theme sync -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Formal Physics Literature Typography (STIX Two Text + IBM Plex Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Site-wide Search, Keyboard Shortcuts & Radial Theme Controller -->
+  <script src="/site-extras.js" defer></script>
+
   <style>
-    /* ── HERO ── */
-    #hero {
+    /* =========================================================================
+       MATERIAL OBSERVATORY PALETTE
+       Dark Mode  = Cobalt Glass (#020A24, #0A297E, #1F68FF, #BAD6FF)
+       Light Mode = Terracotta   (#3B160C, #9C4126, #DD8259, #F6D2BA)
+       ========================================================================= */
+    :root {
+      --serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --bg: #020a24;
+      --bg-intermediary: #020a24;
+      --bg-intermediary-glow: rgba(10, 41, 126, 0.34);
+      --intermediary-ink: #bad6ff;
+      --intermediary-sub: rgba(237, 243, 255, 0.74);
+      --intermediary-track: rgba(186, 214, 255, 0.16);
+      --intermediary-bar: #bad6ff;
+      --intermediary-rule: rgba(186, 214, 255, 0.12);
+
+      --bg-nav: rgba(2, 10, 34, 0.8);
+      --bg-panel: rgba(3, 12, 40, 0.86);
+      --bg-panel-alt: rgba(5, 17, 54, 0.72);
+      --bg-well: rgba(1, 6, 22, 0.85);
+      --bg-well-hover: rgba(8, 28, 88, 0.82);
+      --bg-well-active: rgba(16, 56, 168, 0.48);
+      --bg-chip: rgba(10, 41, 126, 0.36);
+
+      --accent: #6da3ff;
+      --accent-vivid: #1f68ff;
+      --accent-ice: #bad6ff;
+      --accent-rgb: 31, 104, 255;
+      --accent-ice-rgb: 186, 214, 255;
+      --accent2: #8aaee6;
+
+      --text: #edf3ff;
+      --text-muted: #a6bce2;
+      --text-dim: #6f88b8;
+
+      --border: rgba(186, 214, 255, 0.18);
+      --border-hover: rgba(109, 163, 255, 0.68);
+      --border-subtle: rgba(186, 214, 255, 0.09);
+
+      --well-shadow:
+        inset 0 2px 5px rgba(0, 3, 12, 0.92),
+        inset 0 1px 1px rgba(0, 3, 12, 0.96),
+        inset 0 -1px 0 rgba(186, 214, 255, 0.14),
+        0 1px 0 rgba(186, 214, 255, 0.05);
+      --well-shadow-hover:
+        inset 0 2px 6px rgba(0, 4, 16, 0.88),
+        inset 0 -1px 0 rgba(186, 214, 255, 0.26),
+        0 0 0 1px rgba(31, 104, 255, 0.24),
+        0 6px 18px -8px rgba(31, 104, 255, 0.36);
+      --well-shadow-active:
+        inset 0 3px 8px rgba(0, 4, 18, 0.95),
+        inset 0 0 0 1px rgba(109, 163, 255, 0.36),
+        0 1px 0 rgba(186, 214, 255, 0.1);
+      --panel-shadow:
+        0 24px 60px -18px rgba(0, 4, 18, 0.72),
+        inset 0 1px 0 rgba(186, 214, 255, 0.14),
+        0 0 0 1px rgba(31, 104, 255, 0.14);
+      --panel-top-rule: linear-gradient(90deg, transparent, #0a297e 18%, #1f68ff 50%, #bad6ff 82%, transparent);
+      --vignette-edge: rgba(1, 5, 20, 0.72);
+      --swatch-next: #dd8259;
+
+      --book-bg: linear-gradient(148deg, #0a297e 0%, #030e30 58%, #02081d 100%);
+      --book-spine: rgba(186, 214, 255, 0.22);
+      --book-ink: #bad6ff;
+      --book-sub: rgba(186, 214, 255, 0.65);
+
+      --max-w: 1120px;
+      --nav-h: 64px;
+    }
+
+    [data-theme="light"] {
+      --bg: #dd8259;
+      --bg-intermediary: #f6d2ba;
+      --bg-intermediary-glow: rgba(221, 130, 89, 0.36);
+      --intermediary-ink: #3b160c;
+      --intermediary-sub: rgba(59, 22, 12, 0.78);
+      --intermediary-track: rgba(59, 22, 12, 0.16);
+      --intermediary-bar: #9c4126;
+      --intermediary-rule: rgba(59, 22, 12, 0.14);
+
+      --bg-nav: rgba(251, 234, 222, 0.86);
+      --bg-panel: rgba(252, 238, 228, 0.9);
+      --bg-panel-alt: rgba(246, 222, 205, 0.78);
+      --bg-well: rgba(242, 207, 184, 0.84);
+      --bg-well-hover: rgba(235, 190, 161, 0.94);
+      --bg-well-active: rgba(156, 65, 38, 0.22);
+      --bg-chip: rgba(156, 65, 38, 0.12);
+
+      --accent: #9c4126;
+      --accent-vivid: #9c4126;
+      --accent-ice: #f6d2ba;
+      --accent-rgb: 156, 65, 38;
+      --accent-ice-rgb: 246, 210, 186;
+      --accent2: #6d2a17;
+
+      --text: #3b160c;
+      --text-muted: #5f2918;
+      --text-dim: #7f412d;
+
+      --border: rgba(59, 22, 12, 0.24);
+      --border-hover: rgba(59, 22, 12, 0.62);
+      --border-subtle: rgba(59, 22, 12, 0.13);
+
+      --well-shadow:
+        inset 0 2px 4px rgba(59, 22, 12, 0.22),
+        inset 0 1px 1px rgba(59, 22, 12, 0.16),
+        inset 0 -1px 0 rgba(255, 245, 238, 0.86),
+        0 1px 0 rgba(255, 245, 238, 0.5);
+      --well-shadow-hover:
+        inset 0 2px 5px rgba(59, 22, 12, 0.26),
+        inset 0 -1px 0 rgba(255, 245, 238, 0.92),
+        0 0 0 1px rgba(156, 65, 38, 0.22),
+        0 6px 16px -8px rgba(59, 22, 12, 0.3);
+      --well-shadow-active:
+        inset 0 3px 7px rgba(59, 22, 12, 0.32),
+        inset 0 0 0 1px rgba(156, 65, 38, 0.4),
+        0 1px 0 rgba(255, 245, 238, 0.78);
+      --panel-shadow:
+        0 24px 56px -18px rgba(59, 22, 12, 0.32),
+        inset 0 1px 0 rgba(255, 245, 238, 0.88),
+        0 0 0 1px rgba(59, 22, 12, 0.18);
+      --panel-top-rule: linear-gradient(90deg, transparent, #3b160c 16%, #9c4126 48%, #dd8259 78%, #f6d2ba 94%, transparent);
+      --vignette-edge: rgba(59, 22, 12, 0.32);
+      --swatch-next: #1f68ff;
+
+      --book-bg: linear-gradient(148deg, #9c4126 0%, #5c2212 58%, #3b160c 100%);
+      --book-spine: rgba(246, 210, 186, 0.28);
+      --book-ink: #f6d2ba;
+      --book-sub: rgba(246, 210, 186, 0.74);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: var(--nav-h) var(--pad) 0;
-      position: relative;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.65;
+      font-variant-numeric: lining-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    body.drawer-open {
       overflow: hidden;
     }
-    .hero-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 360px;
-      gap: 5rem;
-      align-items: center;
-      width: 100%;
+
+    /* =========================================================================
+       RADIAL IRIS THEME TRANSITION (VIEW TRANSITIONS API)
+       ========================================================================= */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
     }
-    .hero-eyebrow {
+    ::view-transition-new(root) {
+      animation: themeIrisReveal 0.54s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes themeIrisReveal {
+      from { clip-path: circle(0px at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
+      to { clip-path: circle(150vmax at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
+    }
+
+    /* =========================================================================
+       FIXED TEXTURED BACKDROP CANVAS & VIGNETTE
+       ========================================================================= */
+    #texture-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .atmosphere-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 35%, transparent 52%, var(--vignette-edge) 100%);
+      transition: background 0.45s ease;
+    }
+
+    /* =========================================================================
+       OUTBOUND-ONLY INTERMEDIARY PHYSICS PAGE
+       ========================================================================= */
+    #page-stage {
+      position: relative;
+      z-index: 2;
+      opacity: 1;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #page-stage.stage-hidden {
+      opacity: 0;
+      transform: scale(0.992);
+      pointer-events: none;
+    }
+
+    #physics-transition-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-intermediary);
+      background-image: radial-gradient(circle at 50% 45%, var(--bg-intermediary-glow) 0%, var(--bg-intermediary) 66%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s ease;
+    }
+    #physics-transition-veil.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #physics-transition-veil::before {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border: 1px solid var(--intermediary-rule);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      #physics-transition-veil::before { inset: 28px; }
+    }
+
+    .loader-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 24px;
+      transform: translateY(8px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+    #physics-transition-veil.visible .loader-inner {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    #physics-glyph-canvas {
+      width: 144px;
+      height: 144px;
+      display: block;
+    }
+    @media (min-width: 640px) {
+      #physics-glyph-canvas {
+        width: 172px;
+        height: 172px;
+      }
+    }
+
+    .loader-track {
+      width: 138px;
+      height: 2px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--intermediary-track);
+      position: relative;
+    }
+    @media (min-width: 640px) {
+      .loader-track { width: 162px; }
+    }
+    .loader-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: 2px;
+      background: var(--intermediary-bar);
+      will-change: width;
+    }
+    .loader-label {
       font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--accent);
-      letter-spacing: 0.22em;
+      font-size: 10px;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
-      margin-bottom: 1.5rem;
+      color: var(--intermediary-ink);
+      text-align: center;
+    }
+    .loader-sub {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--intermediary-sub);
+      letter-spacing: 0.02em;
+      margin-top: -8px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       SCROLL PROGRESS HAIRLINE
+       ========================================================================= */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 90;
+      background: var(--accent-vivid);
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================================================
+       INDENTED MAGNETIC BUTTONS & ARCHITECTURAL SURFACES
+       ========================================================================= */
+    .ui-btn,
+    .ui-pill {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      overflow: hidden;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      box-shadow: var(--well-shadow);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.62rem 1.15rem;
+      will-change: transform;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition:
+        color 0.2s ease,
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+
+    .ui-btn::after,
+    .ui-pill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.26), transparent 72%);
+      transition: opacity 0.25s ease;
+    }
+    .ui-btn:hover::after,
+    .ui-pill:hover::after {
+      opacity: 1;
+    }
+
+    .ui-btn:hover,
+    .ui-pill:hover {
+      color: var(--text);
+      background: var(--bg-well-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+
+    .ui-btn:active,
+    .ui-pill:active {
+      box-shadow: var(--well-shadow-active);
+      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.975);
+    }
+
+    .ui-btn.is-primary,
+    .ui-btn.is-active {
+      color: var(--text);
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
+    }
+    .ui-btn.is-primary::before,
+    .ui-btn.is-active::before {
+      content: '';
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent-vivid);
+      pointer-events: none;
+    }
+
+    .ui-icon-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+    }
+
+    .theme-swatch {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--swatch-next);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.45);
+      transition: background-color 0.35s ease;
+    }
+
+    .glass-sheet {
+      position: relative;
+      background: var(--bg-panel);
+      backdrop-filter: blur(22px) saturate(128%);
+      -webkit-backdrop-filter: blur(22px) saturate(128%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--panel-shadow);
+      overflow: hidden;
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-sheet::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: var(--panel-top-rule);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .card-link {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
       display: flex;
       align-items: center;
       gap: 1rem;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.15s forwards;
+      overflow: hidden;
+      text-decoration: none;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      box-shadow: var(--well-shadow);
+      padding: 1rem 1.2rem;
+      will-change: transform;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .hero-eyebrow::before {
+    .card-link::after {
       content: '';
-      width: 28px; height: 1px;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(120px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.16), transparent 72%);
+      transition: opacity 0.25s ease;
+    }
+    .card-link:hover::after { opacity: 1; }
+    .card-link:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-well-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+    .card-link:active {
+      box-shadow: var(--well-shadow-active);
+      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.99);
+    }
+
+    /* =========================================================================
+       NAVIGATION HEADER & MOBILE DRAWER
+       ========================================================================= */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--nav-h);
+      background: var(--bg-nav);
+      backdrop-filter: blur(22px) saturate(130%);
+      -webkit-backdrop-filter: blur(22px) saturate(130%);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 3vw, 2rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.2s ease;
+    }
+    .nav-logo span {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .nav-logo:hover { color: var(--accent); }
+
+    .nav-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-links a {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.62rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--bg-well);
+      border-color: var(--border-subtle);
+      box-shadow: var(--well-shadow);
+    }
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
+    }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent-vivid);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .nav-theme-btn {
+      padding: 0.44rem 0.8rem;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-menu-btn span {
+      display: block;
+      width: 15px;
+      height: 1.5px;
+      background: currentColor;
+      border-radius: 1px;
+      transition: transform 0.26s ease, opacity 0.2s ease;
+    }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(5.5px) rotate(45deg);
+    }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-5.5px) rotate(-45deg);
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .nav-menu-btn { display: inline-flex; }
+    }
+
+    /* Mobile Full-Height Drawer */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(1, 5, 18, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      z-index: 75;
+      background: var(--bg-panel);
+      backdrop-filter: blur(26px) saturate(135%);
+      -webkit-backdrop-filter: blur(26px) saturate(135%);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--panel-shadow);
+      padding: calc(1.1rem + env(safe-area-inset-top, 0px)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+    }
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .drawer-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .drawer-nav {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+    .drawer-nav a {
+      justify-content: space-between;
+      padding: 0.72rem 0.95rem;
+      font-size: 10.5px;
+    }
+
+    /* =========================================================================
+       PAGE SHELL & TYPOGRAPHIC HEADERS
+       ========================================================================= */
+    .page-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(1.35rem, 3.2vw, 2.75rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 4.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.4rem, 2.8vw, 2.25rem);
+    }
+
+    .sheet-pad {
+      padding: clamp(1.4rem, 3.4vw, 2.75rem);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 1px;
       background: var(--accent);
     }
-    .hero-name {
+
+    .section-head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: clamp(1.25rem, 2.5vw, 1.85rem);
+    }
+
+    .section-title {
+      margin: 0;
       font-family: var(--serif);
-      font-size: clamp(3.2rem, 6.5vw, 5.8rem);
-      font-weight: 300;
-      line-height: 1.0;
-      margin-bottom: 1.2rem;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.3s forwards;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.012em;
+      color: var(--text);
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    /* =========================================================================
+       HERO SHEET
+       ========================================================================= */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 292px;
+      gap: clamp(1.75rem, 4.5vw, 4rem);
+      align-items: center;
+    }
+
+    .hero-name {
+      margin: 0 0 0.7rem;
+      font-family: var(--serif);
+      font-size: clamp(2.45rem, 5.4vw, 4.35rem);
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
     .hero-name em {
       font-style: italic;
       color: var(--accent);
-      display: block;
+      font-weight: 400;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.85rem;
+      margin-bottom: 1.35rem;
     }
     .hero-degree {
       font-family: var(--serif);
-      font-size: clamp(1rem, 2vw, 1.35rem);
-      font-weight: 300;
-      color: var(--text-muted);
-      margin-bottom: 0.6rem;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.45s forwards;
+      font-size: clamp(1.08rem, 1.8vw, 1.25rem);
+      font-weight: 500;
+      color: var(--text);
+      margin: 0;
     }
     .hero-inst {
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 11px;
       color: var(--accent2);
       letter-spacing: 0.08em;
-      margin-bottom: 2.5rem;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.55s forwards;
+      margin: 0;
     }
+
     .hero-bio {
-      font-size: 0.93rem;
+      margin: 0 0 1.75rem;
+      font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+      line-height: 1.78;
       color: var(--text-muted);
-      line-height: 1.9;
-      max-width: 560px;
-      margin-bottom: 2.5rem;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.65s forwards;
+      max-width: 60ch;
     }
-    .hero-ctas {
+
+    .hero-actions {
       display: flex;
-      gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 3rem;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.8s forwards;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
     }
+
     .hero-socials {
       display: flex;
-      gap: 1.25rem;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.95s forwards;
-    }
-    .hero-socials a {
-      width: 36px; height: 36px;
-      border: 1px solid var(--border);
-      display: flex;
       align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: all 0.25s;
-      font-family: var(--mono);
-      font-size: 0.65rem;
+      gap: 0.55rem;
+      flex-wrap: wrap;
     }
-    .hero-socials a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-3px);
-    }
-    /* Photo */
-    .hero-photo-wrap {
-      position: relative;
-      opacity: 0;
-      animation: fadeIn 1.2s 0.5s forwards;
-    }
-    .hero-photo-frame {
-      width: 320px;
-      height: 400px;
-      position: relative;
-      margin-left: auto;
-    }
-    .hero-photo-frame::before {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      background: linear-gradient(135deg, var(--accent) 0%, transparent 50%, var(--accent2) 100%);
-      z-index: 0;
-    }
-    .hero-photo-placeholder {
-      position: relative;
-      z-index: 1;
-      width: calc(100% - 2px);
-      height: calc(100% - 2px);
-      margin: 1px;
-      background: var(--bg3);
+
+    /* Recessed Portrait Frame */
+    .hero-portrait-col {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      color: var(--text-dim);
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
+      gap: 0.65rem;
     }
-    .hero-photo-frame img {
+    .portrait-well {
       position: relative;
-      z-index: 1;
-      width: calc(100% - 2px);
-      height: calc(100% - 2px);
-      margin: 1px;
+      padding: 7px;
+      border-radius: 7px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--well-shadow);
+    }
+    .portrait-well img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
       object-fit: cover;
       object-position: top center;
+      border-radius: 4px;
       display: block;
     }
-    .hero-deco {
-      position: absolute;
-      top: -20px; right: -20px;
-      width: 80px; height: 80px;
-      border: 1px solid var(--accent);
-      opacity: 0.2;
-    }
     .hero-coords {
-      position: absolute;
-      bottom: -28px; left: 0;
       font-family: var(--mono);
-      font-size: 0.62rem;
+      font-size: 10px;
+      letter-spacing: 0.09em;
       color: var(--text-dim);
-      letter-spacing: 0.1em;
-    }
-    /* Scroll hint */
-    .scroll-hint {
-      position: absolute;
-      bottom: 36px; left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-dim);
-      font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      animation: fadeIn 1.5s 1.8s both;
-    }
-    .scroll-line {
-      width: 1px; height: 38px;
-      background: linear-gradient(to bottom, var(--accent), transparent);
-      animation: scrollPulse 2s infinite;
+      text-align: center;
     }
 
-    /* ── RESEARCH FOCUS CARDS ── */
-    #research-focus { background: var(--bg2); }
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .hero-portrait-col {
+        order: -1;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+      }
+      .portrait-well {
+        width: 96px;
+        flex-shrink: 0;
+        padding: 4px;
+      }
+      .portrait-well img {
+        aspect-ratio: 1 / 1;
+      }
+      .hero-coords {
+        text-align: left;
+        line-height: 1.5;
+      }
+    }
+
+    /* =========================================================================
+       RESEARCH FOCUS 2x2 ARCHITECTURAL GRID
+       ========================================================================= */
     .focus-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1px;
-      background: var(--border);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
     }
     .focus-card {
-      background: var(--bg2);
-      padding: 2.5rem 2rem;
-      transition: background 0.3s;
       position: relative;
-      overflow: hidden;
+      padding: 1.5rem 1.55rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .focus-card::before {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 0; height: 2px;
-      background: var(--accent);
-      transition: width 0.5s;
+    .focus-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-well-hover);
+      box-shadow: var(--well-shadow-hover);
     }
-    .focus-card:hover { background: var(--bg3); }
-    .focus-card:hover::before { width: 100%; }
-    .fc-icon { font-size: 1.8rem; margin-bottom: 1.25rem; display: block; }
-    .fc-num {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      color: var(--text-dim);
-      letter-spacing: 0.15em;
-      margin-bottom: 0.8rem;
-    }
-    .fc-title {
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      font-weight: 400;
-      margin-bottom: 0.75rem;
-      line-height: 1.3;
-    }
-    .fc-desc {
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      line-height: 1.8;
-    }
-
-    /* ── NEWS ── */
-    #news-section { background: var(--bg); }
-    .news-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-    .news-list { display: flex; flex-direction: column; }
-    .news-item {
-      display: grid;
-      grid-template-columns: 90px 1fr;
-      gap: 1.5rem;
-      padding: 1.25rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .news-date {
-      font-family: var(--mono);
-      font-size: 0.63rem;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-      padding-top: 2px;
-    }
-    .news-text {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-    .news-text a { color: var(--accent2); text-decoration: none; }
-    .news-text a:hover { text-decoration: underline; }
-
-    /* Quick links panel */
-    .quick-links { display: flex; flex-direction: column; gap: 1rem; }
-    .ql-item {
+    .fc-top {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
-      padding: 1.25rem 1.5rem;
-      border: 1px solid var(--border);
-      text-decoration: none;
-      transition: all 0.25s;
-      background: var(--bg2);
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
     }
-    .ql-item:hover { border-color: rgba(200,169,110,0.3); background: var(--bg3); transform: translateX(4px); }
-    .ql-icon {
+    .fc-num {
       font-family: var(--mono);
-      font-size: 1.1rem;
+      font-size: 10px;
+      letter-spacing: 0.16em;
       color: var(--accent);
-      flex-shrink: 0;
     }
-    .ql-info { flex: 1; }
-    .ql-label {
-      font-family: var(--mono);
-      font-size: 0.63rem;
+    .fc-glyph {
       color: var(--accent);
+      opacity: 0.85;
+      display: inline-flex;
+    }
+    .fc-title {
+      margin: 0 0 0.55rem;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.28;
+      color: var(--text);
+    }
+    .fc-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.72;
+      color: var(--text-muted);
+    }
+    @media (max-width: 760px) {
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================================
+       NEWS & PORTFOLIO DIRECTORY (TWO-COLUMN SPLIT)
+       ========================================================================= */
+    .news-dir-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr);
+      gap: clamp(1.4rem, 2.8vw, 2.25rem);
+      align-items: start;
+    }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .news-item {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 1.15rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      align-items: baseline;
+    }
+    .news-item:first-child { padding-top: 0.2rem; }
+    .news-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .news-date {
+      font-family: var(--mono);
+      font-size: 10px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .news-text {
+      font-size: 0.95rem;
+      line-height: 1.68;
+      color: var(--text-muted);
+    }
+    .news-text em { color: var(--text); }
+    .news-text a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(var(--accent-rgb), 0.38);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .news-text a:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    .quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .ql-code {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      width: 26px;
+      flex-shrink: 0;
+    }
+    .ql-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .ql-label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
     .ql-title {
       font-family: var(--serif);
-      font-size: 1rem;
+      font-size: 1.04rem;
+      line-height: 1.35;
       color: var(--text);
+      margin-top: 0.12rem;
     }
     .ql-arrow {
       font-family: var(--mono);
-      font-size: 0.9rem;
+      font-size: 13px;
       color: var(--text-dim);
-      transition: color 0.2s;
+      transition: transform 0.2s ease, color 0.2s ease;
     }
-    .ql-item:hover .ql-arrow { color: var(--accent); }
+    .card-link:hover .ql-arrow {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
 
-    /* ── PUBLICATIONS SNIPPET ── */
-    #pub-snippet { background: var(--bg2); }
-    .pub-item-home {
-      display: grid;
-      grid-template-columns: 70px 1fr;
-      gap: 1.5rem;
-      padding: 1.75rem 0;
-      border-bottom: 1px solid var(--border);
-      transition: all 0.2s;
+    @media (max-width: 920px) {
+      .news-dir-grid {
+        grid-template-columns: 1fr;
+      }
     }
-    .pub-item-home:first-child { border-top: 1px solid var(--border); }
-    .pub-item-home:hover { padding-left: 0.5rem; }
+    @media (max-width: 520px) {
+      .news-item {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+      }
+    }
+
+    /* =========================================================================
+       SELECTED PUBLICATIONS
+       ========================================================================= */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .pub-card {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 1.25rem;
+      padding: 1.3rem 1.45rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .pub-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-well-hover);
+    }
     .pub-yr {
       font-family: var(--mono);
-      font-size: 0.7rem;
+      font-size: 11px;
+      letter-spacing: 0.12em;
       color: var(--accent);
-      padding-top: 4px;
+      padding-top: 3px;
     }
     .pub-ti {
       font-family: var(--serif);
-      font-size: 1.05rem;
-      font-weight: 400;
-      line-height: 1.4;
+      font-size: 1.18rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--text);
       margin-bottom: 0.35rem;
     }
     .pub-au {
-      font-size: 0.8rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.3rem;
     }
-    .pub-au strong { color: var(--accent); font-weight: 500; }
+    .pub-au strong {
+      color: var(--text);
+      font-weight: 600;
+    }
     .pub-ve {
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 10.5px;
       color: var(--accent2);
+      line-height: 1.5;
     }
     .pub-badges-row {
       display: flex;
-      gap: 0.4rem;
+      align-items: center;
       flex-wrap: wrap;
-      margin-top: 0.5rem;
+      gap: 0.45rem;
+      margin-top: 0.8rem;
     }
-    .badge {
+    .pub-chip {
       font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.08em;
-      padding: 0.2rem 0.55rem;
-      border: 1px solid;
-      text-decoration: none;
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.24rem 0.6rem;
+      border-radius: 4px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
     }
-    .badge-gold { border-color: var(--accent); color: var(--accent); }
-    .badge-blue { border-color: var(--accent2); color: var(--accent2); }
-    .badge-purple { border-color: var(--accent3); color: var(--accent3); }
+    .pub-doi-btn {
+      padding: 0.28rem 0.72rem;
+      font-size: 9.5px;
+    }
+    @media (max-width: 580px) {
+      .pub-card {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+        padding: 1.1rem 1.15rem;
+      }
+    }
+
+    /* =========================================================================
+       READING (ON THE SHELF & ON THE DESK)
+       ========================================================================= */
+    .reading-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(1.4rem, 2.8vw, 2.25rem);
+      align-items: stretch;
+    }
+    .reading-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .reading-col-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .book-well {
+      display: flex;
+      gap: 1.35rem;
+      align-items: flex-start;
+      padding: 1.35rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+    }
+    .book-plaque {
+      width: 78px;
+      height: 106px;
+      flex-shrink: 0;
+      border-radius: 2px 5px 5px 2px;
+      background: var(--book-bg);
+      border: 1px solid var(--border);
+      box-shadow:
+        inset 4px 0 0 var(--book-spine),
+        0 10px 22px -10px rgba(0, 0, 0, 0.5);
+      padding: 0.65rem 0.5rem 0.65rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .book-well:hover .book-plaque {
+      transform: translateY(-2px);
+    }
+    .book-plaque-title {
+      font-family: var(--serif);
+      font-size: 9.5px;
+      line-height: 1.28;
+      color: var(--book-ink);
+      font-weight: 500;
+    }
+    .book-plaque-rule {
+      width: 100%;
+      height: 1px;
+      background: var(--book-spine);
+    }
+    .book-plaque-author {
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--book-sub);
+    }
+
+    .book-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .book-name {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .book-author {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--accent2);
+      margin-top: 0.2rem;
+    }
+    .book-quote {
+      font-style: italic;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin: 0.75rem 0 1rem;
+      line-height: 1.6;
+    }
+
+    .meter-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .meter-track {
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--border-subtle);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--accent-vivid);
+      border-radius: 2px;
+    }
+    .meter-val {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .paper-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .paper-row {
+      display: grid;
+      grid-template-columns: 8px minmax(0, 1fr) auto;
+      gap: 0.9rem;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .paper-row:first-child { padding-top: 0.15rem; }
+    .paper-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .paper-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+    }
+    .paper-dot.reading {
+      background: var(--accent-vivid);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.7);
+    }
+    .paper-dot.queue {
+      background: var(--text-dim);
+      opacity: 0.55;
+    }
+    .paper-title {
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.32;
+    }
+    .paper-author {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 0.15rem;
+      line-height: 1.45;
+    }
+    .paper-status {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    .paper-status.reading {
+      color: var(--accent);
+      border-color: var(--border-hover);
+      background: var(--bg-chip);
+    }
+    .paper-status.queue {
+      color: var(--text-dim);
+      background: var(--bg-well);
+    }
 
     @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; }
-      .hero-photo-wrap { display: none; }
-      .news-grid { grid-template-columns: 1fr; }
+      .reading-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 480px) {
+      .book-well {
+        flex-direction: column;
+      }
+      .paper-row {
+        grid-template-columns: 8px minmax(0, 1fr);
+        row-gap: 0.45rem;
+      }
+      .paper-status {
+        grid-column: 2;
+        justify-self: start;
+      }
     }
 
+    /* =========================================================================
+       CURRENT COURSEWORK LEDGER
+       ========================================================================= */
+    .cw-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .cw-status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .cw-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--accent-vivid);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.75);
+    }
+    .cw-sem {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .cw-sem em {
+      color: var(--accent);
+      font-style: italic;
+      font-weight: 400;
+    }
 
+    .cw-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .cw-row {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr) auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.9rem 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      transition: background-color 0.2s ease;
+    }
+    .cw-row:last-child { border-bottom: none; }
+    .cw-row:hover { background: var(--bg-well); }
+    .cw-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .cw-name {
+      font-family: var(--serif);
+      font-size: 1.04rem;
+      color: var(--text);
+    }
+    .cw-credits {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
 
-/* ── COURSES WIDGET (home) ── */
-  .cw-widget {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    position: relative;
-  }
-  .cw-widget::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 2px;
-    background: linear-gradient(to right, var(--accent3), transparent);
-  }
-  .cw-top {
-    padding: 1.4rem 1.75rem 1rem;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .cw-label {
-    font-family: var(--mono);
-    font-size: 0.58rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent3);
-    margin-bottom: 0.35rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .cw-label::before {
-    content: '';
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: var(--accent3);
-    animation: cwPulse 1.8s ease-in-out infinite;
-  }
-  @keyframes cwPulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50%       { opacity: 0.3; transform: scale(0.7); }
-  }
-  .cw-sem-title {
-    font-family: var(--serif);
-    font-size: 1.05rem;
-    font-weight: 400;
-  }
-  .cw-sem-title em { color: var(--accent3); font-style: italic; }
-  .cw-cpi-box {
-    text-align: right;
-    flex-shrink: 0;
-  }
-  .cw-cpi-val {
-    font-family: var(--serif);
-    font-size: 2rem;
-    font-weight: 300;
-    color: var(--accent);
-    line-height: 1;
-  }
-  .cw-cpi-label {
-    font-family: var(--mono);
-    font-size: 0.55rem;
-    letter-spacing: 0.1em;
-    color: var(--text-dim);
-    margin-top: 0.2rem;
-    text-transform: uppercase;
-  }
-  .cw-divider {
-    height: 1px;
-    background: var(--border);
-    margin: 0 1.75rem;
-  }
-  .cw-course-list {
-    padding: 0.4rem 0;
-  }
-  .cw-row {
-    display: grid;
-    grid-template-columns: auto 1fr auto auto;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.65rem 1.75rem;
-    border-bottom: 1px solid var(--border);
-    transition: background 0.15s;
-    cursor: default;
-  }
-  .cw-row:last-child { border-bottom: none; }
-  .cw-row:hover { background: var(--bg3); }
-  .cw-code {
-    font-family: var(--mono);
-    font-size: 0.58rem;
-    letter-spacing: 0.07em;
-    color: var(--accent3);
-    min-width: 52px;
-  }
-  .cw-name {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    line-height: 1.3;
-  }
-  .cw-credits {
-    font-family: var(--mono);
-    font-size: 0.55rem;
-    color: var(--text-dim);
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-  }
-  .cw-grade-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .cw-grade-dot.grade-O  { background: var(--accent); }
-  .cw-grade-dot.grade-A  { background: var(--accent2); }
-  .cw-grade-dot.grade-Bp { background: #7a9ec8; }
-  .cw-grade-dot.grade-B  { background: #7a9ec8; opacity: 0.7; }
-  .cw-grade-dot.grade-IP { background: var(--accent3); animation: cwPulse 1.8s infinite; }
-  .cw-footer-row {
-    padding: 0.9rem 1.75rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--bg3);
-    border-top: 1px solid var(--border);
-  }
-  .cw-progress-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    flex: 1;
-    margin-right: 2rem;
-  }
-  .cw-progress-label {
-    font-family: var(--mono);
-    font-size: 0.55rem;
-    letter-spacing: 0.1em;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    display: flex;
-    justify-content: space-between;
-  }
-  .cw-progress-bar {
-    height: 2px;
-    background: var(--border);
-    position: relative;
-    overflow: hidden;
-  }
-  .cw-progress-fill {
-    position: absolute;
-    top: 0; left: 0; bottom: 0;
-    background: linear-gradient(to right, var(--accent3), var(--accent));
-    width: 90%; /* 9 of 10 semesters completed */
-    transition: width 1s ease;
-  }
+    .cw-footer {
+      margin-top: 1.15rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .cw-prog-wrap {
+      flex: 1;
+      min-width: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .cw-prog-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
 
+    @media (max-width: 520px) {
+      .cw-row {
+        grid-template-columns: 74px minmax(0, 1fr) auto;
+        gap: 0.6rem;
+        padding: 0.8rem 0.35rem;
+      }
+      .cw-name { font-size: 0.96rem; }
+    }
 
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    .site-footer {
+      margin-top: 0.35rem;
+      padding: 1.35rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      padding: 0.38rem 0.72rem;
+      font-size: 9.5px;
+    }
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
 
+    /* =========================================================================
+       SMOOTH SCROLL REVEALS
+       ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1), transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-/* Reading Widget */
-.reading-widget-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-}
- 
-/* Mini animated book card */
-.rw-book-card {
-  display: flex;
-  gap: 1.5rem;
-  align-items: flex-start;
-  padding: 1.5rem;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  position: relative;
-  overflow: hidden;
-}
-.rw-book-card::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(to right, var(--accent), transparent);
-}
- 
-/* Mini 3D book */
-.rw-book-3d {
-  width: 68px;
-  height: 90px;
-  flex-shrink: 0;
-  perspective: 400px;
-}
-.rw-book-inner {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(145deg, #1a2a4a, #0d1628);
-  border-radius: 1px 4px 4px 1px;
-  border: 1px solid rgba(200,169,110,0.2);
-  box-shadow: -4px 4px 12px rgba(0,0,0,0.5), inset -2px 0 5px rgba(0,0,0,0.4);
-  transform: rotateY(-18deg);
-  animation: rw-float 4s ease-in-out infinite;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 0.5rem 0.4rem;
-}
-@keyframes rw-float {
-  0%, 100% { transform: rotateY(-18deg) translateY(0); }
-  50% { transform: rotateY(-18deg) translateY(-4px); }
-}
-.rw-book-title {
-  font-family: var(--serif);
-  font-size: 0.5rem;
-  color: var(--accent);
-  text-align: center;
-  line-height: 1.3;
-}
-.rw-book-deco {
-  width: 28px; height: 1px;
-  background: linear-gradient(to right, transparent, rgba(200,169,110,0.5), transparent);
-}
-.rw-book-author {
-  font-family: var(--mono);
-  font-size: 0.4rem;
-  color: rgba(200,169,110,0.45);
-  text-align: center;
-  letter-spacing: 0.06em;
-}
- 
-.rw-book-info { flex: 1; }
-.rw-book-name {
-  font-family: var(--serif);
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.3;
-  margin-bottom: 0.15rem;
-}
-.rw-book-by {
-  font-size: 0.75rem;
-  color: var(--accent2);
-  margin-bottom: 0.6rem;
-}
-.rw-book-note {
-  font-size: 0.76rem;
-  color: var(--text-muted);
-  font-style: italic;
-  line-height: 1.65;
-  margin-bottom: 0.85rem;
-}
-.rw-prog-wrap { display: flex; align-items: center; gap: 0.65rem; }
-.rw-prog-bar {
-  flex: 1;
-  height: 2px;
-  background: var(--border);
-  position: relative;
-  overflow: hidden;
-}
-.rw-prog-fill {
-  height: 100%;
-  background: linear-gradient(to right, var(--accent), var(--accent2));
-  width: var(--prog);
-  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
-}
-.rw-prog-label {
-  font-family: var(--mono);
-  font-size: 0.58rem;
-  color: var(--text-dim);
-  letter-spacing: 0.08em;
-}
- 
-/* Paper list */
-.rw-paper-list { display: flex; flex-direction: column; gap: 0; }
-.rw-paper-item {
-  display: grid;
-  grid-template-columns: 10px 1fr auto;
-  gap: 0.85rem;
-  align-items: center;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--border);
-  transition: transform 0.2s;
-}
-.rw-paper-item:hover { transform: translateX(4px); }
-.rw-paper-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.rw-dot-reading { background: var(--accent2); animation: pulse-dot 2s infinite; }
-.rw-dot-queue { background: var(--text-dim); }
-@keyframes pulse-dot {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.4); opacity: 0.6; }
-}
-.rw-paper-title {
-  font-family: var(--serif);
-  font-size: 0.88rem;
-  font-weight: 400;
-  line-height: 1.35;
-}
-.rw-paper-author {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  color: var(--text-dim);
-  letter-spacing: 0.06em;
-  margin-top: 0.1rem;
-}
-.rw-paper-status {
-  font-family: var(--mono);
-  font-size: 0.55rem;
-  letter-spacing: 0.1em;
-  padding: 0.15rem 0.5rem;
-  border: 1px solid;
-  white-space: nowrap;
-}
-.rw-status-reading { color: var(--accent2); border-color: rgba(123,158,168,0.3); }
-.rw-status-queue { color: var(--text-dim); border-color: var(--border); }
- 
-@media (max-width: 768px) {
-  .reading-widget-grid { grid-template-columns: 1fr; gap: 3rem; }
-}
-
-
-
-
-
-
-
-
-
-
-    
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      ::view-transition-old(root),
+      ::view-transition-new(root),
+      .reveal,
+      #physics-transition-veil,
+      #page-stage {
+        animation: none !important;
+        transition: opacity 0.2s ease !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
   </style>
 </head>
-  <script src="/script.js"></script>
-  <script src="/site-extras.js" defer></script>
 <body>
+  <!-- Fixed Procedural Material Backdrop: Cobalt Glass (Dark) / Dense Terracotta (Light) -->
+  <canvas id="texture-backdrop" aria-hidden="true"></canvas>
+  <div class="atmosphere-vignette" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-<!-- NAV -->
-<nav>
-  <a href="/" class="nav-logo">S<span>.</span>Ganguly</a>
-
-  <ul class="nav-links">
-    <li><a href="/home/"  class="active">Home</a></li>
-    <li><a href="/research/">Research</a></li>
-    <li><a href="/cv/">About Me</a></li>
-    <li><a href="/blog/">Blog</a></li>
-    <li><a href="/resources/">Resources</a></li>
-    <li><a href="/open_board/">open_board</a></li>
-    <li><a href="/courses/">Courses</a></li>
-    <li><a href="/gallery/">Gallery</a></li>
-    <li><a href="/interests/">Interests</a></li>
-    <li><a href="/contact/">Contact</a></li>
-  </ul>
-<button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
-  <button class="nav-hamburger" id="menuBtn">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="bg-blob" style="width:700px;height:700px;background:radial-gradient(circle,rgba(200,169,110,0.055) 0%,transparent 70%);top:5%;right:-150px;"></div>
-  <div class="bg-blob" style="width:400px;height:400px;background:radial-gradient(circle,rgba(123,158,168,0.05) 0%,transparent 70%);bottom:5%;left:-80px;"></div>
-
-  <div class="hero-inner">
-    <div class="hero-text">
-      <div class="hero-eyebrow">Quantum Condensed Matter Physics</div>
-      <h1 class="hero-name">
-        Samriddha<em>Ganguly</em>
-      </h1>
-      <p class="hero-degree">BS–MS Physics Student</p>
-      <p class="hero-inst">IISER Bhopal &nbsp;·&nbsp; 2022–2027 (Expected) &nbsp;·&nbsp; CPI 9.48/10.00</p>
-      <p class="hero-bio">
-        Working at the intersection of topology, geometry, and quantum matter.
-        My research focuses on unconventional superconductivity, proximitized pairing in heterostructures, quantum magnetism, and engineered quantum materials, combining analytical and numerical methods toward experimentally relevant predictions.
-      </p>
-      <div class="hero-ctas">
-        <a href="/research/" class="btn-primary">View Research →</a>
-        <a href="/cv/" class="btn-outline">Curriculum Vitae</a>
+  <!-- Outbound-Only Intermediary Physics Page (activates only when navigating to another page) -->
+  <div id="physics-transition-veil" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <canvas id="physics-glyph-canvas" width="344" height="344" aria-hidden="true"></canvas>
+      <div class="loader-track" aria-hidden="true">
+        <div class="loader-bar" id="loader-bar"></div>
       </div>
-      <div class="hero-socials">
-        <a href="mailto:samriddha22@iiserb.ac.in" title="Email">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16v16H4z" stroke-linejoin="round"/><path d="M4 4l8 9 8-9"/></svg>
-        </a>
-        <a href="https://github.com/samriddhaganguly" target="_blank" title="GitHub">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-        </a>
-        <a href="https://scholar.google.com/citations?user=A7Ec0RYAAAAJ&hl=en" target="_blank" title="Google Scholar">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 100 14 7 7 0 000-14z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/samriddha-ganguly-3360bb16a/" target="_blank" title="LinkedIn">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="hero-photo-wrap">
-      <div class="hero-photo-frame">
-        <div class="hero-deco"></div>
-        <img src="/assets/photo.jpg" alt="Samriddha Ganguly"/>
-      </div>
-      <div class="hero-coords">23.2599° N, 77.4126° E — Bhopal, India</div>
+      <div class="loader-label" id="loader-label">TRANSITIONING</div>
+      <div class="loader-sub" id="loader-sub">Samriddha Ganguly</div>
     </div>
   </div>
 
-</section>
-
-<!-- RESEARCH FOCUS -->
-<section id="research-focus" class="section">
-  <div class="section-inner">
-    <div class="section-label">Research Areas</div>
-    <h2 class="section-heading">What I Work <em>On</em></h2>
-    <div class="focus-grid">
-      <div class="focus-card reveal">
-        <span class="fc-num">01</span>
-        <span class="fc-icon">⬡</span>
-        <h3 class="fc-title">Topological Phases &amp; Magnonics</h3>
-        <p class="fc-desc">I study topological band structures in magnetic systems, including symmetry-protected Dirac nodal-line magnons in layered antiferromagnets and chiral edge modes in bosonic Chern insulators. I also investigate how periodic driving induces Floquet topological phase transitions.</p>
-      </div>
-      <div class="focus-card reveal">
-        <span class="fc-num">02</span>
-        <span class="fc-icon">◉</span>
-        <h3 class="fc-title">Unconventional &amp; Non-Equilibrium Superconductivity</h3>
-        <p class="fc-desc">I work on quasi-2D Ising superconductivity, finite-momentum pairing, and proximity effects in naturally layered misfit compounds like (PbS)<sub>1.13</sub>TaS<sub>2</sub> and superconductor-ferromagnetic insulator bilayers. This combines crystal growth and low-temperature characterization with Lawrence-Doniach and quasiclassical Keldysh modeling of spin-driven non-equilibrium phenomena.</p>
-      </div>
-      <div class="focus-card reveal">
-        <span class="fc-num">03</span>
-        <span class="fc-icon">⇅</span>
-        <h3 class="fc-title">Open Quantum Systems &amp; Decoherence</h3>
-        <p class="fc-desc">I investigate how coupling to thermal environments degrades coherence and entanglement in topological many-body systems. Using Born-Markov and Lindblad master equations, I distinguish channels constrained by band topology, such as the suppression of elastic backscattering, from unavoidable dynamical relaxation and pure dephasing.</p>
-      </div>
-      <div class="focus-card reveal">
-        <span class="fc-num">04</span>
-        <span class="fc-icon">∿</span>
-        <h3 class="fc-title">Field-Theoretic &amp; Computational Methods</h3>
-        <p class="fc-desc">I combine analytical many-body frameworks with numerical modeling in Python and Mathematica. My computational work spans exact lattice diagonalization for topological spectra, numerical solvers for non-equilibrium Keldysh kinetic equations, Lawrence-Doniach free-energy modeling, and Markov Chain Monte Carlo simulations of statistical spin models.</p>
-      </div>
+  <!-- Mobile Navigation Drawer -->
+  <div id="drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title">Navigation</span>
+      <button id="drawer-close" type="button" class="ui-btn ui-icon-btn mag-target" data-mag="3.5" aria-label="Close navigation">&times;</button>
     </div>
-    <div style="margin-top:2.5rem;">
-      <a href="/research/" class="btn-outline">Full Research Overview →</a>
-    </div>
-  </div>
-</section>
+    <nav class="drawer-nav">
+      <a href="/home/" class="ui-btn is-active"><span>Home</span><span>&rarr;</span></a>
+      <a href="/research/" class="ui-btn"><span>Research</span><span>&rarr;</span></a>
+      <a href="/cv/" class="ui-btn"><span>About Me</span><span>&rarr;</span></a>
+      <a href="/blog/" class="ui-btn"><span>Blog</span><span>&rarr;</span></a>
+      <a href="/resources/" class="ui-btn"><span>Resources</span><span>&rarr;</span></a>
+      <a href="/open_board/" class="ui-btn"><span>open_board</span><span>&rarr;</span></a>
+      <a href="/courses/" class="ui-btn"><span>Courses</span><span>&rarr;</span></a>
+      <a href="/gallery/" class="ui-btn"><span>Gallery</span><span>&rarr;</span></a>
+      <a href="/interests/" class="ui-btn"><span>Interests</span><span>&rarr;</span></a>
+      <a href="/contact/" class="ui-btn"><span>Contact</span><span>&rarr;</span></a>
+      <a href="/" class="ui-btn" data-transition-label="ENTERING 3D OBSERVATORY"><span>3D Observatory</span><span>&rarr;</span></a>
+    </nav>
+  </aside>
 
-<!-- NEWS + QUICK LINKS -->
-<section id="news-section" class="section">
-  <div class="section-inner">
-    <div class="news-grid">
-      <div>
-        <div class="section-label">Updates</div>
-        <h2 class="section-heading">Recent <em>News</em></h2>
-        <div class="news-list">
-          <div class="news-item reveal">
-            <span class="news-date">Dec 2026</span>
-            <span class="news-text">Presenting a poster on <em>Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</em> at the <a href="https://gdr-meso-ple-26.sciencesconf.org/program?lang=en" target="_blank">GDR 2426 Physique Quantique Mésoscopique</a> plenary meeting in Aussois, France.</span>
-          </div>
-          <div class="news-item reveal">
-            <span class="news-date">Aug 2026</span>
-            <span class="news-text">Arrived at PHELIQS, CEA-IRIG Grenoble to work with Prof. Julia Meyer and Prof. Manuel Houzet on quasiclassical Keldysh theory of spin-driven non-equilibrium dynamics and stimulated superconductivity in superconductor-ferromagnetic insulator bilayers.</span>
-          </div>
-          <div class="news-item reveal">
-            <span class="news-date">May 2026</span>
-            <span class="news-text">Started my MS thesis under Prof. Ravi Prakash Singh (IISER Bhopal) and Profs. Julia Meyer and Manuel Houzet (CEA-IRIG Grenoble) on quasi-2D Ising superconductivity, crystal growth, and finite-momentum pairing in the misfit layered compound (PbS)<sub>1.13</sub>TaS<sub>2</sub>.</span>
-          </div>
-          <div class="news-item reveal">
-            <span class="news-date">Feb 2026</span>
-            <span class="news-text">Working with Dr. Nirmal Ganguli on Floquet-induced topological phase transitions, with a manuscript currently in preparation.</span>
-          </div>
-          <div class="news-item reveal">
-            <span class="news-date">Feb 2026</span>
-            <span class="news-text">Paper published in <em>Journal of Physics: Condensed Matter</em>: <a href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</a>.</span>
-          </div>
-          <div class="news-item reveal">
-            <span class="news-date">Dec 2025</span>
-            <span class="news-text">Poster presentation at <a href="https://sites.google.com/view/qmec-2025/home" target="_blank">QMEC 2025</a> on topological magnon nodal lines in layered antiferromagnets. The poster was also accepted at the 12th National Conference on Material Science, IIST Trivandrum.</span>
-          </div>
+  <!-- Main Page Stage -->
+  <div id="page-stage">
+    <!-- TOP NAVIGATION -->
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo" data-transition-label="ENTERING 3D OBSERVATORY">S<span>.</span>Ganguly</a>
+
+        <ul class="nav-links" aria-label="Primary Navigation">
+          <li><a href="/home/" class="active mag-target" data-mag="3">Home</a></li>
+          <li><a href="/research/" class="mag-target" data-mag="3">Research</a></li>
+          <li><a href="/cv/" class="mag-target" data-mag="3">About Me</a></li>
+          <li><a href="/blog/" class="mag-target" data-mag="3">Blog</a></li>
+          <li><a href="/resources/" class="mag-target" data-mag="3">Resources</a></li>
+          <li><a href="/open_board/" class="mag-target" data-mag="3">open_board</a></li>
+          <li><a href="/courses/" class="mag-target" data-mag="3">Courses</a></li>
+          <li><a href="/gallery/" class="mag-target" data-mag="3">Gallery</a></li>
+          <li><a href="/interests/" class="mag-target" data-mag="3">Interests</a></li>
+          <li><a href="/contact/" class="mag-target" data-mag="3">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button id="theme-btn" type="button" class="ui-pill nav-theme-btn mag-target" data-mag="4.5" aria-label="Switch Light or Dark Theme">
+            <span class="theme-swatch" aria-hidden="true"></span>
+            <span id="theme-label">LIGHT</span>
+          </button>
+          <button id="menu-btn" type="button" class="ui-pill nav-menu-btn mag-target" data-mag="4" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </div>
+    </header>
 
-      <div>
-        <div class="section-label">Quick Access</div>
-        <h2 class="section-heading">Explore <em>Portfolio</em></h2>
-        <div class="quick-links">
-          <a href="/publications/" class="ql-item reveal">
-            <span class="ql-icon">◈</span>
-            <div class="ql-info">
-              <div class="ql-label">Publications</div>
-              <div class="ql-title">2 peer-reviewed papers</div>
+    <main class="page-shell">
+      <!-- HERO SECTION -->
+      <section id="hero" class="glass-sheet sheet-pad">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <div class="eyebrow">Quantum Condensed Matter Physics</div>
+            <h1 class="hero-name">Samriddha <em>Ganguly</em></h1>
+            <div class="hero-meta-strip">
+              <p class="hero-degree">BS-MS Physics Student</p>
+              <p class="hero-inst">IISER Bhopal &middot; 2022-2027 (Expected) &middot; CPI 9.48/10.00</p>
             </div>
-            <span class="ql-arrow">→</span>
-          </a>
-          <a href="/resources/" class="ql-item">
-  <div class="ql-icon">∂</div>
-  <div class="ql-info">
-    <div class="ql-label">Library</div>
-    <div class="ql-title">Physics Resources</div>
-  </div>
-  <div class="ql-arrow">→</div>
-</a>
-          <a href="/blog/" class="ql-item reveal">
-            <span class="ql-icon">✦</span>
-            <div class="ql-info">
-              <div class="ql-label">Blog</div>
-              <div class="ql-title">Interesting stuff to me which I write for you guys</div>
+            <p class="hero-bio">
+              Working at the intersection of topology, geometry, and quantum matter.
+              My research focuses on unconventional superconductivity, proximitized pairing in heterostructures, quantum magnetism, and engineered quantum materials, combining analytical and numerical methods toward experimentally relevant predictions.
+            </p>
+            <div class="hero-actions">
+              <a href="/research/" class="ui-btn is-primary mag-target" data-mag="4.5">View Research &rarr;</a>
+              <a href="/cv/" class="ui-btn mag-target" data-mag="4.5">Curriculum Vitae</a>
             </div>
-            <span class="ql-arrow">→</span>
-          </a>
-          <a href="/gallery/" class="ql-item reveal">
-            <span class="ql-icon">◻</span>
-            <div class="ql-info">
-              <div class="ql-label">Gallery</div>
-              <div class="ql-title">Stuff from academic visits and life</div>
-            </div>
-            <span class="ql-arrow">→</span>
-          </a>
-          <a href="/cv/" class="ql-item reveal">
-            <span class="ql-icon">⊟</span>
-            <div class="ql-info">
-              <div class="ql-label">Curriculum Vitae</div>
-              <div class="ql-title">Full academic record</div>
-            </div>
-            <span class="ql-arrow">→</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PUBLICATIONS SNIPPET -->
-<section id="pub-snippet" class="section">
-  <div class="section-inner">
-    <div class="section-label">Selected Publications</div>
-    <h2 class="section-heading">Recent <em>Work</em></h2>
-
-    <div class="pub-item-home reveal">
-      <div class="pub-yr">2026</div>
-      <div>
-        <div class="pub-ti">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</div>
-        <div class="pub-au"><strong>Samriddha Ganguly</strong></div>
-        <div class="pub-ve">Journal of Physics: Condensed Matter, 38, 075801 (2026) — Focus Issue on Topological Physics</div>
-        <div class="pub-badges-row">
-          <a class="badge badge-gold" href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank">DOI</a>
-          <span class="badge badge-purple">Focus Issue</span>
-          <span class="badge badge-blue">Condensed Matter</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-item-home reveal">
-      <div class="pub-yr">2025</div>
-      <div>
-        <div class="pub-ti">A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning</div>
-        <div class="pub-au">Mayukh Biswas; Aditya Narayan; Debaudh Ghosh; <strong>Samriddha Ganguly</strong>; Raj Rakshit; Chirabrata Bhaumik</div>
-        <div class="pub-ve">IEEE Sensors Letters, 10(1) (2025)</div>
-        <div class="pub-badges-row">
-          <a class="badge badge-gold" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank">DOI</a>
-          <span class="badge badge-blue">IEEE</span>
-        </div>
-      </div>
-    </div>
-
-    <div style="margin-top:2rem;">
-      <a href="/publications/" class="btn-outline">All Publications →</a>
-    </div>
-  </div>
-</section>
-<section id="reading-widget" class="section" style="background: var(--bg2);">
-  <div class="section-inner">
-    <div class="reading-widget-grid">
- 
-      <!-- NON-ACADEMIC -->
-      <div class="rw-col reveal">
-        <div class="section-label">Currently Reading</div>
-        <h2 class="section-heading" style="margin-bottom:1.5rem;">On the <em>Shelf</em></h2>
- 
-        <!-- Animated mini book card -->
-        <div class="rw-book-card">
-          <div class="rw-book-3d">
-            <div class="rw-book-inner">
-              <div class="rw-book-title">The Master<br>&amp; Margarita</div>
-              <div class="rw-book-deco"></div>
-              <div class="rw-book-author">Bulgakov</div>
+            <div class="hero-socials">
+              <a href="mailto:samriddha22@iiserb.ac.in" class="ui-btn ui-icon-btn mag-target" data-mag="4" title="Email" aria-label="Email">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16v16H4z" stroke-linejoin="round"/><path d="M4 4l8 9 8-9"/></svg>
+              </a>
+              <a href="https://github.com/samriddhaganguly" target="_blank" rel="noopener noreferrer" class="ui-btn ui-icon-btn mag-target" data-mag="4" title="GitHub" aria-label="GitHub">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+              <a href="https://scholar.google.com/citations?user=A7Ec0RYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="ui-btn ui-icon-btn mag-target" data-mag="4" title="Google Scholar" aria-label="Google Scholar">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 100 14 7 7 0 000-14z"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/samriddha-ganguly-3360bb16a/" target="_blank" rel="noopener noreferrer" class="ui-btn ui-icon-btn mag-target" data-mag="4" title="LinkedIn" aria-label="LinkedIn">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
             </div>
           </div>
-          <div class="rw-book-info">
-            <div class="rw-book-name">The Master and Margarita</div>
-            <div class="rw-book-by">Mikhail Bulgakov</div>
-            <div class="rw-book-note">"The Devil visits Soviet Moscow. Chaos and beauty."</div>
-            <div class="rw-prog-wrap">
-              <div class="rw-prog-bar">
-                <div class="rw-prog-fill" style="--prog:10%;"></div>
+
+          <div class="hero-portrait-col">
+            <div class="portrait-well">
+              <img src="/assets/photo.jpg" alt="Samriddha Ganguly" onerror="this.style.display='none'" />
+            </div>
+            <div class="hero-coords">23.2599&deg; N, 77.4126&deg; E &middot; Bhopal, India</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESEARCH AREAS -->
+      <section id="research-focus" class="glass-sheet sheet-pad reveal">
+        <div class="section-head-row">
+          <div>
+            <div class="eyebrow">Research Areas</div>
+            <h2 class="section-title">What I Work <em>On</em></h2>
+          </div>
+          <a href="/research/" class="ui-btn mag-target" data-mag="4">Full Research Overview &rarr;</a>
+        </div>
+
+        <div class="focus-grid">
+          <article class="focus-card">
+            <div class="fc-top">
+              <span class="fc-num">01 / TOPOLOGY</span>
+              <span class="fc-glyph" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><circle cx="12" cy="12" r="2.2"/></svg>
+              </span>
+            </div>
+            <h3 class="fc-title">Topological Phases &amp; Magnonics</h3>
+            <p class="fc-desc">I study topological band structures in magnetic systems, including symmetry-protected Dirac nodal-line magnons in layered antiferromagnets and chiral edge modes in bosonic Chern insulators. I also investigate how periodic driving induces Floquet topological phase transitions.</p>
+          </article>
+
+          <article class="focus-card">
+            <div class="fc-top">
+              <span class="fc-num">02 / SUPERCONDUCTIVITY</span>
+              <span class="fc-glyph" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>
+              </span>
+            </div>
+            <h3 class="fc-title">Unconventional &amp; Non-Equilibrium Superconductivity</h3>
+            <p class="fc-desc">I work on quasi-2D Ising superconductivity, finite-momentum pairing, and proximity effects in naturally layered misfit compounds like (PbS)<sub>1.13</sub>TaS<sub>2</sub> and superconductor-ferromagnetic insulator bilayers. This combines crystal growth and low-temperature characterization with Lawrence-Doniach and quasiclassical Keldysh modeling of spin-driven non-equilibrium phenomena.</p>
+          </article>
+
+          <article class="focus-card">
+            <div class="fc-top">
+              <span class="fc-num">03 / OPEN SYSTEMS</span>
+              <span class="fc-glyph" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 17V5M7 5l-3 3M7 5l3 3"/><path d="M17 7v12M17 19l-3-3M17 19l3-3"/></svg>
+              </span>
+            </div>
+            <h3 class="fc-title">Open Quantum Systems &amp; Decoherence</h3>
+            <p class="fc-desc">I investigate how coupling to thermal environments degrades coherence and entanglement in topological many-body systems. Using Born-Markov and Lindblad master equations, I distinguish channels constrained by band topology, such as the suppression of elastic backscattering, from unavoidable dynamical relaxation and pure dephasing.</p>
+          </article>
+
+          <article class="focus-card">
+            <div class="fc-top">
+              <span class="fc-num">04 / COMPUTATIONAL</span>
+              <span class="fc-glyph" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12c2.5-6 5.5-6 8 0s5.5 6 8 0c1-2.4 2.2-3.6 4-3.6"/><line x1="2" y1="12" x2="22" y2="12" stroke-dasharray="2 3" opacity="0.5"/></svg>
+              </span>
+            </div>
+            <h3 class="fc-title">Field-Theoretic &amp; Computational Methods</h3>
+            <p class="fc-desc">I combine analytical many-body frameworks with numerical modeling in Python and Mathematica. My computational work spans exact lattice diagonalization for topological spectra, numerical solvers for non-equilibrium Keldysh kinetic equations, Lawrence-Doniach free-energy modeling, and Markov Chain Monte Carlo simulations of statistical spin models.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- RECENT NEWS + EXPLORE PORTFOLIO -->
+      <section id="news-section" class="news-dir-grid">
+        <div class="glass-sheet sheet-pad reveal">
+          <div class="eyebrow">Updates</div>
+          <h2 class="section-title" style="margin-bottom: 1.35rem;">Recent <em>News</em></h2>
+          <div class="news-list">
+            <div class="news-item">
+              <span class="news-date">Dec 2026</span>
+              <span class="news-text">Presenting a poster on <em>Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</em> at the <a href="https://gdr-meso-ple-26.sciencesconf.org/program?lang=en" target="_blank" rel="noopener noreferrer">GDR 2426 Physique Quantique Mésoscopique</a> plenary meeting in Aussois, France.</span>
+            </div>
+            <div class="news-item">
+              <span class="news-date">Aug 2026</span>
+              <span class="news-text">Arrived at PHELIQS, CEA-IRIG Grenoble to work with Prof. Julia Meyer and Prof. Manuel Houzet on quasiclassical Keldysh theory of spin-driven non-equilibrium dynamics and stimulated superconductivity in superconductor-ferromagnetic insulator bilayers.</span>
+            </div>
+            <div class="news-item">
+              <span class="news-date">May 2026</span>
+              <span class="news-text">Started my MS thesis under Prof. Ravi Prakash Singh (IISER Bhopal) and Profs. Julia Meyer and Manuel Houzet (CEA-IRIG Grenoble) on quasi-2D Ising superconductivity, crystal growth, and finite-momentum pairing in the misfit layered compound (PbS)<sub>1.13</sub>TaS<sub>2</sub>.</span>
+            </div>
+            <div class="news-item">
+              <span class="news-date">Feb 2026</span>
+              <span class="news-text">Working with Dr. Nirmal Ganguli on Floquet-induced topological phase transitions, with a manuscript currently in preparation.</span>
+            </div>
+            <div class="news-item">
+              <span class="news-date">Feb 2026</span>
+              <span class="news-text">Paper published in <em>Journal of Physics: Condensed Matter</em>: <a href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</a>.</span>
+            </div>
+            <div class="news-item">
+              <span class="news-date">Dec 2025</span>
+              <span class="news-text">Poster presentation at <a href="https://sites.google.com/view/qmec-2025/home" target="_blank" rel="noopener noreferrer">QMEC 2025</a> on topological magnon nodal lines in layered antiferromagnets. The poster was also accepted at the 12th National Conference on Material Science, IIST Trivandrum.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-sheet sheet-pad reveal">
+          <div class="eyebrow">Quick Access</div>
+          <h2 class="section-title" style="margin-bottom: 1.35rem;">Explore <em>Portfolio</em></h2>
+          <div class="quick-links">
+            <a href="/publications/" class="card-link mag-target" data-mag="3">
+              <span class="ql-code">01</span>
+              <div class="ql-info">
+                <div class="ql-label">Publications</div>
+                <div class="ql-title">2 peer-reviewed papers</div>
               </div>
-              <span class="rw-prog-label">10%</span>
+              <span class="ql-arrow">&rarr;</span>
+            </a>
+            <a href="/resources/" class="card-link mag-target" data-mag="3">
+              <span class="ql-code">02</span>
+              <div class="ql-info">
+                <div class="ql-label">Library</div>
+                <div class="ql-title">Physics Resources</div>
+              </div>
+              <span class="ql-arrow">&rarr;</span>
+            </a>
+            <a href="/blog/" class="card-link mag-target" data-mag="3">
+              <span class="ql-code">03</span>
+              <div class="ql-info">
+                <div class="ql-label">Blog</div>
+                <div class="ql-title">Interesting stuff to me which I write for you guys</div>
+              </div>
+              <span class="ql-arrow">&rarr;</span>
+            </a>
+            <a href="/gallery/" class="card-link mag-target" data-mag="3">
+              <span class="ql-code">04</span>
+              <div class="ql-info">
+                <div class="ql-label">Gallery</div>
+                <div class="ql-title">Stuff from academic visits and life</div>
+              </div>
+              <span class="ql-arrow">&rarr;</span>
+            </a>
+            <a href="/cv/" class="card-link mag-target" data-mag="3">
+              <span class="ql-code">05</span>
+              <div class="ql-info">
+                <div class="ql-label">Curriculum Vitae</div>
+                <div class="ql-title">Full academic record</div>
+              </div>
+              <span class="ql-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELECTED PUBLICATIONS -->
+      <section id="pub-snippet" class="glass-sheet sheet-pad reveal">
+        <div class="section-head-row">
+          <div>
+            <div class="eyebrow">Selected Publications</div>
+            <h2 class="section-title">Recent <em>Work</em></h2>
+          </div>
+          <a href="/publications/" class="ui-btn mag-target" data-mag="4">All Publications &rarr;</a>
+        </div>
+
+        <div class="pub-list">
+          <article class="pub-card">
+            <div class="pub-yr">2026</div>
+            <div>
+              <div class="pub-ti">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</div>
+              <div class="pub-au"><strong>Samriddha Ganguly</strong></div>
+              <div class="pub-ve">Journal of Physics: Condensed Matter, 38, 075801 (2026) &middot; Focus Issue on Topological Physics</div>
+              <div class="pub-badges-row">
+                <a class="ui-btn is-primary pub-doi-btn mag-target" data-mag="3.5" href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer">DOI &rarr;</a>
+                <span class="pub-chip">Focus Issue</span>
+                <span class="pub-chip">Condensed Matter</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <div class="pub-yr">2025</div>
+            <div>
+              <div class="pub-ti">A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning</div>
+              <div class="pub-au">Mayukh Biswas; Aditya Narayan; Debaudh Ghosh; <strong>Samriddha Ganguly</strong>; Raj Rakshit; Chirabrata Bhaumik</div>
+              <div class="pub-ve">IEEE Sensors Letters, 10(1) (2025)</div>
+              <div class="pub-badges-row">
+                <a class="ui-btn is-primary pub-doi-btn mag-target" data-mag="3.5" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank" rel="noopener noreferrer">DOI &rarr;</a>
+                <span class="pub-chip">IEEE</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- READING WIDGET (ON THE SHELF + ON THE DESK) -->
+      <section id="reading-widget" class="reading-grid">
+        <div class="glass-sheet sheet-pad reading-col reveal">
+          <div class="eyebrow">Currently Reading</div>
+          <h2 class="section-title" style="margin-bottom: 1.35rem;">On the <em>Shelf</em></h2>
+
+          <div class="reading-col-body">
+            <div class="book-well">
+              <div class="book-plaque" aria-hidden="true">
+                <div class="book-plaque-title">The Master<br>&amp; Margarita</div>
+                <div class="book-plaque-rule"></div>
+                <div class="book-plaque-author">Bulgakov</div>
+              </div>
+              <div class="book-meta">
+                <div class="book-name">The Master and Margarita</div>
+                <div class="book-author">Mikhail Bulgakov</div>
+                <p class="book-quote">"The Devil visits Soviet Moscow. Chaos and beauty."</p>
+                <div class="meter-row">
+                  <div class="meter-track"><div class="meter-fill" style="width: 10%;"></div></div>
+                  <span class="meter-val">10%</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <a href="/reading/" class="ui-btn mag-target" data-mag="4">Full Bookshelf &rarr;</a>
             </div>
           </div>
         </div>
- 
-        <a href="/reading/" class="btn-outline" style="margin-top:1.5rem;font-size:0.65rem;">Full Bookshelf →</a>
-      </div>
- 
-      <!-- ACADEMIC -->
-      <div class="rw-col reveal">
-        <div class="section-label">Academic Stack</div>
-        <h2 class="section-heading" style="margin-bottom:1.5rem;">On the <em>Desk</em></h2>
- 
-<div class="rw-paper-list">
-  <div class="rw-paper-item">
-    <div class="rw-paper-dot rw-dot-reading"></div>
-    <div>
-      <div class="rw-paper-title">Bogoliubov Quasiparticles in Superconducting Qubits</div>
-      <div class="rw-paper-author">Glazman, Catelani · SciPost Physics Lecture Notes 2021</div>
-    </div>
-    <span class="rw-paper-status rw-status-reading">Reading</span>
-  </div>
 
-  <div class="rw-paper-item">
-    <div class="rw-paper-dot rw-dot-reading"></div>
-    <div>
-      <div class="rw-paper-title">Nonequilibrium physics of brain dynamics</div>
-      <div class="rw-paper-author">Nartallo-Kaluarachchi et al. · Physics Reports 2026</div>
-    </div>
-    <span class="rw-paper-status rw-status-reading">Reading</span>
-  </div>
+        <div class="glass-sheet sheet-pad reading-col reveal">
+          <div class="eyebrow">Academic Stack</div>
+          <h2 class="section-title" style="margin-bottom: 1.35rem;">On the <em>Desk</em></h2>
 
-  <div class="rw-paper-item">
-    <div class="rw-paper-dot rw-dot-queue"></div>
-    <div>
-      <div class="rw-paper-title">Quantum Cognition</div>
-      <div class="rw-paper-author">Pothos, Busemeyer · Annual Review of Psychology 2022</div>
-    </div>
-    <span class="rw-paper-status rw-status-queue">Queue</span>
-  </div>
+          <div class="reading-col-body">
+            <div class="paper-list">
+              <div class="paper-row">
+                <span class="paper-dot reading" aria-hidden="true"></span>
+                <div>
+                  <div class="paper-title">Bogoliubov Quasiparticles in Superconducting Qubits</div>
+                  <div class="paper-author">Glazman, Catelani &middot; SciPost Physics Lecture Notes 2021</div>
+                </div>
+                <span class="paper-status reading">Reading</span>
+              </div>
 
-  <div class="rw-paper-item">
-    <div class="rw-paper-dot rw-dot-queue"></div>
-    <div>
-      <div class="rw-paper-title">Dynamical Systems in Neuroscience</div>
-      <div class="rw-paper-author">Eugene M. Izhikevich · Textbook 2007</div>
-    </div>
-    <span class="rw-paper-status rw-status-queue">Queue</span>
-  </div>
-</div>
- 
-        <a href="/reading/#academic" class="btn-outline" style="margin-top:1.5rem;font-size:0.65rem;">Full Reading Stack →</a>
-      </div>
- 
-    </div>
-  </div>
-</section>
- <section class="section" style="padding-top:0;" id="courses-widget">
-  <div class="section-inner">
-    <div class="section-label">Academic Record</div>
-    <h2 class="section-heading">Current <em>Coursework</em></h2>
- 
-    <div class="cw-widget reveal">
-      <!-- Header -->
-      <div class="cw-top">
-        <div>
-          <div class="cw-label">Upcoming · 2026-2027 Semester II</div>
-          <div class="cw-sem-title">Semester <em>X</em> · BS-MS Physics</div>
-        </div>
-  
-      </div>
- 
-      <div class="cw-divider"></div>
- 
-      <!-- Current courses list -->
-      <div class="cw-course-list">
-        <div class="cw-row">
-          <span class="cw-code">PHY599B</span>
-          <span class="cw-name">MS Thesis (Part II)</span>
-          <span class="cw-credits">14 cr</span>
-        </div>
-        <div class="cw-row">
-          <span class="cw-code">PHY626</span>
-          <span class="cw-name">Electronic Structure of Materials</span>
-          <span class="cw-credits">4 cr</span>
-        </div>
-        <div class="cw-row">
-          <span class="cw-code">PHY614</span>
-          <span class="cw-name">Advanced Condensed Matter Physics</span>
-          <span class="cw-credits">4 cr</span>
-        </div>
-      </div>
- 
-      <!-- Progress footer -->
-      <div class="cw-footer-row">
-        <div class="cw-progress-wrap">
-          <div class="cw-progress-label">
-            <span>Programme Progress</span>
-            <span>Sem 10 of 10 · 22 cr</span>
-          </div>
-          <div class="cw-progress-bar">
-            <div class="cw-progress-fill"></div>
+              <div class="paper-row">
+                <span class="paper-dot reading" aria-hidden="true"></span>
+                <div>
+                  <div class="paper-title">Nonequilibrium physics of brain dynamics</div>
+                  <div class="paper-author">Nartallo-Kaluarachchi et al. &middot; Physics Reports 2026</div>
+                </div>
+                <span class="paper-status reading">Reading</span>
+              </div>
+
+              <div class="paper-row">
+                <span class="paper-dot queue" aria-hidden="true"></span>
+                <div>
+                  <div class="paper-title">Quantum Cognition</div>
+                  <div class="paper-author">Pothos, Busemeyer &middot; Annual Review of Psychology 2022</div>
+                </div>
+                <span class="paper-status queue">Queue</span>
+              </div>
+
+              <div class="paper-row">
+                <span class="paper-dot queue" aria-hidden="true"></span>
+                <div>
+                  <div class="paper-title">Dynamical Systems in Neuroscience</div>
+                  <div class="paper-author">Eugene M. Izhikevich &middot; Textbook 2007</div>
+                </div>
+                <span class="paper-status queue">Queue</span>
+              </div>
+            </div>
+
+            <div>
+              <a href="/reading/#academic" class="ui-btn mag-target" data-mag="4">Full Reading Stack &rarr;</a>
+            </div>
           </div>
         </div>
-        <a href="/courses/" class="btn-outline" style="font-size:0.63rem;padding:0.6rem 1.2rem;white-space:nowrap;">
-          Full Course Record →
-        </a>
-      </div>
-    </div>
- 
-  </div>
-</section>
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <a href="/" class="footer-logo">S<span>.</span>Ganguly</a>
-    <ul class="footer-links">
-      <li><a href="/research/">Research</a></li>
-      <li><a href="/publications/">Publications</a></li>
-      <li><a href="/contact/">Contact</a></li>
-    </ul>
-    <span class="footer-copy">© 2026 Samriddha Ganguly</span>
-  </div>
-</footer>
+      </section>
 
-<script>
-  // Mobile nav
-  document.getElementById('menuBtn').addEventListener('click', () => {
-    document.querySelector('.nav-links').classList.toggle('open');
-  });
+      <!-- CURRENT COURSEWORK -->
+      <section id="courses-widget" class="glass-sheet sheet-pad reveal">
+        <div class="eyebrow">Academic Record</div>
+        <h2 class="section-title" style="margin-bottom: 1.35rem;">Current <em>Coursework</em></h2>
 
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 60);
-        observer.unobserve(e.target);
+        <div class="cw-header">
+          <div>
+            <div class="cw-status-line">
+              <span class="cw-status-dot" aria-hidden="true"></span>
+              Upcoming &middot; 2026-2027 Semester II
+            </div>
+            <div class="cw-sem">Semester <em>X</em> &middot; BS-MS Physics</div>
+          </div>
+        </div>
+
+        <div class="cw-list">
+          <div class="cw-row">
+            <span class="cw-code">PHY599B</span>
+            <span class="cw-name">MS Thesis (Part II)</span>
+            <span class="cw-credits">14 cr</span>
+          </div>
+          <div class="cw-row">
+            <span class="cw-code">PHY626</span>
+            <span class="cw-name">Electronic Structure of Materials</span>
+            <span class="cw-credits">4 cr</span>
+          </div>
+          <div class="cw-row">
+            <span class="cw-code">PHY614</span>
+            <span class="cw-name">Advanced Condensed Matter Physics</span>
+            <span class="cw-credits">4 cr</span>
+          </div>
+        </div>
+
+        <div class="cw-footer">
+          <div class="cw-prog-wrap">
+            <div class="cw-prog-meta">
+              <span>Programme Progress</span>
+              <span>Sem 10 of 10 &middot; 22 cr</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" style="width: 90%;"></div>
+            </div>
+          </div>
+          <a href="/courses/" class="ui-btn mag-target" data-mag="4">Full Course Record &rarr;</a>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="glass-sheet site-footer">
+        <a href="/" class="nav-logo" data-transition-label="ENTERING 3D OBSERVATORY">S<span>.</span>Ganguly</a>
+        <ul class="footer-links">
+          <li><a href="/research/" class="ui-btn mag-target" data-mag="3">Research</a></li>
+          <li><a href="/publications/" class="ui-btn mag-target" data-mag="3">Publications</a></li>
+          <li><a href="/contact/" class="ui-btn mag-target" data-mag="3">Contact</a></li>
+        </ul>
+        <span class="footer-copy">&copy; 2026 Samriddha Ganguly</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       MATERIAL TEXTURES, MAGNETIC PHYSICS, OUTBOUND INTERMEDIARY & UI LOGIC
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let currentThemeKey = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', currentThemeKey);
+      document.body.classList.toggle('light', currentThemeKey === 'light');
+
+      /* -----------------------------------------------------------------------
+         1. PROCEDURAL TEXTURE BACKDROP
+            DARK  = COBALT GLASS LED MATRIX
+            LIGHT = VERY SMALL, DENSE MICRO-TERRACOTTA TRUCHET WEAVE
+         ----------------------------------------------------------------------- */
+      const textureCanvas = document.getElementById('texture-backdrop');
+
+      function lerpVal(a, b, t) {
+        return a + (b - a) * t;
       }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(r => observer.observe(r));
-  // Theme toggle
-const themeBtn = document.getElementById('themeBtn');
-const saved = localStorage.getItem('theme');
-if (saved === 'light') {
-  document.body.classList.add('light');
-  themeBtn.textContent = 'DARK';
-}
-themeBtn.addEventListener('click', () => {
-  const isLight = document.body.classList.toggle('light');
-  themeBtn.textContent = isLight ? 'DARK' : 'LIGHT';
-  localStorage.setItem('theme', isLight ? 'light' : 'dark');
-});
-</script>
+
+      function samplePalette(stops, t) {
+        const clamped = Math.max(0, Math.min(1, t));
+        for (let i = 0; i < stops.length - 1; i++) {
+          const s0 = stops[i];
+          const s1 = stops[i + 1];
+          if (clamped >= s0.p && clamped <= s1.p) {
+            const localT = (clamped - s0.p) / (s1.p - s0.p || 1);
+            return [
+              Math.round(lerpVal(s0.c[0], s1.c[0], localT)),
+              Math.round(lerpVal(s0.c[1], s1.c[1], localT)),
+              Math.round(lerpVal(s0.c[2], s1.c[2], localT))
+            ];
+          }
+        }
+        return stops[stops.length - 1].c;
+      }
+
+      function hash2D(ix, iy) {
+        const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
+        return n - Math.floor(n);
+      }
+
+      function renderBackdropTexture(themeKey) {
+        const ctx = textureCanvas.getContext('2d');
+        if (!ctx) return;
+
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const pxW = Math.floor(w * ratio);
+        const pxH = Math.floor(h * ratio);
+        textureCanvas.width = pxW;
+        textureCanvas.height = pxH;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        if (themeKey === 'dark') {
+          const baseGrad = ctx.createLinearGradient(0, 0, 0, h);
+          baseGrad.addColorStop(0.0, '#020a24');
+          baseGrad.addColorStop(0.45, '#030e30');
+          baseGrad.addColorStop(0.82, '#071d5c');
+          baseGrad.addColorStop(1.0, '#0a297e');
+          ctx.fillStyle = baseGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const cobaltStops = [
+            { p: 0.0,  c: [2, 10, 36] },
+            { p: 0.34, c: [10, 41, 126] },
+            { p: 0.68, c: [31, 104, 255] },
+            { p: 1.0,  c: [186, 214, 255] }
+          ];
+
+          const cell = w < 768 ? 14 : 16;
+          const dotR = w < 768 ? 2.3 : 2.8;
+          const cx = w * 0.5;
+          const cy = h * 0.45;
+          const maxDist = Math.hypot(cx, cy);
+
+          for (let y = cell * 0.5; y < h + cell; y += cell) {
+            const yn = y / h;
+            const [r, g, b] = samplePalette(cobaltStops, Math.pow(yn, 1.12));
+            const rowAlpha = 0.08 + Math.pow(yn, 1.5) * 0.28;
+
+            for (let x = cell * 0.5; x < w + cell; x += cell) {
+              const distNorm = Math.hypot(x - cx, y - cy) / maxDist;
+              const centerDamp = 0.45 + 0.55 * Math.min(1, distNorm * 1.12);
+              const alpha = rowAlpha * centerDamp;
+
+              ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(x, y, dotR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          const lowerWash = ctx.createRadialGradient(w * 0.5, h * 1.08, 20, w * 0.5, h * 1.08, Math.max(w, h) * 0.68);
+          lowerWash.addColorStop(0, 'rgba(31, 104, 255, 0.18)');
+          lowerWash.addColorStop(0.55, 'rgba(10, 41, 126, 0.08)');
+          lowerWash.addColorStop(1, 'rgba(2, 10, 36, 0)');
+          ctx.fillStyle = lowerWash;
+          ctx.fillRect(0, 0, w, h);
+        } else {
+          // Dense micro-Terracotta Truchet pattern matching landing page
+          const groundGrad = ctx.createLinearGradient(0, 0, 0, h);
+          groundGrad.addColorStop(0.0,  '#ebb190');
+          groundGrad.addColorStop(0.32, '#dd8259');
+          groundGrad.addColorStop(0.72, '#b65434');
+          groundGrad.addColorStop(1.0,  '#9c4126');
+          ctx.fillStyle = groundGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const tile = w < 768 ? 10 : 12;
+          const r = tile * 0.5;
+          const strokeW = w < 768 ? 1.35 : 1.6;
+          const period = 28;
+          const patPx = Math.round(period * tile * ratio);
+
+          function tracePeriodicTruchet(pctx, offsetX, offsetY) {
+            pctx.beginPath();
+            for (let row = -1; row <= period; row++) {
+              const wr = ((row % period) + period) % period;
+              const y = row * tile + offsetY;
+              for (let col = -1; col <= period; col++) {
+                const wc = ((col % period) + period) % period;
+                const x = col * tile + offsetX;
+                const flip = hash2D(wc * 1.37 + 17.3, wr * 2.13 + 9.1) < 0.5;
+                if (flip) {
+                  pctx.moveTo(x + r, y);
+                  pctx.arc(x, y, r, 0, Math.PI * 0.5, false);
+                  pctx.moveTo(x + r, y + tile);
+                  pctx.arc(x + tile, y + tile, r, Math.PI, Math.PI * 1.5, false);
+                } else {
+                  pctx.moveTo(x + tile, y + r);
+                  pctx.arc(x + tile, y, r, Math.PI * 0.5, Math.PI, false);
+                  pctx.moveTo(x, y + r);
+                  pctx.arc(x, y + tile, r, -Math.PI * 0.5, 0, false);
+                }
+              }
+            }
+          }
+
+          function buildPatternCanvas(offsetX, offsetY, strokeStyle, lineWidth) {
+            const pc = document.createElement('canvas');
+            pc.width = patPx;
+            pc.height = patPx;
+            const pctx = pc.getContext('2d');
+            pctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            pctx.lineCap = 'round';
+            pctx.lineJoin = 'round';
+            tracePeriodicTruchet(pctx, offsetX, offsetY);
+            pctx.strokeStyle = strokeStyle;
+            pctx.lineWidth = lineWidth;
+            pctx.stroke();
+            return pc;
+          }
+
+          const shadowTile = buildPatternCanvas(0, 0.75, 'rgba(59, 22, 12, 0.28)', strokeW + 0.35);
+          const ribbonMaskTile = buildPatternCanvas(0, 0, '#ffffff', strokeW);
+          const specularTile = buildPatternCanvas(0, -0.35, 'rgba(255, 245, 236, 0.22)', 0.55);
+
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+          const shadowPat = ctx.createPattern(shadowTile, 'repeat');
+          if (shadowPat) {
+            ctx.fillStyle = shadowPat;
+            ctx.fillRect(0, 0, pxW, pxH);
+          }
+
+          const ribbonLayer = document.createElement('canvas');
+          ribbonLayer.width = pxW;
+          ribbonLayer.height = pxH;
+          const rctx = ribbonLayer.getContext('2d');
+          const maskPat = rctx.createPattern(ribbonMaskTile, 'repeat');
+          if (maskPat) {
+            rctx.fillStyle = maskPat;
+            rctx.fillRect(0, 0, pxW, pxH);
+            rctx.globalCompositeOperation = 'source-in';
+            const arcGrad = rctx.createLinearGradient(0, 0, 0, pxH);
+            arcGrad.addColorStop(0.0,  '#fbe4d4');
+            arcGrad.addColorStop(0.32, '#f6d2ba');
+            arcGrad.addColorStop(0.72, '#e8a280');
+            arcGrad.addColorStop(1.0,  '#dd8259');
+            rctx.fillStyle = arcGrad;
+            rctx.fillRect(0, 0, pxW, pxH);
+
+            ctx.globalAlpha = 0.76;
+            ctx.drawImage(ribbonLayer, 0, 0);
+            ctx.globalAlpha = 1;
+          }
+
+          const specPat = ctx.createPattern(specularTile, 'repeat');
+          if (specPat) {
+            ctx.fillStyle = specPat;
+            ctx.fillRect(0, 0, pxW, pxH);
+          }
+
+          ctx.restore();
+
+          const kilnGlaze = ctx.createRadialGradient(w * 0.2, h * 0.14, 24, w * 0.3, h * 0.26, Math.max(w, h) * 0.78);
+          kilnGlaze.addColorStop(0, 'rgba(252, 231, 216, 0.26)');
+          kilnGlaze.addColorStop(0.5, 'rgba(246, 210, 186, 0.05)');
+          kilnGlaze.addColorStop(1, 'rgba(59, 22, 12, 0.16)');
+          ctx.fillStyle = kilnGlaze;
+          ctx.fillRect(0, 0, w, h);
+        }
+      }
+
+      renderBackdropTexture(currentThemeKey);
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => renderBackdropTexture(currentThemeKey), 90);
+      });
+
+      /* -----------------------------------------------------------------------
+         2. LIVE THEME SWITCHER (LIGHT <-> DARK) + SITE-EXTRAS SYNC
+         ----------------------------------------------------------------------- */
+      const themeBtn = document.getElementById('theme-btn');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(key) {
+        currentThemeKey = key === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', currentThemeKey);
+        document.body.classList.toggle('light', currentThemeKey === 'light');
+        localStorage.setItem('theme', currentThemeKey);
+        themeLabel.textContent = currentThemeKey === 'dark' ? 'LIGHT' : 'DARK';
+        renderBackdropTexture(currentThemeKey);
+      }
+
+      themeLabel.textContent = currentThemeKey === 'dark' ? 'LIGHT' : 'DARK';
+
+      themeBtn.addEventListener('click', (e) => {
+        if (window.SGExtras && typeof window.SGExtras.toggleTheme === 'function') {
+          window.SGExtras.toggleTheme(e);
+        } else {
+          const nextKey = currentThemeKey === 'dark' ? 'light' : 'dark';
+          document.documentElement.style.setProperty('--sg-tx', `${e.clientX || window.innerWidth / 2}px`);
+          document.documentElement.style.setProperty('--sg-ty', `${e.clientY || window.innerHeight / 2}px`);
+          if (document.startViewTransition && !prefersReducedMotion()) {
+            document.startViewTransition(() => applyTheme(nextKey));
+          } else {
+            applyTheme(nextKey);
+          }
+        }
+      });
+
+      window.addEventListener('site-theme-changed', (e) => {
+        const nextKey = e.detail && e.detail.theme === 'light' ? 'light' : 'dark';
+        if (nextKey !== currentThemeKey) {
+          applyTheme(nextKey);
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         3. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER
+         ----------------------------------------------------------------------- */
+      const magneticStates = new Map();
+      const canMagnet = () =>
+        window.matchMedia &&
+        window.matchMedia('(pointer: fine)').matches &&
+        !prefersReducedMotion();
+
+      let activeMagnetEl = null;
+      let magRafId = null;
+      let magLastTime = 0;
+
+      function ensureMagLoop() {
+        if (magRafId) return;
+        magLastTime = performance.now();
+        magRafId = requestAnimationFrame(stepMagneticButtons);
+      }
+
+      function stepMagneticButtons(now) {
+        const dt = Math.min((now - magLastTime) / 1000, 0.05);
+        magLastTime = now;
+
+        const factor = 1 - Math.exp(-13 * dt);
+        magneticStates.forEach((st, el) => {
+          if (!el.isConnected) {
+            magneticStates.delete(el);
+            return;
+          }
+          st.cx += (st.tx - st.cx) * factor;
+          st.cy += (st.ty - st.cy) * factor;
+          if (Math.abs(st.cx) < 0.04 && Math.abs(st.cy) < 0.04 && st.tx === 0 && st.ty === 0) {
+            el.style.setProperty('--mag-x', '0px');
+            el.style.setProperty('--mag-y', '0px');
+            magneticStates.delete(el);
+          } else {
+            el.style.setProperty('--mag-x', `${st.cx.toFixed(2)}px`);
+            el.style.setProperty('--mag-y', `${st.cy.toFixed(2)}px`);
+          }
+        });
+
+        if (magneticStates.size > 0) {
+          magRafId = requestAnimationFrame(stepMagneticButtons);
+        } else {
+          magRafId = null;
+        }
+      }
+
+      document.addEventListener('pointermove', (e) => {
+        if (!canMagnet()) return;
+        const target = e.target.closest('.mag-target');
+
+        if (activeMagnetEl && activeMagnetEl !== target) {
+          const prev = magneticStates.get(activeMagnetEl);
+          if (prev) { prev.tx = 0; prev.ty = 0; }
+          activeMagnetEl = null;
+        }
+
+        if (target) {
+          activeMagnetEl = target;
+          const rect = target.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const relX = (e.clientX - rect.left) / rect.width;
+            const relY = (e.clientY - rect.top) / rect.height;
+            const nx = Math.max(-1, Math.min(1, (relX - 0.5) * 2));
+            const ny = Math.max(-1, Math.min(1, (relY - 0.5) * 2));
+            const strength = parseFloat(target.dataset.mag || '4');
+
+            target.style.setProperty('--mx', `${(relX * 100).toFixed(1)}%`);
+            target.style.setProperty('--my', `${(relY * 100).toFixed(1)}%`);
+
+            let st = magneticStates.get(target);
+            if (!st) {
+              st = { cx: 0, cy: 0, tx: 0, ty: 0 };
+              magneticStates.set(target, st);
+            }
+            st.tx = nx * strength;
+            st.ty = ny * (strength * 0.78);
+            ensureMagLoop();
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', () => {
+        magneticStates.forEach((st) => { st.tx = 0; st.ty = 0; });
+        activeMagnetEl = null;
+        if (magneticStates.size > 0) ensureMagLoop();
+      });
+
+      /* -----------------------------------------------------------------------
+         4. MOBILE DRAWER NAVIGATION
+         ----------------------------------------------------------------------- */
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const drawerClose = document.getElementById('drawer-close');
+
+      function setDrawer(open) {
+        mobileDrawer.classList.toggle('open', open);
+        drawerBackdrop.classList.toggle('open', open);
+        document.body.classList.toggle('drawer-open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        drawerBackdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+      }
+
+      menuBtn.addEventListener('click', () => setDrawer(!mobileDrawer.classList.contains('open')));
+      drawerClose.addEventListener('click', () => setDrawer(false));
+      drawerBackdrop.addEventListener('click', () => setDrawer(false));
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+          setDrawer(false);
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         5. OUTBOUND-ONLY INTERMEDIARY PHYSICS PAGE (ON OTHER-PAGE LINKS ONLY)
+         ----------------------------------------------------------------------- */
+      const pageStage = document.getElementById('page-stage');
+      const transitionVeil = document.getElementById('physics-transition-veil');
+      const glyphCanvas = document.getElementById('physics-glyph-canvas');
+      const loaderBar = document.getElementById('loader-bar');
+      const loaderLabel = document.getElementById('loader-label');
+      const loaderSub = document.getElementById('loader-sub');
+
+      let glyphRafId = null;
+      let glyphRunning = false;
+      let isNavigatingOut = false;
+      let navTimer = null;
+      let progressStartTime = 0;
+      let progressDuration = 1220;
+
+      function startPhysicsGlyph(durationMs) {
+        progressStartTime = performance.now();
+        progressDuration = durationMs || 1220;
+        if (loaderBar) loaderBar.style.width = '0%';
+        if (glyphRunning || !glyphCanvas) return;
+
+        const ctx = glyphCanvas.getContext('2d');
+        if (!ctx) return;
+        glyphRunning = true;
+
+        function drawFrame(now) {
+          if (!glyphRunning) return;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const cssSize = window.innerWidth >= 640 ? 172 : 144;
+          const targetPx = Math.floor(cssSize * dpr);
+          if (glyphCanvas.width !== targetPx || glyphCanvas.height !== targetPx) {
+            glyphCanvas.width = targetPx;
+            glyphCanvas.height = targetPx;
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
+          const easedP = 1 - Math.pow(1 - rawP, 2.4);
+          if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+
+          const t = now * 0.001;
+          const isLight = currentThemeKey === 'light';
+
+          const primary = isLight ? '#3b160c' : '#bad6ff';
+          const vivid = isLight ? '#9c4126' : '#1f68ff';
+          const mid = isLight ? '#dd8259' : '#6da3ff';
+          const dim = isLight ? 'rgba(59, 22, 12, 0.24)' : 'rgba(186, 214, 255, 0.22)';
+          const faint = isLight ? 'rgba(59, 22, 12, 0.12)' : 'rgba(186, 214, 255, 0.11)';
+
+          const cx = cssSize * 0.5;
+          const cy = cssSize * 0.5;
+          const R = cssSize * 0.34;
+
+          ctx.clearRect(0, 0, cssSize, cssSize);
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R + 9, 0, Math.PI * 2);
+          ctx.strokeStyle = faint;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          for (let k = 0; k < 12; k++) {
+            const ang = (k / 12) * Math.PI * 2;
+            const r0 = R + 6.5;
+            const r1 = k % 3 === 0 ? R + 12.5 : R + 9.5;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+            ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+            ctx.strokeStyle = k % 3 === 0 ? dim : faint;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.strokeStyle = dim;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - R);
+          ctx.lineTo(cx, cy + R);
+          ctx.strokeStyle = faint;
+          ctx.setLineDash([2.5, 3.5]);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, R, R * 0.27, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = faint;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          const tiltA = 0.44 + Math.sin(t * 0.85) * 0.08;
+          const tiltB = -0.44 + Math.sin(t * 0.85 + Math.PI) * 0.08;
+
+          [
+            { tilt: tiltA, col: primary, alpha: 0.62, ry: 0.36 },
+            { tilt: tiltB, col: vivid,   alpha: 0.82, ry: 0.36 }
+          ].forEach((orb) => {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(orb.tilt);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, R, R * orb.ry, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = orb.col;
+            ctx.globalAlpha = orb.alpha;
+            ctx.lineWidth = 1.25;
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          ctx.beginPath();
+          const samples = 64;
+          for (let i = 0; i <= samples; i++) {
+            const u = (i / samples) * 2 - 1;
+            const x = cx + u * (R * 0.88);
+            const env = Math.exp(-u * u * 3.2);
+            const y = cy + Math.sin(u * 11.5 - t * 5.0) * (R * 0.17) * env;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = mid;
+          ctx.globalAlpha = 0.92;
+          ctx.lineWidth = 1.45;
+          ctx.stroke();
+
+          const phi1 = t * 2.35;
+          const px1 = Math.cos(phi1) * R;
+          const py1 = Math.sin(phi1) * R * 0.36;
+          const rx1 = cx + px1 * Math.cos(tiltA) - py1 * Math.sin(tiltA);
+          const ry1 = cy + px1 * Math.sin(tiltA) + py1 * Math.cos(tiltA);
+
+          const phi2 = -t * 1.9 + Math.PI * 0.7;
+          const px2 = Math.cos(phi2) * R;
+          const py2 = Math.sin(phi2) * R * 0.36;
+          const rx2 = cx + px2 * Math.cos(tiltB) - py2 * Math.sin(tiltB);
+          const ry2 = cy + px2 * Math.sin(tiltB) + py2 * Math.cos(tiltB);
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(rx1, ry1);
+          ctx.strokeStyle = primary;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, 3.0, 0, Math.PI * 2);
+          ctx.fillStyle = primary;
+          ctx.globalAlpha = 0.95;
+          ctx.fill();
+
+          [
+            { x: rx1, y: ry1, col: primary, r: 3.6 },
+            { x: rx2, y: ry2, col: vivid,   r: 3.1 }
+          ].forEach((pt) => {
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r * 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = pt.col;
+            ctx.globalAlpha = 0.16;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r * 1.55, 0, Math.PI * 2);
+            ctx.strokeStyle = pt.col;
+            ctx.globalAlpha = 0.45;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fillStyle = pt.col;
+            ctx.globalAlpha = 1;
+            ctx.fill();
+          });
+
+          ctx.globalAlpha = 1;
+          glyphRafId = requestAnimationFrame(drawFrame);
+        }
+
+        glyphRafId = requestAnimationFrame(drawFrame);
+      }
+
+      function stopPhysicsGlyph() {
+        glyphRunning = false;
+        if (glyphRafId) {
+          cancelAnimationFrame(glyphRafId);
+          glyphRafId = null;
+        }
+      }
+
+      function inferRouteLabel(urlStr, explicitLabel) {
+        if (explicitLabel) return explicitLabel.toUpperCase();
+        try {
+          const parsed = new URL(urlStr, window.location.origin);
+          const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
+          if (!clean) return 'ENTERING 3D OBSERVATORY';
+          const map = {
+            home: 'OPENING HOME',
+            cv: 'OPENING CURRICULUM VITAE',
+            research: 'OPENING RESEARCH',
+            publications: 'OPENING PUBLICATIONS',
+            open_board: 'OPENING OPEN_BOARD',
+            resources: 'OPENING PHYSICS LIBRARY',
+            courses: 'OPENING COURSEWORK',
+            blog: 'OPENING ESSAYS',
+            gallery: 'OPENING GALLERY',
+            reading: 'OPENING READING SHELF',
+            interests: 'OPENING INTERESTS',
+            contact: 'OPENING CORRESPONDENCE'
+          };
+          const firstSeg = clean.split('/')[0].toLowerCase();
+          return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
+        } catch (e) {
+          return 'TRANSITIONING';
+        }
+      }
+
+      function normalizePath(pathname) {
+        return pathname.replace(/\/+$/, '') || '/';
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (link.target && link.target !== '_self') return;
+        if (link.hasAttribute('download')) return;
+
+        const rawHref = link.getAttribute('href') || '';
+        if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+          return;
+        }
+
+        // Only trigger intermediary page when navigating to a DIFFERENT page
+        try {
+          const dest = new URL(link.href, window.location.origin);
+          if (dest.origin === window.location.origin && normalizePath(dest.pathname) === normalizePath(window.location.pathname)) {
+            if (mobileDrawer.classList.contains('open')) setDrawer(false);
+            return;
+          }
+        } catch (err) {}
+
+        e.preventDefault();
+        if (isNavigatingOut) return;
+        isNavigatingOut = true;
+        if (mobileDrawer.classList.contains('open')) setDrawer(false);
+
+        const dwell = prefersReducedMotion() ? 300 : 1220;
+        const customLabel = link.getAttribute('data-transition-label') || '';
+        const textHint = (link.textContent || '').replace(/[→\s]+/g, ' ').trim();
+
+        loaderLabel.textContent = inferRouteLabel(link.href, customLabel);
+        loaderSub.textContent = textHint && textHint.length < 34 ? textHint : 'Samriddha Ganguly';
+
+        pageStage.classList.add('stage-hidden');
+        transitionVeil.classList.add('visible');
+        startPhysicsGlyph(dwell);
+
+        navTimer = setTimeout(() => {
+          window.location.href = link.href;
+        }, dwell);
+      });
+
+      // Clean recovery on browser Back/Forward cache (no loader when returning to /home/)
+      window.addEventListener('pageshow', () => {
+        isNavigatingOut = false;
+        if (navTimer) {
+          clearTimeout(navTimer);
+          navTimer = null;
+        }
+        transitionVeil.classList.remove('visible');
+        pageStage.classList.remove('stage-hidden');
+        stopPhysicsGlyph();
+      });
+
+      /* -----------------------------------------------------------------------
+         6. SMOOTH SCROLL PROGRESS & INTERSECTION REVEALS
+         ----------------------------------------------------------------------- */
+      const scrollProgress = document.getElementById('scroll-progress');
+      let scrollTicking = false;
+
+      function updateScrollProgress() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        scrollProgress.style.width = `${pct.toFixed(2)}%`;
+        scrollTicking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollProgress);
+        }
+      }, { passive: true });
+      updateScrollProgress();
+
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !prefersReducedMotion()) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
+    })();
+  </script>
 </body>
 </html>
