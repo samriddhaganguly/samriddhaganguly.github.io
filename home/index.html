@@ -19,116 +19,112 @@
 
   <style>
     /* =========================================================================
-       DARK MODE:  CURRENTS OBSIDIAN VIOLET (NO BRIGHT MAGENTA)
-                   Deep twilight indigo, brushed amethyst, cool silver-lavender
-       LIGHT MODE: ALABASTER LILAC PAPER
-                   Soft pearl-violet mist, deep plum ink, muted iris accents
+       DARK MODE:  DEEP INDIGO-VIOLET OBSIDIAN
+       LIGHT MODE: COOL ALABASTER INDIGO PAPER
        ========================================================================= */
     :root {
       --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-      --bg: #090611;
-      --bg-elevated: rgba(18, 12, 32, 0.72);
-      --bg-surface: rgba(24, 17, 42, 0.66);
-      --bg-surface-hover: rgba(33, 24, 56, 0.84);
-      --bg-recessed: rgba(7, 4, 14, 0.76);
-      --bg-glass-strong: rgba(14, 10, 26, 0.88);
+      --bg: #04020a;
+      --bg-panel: rgba(10, 7, 23, 0.72);
+      --bg-panel-hover: rgba(16, 11, 36, 0.88);
+      --bg-well: rgba(4, 2, 11, 0.86);
+      --bg-glass: rgba(9, 6, 20, 0.86);
 
-      --text: #f4f1fa;
-      --text-muted: rgba(226, 220, 244, 0.78);
-      --text-dim: rgba(188, 176, 218, 0.52);
+      --text: #eef0ff;
+      --text-muted: rgba(206, 211, 240, 0.74);
+      --text-dim: rgba(154, 160, 204, 0.48);
 
-      /* Restrained Currents violet & silver-slate accents */
-      --accent: #b79eff;
-      --accent-strong: #9370f2;
-      --accent2: #9ab3d6;
-      --accent3: #d2c2f8;
-      --accent-soft: rgba(167, 139, 250, 0.12);
-      --accent-border: rgba(183, 158, 255, 0.34);
+      /* Deep Indigo-Violet Spectrum */
+      --indigo: #7c6bff;
+      --indigo-deep: #4c3bc9;
+      --indigo-bright: #a89eff;
+      --indigo-soft: rgba(102, 84, 242, 0.14);
+      --indigo-border: rgba(124, 107, 255, 0.36);
+      --indigo-glow: rgba(92, 72, 235, 0.34);
 
-      --border: rgba(214, 202, 248, 0.13);
-      --border-hover: rgba(196, 178, 255, 0.38);
-      --spot: rgba(178, 150, 255, 0.14);
-      --sheen: rgba(255, 255, 255, 0.18);
+      --border: rgba(176, 172, 236, 0.12);
+      --border-strong: rgba(146, 134, 255, 0.34);
+      --sheen: rgba(220, 218, 255, 0.18);
+      --spot: rgba(114, 96, 255, 0.14);
 
-      /* Indented (debossed) & Lifted tactile shadows */
-      --indent-shadow:
-        inset 0 2px 6px rgba(2, 1, 6, 0.72),
-        inset 0 -1px 0 rgba(235, 226, 255, 0.11),
-        0 1px 0 rgba(255, 255, 255, 0.04);
-      --indent-primary-bg: linear-gradient(180deg, rgba(84, 56, 158, 0.88) 0%, rgba(58, 36, 118, 0.94) 100%);
-      --indent-primary-hover: linear-gradient(180deg, rgba(104, 72, 188, 0.96) 0%, rgba(72, 46, 144, 0.98) 100%);
-      --indent-primary-shadow:
-        inset 0 2px 4px rgba(14, 6, 36, 0.55),
-        inset 0 -1px 0 rgba(226, 212, 255, 0.32),
-        0 4px 16px rgba(6, 2, 18, 0.45);
-      --lift-shadow:
-        0 18px 40px rgba(3, 1, 10, 0.62),
-        0 4px 14px rgba(118, 86, 214, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24);
-      --card-shadow:
-        0 14px 34px rgba(3, 1, 10, 0.46),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      --card-shadow-hover:
-        0 24px 52px rgba(3, 1, 10, 0.62),
-        0 0 0 1px rgba(183, 158, 255, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      /* Tactile Indented (Debossed) & Elevated Shadows */
+      --shadow-well:
+        inset 0 2px 7px rgba(1, 0, 5, 0.92),
+        inset 0 -1px 0 rgba(196, 192, 255, 0.1),
+        0 1px 0 rgba(255, 255, 255, 0.03);
+      --shadow-panel:
+        0 18px 44px rgba(1, 0, 6, 0.65),
+        inset 0 1px 0 rgba(210, 206, 255, 0.09);
+      --shadow-panel-hover:
+        0 26px 60px rgba(2, 1, 10, 0.82),
+        0 0 0 1px rgba(124, 107, 255, 0.24),
+        inset 0 1px 0 rgba(220, 216, 255, 0.16);
+      --shadow-btn-lift:
+        0 16px 36px rgba(2, 1, 10, 0.78),
+        0 4px 18px var(--indigo-glow),
+        inset 0 1px 0 rgba(235, 232, 255, 0.3);
 
-      --max-w: 1140px;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
+      --btn-primary-bg: linear-gradient(180deg, #4b39c4 0%, #2f218c 100%);
+      --btn-primary-hover: linear-gradient(180deg, #5d4ae0 0%, #3d2ca8 100%);
+      --btn-primary-shadow:
+        inset 0 2px 5px rgba(10, 4, 34, 0.6),
+        inset 0 -1px 0 rgba(198, 190, 255, 0.32),
+        0 6px 20px rgba(4, 2, 16, 0.65);
+
+      --max-w: 1160px;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
     }
 
     [data-theme="light"] {
-      --bg: #f4f1fa;
-      --bg-elevated: rgba(255, 255, 255, 0.72);
-      --bg-surface: rgba(250, 248, 255, 0.78);
-      --bg-surface-hover: rgba(255, 255, 255, 0.94);
-      --bg-recessed: rgba(232, 226, 245, 0.76);
-      --bg-glass-strong: rgba(248, 246, 253, 0.92);
+      --bg: #f3f2fa;
+      --bg-panel: rgba(255, 255, 255, 0.76);
+      --bg-panel-hover: rgba(255, 255, 255, 0.94);
+      --bg-well: rgba(228, 226, 244, 0.76);
+      --bg-glass: rgba(247, 246, 253, 0.92);
 
-      --text: #181226;
-      --text-muted: rgba(28, 21, 46, 0.76);
-      --text-dim: rgba(46, 36, 74, 0.52);
+      --text: #120f24;
+      --text-muted: rgba(24, 20, 46, 0.76);
+      --text-dim: rgba(44, 38, 78, 0.52);
 
-      /* Deep iris-violet & cool slate for crisp light-mode contrast */
-      --accent: #5b3ea8;
-      --accent-strong: #472c8f;
-      --accent2: #466085;
-      --accent3: #6c50b8;
-      --accent-soft: rgba(91, 62, 168, 0.09);
-      --accent-border: rgba(91, 62, 168, 0.28);
+      --indigo: #4635b8;
+      --indigo-deep: #322491;
+      --indigo-bright: #5e4cd4;
+      --indigo-soft: rgba(70, 53, 184, 0.09);
+      --indigo-border: rgba(70, 53, 184, 0.28);
+      --indigo-glow: rgba(70, 53, 184, 0.2);
 
-      --border: rgba(34, 22, 64, 0.11);
-      --border-hover: rgba(91, 62, 168, 0.32);
-      --spot: rgba(118, 86, 206, 0.1);
+      --border: rgba(26, 20, 62, 0.11);
+      --border-strong: rgba(70, 53, 184, 0.34);
       --sheen: rgba(255, 255, 255, 0.75);
+      --spot: rgba(82, 66, 204, 0.09);
 
-      /* Paper-debossed indented & elevated shadows */
-      --indent-shadow:
-        inset 0 2px 5px rgba(34, 22, 64, 0.14),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.9),
-        0 1px 0 rgba(255, 255, 255, 0.75);
-      --indent-primary-bg: linear-gradient(180deg, #5d41ab 0%, #442b88 100%);
-      --indent-primary-hover: linear-gradient(180deg, #6b4ec0 0%, #50349d 100%);
-      --indent-primary-shadow:
-        inset 0 2px 4px rgba(18, 10, 44, 0.34),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.28),
-        0 4px 14px rgba(68, 43, 136, 0.22);
-      --lift-shadow:
-        0 16px 36px rgba(34, 22, 64, 0.16),
-        0 4px 12px rgba(91, 62, 168, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      --card-shadow:
-        0 10px 28px rgba(34, 22, 64, 0.07),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      --card-shadow-hover:
-        0 20px 44px rgba(34, 22, 64, 0.13),
-        0 0 0 1px rgba(91, 62, 168, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --shadow-well:
+        inset 0 2px 6px rgba(26, 20, 62, 0.14),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.92),
+        0 1px 0 rgba(255, 255, 255, 0.8);
+      --shadow-panel:
+        0 12px 32px rgba(26, 20, 62, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-panel-hover:
+        0 22px 48px rgba(26, 20, 62, 0.13),
+        0 0 0 1px rgba(70, 53, 184, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      --shadow-btn-lift:
+        0 14px 32px rgba(26, 20, 62, 0.16),
+        0 4px 14px var(--indigo-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88);
+
+      --btn-primary-bg: linear-gradient(180deg, #4b39c4 0%, #332494 100%);
+      --btn-primary-hover: linear-gradient(180deg, #5a47d9 0%, #3f2eb0 100%);
+      --btn-primary-shadow:
+        inset 0 2px 4px rgba(14, 8, 44, 0.35),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.3),
+        0 6px 18px rgba(51, 36, 148, 0.24);
     }
 
     *, *::before, *::after {
@@ -153,57 +149,43 @@
       transition: background-color 0.45s ease, color 0.35s ease;
     }
 
-    /* ── LIVE TOPOLOGICAL ASCII + BLOOM LAYERS ── */
-    #topo-bloom {
-      position: fixed;
-      inset: -8%;
-      width: 116%;
-      height: 116%;
-      z-index: 0;
-      pointer-events: none;
-      filter: blur(48px) saturate(1.2);
-      opacity: 0.62;
-      transition: opacity 0.6s ease;
-    }
-    [data-theme="light"] #topo-bloom {
-      filter: blur(52px) saturate(1.05);
-      opacity: 0.46;
-    }
-
-    #topo-ascii {
+    /* ── LIVING TOPOGRAPHIC ASCII CANVAS ── */
+    #indigo-ascii {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100vh;
       height: 100lvh;
-      z-index: 1;
+      z-index: 0;
       pointer-events: none;
       display: block;
     }
 
-    /* Soft readability aura behind main column */
-    .readability-veil {
+    /* Soft atmospheric vignette so foreground stays ultra-crisp */
+    .vignette-layer {
       position: fixed;
       inset: 0;
-      z-index: 2;
+      z-index: 1;
       pointer-events: none;
-      background: radial-gradient(ellipse 72% 62% at 50% 44%, rgba(9, 6, 17, 0.42) 0%, rgba(9, 6, 17, 0.14) 68%, transparent 100%);
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 42%, rgba(4, 2, 10, 0.36) 0%, rgba(4, 2, 10, 0.14) 62%, rgba(4, 2, 10, 0.56) 100%);
       transition: background 0.45s ease;
     }
-    [data-theme="light"] .readability-veil {
-      background: radial-gradient(ellipse 74% 64% at 50% 44%, rgba(244, 241, 250, 0.56) 0%, rgba(244, 241, 250, 0.18) 70%, transparent 100%);
+    [data-theme="light"] .vignette-layer {
+      background:
+        radial-gradient(ellipse 74% 64% at 50% 42%, rgba(243, 242, 250, 0.54) 0%, rgba(243, 242, 250, 0.2) 64%, rgba(243, 242, 250, 0.44) 100%);
     }
 
-    /* ── FLUID ASCII DISSOLVE TRANSITION OVERLAY ── */
+    /* ── FLUID ASCII WAVE DISSOLVE OVERLAY ── */
     #dissolve-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 90;
+      z-index: 95;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.18s ease;
+      transition: opacity 0.16s ease;
     }
     #dissolve-canvas.active {
       opacity: 1;
@@ -214,22 +196,22 @@
       position: relative;
       z-index: 5;
       transition:
-        opacity 0.48s cubic-bezier(0.4, 0, 0.2, 1),
-        transform 0.55s cubic-bezier(0.4, 0, 0.2, 1),
-        filter 0.48s ease;
+        opacity 0.44s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+        filter 0.44s ease;
       will-change: opacity, transform, filter;
     }
     body.is-dissolving .page-shell,
-    body.is-dissolving .top-nav-wrap,
-    body.is-dissolving .mobile-nav-sheet {
+    body.is-dissolving .nav-dock-wrap,
+    body.is-dissolving .mobile-drawer {
       opacity: 0;
       transform: translateY(-10px) scale(0.985);
       filter: blur(8px);
       pointer-events: none;
     }
 
-    /* ── INDENTED-TO-LIFT TACTILE BUTTONS ── */
-    .btn-indent {
+    /* ── KINETIC INDENTED-TO-LIFT BUTTONS ── */
+    .k-btn {
       position: relative;
       display: inline-flex;
       align-items: center;
@@ -237,125 +219,132 @@
       gap: 9px;
       padding: 12px 24px;
       border-radius: 999px;
-      background: var(--bg-recessed);
+      background: var(--bg-well);
       border: 1px solid var(--border);
-      box-shadow: var(--indent-shadow);
+      box-shadow: var(--shadow-well);
       color: var(--text);
       font-family: var(--font-body);
       font-size: 0.87rem;
       font-weight: 500;
-      letter-spacing: 0.01em;
       text-decoration: none;
       cursor: pointer;
       overflow: hidden;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       transition:
-        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.25s ease,
-        border-color 0.25s ease,
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.26s ease,
+        border-color 0.26s ease,
         color 0.22s ease;
     }
 
-    .btn-indent::before {
+    .k-btn::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(115deg, transparent 20%, var(--sheen) 50%, transparent 80%);
+      background: linear-gradient(115deg, transparent 22%, var(--sheen) 50%, transparent 78%);
       transform: translateX(-140%);
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
 
-    .btn-indent:hover {
+    .k-btn:hover {
       transform: translateY(-3px);
-      background: var(--bg-surface-hover);
-      border-color: var(--border-hover);
-      box-shadow: var(--lift-shadow);
+      background: var(--bg-panel-hover);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-btn-lift);
       color: var(--text);
     }
-
-    .btn-indent:hover::before {
+    .k-btn:hover::before {
       transform: translateX(140%);
     }
-
-    .btn-indent:active {
-      transform: translateY(1px) scale(0.98);
-      box-shadow: var(--indent-shadow);
+    .k-btn:active {
+      transform: translateY(1px) scale(0.975);
+      box-shadow: var(--shadow-well);
     }
 
-    .btn-indent-primary {
-      background: var(--indent-primary-bg);
-      border-color: rgba(214, 198, 255, 0.34);
-      box-shadow: var(--indent-primary-shadow);
+    .k-btn-primary {
+      background: var(--btn-primary-bg);
+      border-color: rgba(182, 174, 255, 0.34);
+      box-shadow: var(--btn-primary-shadow);
       color: #ffffff;
     }
-    .btn-indent-primary:hover {
-      background: var(--indent-primary-hover);
-      border-color: rgba(232, 222, 255, 0.55);
+    .k-btn-primary:hover {
+      background: var(--btn-primary-hover);
+      border-color: rgba(214, 208, 255, 0.56);
       color: #ffffff;
       box-shadow:
-        0 18px 38px rgba(48, 24, 114, 0.45),
-        0 4px 16px rgba(147, 112, 242, 0.26),
-        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+        0 18px 40px rgba(26, 16, 86, 0.62),
+        0 4px 20px var(--indigo-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36);
     }
-    .btn-indent-primary:active {
-      transform: translateY(1px) scale(0.98);
-      box-shadow: var(--indent-primary-shadow);
+    .k-btn-primary:active {
+      transform: translateY(1px) scale(0.975);
+      box-shadow: var(--btn-primary-shadow);
     }
 
-    .btn-indent-sm {
-      padding: 8px 17px;
+    .k-btn-sm {
+      padding: 8px 16px;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.04em;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
     }
 
-    .btn-arrow {
-      display: inline-block;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    .k-bracket {
+      font-family: var(--font-mono);
+      font-size: 0.78em;
+      color: var(--indigo-bright);
+      opacity: 0.65;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
-    .btn-indent:hover .btn-arrow {
-      transform: translateX(4px);
+    [data-theme="light"] .k-bracket {
+      color: var(--indigo);
+    }
+    .k-btn-primary .k-bracket {
+      color: rgba(235, 232, 255, 0.85);
+    }
+    .k-btn:hover .k-bracket.l {
+      transform: translateX(-2px);
+      opacity: 1;
+    }
+    .k-btn:hover .k-bracket.r {
+      transform: translateX(3px);
+      opacity: 1;
     }
 
-    /* ── FLOATING REACTIVE GLASS NAVBAR ── */
-    .top-nav-wrap {
+    /* ── FLOATING COMMAND-BAR NAVIGATION ── */
+    .nav-dock-wrap {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top, 0px));
       left: 50%;
       transform: translateX(-50%);
-      z-index: 40;
-      width: min(calc(100vw - 20px), 1120px);
-      display: flex;
-      justify-content: center;
+      z-index: 45;
+      width: min(calc(100vw - 20px), 1140px);
       pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.45s ease, filter 0.45s ease;
+      transition: opacity 0.42s ease, transform 0.42s ease, filter 0.42s ease;
     }
 
-    .top-nav {
+    .nav-dock {
       pointer-events: auto;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      width: 100%;
+      gap: 12px;
       padding: 7px 10px 7px 18px;
       border-radius: 999px;
-      background: var(--bg-elevated);
-      backdrop-filter: blur(26px) saturate(170%);
-      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      background: var(--bg-panel);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
       border: 1px solid var(--border);
-      box-shadow: var(--card-shadow);
+      box-shadow: var(--shadow-panel);
       overflow: hidden;
       --hx: 50%;
       --hy: 50%;
       --h-op: 0;
     }
-
-    .top-nav::after {
+    .nav-dock::after {
       content: '';
       position: absolute;
       inset: 0;
@@ -366,64 +355,64 @@
       pointer-events: none;
       z-index: 0;
     }
-
-    .top-nav > * {
+    .nav-dock > * {
       position: relative;
       z-index: 1;
     }
 
-    .nav-logo {
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
       font-family: var(--font-display);
       font-weight: 600;
       font-size: 0.98rem;
       letter-spacing: -0.015em;
-      color: var(--text);
-      text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
-      padding: 4px 6px 4px 0;
-      transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .nav-logo span {
-      color: var(--accent);
+    .brand-link span {
+      color: var(--indigo-bright);
     }
-    .nav-logo:hover {
-      opacity: 0.85;
-      transform: translateY(-1px);
+    [data-theme="light"] .brand-link span {
+      color: var(--indigo);
     }
 
-    .nav-links-wrap {
+    .nav-rail {
       position: relative;
       display: flex;
       align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-well);
       overflow-x: auto;
       scrollbar-width: none;
-      padding: 2px;
-      border-radius: 999px;
-      background: var(--bg-recessed);
-      box-shadow: var(--indent-shadow);
     }
-    .nav-links-wrap::-webkit-scrollbar {
+    .nav-rail::-webkit-scrollbar {
       display: none;
     }
 
-    .nav-hover-pill {
+    .nav-slider {
       position: absolute;
-      top: 2px;
+      top: 3px;
       left: 0;
-      height: calc(100% - 4px);
+      height: calc(100% - 6px);
       border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
       opacity: 0;
       pointer-events: none;
       transition:
-        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.22s ease;
     }
 
-    .nav-links {
+    .nav-list {
       position: relative;
       z-index: 1;
       display: flex;
@@ -434,337 +423,337 @@
       padding: 0;
     }
 
-    .nav-links a {
+    .nav-list a {
       display: inline-block;
       padding: 6px 11px;
       border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 400;
+      font-size: 0.79rem;
       color: var(--text-muted);
+      text-decoration: none;
       white-space: nowrap;
-      transition: color 0.22s ease, transform 0.2s ease;
+      transition: color 0.22s ease;
     }
-    .nav-links a:hover,
-    .nav-links a.active {
+    .nav-list a:hover,
+    .nav-list a.active {
       color: var(--text);
     }
-    .nav-links a.active {
+    .nav-list a.active {
       font-weight: 500;
     }
 
-    .nav-controls {
+    .nav-right {
       display: flex;
       align-items: center;
       gap: 7px;
       flex-shrink: 0;
     }
 
-    .theme-pill {
+    .theme-btn {
       height: 33px;
       padding: 0 13px;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
     }
-    .theme-pill:hover {
-      color: var(--text);
-    }
 
-    .mobile-menu-btn {
+    .menu-toggle {
       display: none;
       width: 34px;
       height: 34px;
       padding: 0;
     }
 
-    /* Mobile nav sheet */
-    .mobile-nav-sheet {
+    /* Mobile Drawer */
+    .mobile-drawer {
       position: fixed;
       top: calc(68px + env(safe-area-inset-top, 0px));
       left: 10px;
       right: 10px;
-      z-index: 38;
+      z-index: 42;
+      padding: 12px;
       border-radius: 20px;
-      background: var(--bg-glass-strong);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      background: var(--bg-glass);
+      backdrop-filter: blur(28px) saturate(170%);
+      -webkit-backdrop-filter: blur(28px) saturate(170%);
       border: 1px solid var(--border);
-      box-shadow: var(--card-shadow-hover);
-      padding: 10px;
+      box-shadow: var(--shadow-panel-hover);
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
+      gap: 7px;
       opacity: 0;
       visibility: hidden;
       transform: translateY(-10px) scale(0.98);
       pointer-events: none;
-      transition: opacity 0.26s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s ease;
+      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s ease;
     }
-    .mobile-nav-sheet.open {
+    .mobile-drawer.open {
       opacity: 1;
       visibility: visible;
       transform: translateY(0) scale(1);
       pointer-events: auto;
     }
-    .mobile-nav-sheet a {
+    .mobile-drawer a {
       padding: 11px 14px;
       border-radius: 12px;
-      background: var(--bg-recessed);
+      background: var(--bg-well);
       border: 1px solid var(--border);
-      box-shadow: var(--indent-shadow);
+      box-shadow: var(--shadow-well);
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.86rem;
-      transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      font-size: 0.85rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
-    .mobile-nav-sheet a.active {
-      color: var(--accent);
-      border-color: var(--accent-border);
-      background: var(--accent-soft);
+    .mobile-drawer a.active {
+      color: var(--indigo-bright);
+      border-color: var(--indigo-border);
+      background: var(--indigo-soft);
     }
-    .mobile-nav-sheet a:hover {
-      color: var(--text);
-      border-color: var(--border-hover);
+    [data-theme="light"] .mobile-drawer a.active {
+      color: var(--indigo);
+    }
+    .mobile-drawer a:hover {
       transform: translateY(-2px);
+      color: var(--text);
+      border-color: var(--border-strong);
     }
 
-    /* ── TACTILE SPOTLIGHT CARD SYSTEM ── */
-    .tactile-card {
+    /* ── SURFACE PRIMITIVE ── */
+    .surface {
       position: relative;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      backdrop-filter: blur(20px) saturate(155%);
-      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border-radius: var(--radius-lg);
+      background: var(--bg-panel);
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
       border: 1px solid var(--border);
-      box-shadow: var(--card-shadow);
+      box-shadow: var(--shadow-panel);
       overflow: hidden;
       --mx: 50%;
       --my: 50%;
-      --spot-op: 0;
+      --sp: 0;
       transition:
         transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.28s ease,
         background-color 0.28s ease;
     }
-
-    .tactile-card::before {
+    .surface::before {
       content: '';
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: radial-gradient(320px circle at var(--mx) var(--my), var(--spot), transparent 65%);
-      opacity: var(--spot-op);
+      background: radial-gradient(340px circle at var(--mx) var(--my), var(--spot), transparent 64%);
+      opacity: var(--sp);
       transition: opacity 0.32s ease;
       pointer-events: none;
       z-index: 0;
     }
-
-    .tactile-card > * {
+    .surface > * {
       position: relative;
       z-index: 1;
     }
-
-    .tactile-card:hover {
-      transform: translateY(-5px);
-      background: var(--bg-surface-hover);
-      border-color: var(--border-hover);
-      box-shadow: var(--card-shadow-hover);
+    .surface:hover {
+      transform: translateY(-4px);
+      background: var(--bg-panel-hover);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-panel-hover);
     }
 
-    /* ── SECTION LAYOUT RHYTHM ── */
-    .section {
-      padding: clamp(4.2rem, 8vw, 6.6rem) clamp(18px, 4vw, 40px);
+    /* ── SECTION RHYTHM ── */
+    .band {
+      padding: clamp(4.2rem, 8vw, 6.4rem) clamp(18px, 4vw, 40px);
     }
-
-    .section-inner {
+    .wrap {
       max-width: var(--max-w);
       margin: 0 auto;
     }
 
-    .section-head {
+    .band-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 1.5rem;
       flex-wrap: wrap;
-      margin-bottom: 2.4rem;
+      margin-bottom: 2.2rem;
     }
 
-    .section-label {
+    .kicker {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
+      font-size: 0.67rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.65rem;
+      color: var(--indigo-bright);
+      margin-bottom: 0.6rem;
     }
-    .section-label::before {
-      content: '';
-      width: 22px;
-      height: 1px;
-      background: var(--accent);
-      opacity: 0.75;
+    [data-theme="light"] .kicker {
+      color: var(--indigo);
+    }
+    .kicker::before {
+      content: '//';
+      opacity: 0.65;
     }
 
-    .section-heading {
+    .heading {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
       font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
       color: var(--text);
     }
-    .section-heading em {
+    .heading em {
       font-style: italic;
       font-weight: 300;
-      color: var(--accent);
+      color: var(--indigo-bright);
+    }
+    [data-theme="light"] .heading em {
+      color: var(--indigo);
     }
 
-    /* Reveal animation */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
       transition:
-        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* ── HERO SECTION ── */
+    /* ── HERO: ASYMMETRIC EDITORIAL + ASCII TELEMETRY FRAME ── */
     #hero {
       min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       align-items: center;
-      padding: calc(108px + env(safe-area-inset-top, 0px)) clamp(18px, 4vw, 40px) 64px;
+      padding: calc(108px + env(safe-area-inset-top, 0px)) clamp(18px, 4vw, 40px) 60px;
     }
 
-    .hero-grid {
+    .hero-layout {
       max-width: var(--max-w);
       width: 100%;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(280px, 370px);
+      grid-template-columns: minmax(0, 1.24fr) minmax(270px, 360px);
       gap: clamp(2.4rem, 5.5vw, 5rem);
       align-items: center;
     }
 
-    .hero-eyebrow {
+    .status-chip {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: var(--bg-recessed);
+      background: var(--bg-well);
       border: 1px solid var(--border);
-      box-shadow: var(--indent-shadow);
+      box-shadow: var(--shadow-well);
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--indigo-bright);
       margin-bottom: 1.4rem;
     }
-    .hero-eyebrow-dot {
+    [data-theme="light"] .status-chip {
+      color: var(--indigo);
+    }
+    .status-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      animation: phasePulse 2.4s ease-in-out infinite;
+      background: var(--indigo);
+      box-shadow: 0 0 12px var(--indigo);
+      animation: pulseDot 2.4s ease-in-out infinite;
     }
-
-    @keyframes phasePulse {
+    @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.42; transform: scale(0.75); }
+      50% { opacity: 0.4; transform: scale(0.75); }
     }
 
-    .hero-name {
-      margin: 0 0 0.85rem;
+    .hero-title {
+      margin: 0 0 0.9rem;
       font-family: var(--font-display);
-      font-size: clamp(2.85rem, 6.2vw, 4.95rem);
+      font-size: clamp(2.9rem, 6.4vw, 5.1rem);
       font-weight: 400;
-      line-height: 1.02;
-      letter-spacing: -0.03em;
+      line-height: 1.01;
+      letter-spacing: -0.035em;
       color: var(--text);
     }
-    .hero-name em {
+    .hero-title em {
       display: block;
       font-style: italic;
       font-weight: 300;
-      color: var(--accent);
+      color: var(--indigo-bright);
+    }
+    [data-theme="light"] .hero-title em {
+      color: var(--indigo);
     }
 
-    .hero-meta-strip {
+    .hero-sub-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px 14px;
       margin-bottom: 1.65rem;
     }
-
-    .hero-degree {
+    .hero-role {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+      font-size: clamp(1.06rem, 1.8vw, 1.26rem);
       font-weight: 400;
       color: var(--text);
     }
-
     .hero-inst {
       margin: 0;
       padding: 4px 12px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      letter-spacing: 0.05em;
-      color: var(--accent3);
+      letter-spacing: 0.04em;
+      color: var(--indigo-bright);
     }
     [data-theme="light"] .hero-inst {
-      color: var(--accent);
+      color: var(--indigo);
     }
 
     .hero-bio {
-      margin: 0 0 2rem;
-      max-width: 580px;
+      margin: 0 0 2.1rem;
+      max-width: 585px;
       font-size: 0.96rem;
       font-weight: 300;
-      line-height: 1.82;
+      line-height: 1.84;
       color: var(--text-muted);
     }
 
-    .hero-ctas {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
-      margin-bottom: 2rem;
+      margin-bottom: 2.1rem;
     }
 
-    .hero-socials {
+    .social-dock {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 6px;
       border-radius: 999px;
-      background: var(--bg-recessed);
+      background: var(--bg-well);
       border: 1px solid var(--border);
-      box-shadow: var(--indent-shadow);
+      box-shadow: var(--shadow-well);
     }
-
-    .hero-socials a {
+    .social-dock a {
       width: 38px;
       height: 38px;
       border-radius: 50%;
@@ -775,414 +764,519 @@
       text-decoration: none;
       border: 1px solid transparent;
       transition:
-        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
         color 0.22s ease,
         background-color 0.22s ease,
         border-color 0.22s ease,
-        box-shadow 0.26s ease;
+        box-shadow 0.28s ease;
     }
-    .hero-socials a:hover {
+    .social-dock a:hover {
       transform: translateY(-3px);
-      color: var(--accent);
-      background: var(--bg-surface-hover);
-      border-color: var(--accent-border);
-      box-shadow: 0 8px 18px rgba(4, 2, 12, 0.32);
+      color: var(--indigo-bright);
+      background: var(--bg-panel-hover);
+      border-color: var(--indigo-border);
+      box-shadow: 0 10px 22px rgba(2, 1, 10, 0.45);
+    }
+    [data-theme="light"] .social-dock a:hover {
+      color: var(--indigo);
+      box-shadow: 0 8px 18px rgba(26, 20, 62, 0.14);
     }
 
-    /* Hero Portrait Card */
-    .hero-portrait-card {
+    /* Portrait Telemetry Frame */
+    .portrait-module {
       padding: 14px;
-      border-radius: 24px;
-      transform-style: preserve-3d;
-      perspective: 900px;
+      border-radius: var(--radius-xl);
     }
-
-    .hero-photo-shell {
+    .portrait-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+    .portrait-live {
+      color: var(--indigo-bright);
+    }
+    [data-theme="light"] .portrait-live {
+      color: var(--indigo);
+    }
+    .portrait-frame {
       position: relative;
-      border-radius: 16px;
+      border-radius: 15px;
       overflow: hidden;
       aspect-ratio: 4 / 5;
-      background: var(--bg-recessed);
+      background: var(--bg-well);
       border: 1px solid var(--border);
-      box-shadow: var(--indent-shadow);
+      box-shadow: var(--shadow-well);
     }
-
-    .hero-photo-shell img {
+    .portrait-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
       display: block;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .hero-portrait-card:hover .hero-photo-shell img {
+    .portrait-module:hover .portrait-frame img {
       transform: scale(1.03);
     }
+    .portrait-foot {
+      padding: 11px 4px 2px;
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
 
-    .hero-photo-footer {
+    /* ── RESEARCH: INTERACTIVE TABBED CONSOLE (MINIMALIST & ALIVE) ── */
+    .research-console {
+      display: grid;
+      grid-template-columns: minmax(250px, 340px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .research-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .r-tab {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-well);
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.28s ease,
+        color 0.22s ease;
+    }
+    .r-tab:hover {
+      transform: translateX(4px);
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--bg-panel);
+    }
+    .r-tab.active {
+      background: var(--bg-panel-hover);
+      border-color: var(--indigo-border);
+      box-shadow: var(--shadow-panel);
+      color: var(--text);
+      transform: translateX(4px);
+    }
+
+    .r-tab-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-well);
+      font-size: 1.05rem;
+      color: var(--indigo-bright);
+      flex-shrink: 0;
+    }
+    [data-theme="light"] .r-tab-icon {
+      color: var(--indigo);
+    }
+    .r-tab.active .r-tab-icon {
+      border-color: var(--indigo-border);
+      background: var(--indigo-soft);
+    }
+
+    .r-tab-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .r-tab-num {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+    }
+    .r-tab-name {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .research-stage {
+      padding: 32px 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 310px;
+    }
+
+    .r-stage-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 4px 2px;
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.06em;
-      color: var(--text-dim);
-    }
-    .hero-phase-tag {
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--bg-recessed);
-      border: 1px solid var(--border);
-      box-shadow: var(--indent-shadow);
-      color: var(--accent);
-      white-space: nowrap;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
-    /* ── RESEARCH FOCUS (2x2 ARCHITECTURAL BENTO) ── */
-    .focus-grid {
+    .r-stage-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--indigo-bright);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-well);
+    }
+    [data-theme="light"] .r-stage-tag {
+      color: var(--indigo);
+    }
+
+    .r-stage-glyph {
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      color: var(--indigo-bright);
+      opacity: 0.85;
+    }
+    [data-theme="light"] .r-stage-glyph {
+      color: var(--indigo);
+    }
+
+    .r-stage-title {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .r-stage-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: var(--text-muted);
+      max-width: 620px;
+    }
+
+    .r-stage-foot {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .r-stage-ascii {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .stage-fade {
+      animation: stageIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes stageIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── NEWS & EXPLORE PORTALS ── */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+      gap: clamp(2rem, 4.5vw, 3.6rem);
+      align-items: start;
+    }
+
+    .news-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .news-row {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      align-items: start;
+    }
+    .news-date {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--indigo-bright);
+      padding-top: 3px;
+    }
+    [data-theme="light"] .news-date {
+      color: var(--indigo);
+    }
+    .news-body {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.72;
+      color: var(--text-muted);
+    }
+    .news-body a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--indigo-border);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .news-body a:hover {
+      color: var(--indigo-bright);
+      border-color: var(--indigo);
+    }
+    [data-theme="light"] .news-body a:hover {
+      color: var(--indigo);
+    }
+
+    .portal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .portal-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-well);
+      text-decoration: none;
+      color: inherit;
+      transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.3s ease;
+    }
+    .portal-btn:hover {
+      transform: translateY(-3px) translateX(3px);
+      background: var(--bg-panel-hover);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-btn-lift);
+    }
+
+    .portal-glyph {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--indigo-bright);
+      flex-shrink: 0;
+    }
+    [data-theme="light"] .portal-glyph {
+      color: var(--indigo);
+    }
+    .portal-copy {
+      flex: 1;
+      min-width: 0;
+    }
+    .portal-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--indigo-bright);
+      margin-bottom: 2px;
+    }
+    [data-theme="light"] .portal-kicker {
+      color: var(--indigo);
+    }
+    .portal-name {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .portal-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--text-dim);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+    }
+    .portal-btn:hover .portal-arrow {
+      transform: translateX(5px);
+      color: var(--indigo-bright);
+    }
+    [data-theme="light"] .portal-btn:hover .portal-arrow {
+      color: var(--indigo);
+    }
+
+    /* ── PUBLICATIONS LEDGER ── */
+    .pub-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
 
-    .focus-card {
-      padding: 28px 26px;
+    .pub-card {
+      padding: 26px 26px 24px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .focus-card-top {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .fc-icon-well {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-recessed);
-      border: 1px solid var(--border);
-      box-shadow: var(--indent-shadow);
-      font-size: 1.25rem;
-      color: var(--accent);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
-    }
-    .focus-card:hover .fc-icon-well {
-      transform: translateY(-2px) scale(1.05);
-      border-color: var(--accent-border);
-    }
-
-    .fc-num {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.16em;
-      color: var(--text-dim);
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--bg-recessed);
-      box-shadow: var(--indent-shadow);
-    }
-
-    .fc-title {
-      margin: 4px 0 0;
-      font-family: var(--font-display);
-      font-size: 1.24rem;
-      font-weight: 500;
-      line-height: 1.3;
-      color: var(--text);
-    }
-
-    .fc-desc {
-      margin: 0;
-      font-size: 0.87rem;
-      line-height: 1.78;
-      color: var(--text-muted);
-    }
-
-    /* ── NEWS TIMELINE + EXPLORE PORTALS ── */
-    .news-explore-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
-      gap: clamp(2rem, 4.5vw, 3.6rem);
-      align-items: start;
-    }
-
-    .news-timeline {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding-left: 22px;
-    }
-    .news-timeline::before {
-      content: '';
-      position: absolute;
-      left: 5px;
-      top: 12px;
-      bottom: 12px;
-      width: 1px;
-      background: linear-gradient(to bottom, var(--accent), var(--border) 85%, transparent);
-      opacity: 0.55;
-    }
-
-    .news-item {
-      position: relative;
-      padding: 16px 18px;
-      border-radius: var(--radius-sm);
-    }
-    .news-item::after {
-      content: '';
-      position: absolute;
-      left: -21px;
-      top: 22px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 12px var(--accent-soft);
-      transition: transform 0.25s ease, background-color 0.25s ease;
-    }
-    .news-item:hover::after {
-      background: var(--accent);
-      transform: scale(1.25);
-    }
-
-    .news-date {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 5px;
-    }
-
-    .news-text {
-      margin: 0;
-      font-size: 0.87rem;
-      line-height: 1.7;
-      color: var(--text-muted);
-    }
-    .news-text a {
-      color: var(--accent3);
-      text-decoration: none;
-      border-bottom: 1px solid var(--accent-border);
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-    [data-theme="light"] .news-text a {
-      color: var(--accent);
-    }
-    .news-text a:hover {
-      color: var(--text);
-      border-color: var(--accent);
-    }
-
-    /* Quick Access Portals */
-    .portal-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .portal-link {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 15px 18px;
-      border-radius: var(--radius-sm);
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .portal-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-recessed);
-      border: 1px solid var(--border);
-      box-shadow: var(--indent-shadow);
-      font-family: var(--font-mono);
-      font-size: 1.05rem;
-      color: var(--accent);
-      flex-shrink: 0;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
-    }
-    .portal-link:hover .portal-icon {
-      transform: scale(1.06);
-      border-color: var(--accent-border);
-    }
-
-    .portal-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .portal-label {
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 2px;
-    }
-    .portal-title {
-      font-family: var(--font-display);
-      font-size: 0.98rem;
-      font-weight: 500;
-      color: var(--text);
-      line-height: 1.35;
-    }
-    .portal-arrow {
-      font-family: var(--font-mono);
-      font-size: 0.95rem;
-      color: var(--text-dim);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
-    }
-    .portal-link:hover .portal-arrow {
-      transform: translateX(5px);
-      color: var(--accent);
-    }
-
-    /* ── SELECTED PUBLICATIONS ── */
-    .pub-stack {
-      display: flex;
-      flex-direction: column;
       gap: 16px;
     }
 
-    .pub-card {
-      display: grid;
-      grid-template-columns: 76px minmax(0, 1fr);
-      gap: 1.5rem;
-      padding: 24px 26px;
-      align-items: start;
-    }
-
-    .pub-yr-pill {
-      display: inline-flex;
+    .pub-top {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 7px 0;
-      border-radius: 10px;
-      background: var(--bg-recessed);
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pub-year {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--indigo-bright);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-well);
       border: 1px solid var(--border);
-      box-shadow: var(--indent-shadow);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--accent);
+      box-shadow: var(--shadow-well);
+    }
+    [data-theme="light"] .pub-year {
+      color: var(--indigo);
     }
 
-    .pub-ti {
-      margin: 0 0 8px;
+    .pub-title {
+      margin: 0 0 10px;
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.14rem;
       font-weight: 500;
-      line-height: 1.38;
+      line-height: 1.4;
       color: var(--text);
     }
-
-    .pub-au {
-      font-size: 0.85rem;
+    .pub-authors {
+      font-size: 0.84rem;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
-    .pub-au strong {
+    .pub-authors strong {
       color: var(--text);
       font-weight: 500;
     }
-
-    .pub-ve {
+    .pub-venue {
       font-family: var(--font-mono);
-      font-size: 0.71rem;
-      color: var(--accent2);
+      font-size: 0.69rem;
+      color: var(--text-dim);
       line-height: 1.55;
     }
 
-    .pub-badges-row {
+    .tag-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 14px;
     }
-
-    .badge {
+    .tag-pill {
       display: inline-flex;
       align-items: center;
       padding: 5px 12px;
       border-radius: 999px;
-      background: var(--bg-recessed);
+      background: var(--bg-well);
       border: 1px solid var(--border);
-      box-shadow: var(--indent-shadow);
+      box-shadow: var(--shadow-well);
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       letter-spacing: 0.08em;
       text-decoration: none;
       color: var(--text-muted);
       transition: transform 0.24s ease, border-color 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
     }
-    .badge-accent {
-      color: var(--accent);
-      border-color: var(--accent-border);
+    .tag-pill.accent {
+      color: var(--indigo-bright);
+      border-color: var(--indigo-border);
     }
-    .badge-slate {
-      color: var(--accent2);
+    [data-theme="light"] .tag-pill.accent {
+      color: var(--indigo);
     }
-    a.badge:hover {
+    a.tag-pill:hover {
       transform: translateY(-2px);
       color: var(--text);
-      border-color: var(--border-hover);
-      box-shadow: var(--lift-shadow);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-btn-lift);
     }
 
-    /* ── READING SHELF & ACADEMIC DESK ── */
-    .reading-grid {
+    /* ── READING & ACADEMIC DESK ── */
+    .desk-grid {
       display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      gap: clamp(1.8rem, 4vw, 3.2rem);
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 20px;
       align-items: stretch;
     }
 
-    .rw-col {
+    .book-card {
+      padding: 26px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
     }
 
-    .rw-book-card {
-      padding: 24px;
+    .book-row {
       display: flex;
       gap: 22px;
       align-items: center;
-      flex: 1;
     }
 
-    .rw-book-3d {
-      width: 82px;
-      height: 112px;
+    .book-3d {
+      width: 80px;
+      height: 110px;
       flex-shrink: 0;
       perspective: 500px;
     }
-
-    .rw-book-inner {
+    .book-cover {
       width: 100%;
       height: 100%;
-      background: linear-gradient(145deg, #2b1d4d 0%, #150e29 100%);
       border-radius: 3px 8px 8px 3px;
-      border: 1px solid rgba(196, 178, 255, 0.28);
-      box-shadow: -8px 10px 22px rgba(4, 2, 12, 0.55), inset -3px 0 6px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(145deg, #251a5c 0%, #0e0a26 100%);
+      border: 1px solid rgba(168, 158, 255, 0.3);
+      box-shadow: -8px 10px 24px rgba(1, 0, 8, 0.7), inset -3px 0 6px rgba(0, 0, 0, 0.5);
       transform: rotateY(-18deg);
-      animation: rwFloat 4.6s ease-in-out infinite;
+      animation: floatBook 4.6s ease-in-out infinite;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1190,323 +1284,262 @@
       gap: 6px;
       padding: 10px 8px;
     }
-
-    @keyframes rwFloat {
+    @keyframes floatBook {
       0%, 100% { transform: rotateY(-18deg) translateY(0); }
       50% { transform: rotateY(-14deg) translateY(-5px); }
     }
-
-    .rw-book-title {
+    .book-cover-t {
       font-family: var(--font-display);
-      font-size: 0.6rem;
-      font-weight: 500;
-      color: #e6dcff;
+      font-size: 0.58rem;
+      color: #e4e2ff;
       text-align: center;
       line-height: 1.3;
     }
-    .rw-book-deco {
-      width: 30px;
+    .book-cover-line {
+      width: 28px;
       height: 1px;
-      background: linear-gradient(to right, transparent, rgba(183, 158, 255, 0.7), transparent);
+      background: linear-gradient(90deg, transparent, #8b7cff, transparent);
     }
-    .rw-book-author {
+    .book-cover-a {
       font-family: var(--font-mono);
-      font-size: 0.48rem;
-      color: rgba(214, 200, 255, 0.65);
-      letter-spacing: 0.08em;
+      font-size: 0.46rem;
+      color: rgba(196, 192, 255, 0.65);
       text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
-    .rw-book-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .rw-book-name {
+    .book-name {
       font-family: var(--font-display);
-      font-size: 1.16rem;
+      font-size: 1.14rem;
       font-weight: 500;
       color: var(--text);
       margin-bottom: 2px;
     }
-    .rw-book-by {
+    .book-author {
       font-size: 0.82rem;
-      color: var(--accent);
+      color: var(--indigo-bright);
       margin-bottom: 10px;
     }
-    .rw-book-note {
+    [data-theme="light"] .book-author {
+      color: var(--indigo);
+    }
+    .book-quote {
       font-size: 0.84rem;
-      color: var(--text-muted);
       font-style: italic;
-      line-height: 1.65;
-      margin-bottom: 16px;
+      color: var(--text-muted);
+      margin: 0 0 14px;
     }
 
-    .rw-prog-wrap {
+    .prog-row {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .rw-prog-bar {
+    .prog-track {
       flex: 1;
       height: 7px;
       border-radius: 999px;
-      background: var(--bg-recessed);
-      box-shadow: var(--indent-shadow);
-      overflow: hidden;
+      background: var(--bg-well);
+      box-shadow: var(--shadow-well);
       padding: 1px;
+      overflow: hidden;
     }
-    .rw-prog-fill {
+    .prog-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-strong), var(--accent));
-      width: var(--prog);
+      background: linear-gradient(90deg, var(--indigo-deep), var(--indigo-bright));
+      width: var(--p);
     }
-    .rw-prog-label {
+    .prog-pct {
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       color: var(--text-dim);
     }
 
-    .rw-paper-card {
-      padding: 10px 20px;
-      flex: 1;
+    .papers-card {
+      padding: 16px 24px 20px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
     }
 
-    .rw-paper-item {
+    .paper-row {
       display: grid;
       grid-template-columns: 10px minmax(0, 1fr) auto;
       gap: 14px;
       align-items: center;
-      padding: 13px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--border);
       transition: transform 0.24s ease;
     }
-    .rw-paper-item:last-child {
+    .paper-row:last-of-type {
       border-bottom: none;
     }
-    .rw-paper-item:hover {
+    .paper-row:hover {
       transform: translateX(4px);
     }
-
-    .rw-paper-dot {
+    .p-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
     }
-    .rw-dot-reading {
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      animation: phasePulse 2.2s infinite;
+    .p-dot.live {
+      background: var(--indigo);
+      box-shadow: 0 0 10px var(--indigo);
+      animation: pulseDot 2.2s infinite;
     }
-    .rw-dot-queue {
+    .p-dot.queue {
       background: var(--text-dim);
     }
-
-    .rw-paper-title {
+    .p-title {
       font-family: var(--font-display);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 500;
       color: var(--text);
       line-height: 1.35;
     }
-    .rw-paper-author {
+    .p-meta {
       font-family: var(--font-mono);
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       color: var(--text-dim);
-      margin-top: 3px;
+      margin-top: 2px;
     }
-    .rw-paper-status {
+    .p-state {
       font-family: var(--font-mono);
-      font-size: 0.6rem;
+      font-size: 0.59rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--bg-recessed);
+      background: var(--bg-well);
       border: 1px solid var(--border);
-      box-shadow: var(--indent-shadow);
+      box-shadow: var(--shadow-well);
+      color: var(--text-dim);
       white-space: nowrap;
     }
-    .rw-status-reading {
-      color: var(--accent);
-      border-color: var(--accent-border);
+    .p-state.live {
+      color: var(--indigo-bright);
+      border-color: var(--indigo-border);
     }
-    .rw-status-queue {
-      color: var(--text-dim);
-    }
-
-    /* ── CURRENT COURSEWORK DASHBOARD ── */
-    .cw-widget {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
+    [data-theme="light"] .p-state.live {
+      color: var(--indigo);
     }
 
-    .cw-top {
-      padding: 24px 28px 20px;
+    /* ── COURSEWORK TERMINAL CARD ── */
+    .course-shell {
+      padding: 24px 28px;
+    }
+    .course-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
-
-    .cw-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .cw-label::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: phasePulse 2s infinite;
-    }
-
-    .cw-sem-title {
+    .course-sem {
       font-family: var(--font-display);
       font-size: 1.24rem;
       font-weight: 500;
       color: var(--text);
     }
-    .cw-sem-title em {
-      color: var(--accent);
+    .course-sem em {
+      color: var(--indigo-bright);
       font-style: italic;
     }
-
-    .cw-course-list {
-      padding: 12px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    [data-theme="light"] .course-sem em {
+      color: var(--indigo);
     }
-
-    .cw-row {
+    .course-list {
       display: grid;
-      grid-template-columns: 82px minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 14px;
-      padding: 13px 16px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-recessed);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 18px 0;
+    }
+    .course-tile {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-well);
       border: 1px solid var(--border);
-      box-shadow: var(--indent-shadow);
-      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+      box-shadow: var(--shadow-well);
+      transition: transform 0.26s ease, border-color 0.26s ease;
     }
-    .cw-row:hover {
-      transform: translateX(4px);
-      border-color: var(--accent-border);
-      background: var(--bg-surface-hover);
+    .course-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--indigo-border);
     }
-
-    .cw-code {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: var(--accent);
-      letter-spacing: 0.06em;
-    }
-    .cw-name {
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-    .cw-credits {
+    .course-code-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
       font-family: var(--font-mono);
       font-size: 0.68rem;
-      color: var(--text-dim);
-      white-space: nowrap;
     }
-
-    .cw-footer-row {
-      padding: 18px 28px 22px;
+    .course-code {
+      color: var(--indigo-bright);
+      font-weight: 500;
+    }
+    [data-theme="light"] .course-code {
+      color: var(--indigo);
+    }
+    .course-cr {
+      color: var(--text-dim);
+    }
+    .course-name {
+      font-size: 0.89rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .course-foot {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
       flex-wrap: wrap;
-      border-top: 1px solid var(--border);
     }
-
-    .cw-progress-wrap {
+    .course-prog {
       flex: 1;
       min-width: 220px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
-
-    .cw-progress-label {
+    .course-prog-labels {
       display: flex;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-dim);
     }
 
-    .cw-progress-bar {
-      height: 8px;
-      border-radius: 999px;
-      background: var(--bg-recessed);
-      box-shadow: var(--indent-shadow);
-      padding: 1px;
-      overflow: hidden;
-    }
-    .cw-progress-fill {
-      height: 100%;
-      width: 90%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-strong), var(--accent), var(--accent2));
-    }
-
     /* ── FOOTER ── */
     footer {
-      padding: 28px clamp(18px, 4vw, 40px) calc(40px + env(safe-area-inset-bottom, 0px));
+      padding: 20px clamp(18px, 4vw, 40px) calc(40px + env(safe-area-inset-bottom, 0px));
     }
-
-    .footer-inner {
+    .footer-bar {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 20px 26px;
-      border-radius: var(--radius-md);
-      background: var(--bg-elevated);
+      padding: 18px 26px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-panel);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border);
-      box-shadow: var(--card-shadow);
+      box-shadow: var(--shadow-panel);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
     }
-
-    .footer-logo {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .footer-logo span {
-      color: var(--accent);
-    }
-
     .footer-links {
       display: flex;
-      align-items: center;
       gap: 18px;
       list-style: none;
       margin: 0;
@@ -1515,67 +1548,62 @@
     .footer-links a {
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-decoration: none;
       color: var(--text-muted);
+      text-decoration: none;
       transition: color 0.2s ease;
     }
     .footer-links a:hover {
-      color: var(--accent);
+      color: var(--indigo-bright);
     }
-
+    [data-theme="light"] .footer-links a:hover {
+      color: var(--indigo);
+    }
     .footer-copy {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       color: var(--text-dim);
     }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 980px) {
-      .nav-links-wrap {
+      .nav-rail {
         display: none;
       }
-      .mobile-menu-btn {
+      .menu-toggle {
         display: inline-flex;
       }
-      .hero-grid {
+      .hero-layout,
+      .research-console,
+      .split-grid,
+      .pub-grid,
+      .desk-grid {
         grid-template-columns: 1fr;
       }
-      .hero-portrait-card {
-        max-width: 320px;
+      .portrait-module {
+        max-width: 330px;
       }
-      .focus-grid,
-      .news-explore-grid,
-      .reading-grid {
+      .course-list {
         grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 640px) {
-      .pub-card {
+      .news-row {
         grid-template-columns: 1fr;
-        gap: 12px;
-        padding: 20px;
+        gap: 6px;
       }
-      .pub-yr-pill {
-        width: 72px;
+      .research-stage {
+        padding: 22px 20px;
+        min-height: auto;
       }
-      .rw-book-card {
+      .book-row {
         flex-direction: column;
         align-items: flex-start;
       }
-      .cw-top,
-      .cw-footer-row {
-        padding: 18px 20px;
+      .course-shell {
+        padding: 20px;
       }
-      .cw-course-list {
-        padding: 10px 14px;
-      }
-      .cw-row {
-        grid-template-columns: 72px minmax(0, 1fr) auto;
-        padding: 11px 12px;
-      }
-      .footer-inner {
+      .footer-bar {
         flex-direction: column;
         align-items: flex-start;
       }
@@ -1584,22 +1612,21 @@
 </head>
 <body>
 
-  <!-- Currents Obsidian-Violet Bloom + Scroll-Morphing Topological Phases ASCII Canvas -->
-  <canvas id="topo-bloom" aria-hidden="true"></canvas>
-  <canvas id="topo-ascii" aria-hidden="true"></canvas>
-  <div class="readability-veil" aria-hidden="true"></div>
+  <!-- Living Domain-Warped Topological Contour ASCII Canvas -->
+  <canvas id="indigo-ascii" aria-hidden="true"></canvas>
+  <div class="vignette-layer" aria-hidden="true"></div>
 
-  <!-- Fluid ASCII Dissolve Transition Canvas -->
+  <!-- Fluid ASCII Wave Dissolve Transition Canvas -->
   <canvas id="dissolve-canvas" aria-hidden="true"></canvas>
 
-  <!-- Floating Reactive Pill Navigation -->
-  <div class="top-nav-wrap">
-    <nav class="top-nav" id="top-nav" aria-label="Primary Navigation">
-      <a href="/" class="nav-logo">S<span>.</span>Ganguly</a>
+  <!-- Floating Reactive Command Bar -->
+  <div class="nav-dock-wrap">
+    <nav class="nav-dock" id="navDock" aria-label="Primary Navigation">
+      <a href="/" class="brand-link">S<span>.</span>Ganguly</a>
 
-      <div class="nav-links-wrap" id="nav-links-wrap">
-        <div class="nav-hover-pill" id="nav-hover-pill" aria-hidden="true"></div>
-        <ul class="nav-links" id="desktop-nav-links">
+      <div class="nav-rail" id="navRail">
+        <div class="nav-slider" id="navSlider" aria-hidden="true"></div>
+        <ul class="nav-list" id="navList">
           <li><a href="/home/" class="active">Home</a></li>
           <li><a href="/research/">Research</a></li>
           <li><a href="/cv/">About Me</a></li>
@@ -1613,9 +1640,9 @@
         </ul>
       </div>
 
-      <div class="nav-controls">
-        <button type="button" class="btn-indent theme-pill" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
-        <button type="button" class="btn-indent mobile-menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <div class="nav-right">
+        <button type="button" class="k-btn theme-btn" id="themeBtn" aria-label="Toggle theme">LIGHT</button>
+        <button type="button" class="k-btn menu-toggle" id="menuBtn" aria-label="Open menu" aria-expanded="false">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -1626,8 +1653,8 @@
     </nav>
   </div>
 
-  <!-- Mobile Navigation Sheet -->
-  <div class="mobile-nav-sheet" id="mobileNavSheet" aria-label="Mobile Navigation">
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
     <a href="/home/" class="active">Home</a>
     <a href="/research/">Research</a>
     <a href="/cv/">About Me</a>
@@ -1643,20 +1670,20 @@
   <div class="page-shell">
     <!-- HERO -->
     <section id="hero">
-      <div class="hero-grid">
-        <div class="hero-text">
-          <div class="hero-eyebrow">
-            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+      <div class="hero-layout">
+        <div>
+          <div class="status-chip">
+            <span class="status-dot" aria-hidden="true"></span>
             <span>Quantum Condensed Matter Physics</span>
           </div>
 
-          <h1 class="hero-name">
+          <h1 class="hero-title">
             Samriddha
             <em>Ganguly</em>
           </h1>
 
-          <div class="hero-meta-strip">
-            <p class="hero-degree">BS–MS Physics Student</p>
+          <div class="hero-sub-row">
+            <p class="hero-role">BS–MS Physics Student</p>
             <p class="hero-inst">IISER Bhopal &middot; 2022–2027 (Expected) &middot; CGPA 3.8/4.0</p>
           </div>
 
@@ -1665,17 +1692,20 @@
             My research focuses on unconventional superconductivity, proximitized pairing in heterostructures, quantum magnetism, and engineered quantum materials, combining analytical and numerical methods toward experimentally relevant predictions.
           </p>
 
-          <div class="hero-ctas">
-            <a href="/research/" class="btn-indent btn-indent-primary">
+          <div class="hero-actions">
+            <a href="/research/" class="k-btn k-btn-primary magnetic">
+              <span class="k-bracket l">[</span>
               <span>View Research</span>
-              <span class="btn-arrow">&rarr;</span>
+              <span class="k-bracket r">&rarr;]</span>
             </a>
-            <a href="/cv/" class="btn-indent">
+            <a href="/cv/" class="k-btn magnetic">
+              <span class="k-bracket l">[</span>
               <span>Curriculum Vitae</span>
+              <span class="k-bracket r">]</span>
             </a>
           </div>
 
-          <div class="hero-socials">
+          <div class="social-dock">
             <a href="mailto:samriddha22@iiserb.ac.in" title="Email" aria-label="Email">
               <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 4h16v16H4z" stroke-linejoin="round"/><path d="M4 4l8 9 8-9"/></svg>
             </a>
@@ -1691,154 +1721,178 @@
           </div>
         </div>
 
-        <div class="tactile-card hero-portrait-card" id="portraitCard">
-          <div class="hero-photo-shell">
+        <div class="surface portrait-module" id="portraitCard">
+          <div class="portrait-top-bar">
+            <span>FIG.01 // PROFILE</span>
+            <span class="portrait-live" id="phaseTag">TOPOLOGY</span>
+          </div>
+          <div class="portrait-frame">
             <img src="/assets/photo.jpg" alt="Samriddha Ganguly" />
           </div>
-          <div class="hero-photo-footer">
-            <span>23.2599&deg; N, 77.4126&deg; E &middot; Bhopal, India</span>
-            <span class="hero-phase-tag" id="phaseReadout">PHASE 01</span>
+          <div class="portrait-foot">
+            <span>23.2599&deg; N, 77.4126&deg; E</span>
+            <span>Bhopal, India</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- RESEARCH FOCUS -->
-    <section id="research-focus" class="section">
-      <div class="section-inner">
-        <div class="section-head">
+    <!-- RESEARCH AREAS (INTERACTIVE CONSOLE) -->
+    <section id="research-focus" class="band">
+      <div class="wrap">
+        <div class="band-head">
           <div>
-            <div class="section-label">Research Areas</div>
-            <h2 class="section-heading">What I Work <em>On</em></h2>
+            <div class="kicker">Research Areas</div>
+            <h2 class="heading">What I Work <em>On</em></h2>
           </div>
-          <a href="/research/" class="btn-indent btn-indent-sm">
+          <a href="/research/" class="k-btn k-btn-sm magnetic">
+            <span class="k-bracket l">[</span>
             <span>Full Research Overview</span>
-            <span class="btn-arrow">&rarr;</span>
+            <span class="k-bracket r">&rarr;]</span>
           </a>
         </div>
 
-        <div class="focus-grid">
-          <article class="tactile-card focus-card reveal">
-            <div class="focus-card-top">
-              <span class="fc-icon-well" aria-hidden="true">&#x2B21;</span>
-              <span class="fc-num">01</span>
-            </div>
-            <h3 class="fc-title">Topological Phases &amp; Magnonics</h3>
-            <p class="fc-desc">I study topological band structures in magnetic systems, including symmetry-protected Dirac nodal-line magnons in layered antiferromagnets and chiral edge modes in bosonic Chern insulators. I also investigate how periodic driving induces Floquet topological phase transitions.</p>
-          </article>
+        <div class="research-console reveal">
+          <div class="research-tabs" role="tablist" aria-label="Research Areas">
+            <button type="button" class="r-tab active" role="tab" aria-selected="true" data-ridx="0">
+              <span class="r-tab-icon">&#x2B21;</span>
+              <span class="r-tab-meta">
+                <div class="r-tab-num">01</div>
+                <div class="r-tab-name">Topological Phases &amp; Magnonics</div>
+              </span>
+            </button>
 
-          <article class="tactile-card focus-card reveal">
-            <div class="focus-card-top">
-              <span class="fc-icon-well" aria-hidden="true">&#x25C9;</span>
-              <span class="fc-num">02</span>
-            </div>
-            <h3 class="fc-title">Unconventional &amp; Non-Equilibrium Superconductivity</h3>
-            <p class="fc-desc">I work on quasi-2D Ising superconductivity, finite-momentum pairing, and proximity effects in naturally layered misfit compounds like (PbS)<sub>1.13</sub>TaS<sub>2</sub> and superconductor-ferromagnetic insulator bilayers. This combines crystal growth and low-temperature characterization with Lawrence-Doniach and quasiclassical Keldysh modeling of spin-driven non-equilibrium phenomena.</p>
-          </article>
+            <button type="button" class="r-tab" role="tab" aria-selected="false" data-ridx="1">
+              <span class="r-tab-icon">&#x25C9;</span>
+              <span class="r-tab-meta">
+                <div class="r-tab-num">02</div>
+                <div class="r-tab-name">Unconventional &amp; Non-Equilibrium Superconductivity</div>
+              </span>
+            </button>
 
-          <article class="tactile-card focus-card reveal">
-            <div class="focus-card-top">
-              <span class="fc-icon-well" aria-hidden="true">&#x21C5;</span>
-              <span class="fc-num">03</span>
-            </div>
-            <h3 class="fc-title">Open Quantum Systems &amp; Decoherence</h3>
-            <p class="fc-desc">I investigate how coupling to thermal environments degrades coherence and entanglement in topological many-body systems. Using Born-Markov and Lindblad master equations, I distinguish channels constrained by band topology, such as the suppression of elastic backscattering, from unavoidable dynamical relaxation and pure dephasing.</p>
-          </article>
+            <button type="button" class="r-tab" role="tab" aria-selected="false" data-ridx="2">
+              <span class="r-tab-icon">&#x21C5;</span>
+              <span class="r-tab-meta">
+                <div class="r-tab-num">03</div>
+                <div class="r-tab-name">Open Quantum Systems &amp; Decoherence</div>
+              </span>
+            </button>
 
-          <article class="tactile-card focus-card reveal">
-            <div class="focus-card-top">
-              <span class="fc-icon-well" aria-hidden="true">&#x223F;</span>
-              <span class="fc-num">04</span>
+            <button type="button" class="r-tab" role="tab" aria-selected="false" data-ridx="3">
+              <span class="r-tab-icon">&#x223F;</span>
+              <span class="r-tab-meta">
+                <div class="r-tab-num">04</div>
+                <div class="r-tab-name">Field-Theoretic &amp; Computational Methods</div>
+              </span>
+            </button>
+          </div>
+
+          <div class="surface research-stage" id="researchStage" role="tabpanel">
+            <div>
+              <div class="r-stage-top">
+                <span class="r-stage-tag" id="rStageTag">AREA 01 // MAGNONICS</span>
+                <span class="r-stage-glyph" id="rStageGlyph">&#x2B21;</span>
+              </div>
+              <h3 class="r-stage-title" id="rStageTitle">Topological Phases &amp; Magnonics</h3>
+              <p class="r-stage-desc" id="rStageDesc">
+                I study topological band structures in magnetic systems, including symmetry-protected Dirac nodal-line magnons in layered antiferromagnets and chiral edge modes in bosonic Chern insulators. I also investigate how periodic driving induces Floquet topological phase transitions.
+              </p>
             </div>
-            <h3 class="fc-title">Field-Theoretic &amp; Computational Methods</h3>
-            <p class="fc-desc">I combine analytical many-body frameworks with numerical modeling in Python and Mathematica. My computational work spans exact lattice diagonalization for topological spectra, numerical solvers for non-equilibrium Keldysh kinetic equations, Lawrence-Doniach free-energy modeling, and Markov Chain Monte Carlo simulations of statistical spin models.</p>
-          </article>
+            <div class="r-stage-foot">
+              <span class="r-stage-ascii" id="rStageAscii">:: chern_number != 0 :: berry_curvature ::</span>
+              <a href="/research/" class="k-btn k-btn-sm">
+                <span class="k-bracket l">[</span>
+                <span>Explore</span>
+                <span class="k-bracket r">&rarr;]</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- NEWS + QUICK ACCESS -->
-    <section id="news-section" class="section">
-      <div class="section-inner">
-        <div class="news-explore-grid">
+    <!-- NEWS & QUICK ACCESS -->
+    <section id="news-section" class="band">
+      <div class="wrap">
+        <div class="split-grid">
           <div>
-            <div class="section-label">Updates</div>
-            <h2 class="section-heading" style="margin-bottom: 1.8rem;">Recent <em>News</em></h2>
+            <div class="kicker">Updates</div>
+            <h2 class="heading" style="margin-bottom: 1.8rem;">Recent <em>News</em></h2>
 
-            <div class="news-timeline">
-              <div class="tactile-card news-item reveal">
+            <div class="news-feed">
+              <div class="surface news-row reveal">
                 <span class="news-date">Dec 2026</span>
-                <p class="news-text">Presenting a poster on <em>Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</em> at the <a href="https://gdr-meso-ple-26.sciencesconf.org/program?lang=en" target="_blank" rel="noopener noreferrer">GDR 2426 Physique Quantique M&eacute;soscopique</a> plenary meeting in Aussois, France.</p>
+                <p class="news-body">Presenting a poster on <em>Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</em> at the <a href="https://gdr-meso-ple-26.sciencesconf.org/program?lang=en" target="_blank" rel="noopener noreferrer">GDR 2426 Physique Quantique M&eacute;soscopique</a> plenary meeting in Aussois, France.</p>
               </div>
-              <div class="tactile-card news-item reveal">
+              <div class="surface news-row reveal">
                 <span class="news-date">Aug 2026</span>
-                <p class="news-text">Arrived at PHELIQS, CEA-IRIG Grenoble to work with Prof. Julia Meyer and Prof. Manuel Houzet on quasiclassical Keldysh theory of spin-driven non-equilibrium dynamics and stimulated superconductivity in superconductor-ferromagnetic insulator bilayers.</p>
+                <p class="news-body">Arrived at PHELIQS, CEA-IRIG Grenoble to work with Prof. Julia Meyer and Prof. Manuel Houzet on quasiclassical Keldysh theory of spin-driven non-equilibrium dynamics and stimulated superconductivity in superconductor-ferromagnetic insulator bilayers.</p>
               </div>
-              <div class="tactile-card news-item reveal">
+              <div class="surface news-row reveal">
                 <span class="news-date">May 2026</span>
-                <p class="news-text">Started my MS thesis under Prof. Ravi Prakash Singh (IISER Bhopal) and Profs. Julia Meyer and Manuel Houzet (CEA-IRIG Grenoble) on quasi-2D Ising superconductivity, crystal growth, and finite-momentum pairing in the misfit layered compound (PbS)<sub>1.13</sub>TaS<sub>2</sub>.</p>
+                <p class="news-body">Started my MS thesis under Prof. Ravi Prakash Singh (IISER Bhopal) and Profs. Julia Meyer and Manuel Houzet (CEA-IRIG Grenoble) on quasi-2D Ising superconductivity, crystal growth, and finite-momentum pairing in the misfit layered compound (PbS)<sub>1.13</sub>TaS<sub>2</sub>.</p>
               </div>
-              <div class="tactile-card news-item reveal">
+              <div class="surface news-row reveal">
                 <span class="news-date">Feb 2026</span>
-                <p class="news-text">Working with Dr. Nirmal Ganguli on Floquet-induced topological phase transitions, with a manuscript currently in preparation.</p>
+                <p class="news-body">Working with Dr. Nirmal Ganguli on Floquet-induced topological phase transitions, with a manuscript currently in preparation.</p>
               </div>
-              <div class="tactile-card news-item reveal">
+              <div class="surface news-row reveal">
                 <span class="news-date">Feb 2026</span>
-                <p class="news-text">Paper published in <em>Journal of Physics: Condensed Matter</em>: <a href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</a>.</p>
+                <p class="news-body">Paper published in <em>Journal of Physics: Condensed Matter</em>: <a href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</a>.</p>
               </div>
-              <div class="tactile-card news-item reveal">
+              <div class="surface news-row reveal">
                 <span class="news-date">Dec 2025</span>
-                <p class="news-text">Poster presentation at <a href="https://sites.google.com/view/qmec-2025/home" target="_blank" rel="noopener noreferrer">QMEC 2025</a> on topological magnon nodal lines in layered antiferromagnets. The poster was also accepted at the 12th National Conference on Material Science, IIST Trivandrum.</p>
+                <p class="news-body">Poster presentation at <a href="https://sites.google.com/view/qmec-2025/home" target="_blank" rel="noopener noreferrer">QMEC 2025</a> on topological magnon nodal lines in layered antiferromagnets. The poster was also accepted at the 12th National Conference on Material Science, IIST Trivandrum.</p>
               </div>
             </div>
           </div>
 
           <div>
-            <div class="section-label">Quick Access</div>
-            <h2 class="section-heading" style="margin-bottom: 1.8rem;">Explore <em>Portfolio</em></h2>
+            <div class="kicker">Quick Access</div>
+            <h2 class="heading" style="margin-bottom: 1.8rem;">Explore <em>Portfolio</em></h2>
 
-            <div class="portal-stack">
-              <a href="/publications/" class="tactile-card portal-link reveal">
-                <span class="portal-icon">&#x25C8;</span>
-                <div class="portal-info">
-                  <div class="portal-label">Publications</div>
-                  <div class="portal-title">2 peer-reviewed papers</div>
+            <div class="portal-list">
+              <a href="/publications/" class="portal-btn reveal">
+                <span class="portal-glyph">&#x25C8;</span>
+                <div class="portal-copy">
+                  <div class="portal-kicker">Publications</div>
+                  <div class="portal-name">2 peer-reviewed papers</div>
                 </div>
                 <span class="portal-arrow">&rarr;</span>
               </a>
 
-              <a href="/resources/" class="tactile-card portal-link reveal">
-                <span class="portal-icon">&part;</span>
-                <div class="portal-info">
-                  <div class="portal-label">Library</div>
-                  <div class="portal-title">Physics Resources</div>
+              <a href="/resources/" class="portal-btn reveal">
+                <span class="portal-glyph">&part;</span>
+                <div class="portal-copy">
+                  <div class="portal-kicker">Library</div>
+                  <div class="portal-name">Physics Resources</div>
                 </div>
                 <span class="portal-arrow">&rarr;</span>
               </a>
 
-              <a href="/blog/" class="tactile-card portal-link reveal">
-                <span class="portal-icon">&#x2726;</span>
-                <div class="portal-info">
-                  <div class="portal-label">Blog</div>
-                  <div class="portal-title">Interesting stuff to me which I write for you guys</div>
+              <a href="/blog/" class="portal-btn reveal">
+                <span class="portal-glyph">&#x2726;</span>
+                <div class="portal-copy">
+                  <div class="portal-kicker">Blog</div>
+                  <div class="portal-name">Interesting stuff to me which I write for you guys</div>
                 </div>
                 <span class="portal-arrow">&rarr;</span>
               </a>
 
-              <a href="/gallery/" class="tactile-card portal-link reveal">
-                <span class="portal-icon">&#x25FB;</span>
-                <div class="portal-info">
-                  <div class="portal-label">Gallery</div>
-                  <div class="portal-title">Stuff from academic visits and life</div>
+              <a href="/gallery/" class="portal-btn reveal">
+                <span class="portal-glyph">&#x25FB;</span>
+                <div class="portal-copy">
+                  <div class="portal-kicker">Gallery</div>
+                  <div class="portal-name">Stuff from academic visits and life</div>
                 </div>
                 <span class="portal-arrow">&rarr;</span>
               </a>
 
-              <a href="/cv/" class="tactile-card portal-link reveal">
-                <span class="portal-icon">&#x229F;</span>
-                <div class="portal-info">
-                  <div class="portal-label">Curriculum Vitae</div>
-                  <div class="portal-title">Full academic record</div>
+              <a href="/cv/" class="portal-btn reveal">
+                <span class="portal-glyph">&#x229F;</span>
+                <div class="portal-copy">
+                  <div class="portal-kicker">Curriculum Vitae</div>
+                  <div class="portal-name">Full academic record</div>
                 </div>
                 <span class="portal-arrow">&rarr;</span>
               </a>
@@ -1849,44 +1903,49 @@
     </section>
 
     <!-- SELECTED PUBLICATIONS -->
-    <section id="pub-snippet" class="section">
-      <div class="section-inner">
-        <div class="section-head">
+    <section id="pub-snippet" class="band">
+      <div class="wrap">
+        <div class="band-head">
           <div>
-            <div class="section-label">Selected Publications</div>
-            <h2 class="section-heading">Recent <em>Work</em></h2>
+            <div class="kicker">Selected Publications</div>
+            <h2 class="heading">Recent <em>Work</em></h2>
           </div>
-          <a href="/publications/" class="btn-indent btn-indent-sm">
+          <a href="/publications/" class="k-btn k-btn-sm magnetic">
+            <span class="k-bracket l">[</span>
             <span>All Publications</span>
-            <span class="btn-arrow">&rarr;</span>
+            <span class="k-bracket r">&rarr;]</span>
           </a>
         </div>
 
-        <div class="pub-stack">
-          <article class="tactile-card pub-card reveal">
-            <div class="pub-yr-pill">2026</div>
+        <div class="pub-grid">
+          <article class="surface pub-card reveal">
             <div>
-              <h3 class="pub-ti">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</h3>
-              <div class="pub-au"><strong>Samriddha Ganguly</strong></div>
-              <div class="pub-ve">Journal of Physics: Condensed Matter, 38, 075801 (2026) &middot; Focus Issue on Topological Physics</div>
-              <div class="pub-badges-row">
-                <a class="badge badge-accent" href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer">DOI &rarr;</a>
-                <span class="badge">Focus Issue</span>
-                <span class="badge badge-slate">Condensed Matter</span>
+              <div class="pub-top" style="margin-bottom: 14px;">
+                <span class="pub-year">2026</span>
+                <a class="tag-pill accent" href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer">DOI &rarr;</a>
               </div>
+              <h3 class="pub-title">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</h3>
+              <div class="pub-authors"><strong>Samriddha Ganguly</strong></div>
+              <div class="pub-venue">Journal of Physics: Condensed Matter, 38, 075801 (2026) &middot; Focus Issue on Topological Physics</div>
+            </div>
+            <div class="tag-row">
+              <span class="tag-pill">Focus Issue</span>
+              <span class="tag-pill">Condensed Matter</span>
             </div>
           </article>
 
-          <article class="tactile-card pub-card reveal">
-            <div class="pub-yr-pill">2025</div>
+          <article class="surface pub-card reveal">
             <div>
-              <h3 class="pub-ti">A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning</h3>
-              <div class="pub-au">Mayukh Biswas; Aditya Narayan; Debaudh Ghosh; <strong>Samriddha Ganguly</strong>; Raj Rakshit; Chirabrata Bhaumik</div>
-              <div class="pub-ve">IEEE Sensors Letters, 10(1) (2025)</div>
-              <div class="pub-badges-row">
-                <a class="badge badge-accent" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank" rel="noopener noreferrer">DOI &rarr;</a>
-                <span class="badge badge-slate">IEEE</span>
+              <div class="pub-top" style="margin-bottom: 14px;">
+                <span class="pub-year">2025</span>
+                <a class="tag-pill accent" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank" rel="noopener noreferrer">DOI &rarr;</a>
               </div>
+              <h3 class="pub-title">A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning</h3>
+              <div class="pub-authors">Mayukh Biswas; Aditya Narayan; Debaudh Ghosh; <strong>Samriddha Ganguly</strong>; Raj Rakshit; Chirabrata Bhaumik</div>
+              <div class="pub-venue">IEEE Sensors Letters, 10(1) (2025)</div>
+            </div>
+            <div class="tag-row">
+              <span class="tag-pill">IEEE</span>
             </div>
           </article>
         </div>
@@ -1894,93 +1953,92 @@
     </section>
 
     <!-- READING & ACADEMIC STACK -->
-    <section id="reading-widget" class="section">
-      <div class="section-inner">
-        <div class="reading-grid">
-          <!-- NON-ACADEMIC -->
-          <div class="rw-col reveal">
-            <div class="section-head" style="margin-bottom: 1.5rem;">
+    <section id="reading-widget" class="band">
+      <div class="wrap">
+        <div class="desk-grid">
+          <div class="surface book-card reveal">
+            <div class="band-head" style="margin-bottom: 0;">
               <div>
-                <div class="section-label">Currently Reading</div>
-                <h2 class="section-heading">On the <em>Shelf</em></h2>
+                <div class="kicker">Currently Reading</div>
+                <h2 class="heading" style="font-size: 1.65rem;">On the <em>Shelf</em></h2>
               </div>
-              <a href="/reading/" class="btn-indent btn-indent-sm">
-                <span>Full Bookshelf</span>
-                <span class="btn-arrow">&rarr;</span>
+              <a href="/reading/" class="k-btn k-btn-sm">
+                <span class="k-bracket l">[</span>
+                <span>Bookshelf</span>
+                <span class="k-bracket r">&rarr;]</span>
               </a>
             </div>
 
-            <div class="tactile-card rw-book-card">
-              <div class="rw-book-3d">
-                <div class="rw-book-inner">
-                  <div class="rw-book-title">The Master<br>&amp; Margarita</div>
-                  <div class="rw-book-deco"></div>
-                  <div class="rw-book-author">Bulgakov</div>
+            <div class="book-row">
+              <div class="book-3d">
+                <div class="book-cover">
+                  <div class="book-cover-t">The Master<br>&amp; Margarita</div>
+                  <div class="book-cover-line"></div>
+                  <div class="book-cover-a">Bulgakov</div>
                 </div>
               </div>
-
-              <div class="rw-book-info">
-                <div class="rw-book-name">The Master and Margarita</div>
-                <div class="rw-book-by">Mikhail Bulgakov</div>
-                <div class="rw-book-note">"The Devil visits Soviet Moscow. Chaos and beauty."</div>
-                <div class="rw-prog-wrap">
-                  <div class="rw-prog-bar">
-                    <div class="rw-prog-fill" style="--prog: 10%;"></div>
+              <div style="flex: 1; min-width: 0;">
+                <div class="book-name">The Master and Margarita</div>
+                <div class="book-author">Mikhail Bulgakov</div>
+                <p class="book-quote">"The Devil visits Soviet Moscow. Chaos and beauty."</p>
+                <div class="prog-row">
+                  <div class="prog-track">
+                    <div class="prog-fill" style="--p: 10%;"></div>
                   </div>
-                  <span class="rw-prog-label">10%</span>
+                  <span class="prog-pct">10%</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- ACADEMIC -->
-          <div class="rw-col reveal">
-            <div class="section-head" style="margin-bottom: 1.5rem;">
+          <div class="surface papers-card reveal">
+            <div class="band-head" style="margin-bottom: 6px;">
               <div>
-                <div class="section-label">Academic Stack</div>
-                <h2 class="section-heading">On the <em>Desk</em></h2>
+                <div class="kicker">Academic Stack</div>
+                <h2 class="heading" style="font-size: 1.65rem;">On the <em>Desk</em></h2>
               </div>
-              <a href="/reading/#academic" class="btn-indent btn-indent-sm">
-                <span>Full Reading Stack</span>
-                <span class="btn-arrow">&rarr;</span>
+              <a href="/reading/#academic" class="k-btn k-btn-sm">
+                <span class="k-bracket l">[</span>
+                <span>Reading Stack</span>
+                <span class="k-bracket r">&rarr;]</span>
               </a>
             </div>
 
-            <div class="tactile-card rw-paper-card">
-              <div class="rw-paper-item">
-                <div class="rw-paper-dot rw-dot-reading"></div>
+            <div>
+              <div class="paper-row">
+                <span class="p-dot live"></span>
                 <div>
-                  <div class="rw-paper-title">Bogoliubov Quasiparticles in Superconducting Qubits</div>
-                  <div class="rw-paper-author">Glazman, Catelani &middot; SciPost Physics Lecture Notes 2021</div>
+                  <div class="p-title">Bogoliubov Quasiparticles in Superconducting Qubits</div>
+                  <div class="p-meta">Glazman, Catelani &middot; SciPost Physics Lecture Notes 2021</div>
                 </div>
-                <span class="rw-paper-status rw-status-reading">Reading</span>
+                <span class="p-state live">Reading</span>
               </div>
 
-              <div class="rw-paper-item">
-                <div class="rw-paper-dot rw-dot-reading"></div>
+              <div class="paper-row">
+                <span class="p-dot live"></span>
                 <div>
-                  <div class="rw-paper-title">Nonequilibrium physics of brain dynamics</div>
-                  <div class="rw-paper-author">Nartallo-Kaluarachchi et al. &middot; Physics Reports 2026</div>
+                  <div class="p-title">Nonequilibrium physics of brain dynamics</div>
+                  <div class="p-meta">Nartallo-Kaluarachchi et al. &middot; Physics Reports 2026</div>
                 </div>
-                <span class="rw-paper-status rw-status-reading">Reading</span>
+                <span class="p-state live">Reading</span>
               </div>
 
-              <div class="rw-paper-item">
-                <div class="rw-paper-dot rw-dot-queue"></div>
+              <div class="paper-row">
+                <span class="p-dot queue"></span>
                 <div>
-                  <div class="rw-paper-title">Quantum Cognition</div>
-                  <div class="rw-paper-author">Pothos, Busemeyer &middot; Annual Review of Psychology 2022</div>
+                  <div class="p-title">Quantum Cognition</div>
+                  <div class="p-meta">Pothos, Busemeyer &middot; Annual Review of Psychology 2022</div>
                 </div>
-                <span class="rw-paper-status rw-status-queue">Queue</span>
+                <span class="p-state">Queue</span>
               </div>
 
-              <div class="rw-paper-item">
-                <div class="rw-paper-dot rw-dot-queue"></div>
+              <div class="paper-row">
+                <span class="p-dot queue"></span>
                 <div>
-                  <div class="rw-paper-title">Dynamical Systems in Neuroscience</div>
-                  <div class="rw-paper-author">Eugene M. Izhikevich &middot; Textbook 2007</div>
+                  <div class="p-title">Dynamical Systems in Neuroscience</div>
+                  <div class="p-meta">Eugene M. Izhikevich &middot; Textbook 2007</div>
                 </div>
-                <span class="rw-paper-status rw-status-queue">Queue</span>
+                <span class="p-state">Queue</span>
               </div>
             </div>
           </div>
@@ -1989,49 +2047,55 @@
     </section>
 
     <!-- CURRENT COURSEWORK -->
-    <section id="courses-widget" class="section" style="padding-top: 1.5rem;">
-      <div class="section-inner">
-        <div class="section-label">Academic Record</div>
-        <h2 class="section-heading" style="margin-bottom: 1.8rem;">Current <em>Coursework</em></h2>
-
-        <div class="tactile-card cw-widget reveal">
-          <div class="cw-top">
+    <section id="courses-widget" class="band" style="padding-top: 1.5rem;">
+      <div class="wrap">
+        <div class="surface course-shell reveal">
+          <div class="course-top">
             <div>
-              <div class="cw-label">Upcoming &middot; 2026-2027 Semester II</div>
-              <div class="cw-sem-title">Semester <em>X</em> &middot; BS-MS Physics</div>
+              <div class="kicker" style="margin-bottom: 4px;">Upcoming &middot; 2026-2027 Semester II</div>
+              <div class="course-sem">Semester <em>X</em> &middot; BS-MS Physics</div>
             </div>
-            <a href="/courses/" class="btn-indent btn-indent-sm">
+            <a href="/courses/" class="k-btn k-btn-sm magnetic">
+              <span class="k-bracket l">[</span>
               <span>Full Course Record</span>
-              <span class="btn-arrow">&rarr;</span>
+              <span class="k-bracket r">&rarr;]</span>
             </a>
           </div>
 
-          <div class="cw-course-list">
-            <div class="cw-row">
-              <span class="cw-code">PHY599B</span>
-              <span class="cw-name">MS Thesis (Part II)</span>
-              <span class="cw-credits">14 cr</span>
+          <div class="course-list">
+            <div class="course-tile">
+              <div class="course-code-row">
+                <span class="course-code">PHY599B</span>
+                <span class="course-cr">14 cr</span>
+              </div>
+              <div class="course-name">MS Thesis (Part II)</div>
             </div>
-            <div class="cw-row">
-              <span class="cw-code">PHY626</span>
-              <span class="cw-name">Electronic Structure of Materials</span>
-              <span class="cw-credits">4 cr</span>
+
+            <div class="course-tile">
+              <div class="course-code-row">
+                <span class="course-code">PHY626</span>
+                <span class="course-cr">4 cr</span>
+              </div>
+              <div class="course-name">Electronic Structure of Materials</div>
             </div>
-            <div class="cw-row">
-              <span class="cw-code">PHY614</span>
-              <span class="cw-name">Advanced Condensed Matter Physics</span>
-              <span class="cw-credits">4 cr</span>
+
+            <div class="course-tile">
+              <div class="course-code-row">
+                <span class="course-code">PHY614</span>
+                <span class="course-cr">4 cr</span>
+              </div>
+              <div class="course-name">Advanced Condensed Matter Physics</div>
             </div>
           </div>
 
-          <div class="cw-footer-row">
-            <div class="cw-progress-wrap">
-              <div class="cw-progress-label">
+          <div class="course-foot">
+            <div class="course-prog">
+              <div class="course-prog-labels">
                 <span>Programme Progress</span>
                 <span>Sem 10 of 10 &middot; 22 cr</span>
               </div>
-              <div class="cw-progress-bar">
-                <div class="cw-progress-fill"></div>
+              <div class="prog-track">
+                <div class="prog-fill" style="--p: 90%;"></div>
               </div>
             </div>
           </div>
@@ -2041,8 +2105,8 @@
 
     <!-- FOOTER -->
     <footer>
-      <div class="footer-inner">
-        <a href="/" class="footer-logo">S<span>.</span>Ganguly</a>
+      <div class="footer-bar">
+        <a href="/" class="brand-link">S<span>.</span>Ganguly</a>
         <ul class="footer-links">
           <li><a href="/research/">Research</a></li>
           <li><a href="/publications/">Publications</a></li>
@@ -2058,7 +2122,7 @@
       'use strict';
 
       /* ---------------------------------------------------------------------
-         1. THEME CONTROLLER (DARK CURRENTS VIOLET / LIGHT ALABASTER LILAC)
+         1. THEME CONTROLLER (DEEP INDIGO-VIOLET DARK / ALABASTER INDIGO LIGHT)
          --------------------------------------------------------------------- */
       let currentTheme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
       const themeBtn = document.getElementById('themeBtn');
@@ -2087,128 +2151,187 @@
       });
 
       /* ---------------------------------------------------------------------
-         2. REACTIVE NAV PILL, MOBILE SHEET & TACTILE CARD SPOTLIGHTS
+         2. INTERACTIVE RESEARCH CONSOLE
          --------------------------------------------------------------------- */
-      const topNav = document.getElementById('top-nav');
-      const navLinksWrap = document.getElementById('nav-links-wrap');
-      const navHoverPill = document.getElementById('nav-hover-pill');
-      const desktopNavLinks = document.querySelectorAll('#desktop-nav-links a');
+      const RESEARCH_DATA = [
+        {
+          tag: 'AREA 01 // MAGNONICS',
+          glyph: '\u2B21',
+          title: 'Topological Phases & Magnonics',
+          desc: 'I study topological band structures in magnetic systems, including symmetry-protected Dirac nodal-line magnons in layered antiferromagnets and chiral edge modes in bosonic Chern insulators. I also investigate how periodic driving induces Floquet topological phase transitions.',
+          ascii: ':: chern_number != 0 :: berry_curvature ::'
+        },
+        {
+          tag: 'AREA 02 // SUPERCONDUCTIVITY',
+          glyph: '\u25C9',
+          title: 'Unconventional & Non-Equilibrium Superconductivity',
+          desc: 'I work on quasi-2D Ising superconductivity, finite-momentum pairing, and proximity effects in naturally layered misfit compounds like (PbS)<sub>1.13</sub>TaS<sub>2</sub> and superconductor-ferromagnetic insulator bilayers. This combines crystal growth and low-temperature characterization with Lawrence-Doniach and quasiclassical Keldysh modeling of spin-driven non-equilibrium phenomena.',
+          ascii: ':: (PbS)1.13TaS2 :: keldysh_usadel ::'
+        },
+        {
+          tag: 'AREA 03 // OPEN QUANTUM SYSTEMS',
+          glyph: '\u21C5',
+          title: 'Open Quantum Systems & Decoherence',
+          desc: 'I investigate how coupling to thermal environments degrades coherence and entanglement in topological many-body systems. Using Born-Markov and Lindblad master equations, I distinguish channels constrained by band topology, such as the suppression of elastic backscattering, from unavoidable dynamical relaxation and pure dephasing.',
+          ascii: ':: d_rho/dt = -i[H,rho] + L(rho) ::'
+        },
+        {
+          tag: 'AREA 04 // COMPUTATIONAL PHYSICS',
+          glyph: '\u223F',
+          title: 'Field-Theoretic & Computational Methods',
+          desc: 'I combine analytical many-body frameworks with numerical modeling in Python and Mathematica. My computational work spans exact lattice diagonalization for topological spectra, numerical solvers for non-equilibrium Keldysh kinetic equations, Lawrence-Doniach free-energy modeling, and Markov Chain Monte Carlo simulations of statistical spin models.',
+          ascii: ':: exact_diag :: mcmc :: kinetic_solvers ::'
+        }
+      ];
+
+      const rTabs = document.querySelectorAll('.r-tab');
+      const rStage = document.getElementById('researchStage');
+      const rStageTag = document.getElementById('rStageTag');
+      const rStageGlyph = document.getElementById('rStageGlyph');
+      const rStageTitle = document.getElementById('rStageTitle');
+      const rStageDesc = document.getElementById('rStageDesc');
+      const rStageAscii = document.getElementById('rStageAscii');
+
+      rTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const idx = Number(tab.dataset.ridx);
+          const item = RESEARCH_DATA[idx];
+          if (!item) return;
+
+          rTabs.forEach((t, i) => {
+            const active = i === idx;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+
+          rStageTag.textContent = item.tag;
+          rStageGlyph.textContent = item.glyph;
+          rStageTitle.textContent = item.title;
+          rStageDesc.innerHTML = item.desc;
+          rStageAscii.textContent = item.ascii;
+
+          rStage.classList.remove('stage-fade');
+          void rStage.offsetWidth;
+          rStage.classList.add('stage-fade');
+        });
+      });
+
+      /* ---------------------------------------------------------------------
+         3. REACTIVE NAV, MAGNETIC BUTTONS, SPOTLIGHTS & REVEALS
+         --------------------------------------------------------------------- */
+      const navDock = document.getElementById('navDock');
+      const navRail = document.getElementById('navRail');
+      const navSlider = document.getElementById('navSlider');
+      const navLinks = document.querySelectorAll('#navList a');
+      const activeNav = document.querySelector('#navList a.active');
       const menuBtn = document.getElementById('menuBtn');
-      const mobileNavSheet = document.getElementById('mobileNavSheet');
+      const mobileDrawer = document.getElementById('mobileDrawer');
 
-      topNav.addEventListener('pointermove', (e) => {
-        const rect = topNav.getBoundingClientRect();
-        topNav.style.setProperty('--hx', `${e.clientX - rect.left}px`);
-        topNav.style.setProperty('--hy', `${e.clientY - rect.top}px`);
-        topNav.style.setProperty('--h-op', '1');
+      navDock.addEventListener('pointermove', (e) => {
+        const rect = navDock.getBoundingClientRect();
+        navDock.style.setProperty('--hx', `${e.clientX - rect.left}px`);
+        navDock.style.setProperty('--hy', `${e.clientY - rect.top}px`);
+        navDock.style.setProperty('--h-op', '1');
+      }, { passive: true });
+      navDock.addEventListener('pointerleave', () => {
+        navDock.style.setProperty('--h-op', '0');
       }, { passive: true });
 
-      topNav.addEventListener('pointerleave', () => {
-        topNav.style.setProperty('--h-op', '0');
-      }, { passive: true });
-
-      function moveNavPillTo(link) {
-        if (!link || !navLinksWrap || !navHoverPill) {
-          if (navHoverPill) navHoverPill.style.opacity = '0';
+      function glideSlider(el) {
+        if (!el || !navRail || !navSlider) {
+          if (navSlider) navSlider.style.opacity = '0';
           return;
         }
-        const wrapRect = navLinksWrap.getBoundingClientRect();
-        const linkRect = link.getBoundingClientRect();
-        navHoverPill.style.width = `${linkRect.width}px`;
-        navHoverPill.style.transform = `translateX(${linkRect.left - wrapRect.left + navLinksWrap.scrollLeft}px)`;
-        navHoverPill.style.opacity = '1';
+        const railRect = navRail.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        navSlider.style.width = `${elRect.width}px`;
+        navSlider.style.transform = `translateX(${elRect.left - railRect.left + navRail.scrollLeft}px)`;
+        navSlider.style.opacity = '1';
       }
 
-      const activeNavLink = document.querySelector('#desktop-nav-links a.active');
-      requestAnimationFrame(() => moveNavPillTo(activeNavLink));
+      requestAnimationFrame(() => glideSlider(activeNav));
+      navLinks.forEach((a) => a.addEventListener('pointerenter', () => glideSlider(a)));
+      navRail.addEventListener('pointerleave', () => glideSlider(activeNav));
 
-      desktopNavLinks.forEach((a) => {
-        a.addEventListener('pointerenter', () => moveNavPillTo(a));
-      });
-      navLinksWrap.addEventListener('pointerleave', () => moveNavPillTo(activeNavLink));
-
-      function setMobileMenu(open) {
-        mobileNavSheet.classList.toggle('open', open);
+      function setDrawer(open) {
+        mobileDrawer.classList.toggle('open', open);
         menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       }
 
       menuBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        setMobileMenu(!mobileNavSheet.classList.contains('open'));
+        setDrawer(!mobileDrawer.classList.contains('open'));
       });
-
       document.addEventListener('click', (e) => {
-        if (mobileNavSheet.classList.contains('open') &&
-            !mobileNavSheet.contains(e.target) &&
+        if (mobileDrawer.classList.contains('open') &&
+            !mobileDrawer.contains(e.target) &&
             !menuBtn.contains(e.target)) {
-          setMobileMenu(false);
+          setDrawer(false);
         }
       });
-
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') setMobileMenu(false);
+        if (e.key === 'Escape') setDrawer(false);
       });
 
-      // Cursor-tracking spotlight on tactile cards
-      document.querySelectorAll('.tactile-card').forEach((card) => {
+      // Surface cursor spotlight
+      document.querySelectorAll('.surface').forEach((card) => {
         card.addEventListener('pointermove', (e) => {
           const rect = card.getBoundingClientRect();
           card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
           card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-          card.style.setProperty('--spot-op', '1');
+          card.style.setProperty('--sp', '1');
         }, { passive: true });
-
         card.addEventListener('pointerleave', () => {
-          card.style.setProperty('--spot-op', '0');
+          card.style.setProperty('--sp', '0');
         }, { passive: true });
       });
 
-      // Subtle 3D tilt on hero portrait card
-      const portraitCard = document.getElementById('portraitCard');
-      if (portraitCard && window.matchMedia('(pointer: fine)').matches) {
-        portraitCard.addEventListener('pointermove', (e) => {
-          const rect = portraitCard.getBoundingClientRect();
-          const px = (e.clientX - rect.left) / rect.width - 0.5;
-          const py = (e.clientY - rect.top) / rect.height - 0.5;
-          portraitCard.style.transform = `translateY(-5px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg)`;
-        }, { passive: true });
-
-        portraitCard.addEventListener('pointerleave', () => {
-          portraitCard.style.transform = '';
-        }, { passive: true });
+      // Subtle magnetic pull on desktop primary buttons
+      if (window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.magnetic').forEach((btn) => {
+          btn.addEventListener('pointermove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
+            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+            btn.style.transform = `translate(${dx.toFixed(1)}px, ${(dy - 3).toFixed(1)}px)`;
+          }, { passive: true });
+          btn.addEventListener('pointerleave', () => {
+            btn.style.transform = '';
+          }, { passive: true });
+        });
       }
 
-      // Scroll reveal observer
+      // Scroll reveals
       const reveals = document.querySelectorAll('.reveal');
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry, idx) => {
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
           if (entry.isIntersecting) {
-            setTimeout(() => entry.target.classList.add('visible'), idx * 55);
-            revealObserver.unobserve(entry.target);
+            setTimeout(() => entry.target.classList.add('visible'), i * 50);
+            revealObs.unobserve(entry.target);
           }
         });
       }, { threshold: 0.08 });
-      reveals.forEach((el) => revealObserver.observe(el));
+      reveals.forEach((el) => revealObs.observe(el));
 
       /* ---------------------------------------------------------------------
-         3. FLUID ASCII DISSOLVE PAGE TRANSITION (ALL INTERNAL LINKS)
+         4. FLUID ASCII WAVE DISSOLVE PAGE TRANSITION (ALL INTERNAL LINKS)
          --------------------------------------------------------------------- */
       const dissolveCanvas = document.getElementById('dissolve-canvas');
       const dissolveCtx = dissolveCanvas.getContext('2d');
-      const DISSOLVE_CHARS = ' .,:;~+-=*#%@&';
+      const DISSOLVE_RAMP = ' .·:;-=+*#%@';
       let isDissolving = false;
 
-      function triggerAsciiDissolve(targetUrl) {
+      function dissolveTo(url) {
         if (isDissolving) return;
         isDissolving = true;
-        setMobileMenu(false);
+        setDrawer(false);
 
         const w = window.innerWidth;
         const h = window.innerHeight;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const mobile = w <= 680;
-        const cw = mobile ? 9.5 : 8.5;
-        const ch = mobile ? 12.5 : 11.5;
+        const cw = mobile ? 9 : 8;
+        const ch = mobile ? 12 : 11;
         const cols = Math.ceil(w / cw);
         const rows = Math.ceil(h / ch);
 
@@ -2219,85 +2342,72 @@
         dissolveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         dissolveCtx.textAlign = 'center';
         dissolveCtx.textBaseline = 'middle';
-        dissolveCtx.font = `500 ${mobile ? 9 : 8.5}px "Roboto Mono", monospace`;
+        dissolveCtx.font = `500 ${mobile ? 8.5 : 8}px "Roboto Mono", monospace`;
 
         document.body.classList.add('is-dissolving');
         dissolveCanvas.classList.add('active');
 
         const isLight = currentTheme === 'light';
-        const bgHex = isLight ? '#f4f1fa' : '#090611';
-        const glyphColors = isLight
-          ? ['rgba(120, 96, 184, 0.55)', 'rgba(84, 56, 158, 0.82)', 'rgba(28, 20, 48, 0.9)']
-          : ['rgba(132, 96, 224, 0.6)', 'rgba(183, 158, 255, 0.88)', 'rgba(244, 240, 255, 0.95)'];
+        const bgHex = isLight ? '#f3f2fa' : '#04020a';
+        const tones = isLight
+          ? ['rgba(94, 76, 212, 0.5)', 'rgba(70, 53, 184, 0.82)', 'rgba(18, 15, 36, 0.92)']
+          : ['rgba(76, 59, 201, 0.58)', 'rgba(124, 107, 255, 0.88)', 'rgba(226, 224, 255, 0.96)'];
 
         const start = performance.now();
-        const duration = 640;
+        const dur = 620;
 
-        function stepDissolve(now) {
-          const p = Math.min(1, (now - start) / duration);
+        function frame(now) {
+          const p = Math.min(1, (now - start) / dur);
           const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
 
           dissolveCtx.clearRect(0, 0, w, h);
-
-          // Progressive veil fill behind the sweeping ASCII wave
           dissolveCtx.fillStyle = bgHex;
-          dissolveCtx.globalAlpha = Math.max(0, Math.min(1, (ease - 0.16) / 0.72));
+          dissolveCtx.globalAlpha = Math.max(0, Math.min(1, (ease - 0.14) / 0.72));
           dissolveCtx.fillRect(0, 0, w, h);
           dissolveCtx.globalAlpha = 1;
 
-          // Diagonal fluid topological wave front
-          const front = -0.25 + ease * 1.65;
+          const front = -0.22 + ease * 1.62;
           for (let r = 0; r < rows; r++) {
             const ny = r / rows;
             const py = (r + 0.5) * ch;
             for (let c = 0; c < cols; c++) {
               const nx = c / cols;
-              const wave = nx * 0.62 + ny * 0.38 + Math.sin(ny * 7.5 + p * 6) * 0.055;
-              const dist = Math.abs(wave - front);
-
-              if (dist < 0.24) {
-                const band = 1 - dist / 0.24;
-                const jitter = Math.abs(Math.sin(c * 17.3 + r * 31.7 + p * 18) * 43758.5) % 1;
-                if (jitter < band * 0.92) {
-                  const charIdx = Math.min(
-                    DISSOLVE_CHARS.length - 1,
-                    Math.max(1, Math.floor(band * (DISSOLVE_CHARS.length - 1)))
-                  );
-                  const colorIdx = band > 0.74 ? 2 : (band > 0.42 ? 1 : 0);
-                  dissolveCtx.fillStyle = glyphColors[colorIdx];
-                  dissolveCtx.fillText(DISSOLVE_CHARS[charIdx], (c + 0.5) * cw, py);
+              const wave = nx * 0.64 + ny * 0.36 + Math.sin(ny * 8 + p * 6.5) * 0.05;
+              const d = Math.abs(wave - front);
+              if (d < 0.22) {
+                const band = 1 - d / 0.22;
+                const hsh = Math.abs(Math.sin(c * 19.1 + r * 37.3 + p * 20) * 43758.5) % 1;
+                if (hsh < band * 0.92) {
+                  const idx = Math.min(DISSOLVE_RAMP.length - 1, Math.max(1, Math.floor(band * (DISSOLVE_RAMP.length - 1))));
+                  dissolveCtx.fillStyle = tones[band > 0.72 ? 2 : (band > 0.4 ? 1 : 0)];
+                  dissolveCtx.fillText(DISSOLVE_RAMP[idx], (c + 0.5) * cw, py);
                 }
               }
             }
           }
 
           if (p < 1) {
-            requestAnimationFrame(stepDissolve);
+            requestAnimationFrame(frame);
           } else {
             dissolveCtx.fillStyle = bgHex;
             dissolveCtx.fillRect(0, 0, w, h);
-            window.location.href = targetUrl;
+            window.location.href = url;
           }
         }
-
-        requestAnimationFrame(stepDissolve);
+        requestAnimationFrame(frame);
       }
 
       document.addEventListener('click', (e) => {
-        const link = e.target.closest('a[href]');
-        if (!link) return;
+        const a = e.target.closest('a[href]');
+        if (!a) return;
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-
-        const href = link.getAttribute('href');
-        if (!href || href.startsWith('#') || href.startsWith('mailto:') || link.target === '_blank') return;
+        const href = a.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || a.target === '_blank') return;
         if (href.toLowerCase().endsWith('.pdf')) return;
-
-        const isInternal = href.startsWith('/') && !href.startsWith('//');
-        if (isInternal) {
-          // Do not dissolve if clicking the exact current page without hash change
+        if (href.startsWith('/') && !href.startsWith('//')) {
           if (href === window.location.pathname) return;
           e.preventDefault();
-          triggerAsciiDissolve(href);
+          dissolveTo(href);
         }
       });
 
@@ -2309,232 +2419,94 @@
       });
 
       /* ---------------------------------------------------------------------
-         4. TOPOLOGICAL PHASES SCROLL-MORPHING ASCII BACKGROUND ENGINE
-            Optimized for Dark/Light Mode, Mobile, Tablet & Desktop
+         5. LIVING DOMAIN-WARPED TOPOLOGICAL CONTOUR ASCII ENGINE
+            Fluid equipotential streamlines in Deep Indigo-Violet
          --------------------------------------------------------------------- */
-      const asciiCanvas = document.getElementById('topo-ascii');
-      const asciiCtx = asciiCanvas.getContext('2d', { alpha: true });
-      const bloomCanvas = document.getElementById('topo-bloom');
-      const bloomCtx = bloomCanvas.getContext('2d', { alpha: false });
-      const phaseReadout = document.getElementById('phaseReadout');
-
+      const canvas = document.getElementById('indigo-ascii');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const phaseTag = document.getElementById('phaseTag');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const sectionIds = [
-        'hero',
-        'research-focus',
-        'news-section',
-        'pub-snippet',
-        'reading-widget',
-        'courses-widget'
-      ];
-      const phaseTags = [
-        'BERRY PHASE',
-        'CHERN LATTICE',
-        'FLOQUET DRIVE',
-        'CHIRAL EDGE',
-        'PHASE SYNC',
-        'FERMI CONTOUR'
-      ];
-      const sectionEls = sectionIds.map((id) => document.getElementById(id));
 
-      const RAMPS = [
-        " .'`^,:;~+-=*x#%", // 0: Topological vortex streamlines
-        " .·:-=+*x#&%",     // 1: Honeycomb Chern lattice & magnon waves
-        " .·:-~|/+=*%",     // 2: Driven bilayer interference
-        " .·:~<>+=*#@",     // 3: Chiral edge modes
-        " .·,;~o*+x#",      // 4: Coupled phase oscillators
-        " .·-=:+x*#@"       // 5: Bloch iso-energy contours
+      // Directional & density ASCII ramp for crisp flowing contour lines
+      const RAMP = ' .·:;-~=+*#%@';
+      const DARK_TONES = [
+        'rgba(34, 24, 92, 0.46)',    // 0: Deep indigo shadow contour
+        'rgba(62, 46, 168, 0.70)',   // 1: Rich indigo-violet flow
+        'rgba(104, 88, 232, 0.86)',  // 2: Luminous electric indigo ridge
+        'rgba(176, 170, 255, 0.94)', // 3: Fine periwinkle-silver crest
+        'rgba(228, 226, 255, 0.98)'  // 4: Interactive cursor/ripple spark
       ];
-
-      // Currents Obsidian-Violet Dark Palette (zero bright magenta)
-      const DARK_COLORS = [
-        'rgba(86, 62, 152, 0.24)',   // 0: Deep indigo trough
-        'rgba(134, 102, 224, 0.42)', // 1: Currents violet wave
-        'rgba(183, 158, 255, 0.56)', // 2: Soft amethyst crest
-        'rgba(154, 179, 214, 0.48)', // 3: Cool brushed silver-slate
-        'rgba(232, 222, 255, 0.84)'  // 4: Interactive pointer/ripple glow
-      ];
-
-      // Alabaster-Lilac Light Palette
-      const LIGHT_COLORS = [
-        'rgba(128, 112, 172, 0.22)', // 0: Soft lavender-graphite
-        'rgba(96, 68, 172, 0.36)',   // 1: Muted iris-violet
-        'rgba(68, 42, 140, 0.48)',   // 2: Deep royal plum crest
-        'rgba(70, 96, 133, 0.42)',   // 3: Slate-indigo contour
-        'rgba(58, 34, 128, 0.82)'    // 4: Interactive pointer/ripple glow
+      const LIGHT_TONES = [
+        'rgba(154, 150, 204, 0.34)', // 0: Soft indigo-mist contour
+        'rgba(104, 92, 188, 0.54)',  // 1: Muted indigo flow
+        'rgba(68, 52, 176, 0.72)',   // 2: Deep indigo ridge
+        'rgba(34, 24, 96, 0.82)',    // 3: Ink-indigo crest
+        'rgba(58, 42, 178, 0.92)'    // 4: Interactive cursor/ripple spark
       ];
 
       const buckets = Array.from({ length: 5 }, () => ({ ch: [], x: [], y: [] }));
 
-      let width = 0, height = 0, dpr = 1;
-      let cols = 0, rows = 0, cellW = 10, cellH = 13, fontSize = 9;
+      let w = 0, h = 0, dpr = 1;
+      let cols = 0, rows = 0, cw = 8.4, ch = 11.2, fs = 8.4;
       let isMobile = false;
 
       let scrollY = window.scrollY || 0;
-      let smoothScrollY = scrollY;
-      let targetMorph = 0;
-      let currentMorph = 0;
-      let sectionCenters = [];
-
-      const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, energy: 0, targetEnergy: 0 };
+      let smoothScroll = scrollY;
+      const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, energy: 0, target: 0 };
       const ripples = [];
-
-      function measureSections() {
-        const sy = window.scrollY || 0;
-        sectionCenters = sectionEls.map((el, idx) => {
-          if (!el) return idx * height;
-          const rect = el.getBoundingClientRect();
-          return rect.top + sy + rect.height * 0.35;
-        });
-      }
-
-      function computeTargetMorph() {
-        if (!sectionCenters.length) return 0;
-        const focusY = (window.scrollY || 0) + height * 0.42;
-        if (focusY <= sectionCenters[0]) return 0;
-        const last = sectionCenters.length - 1;
-        if (focusY >= sectionCenters[last]) return last;
-        for (let i = 0; i < last; i++) {
-          const y0 = sectionCenters[i];
-          const y1 = sectionCenters[i + 1];
-          if (focusY >= y0 && focusY <= y1) {
-            return i + (focusY - y0) / Math.max(1, y1 - y0);
-          }
-        }
-        return 0;
-      }
 
       function resize(force) {
         const nw = window.innerWidth;
         const nh = window.innerHeight;
-        if (!force && Math.abs(nw - width) < 2 && Math.abs(nh - height) < 90) {
-          measureSections();
-          return;
-        }
-        width = nw;
-        height = nh;
-        isMobile = width <= 680;
-        const isTablet = width > 680 && width <= 1080;
+        if (!force && Math.abs(nw - w) < 2 && Math.abs(nh - h) < 90) return;
+        w = nw;
+        h = nh;
+        isMobile = w <= 680;
+        const isTablet = w > 680 && w <= 1080;
         dpr = Math.min(window.devicePixelRatio || 1, 2);
 
         if (isMobile) {
-          fontSize = 8.2;
-          cellW = 10.5;
-          cellH = 13.5;
+          fs = 7.6;
+          cw = 9.0;
+          ch = 11.8;
         } else if (isTablet) {
-          fontSize = 8.8;
-          cellW = 10.5;
-          cellH = 13.5;
+          fs = 8.2;
+          cw = 8.8;
+          ch = 11.5;
         } else {
-          fontSize = 9.2;
-          cellW = 9.8;
-          cellH = 12.8;
+          fs = 8.4;
+          cw = 8.2;
+          ch = 10.8;
         }
 
-        const est = (width / cellW) * (height / cellH);
-        const maxCells = isMobile ? 2800 : 8800;
+        const est = (w / cw) * (h / ch);
+        const maxCells = isMobile ? 3600 : 12500;
         if (est > maxCells) {
           const s = Math.sqrt(est / maxCells);
-          cellW *= s;
-          cellH *= s;
+          cw *= s;
+          ch *= s;
         }
 
-        cols = Math.ceil(width / cellW);
-        rows = Math.ceil(height / cellH);
+        cols = Math.ceil(w / cw);
+        rows = Math.ceil(h / ch);
 
-        asciiCanvas.width = Math.floor(width * dpr);
-        asciiCanvas.height = Math.floor(height * dpr);
-        asciiCanvas.style.width = `${width}px`;
-        asciiCanvas.style.height = `${height}px`;
-        asciiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        asciiCtx.textAlign = 'center';
-        asciiCtx.textBaseline = 'middle';
-
-        bloomCanvas.width = 110;
-        bloomCanvas.height = 70;
-
-        measureSections();
-        targetMorph = computeTargetMorph();
-      }
-
-      function evalTopoField(mode, u, v, wy, aspect, t) {
-        const ua = u * aspect;
-        switch (mode) {
-          case 0: {
-            // Currents-inspired fluid streamlines + topological vortex-antivortex dipole
-            const vx1 = -0.36 * aspect + 0.12 * Math.cos(t * 0.34);
-            const vy1 = -0.08 + 0.10 * Math.sin(t * 0.40);
-            const vx2 =  0.40 * aspect - 0.12 * Math.sin(t * 0.30);
-            const vy2 =  0.14 + 0.10 * Math.cos(t * 0.36);
-            const dx1 = ua - vx1, dy1 = v - vy1;
-            const dx2 = ua - vx2, dy2 = v - vy2;
-            const r1 = Math.hypot(dx1, dy1) + 0.08;
-            const r2 = Math.hypot(dx2, dy2) + 0.08;
-            const theta = Math.atan2(dy1, dx1) - Math.atan2(dy2, dx2);
-            const flow = Math.sin(2.0 * theta - 4.8 * (r1 - r2) + (ua * 1.4 + v * 1.8) - t * 1.05);
-            const ring = Math.cos(6.0 * Math.min(r1, r2) - t * 1.25) * Math.exp(-Math.min(r1, r2) * 1.35);
-            return [0.48 + 0.36 * flow + 0.22 * ring, flow];
-          }
-          case 1: {
-            // Honeycomb Chern lattice + propagating magnon waves
-            const k = 5.2;
-            const x = ua * 0.92;
-            const y = wy * 0.92;
-            const h1 = Math.cos(k * x);
-            const h2 = Math.cos(k * (-0.5 * x + 0.866025 * y));
-            const h3 = Math.cos(k * (-0.5 * x - 0.866025 * y));
-            const hex = (h1 + h2 + h3) / 3.0;
-            const magnon = Math.cos(2.6 * x - 1.45 * t + 0.8 * Math.sin(2.2 * y + 0.55 * t));
-            return [0.46 + 0.38 * hex * (0.65 + 0.35 * magnon) + 0.15 * magnon, magnon];
-          }
-          case 2: {
-            // Driven Floquet bilayer interference
-            const w1 = Math.sin(6.8 * ua + t * 1.25) * Math.cos(5.0 * wy - t * 0.7);
-            const w2 = Math.cos(4.2 * (ua - wy) + t * 0.9);
-            const env = 0.66 + 0.34 * Math.sin(2.1 * wy - t * 0.45);
-            return [0.45 + (0.34 * w1 + 0.22 * w2) * env, w2];
-          }
-          case 3: {
-            // Chiral edge modes along boundaries + faint bulk acoustic ripples
-            const edgeDist = 1.0 - Math.abs(u);
-            const edgeEnv = Math.exp(-(edgeDist * edgeDist) / 0.12);
-            const dir = u >= 0 ? -1.0 : 1.0;
-            const edgeWave = Math.sin(11.0 * wy + dir * t * 2.9) * edgeEnv;
-            const r = Math.hypot(ua, v * 1.12);
-            const bulk = Math.sin(10.0 * r - t * 1.8) * Math.exp(-r * 0.78) * 0.5;
-            return [0.33 + 0.56 * Math.abs(edgeWave) + 0.26 * bulk, edgeEnv > 0.28 ? dir : bulk];
-          }
-          case 4: {
-            // Coupled Kuramoto phase oscillators
-            const p1 = Math.sin(3.1 * ua + Math.sin(2.2 * wy + t * 0.6) + t * 0.7);
-            const p2 = Math.cos(2.8 * wy - Math.cos(2.4 * ua - t * 0.52) - t * 0.45);
-            return [0.47 + 0.44 * (p1 * p2), p1 - p2];
-          }
-          default: {
-            // Bloch tight-binding Fermi iso-energy contours
-            const kx = 4.0 * ua + t * 0.26;
-            const ky = 4.0 * wy - t * 0.20;
-            const energy = Math.cos(kx) + Math.cos(ky);
-            const c = Math.cos(4.0 * energy);
-            return [0.45 + 0.46 * (c * c * c), energy * 0.5];
-          }
-        }
-      }
-
-      function addRipple(x, y, strength) {
-        ripples.push({ x, y, t0: performance.now() * 0.001, strength });
-        if (ripples.length > 5) ripples.shift();
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = `${w}px`;
+        canvas.style.height = `${h}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
       }
 
       window.addEventListener('scroll', () => {
         scrollY = window.scrollY || 0;
-        targetMorph = computeTargetMorph();
       }, { passive: true });
 
       window.addEventListener('pointermove', (e) => {
         pointer.tx = e.clientX;
         pointer.ty = e.clientY;
-        pointer.targetEnergy = 1;
+        pointer.target = 1;
       }, { passive: true });
 
       window.addEventListener('pointerdown', (e) => {
@@ -2542,102 +2514,44 @@
         pointer.ty = e.clientY;
         pointer.x = e.clientX;
         pointer.y = e.clientY;
-        pointer.targetEnergy = 1;
-        addRipple(e.clientX, e.clientY, 1.0);
+        pointer.target = 1;
+        ripples.push({ x: e.clientX, y: e.clientY, t0: performance.now() * 0.001 });
+        if (ripples.length > 4) ripples.shift();
       }, { passive: true });
 
       window.addEventListener('pointerup', (e) => {
-        if (e.pointerType === 'touch') pointer.targetEnergy = 0;
+        if (e.pointerType === 'touch') pointer.target = 0;
       }, { passive: true });
 
       window.addEventListener('pointerleave', () => {
-        pointer.targetEnergy = 0;
+        pointer.target = 0;
       }, { passive: true });
 
-      let lastTouchRipple = 0;
-      window.addEventListener('touchmove', (e) => {
-        if (!e.touches.length) return;
-        const touch = e.touches[0];
-        pointer.tx = touch.clientX;
-        pointer.ty = touch.clientY;
-        pointer.targetEnergy = 1;
-        const now = performance.now();
-        if (now - lastTouchRipple > 180) {
-          addRipple(touch.clientX, touch.clientY, 0.72);
-          lastTouchRipple = now;
-        }
-      }, { passive: true });
+      const phaseLabels = ['BERRY FLOW', 'CHERN MANIFOLD', 'FLOQUET WAVE', 'CHIRAL EDGE'];
+      let lastLabel = '';
 
-      window.addEventListener('touchend', () => {
-        pointer.targetEnergy = 0;
-      }, { passive: true });
-
-      let lastPhaseIdx = -1;
-      function renderFrame(nowMs) {
+      function render(nowMs) {
         const t = nowMs * 0.001;
         const isLight = currentTheme === 'light';
-        const colors = isLight ? LIGHT_COLORS : DARK_COLORS;
-        const bgColor = isLight ? '#f4f1fa' : '#090611';
+        const tones = isLight ? LIGHT_TONES : DARK_TONES;
+        const bg = isLight ? '#f3f2fa' : '#04020a';
 
-        pointer.x += (pointer.tx - pointer.x) * 0.15;
-        pointer.y += (pointer.ty - pointer.y) * 0.15;
-        pointer.energy += (pointer.targetEnergy - pointer.energy) * 0.08;
-        smoothScrollY += (scrollY - smoothScrollY) * 0.12;
-        currentMorph += (targetMorph - currentMorph) * 0.075;
+        pointer.x += (pointer.tx - pointer.x) * 0.12;
+        pointer.y += (pointer.ty - pointer.y) * 0.12;
+        pointer.energy += (pointer.target - pointer.energy) * 0.07;
+        smoothScroll += (scrollY - smoothScroll) * 0.1;
 
-        const nearestPhase = Math.max(0, Math.min(phaseTags.length - 1, Math.round(currentMorph)));
-        if (nearestPhase !== lastPhaseIdx && phaseReadout) {
-          lastPhaseIdx = nearestPhase;
-          phaseReadout.textContent = phaseTags[nearestPhase];
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - h);
+        const scrollFrac = Math.max(0, Math.min(1, smoothScroll / maxScroll));
+        const label = phaseLabels[Math.min(phaseLabels.length - 1, Math.floor(scrollFrac * phaseLabels.length))];
+        if (label !== lastLabel && phaseTag) {
+          lastLabel = label;
+          phaseTag.textContent = label;
         }
 
         for (let i = ripples.length - 1; i >= 0; i--) {
-          if (t - ripples[i].t0 > 2.3) ripples.splice(i, 1);
+          if (t - ripples[i].t0 > 2.4) ripples.splice(i, 1);
         }
-
-        // Draw subtle Currents violet/slate atmospheric bloom
-        const bw = bloomCanvas.width;
-        const bh = bloomCanvas.height;
-        bloomCtx.fillStyle = bgColor;
-        bloomCtx.fillRect(0, 0, bw, bh);
-
-        const driftX = Math.sin(t * 0.22) * bw * 0.08;
-        const driftY = Math.cos(t * 0.18) * bh * 0.08;
-
-        const g1 = bloomCtx.createRadialGradient(
-          bw * 0.24 + driftX, bh * 0.30 + driftY, 2,
-          bw * 0.24 + driftX, bh * 0.30 + driftY, bw * 0.62
-        );
-        g1.addColorStop(0, isLight ? 'rgba(116, 86, 204, 0.18)' : 'rgba(104, 62, 206, 0.34)');
-        g1.addColorStop(0.6, isLight ? 'rgba(84, 108, 162, 0.08)' : 'rgba(62, 42, 134, 0.14)');
-        g1.addColorStop(1, 'rgba(0,0,0,0)');
-        bloomCtx.fillStyle = g1;
-        bloomCtx.fillRect(0, 0, bw, bh);
-
-        const g2 = bloomCtx.createRadialGradient(
-          bw * 0.78 - driftX, bh * 0.72 - driftY, 2,
-          bw * 0.78 - driftX, bh * 0.72 - driftY, bw * 0.56
-        );
-        g2.addColorStop(0, isLight ? 'rgba(84, 114, 168, 0.16)' : 'rgba(88, 112, 178, 0.24)');
-        g2.addColorStop(0.55, isLight ? 'rgba(128, 96, 198, 0.08)' : 'rgba(122, 82, 212, 0.14)');
-        g2.addColorStop(1, 'rgba(0,0,0,0)');
-        bloomCtx.fillStyle = g2;
-        bloomCtx.fillRect(0, 0, bw, bh);
-
-        // Morphing ASCII field
-        const idxA = Math.max(0, Math.min(RAMPS.length - 1, Math.floor(currentMorph)));
-        const idxB = Math.min(RAMPS.length - 1, idxA + 1);
-        const rawBlend = currentMorph - idxA;
-        const blend = rawBlend * rawBlend * (3 - 2 * rawBlend);
-        const activeRamp = blend < 0.5 ? RAMPS[idxA] : RAMPS[idxB];
-        const rampMax = activeRamp.length - 1;
-
-        const aspect = width / Math.max(1, height);
-        const scrollParallax = (smoothScrollY / Math.max(1, height)) * 1.1;
-        const touchRadius = isMobile ? 130 : 185;
-        const invTouchR2 = 1 / (touchRadius * touchRadius);
-        const hasPointer = pointer.energy > 0.015;
-        const hasRipples = ripples.length > 0;
 
         for (let b = 0; b < 5; b++) {
           buckets[b].ch.length = 0;
@@ -2645,106 +2559,122 @@
           buckets[b].y.length = 0;
         }
 
+        const aspect = w / Math.max(1, h);
+        const scrollShift = (smoothScroll / Math.max(1, h)) * 1.45;
+        const pRad = isMobile ? 140 : 210;
+        const invPRad2 = 1 / (pRad * pRad);
+        const hasPtr = pointer.energy > 0.015;
+        const hasRip = ripples.length > 0;
+        const rampMax = RAMP.length - 1;
+
+        // Smooth domain-warped topological streamfunction
         for (let r = 0; r < rows; r++) {
-          const y = (r + 0.5) * cellH;
-          const v = (y / height) * 2 - 1;
-          const wy = v + scrollParallax;
+          const y = (r + 0.5) * ch;
+          const v = (y / h) * 2 - 1;
+          const sy = v * 1.55 + scrollShift;
 
           for (let c = 0; c < cols; c++) {
-            const x = (c + 0.5) * cellW;
-            const u = (x / width) * 2 - 1;
+            const x = (c + 0.5) * cw;
+            const u = (x / w) * 2 - 1;
+            const sx = u * aspect * 1.35;
 
-            const resA = evalTopoField(idxA, u, v, wy, aspect, t);
-            let val = resA[0];
-            let bias = resA[1];
+            // 2-stage fluid domain warp (organic, silky topological manifolds)
+            const qx = Math.sin(sy * 1.4 + t * 0.34) * 0.72 + Math.cos(sx * 1.15 - t * 0.26) * 0.58;
+            const qy = Math.cos(sx * 1.35 + t * 0.30) * 0.72 - Math.sin(sy * 1.2 - t * 0.28) * 0.58;
 
-            if (blend > 0.015 && idxB !== idxA) {
-              const resB = evalTopoField(idxB, u, v, wy, aspect, t);
-              val = val * (1 - blend) + resB[0] * blend;
-              bias = bias * (1 - blend) + resB[1] * blend;
-            }
+            const wx = sx + qx * 0.85;
+            const wy = sy + qy * 0.85;
 
-            if (!isMobile) {
-              val *= 0.78 + 0.24 * Math.min(1, u * u * 1.15);
-            }
+            let psi =
+              Math.sin(wx * 1.8 + wy * 1.2 - t * 0.42) +
+              0.65 * Math.cos(wx * 1.1 - wy * 2.1 + t * 0.35) +
+              0.45 * Math.sin((wx + wy) * 2.4 + Math.cos(wx - wy) * 1.2 - t * 0.28);
 
-            let touchBoost = 0;
-            if (hasPointer) {
+            // Pointer gravitational lensing & wake
+            let spark = 0;
+            if (hasPtr) {
               const dx = x - pointer.x;
               const dy = y - pointer.y;
               const d2 = dx * dx + dy * dy;
-              if (d2 < touchRadius * touchRadius) {
-                const falloff = 1 - d2 * invTouchR2;
+              if (d2 < pRad * pRad) {
+                const f = 1 - d2 * invPRad2;
                 const dist = Math.sqrt(d2);
-                const swirl = Math.sin(dist * 0.075 - t * 5.0);
-                touchBoost = falloff * falloff * pointer.energy * (0.55 + 0.45 * swirl);
-                val += touchBoost * 0.62;
+                psi += f * f * pointer.energy * Math.sin(dist * 0.055 - t * 3.8) * 1.35;
+                spark = Math.max(spark, f * f * pointer.energy);
               }
             }
 
-            if (hasRipples) {
+            // Click / tap expanding topological wave
+            if (hasRip) {
               for (let k = 0; k < ripples.length; k++) {
                 const rp = ripples[k];
                 const age = t - rp.t0;
-                const radius = age * (isMobile ? 215 : 275);
+                const rad = age * (isMobile ? 210 : 285);
                 const dist = Math.hypot(x - rp.x, y - rp.y);
-                const band = Math.abs(dist - radius);
-                if (band < 66) {
-                  const env = (1 - band / 66) * Math.exp(-age * 1.35) * rp.strength;
-                  const crest = Math.cos((dist - radius) * 0.09);
-                  const contrib = env * (0.55 + 0.45 * crest);
-                  touchBoost = Math.max(touchBoost, contrib);
-                  val += contrib * 0.68;
+                const band = Math.abs(dist - rad);
+                if (band < 60) {
+                  const env = (1 - band / 60) * Math.exp(-age * 1.3);
+                  psi += Math.cos((dist - rad) * 0.11) * env * 1.6;
+                  spark = Math.max(spark, env);
                 }
               }
             }
 
-            if (val < 0.24) continue;
+            // Extract crisp equipotential contour ridges (leaves clean dark negative space)
+            const contourWave = Math.abs(Math.sin(psi * 2.85));
+            const ridge = Math.pow(1 - contourWave, 3.6);
 
-            const norm = Math.min(1, (val - 0.24) / 0.76);
-            const chIdx = Math.min(rampMax, Math.max(1, Math.floor(norm * rampMax) + 1));
-            const ch = activeRamp[chIdx];
-            if (!ch || ch === ' ') continue;
+            // Soften slightly behind center text on desktop for effortless readability
+            const edgeBoost = isMobile ? 1 : (0.72 + 0.34 * Math.min(1, u * u * 1.2));
+            const intensity = ridge * edgeBoost + spark * 0.42;
+
+            if (intensity < 0.2) continue;
+
+            const norm = Math.min(1, (intensity - 0.2) / 0.8);
+            const chIdx = Math.min(rampMax, Math.max(1, Math.floor(norm * rampMax)));
 
             let bIdx = 0;
-            if (touchBoost > 0.25) {
+            if (spark > 0.34) {
               bIdx = 4;
-            } else if (norm > 0.68) {
-              bIdx = bias >= 0 ? 2 : 3;
-            } else if (norm > 0.38) {
+            } else if (norm > 0.78) {
+              bIdx = 3;
+            } else if (norm > 0.5) {
+              bIdx = 2;
+            } else if (norm > 0.26) {
               bIdx = 1;
             } else {
               bIdx = 0;
             }
 
             const b = buckets[bIdx];
-            b.ch.push(ch);
+            b.ch.push(RAMP[chIdx]);
             b.x.push(x);
             b.y.push(y);
           }
         }
 
-        asciiCtx.clearRect(0, 0, width, height);
-        asciiCtx.font = `400 ${fontSize}px "Roboto Mono", monospace`;
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        ctx.font = `400 ${fs}px "Roboto Mono", monospace`;
 
         for (let b = 0; b < 5; b++) {
           const list = buckets[b];
           const len = list.ch.length;
           if (!len) continue;
-          asciiCtx.fillStyle = colors[b];
+          ctx.fillStyle = tones[b];
           for (let i = 0; i < len; i++) {
-            asciiCtx.fillText(list.ch[i], list.x[i], list.y[i]);
+            ctx.fillText(list.ch[i], list.x[i], list.y[i]);
           }
         }
       }
 
       let isHidden = document.hidden;
-      let lastFrameTime = 0;
+      let lastFrame = 0;
 
       document.addEventListener('visibilitychange', () => {
         isHidden = document.hidden;
         if (!isHidden && !reducedMotion) {
-          lastFrameTime = performance.now();
+          lastFrame = performance.now();
           requestAnimationFrame(loop);
         }
       });
@@ -2752,9 +2682,9 @@
       function loop(nowMs) {
         if (isHidden) return;
         const interval = isMobile ? 33 : 20;
-        if (nowMs - lastFrameTime >= interval) {
-          lastFrameTime = nowMs;
-          renderFrame(nowMs);
+        if (nowMs - lastFrame >= interval) {
+          lastFrame = nowMs;
+          render(nowMs);
         }
         requestAnimationFrame(loop);
       }
@@ -2764,7 +2694,7 @@
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
           resize(false);
-          moveNavPillTo(activeNavLink);
+          glideSlider(activeNav);
         }, 120);
       }, { passive: true });
 
@@ -2773,14 +2703,10 @@
       }, { passive: true });
 
       resize(true);
-      window.addEventListener('load', () => {
-        measureSections();
-        targetMorph = computeTargetMorph();
-        moveNavPillTo(activeNavLink);
-      });
+      window.addEventListener('load', () => glideSlider(activeNav));
 
       if (reducedMotion) {
-        renderFrame(performance.now());
+        render(performance.now());
       } else {
         requestAnimationFrame(loop);
       }
