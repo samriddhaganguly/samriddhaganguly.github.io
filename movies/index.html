@@ -1,1230 +1,2260 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Cinema: Samriddha Ganguly</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link rel="stylesheet" href="../style.css"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cinema | Samriddha Ganguly</title>
+  <meta name="description" content="Favourite films, recent dispatches, director studies, and cinema trivia by Samriddha Ganguly." />
+  <meta property="og:title" content="Cinema | Samriddha Ganguly" />
+  <meta property="og:description" content="Favourite films, director studies, and notes on moving image." />
+  <meta property="og:url" content="https://samriddhaganguly.github.io/movies/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
+
+  <!-- Formal Literature Typography (STIX Two Text + IBM Plex Mono + Noto Serif TC) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@300;400&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&family=Noto+Serif+TC:wght@300;400&display=swap');
-
-    /* ── WKW OVERRIDES ── */
+    /* =========================================================================
+       COLD RAINY ATMOSPHERIC PALETTE + SUBTLE HOLOGRAPHIC UNDERTONES
+       Primary : #12232D, #1D414D, #2D5C69, #4E7480, #95B2B8
+       Accents : #282846, #574C74, #A8567E, #DE79A8, #F3B9D2
+       ========================================================================= */
     :root {
-      --wkw-amber:    #f0a830;
-      --wkw-rust:     #c4552a;
-      --wkw-neon:     #e8734a;
-      --wkw-dusk:     #1a0d1f;
-      --wkw-deep:     #0d0810;
-      --wkw-haze:     rgba(240,168,48,0.08);
-      --wkw-glow:     rgba(240,168,48,0.18);
+      --serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --cjk: 'Noto Serif TC', serif;
+
+      --la-0: #0a141b;
+      --la-1: #12232d;
+      --la-2: #1d414d;
+      --la-3: #2d5c69;
+      --la-4: #4e7480;
+      --la-5: #95b2b8;
+
+      --joi-1: #282846;
+      --joi-2: #574c74;
+      --joi-3: #a8567e;
+      --joi-4: #de79a8;
+      --joi-5: #f3b9d2;
+
+      --bg: #0b161d;
+      --bg-nav: rgba(11, 22, 29, 0.78);
+      --bg-panel: rgba(15, 31, 40, 0.76);
+      --bg-well: rgba(9, 19, 25, 0.84);
+      --bg-well-hover: rgba(24, 52, 62, 0.78);
+      --bg-well-active: rgba(45, 92, 105, 0.44);
+      --bg-chip: rgba(45, 92, 105, 0.24);
+
+      --accent: #95b2b8;
+      --accent-mid: #4e7480;
+      --accent-rgb: 149, 178, 184;
+      --joi-rgb: 222, 121, 168;
+      --joi-deep-rgb: 168, 86, 126;
+
+      --text: #e3edf0;
+      --text-muted: #9eb6bc;
+      --text-dim: #66848d;
+
+      --border: rgba(149, 178, 184, 0.18);
+      --border-hover: rgba(149, 178, 184, 0.52);
+      --border-joi: rgba(222, 121, 168, 0.34);
+      --border-subtle: rgba(149, 178, 184, 0.09);
+
+      --well-shadow:
+        inset 0 2px 5px rgba(4, 10, 14, 0.92),
+        inset 0 1px 1px rgba(4, 10, 14, 0.95),
+        inset 0 -1px 0 rgba(149, 178, 184, 0.13),
+        0 1px 0 rgba(149, 178, 184, 0.04);
+      --well-shadow-hover:
+        inset 0 2px 6px rgba(4, 10, 14, 0.88),
+        inset 0 -1px 0 rgba(243, 185, 210, 0.22),
+        0 0 0 1px rgba(149, 178, 184, 0.22),
+        0 10px 26px -12px rgba(168, 86, 126, 0.28);
+      --well-shadow-active:
+        inset 0 3px 8px rgba(4, 10, 14, 0.96),
+        inset 0 0 0 1px rgba(149, 178, 184, 0.34),
+        0 1px 0 rgba(149, 178, 184, 0.08);
+      --panel-shadow:
+        0 26px 64px -20px rgba(3, 8, 12, 0.8),
+        inset 0 1px 0 rgba(149, 178, 184, 0.14),
+        0 0 0 1px rgba(45, 92, 105, 0.18);
+      --panel-top-rule: linear-gradient(90deg, transparent, #1d414d 18%, #4e7480 48%, #95b2b8 70%, rgba(222, 121, 168, 0.55) 86%, transparent);
+
+      --max-w: 1140px;
+      --nav-h: 60px;
     }
 
-    /* City-haze background */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
     body {
-      background: var(--wkw-deep);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.66;
+      font-variant-numeric: lining-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    /* animated bokeh city overlay */
-    .wkw-bg {
+    /* =========================================================================
+       DREAMY RAINY ASCII ATMOSPHERE (DUAL DEPTH CANVASES + SOFT MIST)
+       ========================================================================= */
+    .mist-layer {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      overflow: hidden;
-    }
-    .wkw-bg::before {
-      content: '';
-      position: absolute;
-      inset: 0;
       background:
-        radial-gradient(ellipse 80% 50% at 20% 30%, rgba(240,120,30,0.12) 0%, transparent 70%),
-        radial-gradient(ellipse 60% 80% at 80% 70%, rgba(180,60,20,0.10) 0%, transparent 60%),
-        radial-gradient(ellipse 40% 40% at 50% 10%, rgba(255,160,40,0.08) 0%, transparent 60%),
-        radial-gradient(ellipse 90% 30% at 60% 90%, rgba(100,20,60,0.15) 0%, transparent 60%);
-      animation: cityPulse 12s ease-in-out infinite alternate;
+        radial-gradient(ellipse 75% 58% at 18% 22%, rgba(45, 92, 105, 0.28) 0%, transparent 66%),
+        radial-gradient(ellipse 68% 54% at 82% 76%, rgba(87, 76, 116, 0.2) 0%, transparent 64%),
+        radial-gradient(ellipse 46% 36% at 78% 18%, rgba(168, 86, 126, 0.11) 0%, transparent 62%),
+        radial-gradient(ellipse 80% 42% at 32% 88%, rgba(29, 65, 77, 0.28) 0%, transparent 65%),
+        linear-gradient(180deg, #0b161d 0%, #0f1f28 48%, #0b161d 100%);
+      animation: mistBreath 18s ease-in-out infinite alternate;
     }
-    .wkw-bg::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='blur'%3E%3CfeGaussianBlur stdDeviation='40'/%3E%3C/filter%3E%3Ccircle cx='120' cy='200' r='60' fill='%23f0a830' opacity='0.06' filter='url(%23blur)'/%3E%3Ccircle cx='400' cy='150' r='40' fill='%23e85020' opacity='0.05' filter='url(%23blur)'/%3E%3Ccircle cx='500' cy='400' r='80' fill='%23f0a830' opacity='0.04' filter='url(%23blur)'/%3E%3Ccircle cx='200' cy='500' r='50' fill='%23c43020' opacity='0.06' filter='url(%23blur)'/%3E%3Ccircle cx='350' cy='350' r='30' fill='%23ffcc60' opacity='0.05' filter='url(%23blur)'/%3E%3C/svg%3E");
-      background-size: cover;
-      animation: bokehDrift 20s linear infinite;
-      opacity: 0.7;
+    @keyframes mistBreath {
+      0%   { opacity: 0.92; transform: scale(1); }
+      50%  { opacity: 1;    transform: scale(1.025); }
+      100% { opacity: 0.94; transform: scale(1); }
     }
 
-    @keyframes cityPulse {
-      0%   { opacity: 0.6; transform: scale(1); }
-      50%  { opacity: 1;   transform: scale(1.02); }
-      100% { opacity: 0.7; transform: scale(1); }
-    }
-    @keyframes bokehDrift {
-      0%   { transform: translateY(0) translateX(0); }
-      25%  { transform: translateY(-20px) translateX(10px); }
-      75%  { transform: translateY(10px) translateX(-15px); }
-      100% { transform: translateY(0) translateX(0); }
-    }
-
-    /* ── NAV ── */
-    nav {
-      background: rgba(13,8,16,0.92);
-      border-bottom: 1px solid rgba(240,168,48,0.12);
-    }
-
-    /* ── HERO ── */
-    .cinema-hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--nav-h) var(--pad) 0;
-      position: relative;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .hero-timestamp {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      color: var(--wkw-amber);
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.2s forwards;
-    }
-
-    .cinema-hero-title {
-      font-family: var(--serif);
-      font-size: clamp(4rem, 10vw, 9rem);
-      font-weight: 300;
-      line-height: 0.9;
-      letter-spacing: -0.02em;
-      opacity: 0;
-      animation: fadeUp 0.9s 0.4s forwards;
-      position: relative;
-    }
-    .cinema-hero-title em {
-      font-style: italic;
-      color: var(--wkw-amber);
+    /* Soft, blurry dreamy background ASCII rain */
+    #rain-blur-canvas {
+      position: fixed;
+      inset: -12px;
+      width: calc(100% + 24px);
+      height: calc(100% + 24px);
+      z-index: 1;
+      pointer-events: none;
+      filter: blur(2.6px);
+      opacity: 0.68;
       display: block;
     }
-    .cinema-hero-title .chinese {
-      font-family: 'Noto Serif TC', serif;
-      font-size: 0.35em;
-      font-weight: 300;
-      color: rgba(240,168,48,0.4);
-      letter-spacing: 0.5em;
-      display: block;
-      margin-top: 0.5rem;
-    }
 
-    .hero-tagline {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(0.9rem, 2vw, 1.15rem);
-      color: rgba(232,228,220,0.55);
-      margin-top: 2rem;
-      max-width: 500px;
-      margin-left: auto;
-      margin-right: auto;
-      line-height: 1.9;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.7s forwards;
-    }
-
-    .letterboxd-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-top: 2.5rem;
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--wkw-amber);
-      text-decoration: none;
-      border: 1px solid rgba(240,168,48,0.3);
-      padding: 0.7rem 1.5rem;
-      transition: all 0.3s;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.9s forwards;
-      position: relative;
-      overflow: hidden;
-    }
-    .letterboxd-link::before {
-      content: '';
-      position: absolute;
+    /* Crisp micro-ASCII foreground drizzle */
+    #rain-crisp-canvas {
+      position: fixed;
       inset: 0;
-      background: rgba(240,168,48,0.07);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.56;
+      display: block;
     }
-    .letterboxd-link:hover {
-      border-color: var(--wkw-amber);
-      color: #fff;
-      box-shadow: 0 0 20px rgba(240,168,48,0.2);
-    }
-    .letterboxd-link:hover::before { transform: scaleX(1); }
 
-    .scroll-indicator {
-      position: absolute;
-      bottom: 3rem;
-      left: 50%;
-      transform: translateX(-50%);
+    .rain-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 40%, transparent 42%, rgba(6, 12, 17, 0.78) 100%);
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 95;
+      background: linear-gradient(90deg, var(--la-4), var(--la-5), var(--joi-4));
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================================================
+       HAL 9000 DENSE ASCII OUTBOUND LOADING SCREEN
+       ========================================================================= */
+    #page-stage {
+      position: relative;
+      z-index: 4;
+      opacity: 1;
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.46s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #page-stage.stage-hidden {
+      opacity: 0;
+      transform: scale(0.992);
+      pointer-events: none;
+    }
+
+    #hal-transition-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.5rem;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 44%, rgba(165, 18, 22, 0.16) 0%, #07090b 58%, #040507 100%);
       opacity: 0;
-      animation: fadeIn 1s 1.5s forwards;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
     }
-    .scroll-indicator span {
-      font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
-      color: rgba(240,168,48,0.4);
-      text-transform: uppercase;
+    #hal-transition-veil.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
-    .scroll-line {
-      width: 1px;
-      height: 40px;
-      background: linear-gradient(to bottom, rgba(240,168,48,0.5), transparent);
-      animation: scrollPulse 2s ease-in-out infinite;
+    #hal-transition-veil::before {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255, 76, 66, 0.16);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      #hal-transition-veil::before { inset: 28px; }
     }
 
-    /* ── TRIVIA TICKER ── */
-    .trivia-bar {
-      background: rgba(240,168,48,0.06);
-      border-top: 1px solid rgba(240,168,48,0.1);
-      border-bottom: 1px solid rgba(240,168,48,0.1);
-      padding: 0.75rem 0;
-      overflow: hidden;
+    .hal-inner {
       position: relative;
       z-index: 2;
-    }
-    .trivia-track {
       display: flex;
-      gap: 4rem;
-      animation: tickerScroll 40s linear infinite;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      transform: translateY(8px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
+    }
+    #hal-transition-veil.visible .hal-inner {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    #hal-ascii-canvas {
+      width: 248px;
+      height: 296px;
+      display: block;
+    }
+    @media (min-width: 640px) {
+      #hal-ascii-canvas {
+        width: 286px;
+        height: 340px;
+      }
+    }
+
+    .hal-caption {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.18rem, 2.4vw, 1.48rem);
+      color: #f4d8d6;
+      letter-spacing: 0.015em;
+      text-align: center;
+      text-shadow: 0 0 22px rgba(255, 58, 48, 0.35);
+      margin-top: -2px;
+    }
+
+    .hal-track {
+      width: 170px;
+      height: 2px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: rgba(255, 110, 96, 0.16);
+      position: relative;
+    }
+    .hal-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #a81212, #ff382e, #ffba82);
+      will-change: width;
+    }
+
+    .hal-route-label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 152, 140, 0.72);
+      text-align: center;
+    }
+
+    /* =========================================================================
+       INDENTED MAGNETIC BUTTONS & ARCHITECTURAL GLASS SHEETS
+       ========================================================================= */
+    .ui-btn,
+    .ui-pill {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      overflow: hidden;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      box-shadow: var(--well-shadow);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.56rem 1.08rem;
+      will-change: transform;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition:
+        color 0.22s ease,
+        background-color 0.24s ease,
+        border-color 0.24s ease,
+        box-shadow 0.24s ease;
+    }
+
+    .ui-btn::after,
+    .ui-pill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(84px circle at var(--mx) var(--my), rgba(var(--joi-rgb), 0.22), rgba(var(--accent-rgb), 0.1) 48%, transparent 74%);
+      transition: opacity 0.26s ease;
+    }
+    .ui-btn:hover::after,
+    .ui-pill:hover::after { opacity: 1; }
+
+    .ui-btn:hover,
+    .ui-pill:hover {
+      color: var(--text);
+      background: var(--bg-well-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+
+    .ui-btn:active,
+    .ui-pill:active {
+      box-shadow: var(--well-shadow-active);
+      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.975);
+    }
+
+    .ui-btn.is-primary {
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(29, 65, 77, 0.85), rgba(40, 40, 70, 0.72));
+      border-color: var(--border-joi);
+      box-shadow: var(--well-shadow-active);
+    }
+    .ui-btn.is-primary::before {
+      content: '';
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      bottom: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--la-5), var(--joi-4));
+      pointer-events: none;
+    }
+    .ui-btn.is-primary:hover {
+      border-color: var(--joi-4);
+      box-shadow: var(--well-shadow-hover);
+    }
+
+    .glass-sheet {
+      position: relative;
+      background: var(--bg-panel);
+      backdrop-filter: blur(22px) saturate(122%);
+      -webkit-backdrop-filter: blur(22px) saturate(122%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--panel-shadow);
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-sheet::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: var(--panel-top-rule);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       MINIMALIST TOP NAVIGATION BAR
+       ========================================================================= */
+    .cinema-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--nav-h);
+      background: var(--bg-nav);
+      backdrop-filter: blur(22px) saturate(125%);
+      -webkit-backdrop-filter: blur(22px) saturate(125%);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 3vw, 2rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .nav-crumb-btn {
+      padding: 0.38rem 0.72rem;
+      font-size: 9.5px;
+    }
+    .nav-sep {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      opacity: 0.6;
+    }
+
+    .nav-center-mark {
+      font-family: var(--cjk);
+      font-size: 0.92rem;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      color: var(--la-5);
+      opacity: 0.82;
       white-space: nowrap;
     }
-    .trivia-item {
+
+    .nav-clock {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
       font-family: var(--mono);
-      font-size: 0.65rem;
-      color: rgba(240,168,48,0.6);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      padding: 0.34rem 0.7rem;
+      border-radius: 4px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      white-space: nowrap;
+    }
+    .nav-clock-time {
+      color: var(--la-5);
+    }
+    .nav-clock-date {
+      font-size: 9px;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 700px) {
+      .nav-clock-date { display: none; }
+      .nav-center-mark { display: none; }
+    }
+
+    /* =========================================================================
+       PAGE SHELL & TYPOGRAPHIC HEADINGS
+       ========================================================================= */
+    .page-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(1.35rem, 3.2vw, 2.5rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 4.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.4rem, 2.8vw, 2.25rem);
+    }
+
+    .sheet-pad {
+      padding: clamp(1.4rem, 3.4vw, 2.7rem);
+    }
+
+    .anchor-target {
+      scroll-margin-top: calc(var(--nav-h) + 20px);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--la-5);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.6rem;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--joi-4), var(--la-5));
+    }
+
+    .section-head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: clamp(1.3rem, 2.6vw, 1.9rem);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      font-weight: 400;
+      line-height: 1.14;
+      letter-spacing: -0.014em;
+      color: var(--text);
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--joi-5);
+      font-weight: 400;
+    }
+
+    /* =========================================================================
+       CINEMA HERO SHEET
+       ========================================================================= */
+    .hero-sheet {
+      padding: clamp(2.1rem, 5.5vw, 4.2rem) clamp(1.35rem, 4vw, 3rem);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-meta-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--la-5);
+      padding: 0.34rem 0.85rem;
+      border-radius: 4px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      margin-bottom: 1.45rem;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 8vw, 6.2rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .hero-title em {
+      font-style: italic;
+      background: linear-gradient(125deg, #e7f1f3 12%, #95b2b8 62%, #f3b9d2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 400;
+    }
+    .hero-cjk {
+      display: block;
+      font-family: var(--cjk);
+      font-size: clamp(1rem, 2.1vw, 1.45rem);
+      font-weight: 300;
+      letter-spacing: 0.45em;
+      color: rgba(243, 185, 210, 0.56);
+      margin-top: 0.85rem;
+      padding-left: 0.45em;
+    }
+
+    .hero-tagline {
+      margin: 1.6rem auto 0;
+      max-width: 52ch;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+    .hero-tagline-cite {
+      display: block;
+      margin-top: 0.35rem;
+      font-family: var(--mono);
+      font-style: normal;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .hero-actions {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    /* =========================================================================
+       SMOOTH TRIVIA TICKER STRIP
+       ========================================================================= */
+    .ticker-sheet {
+      padding: 0.78rem 0;
+      overflow: hidden;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 3.5rem;
+      width: max-content;
+      animation: tickerScroll 48s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-sheet:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    .ticker-item {
+      font-family: var(--mono);
+      font-size: 10.5px;
       letter-spacing: 0.08em;
+      color: var(--text-muted);
       flex-shrink: 0;
     }
-    .trivia-item span { color: var(--wkw-amber); }
+    .ticker-item span {
+      color: var(--joi-4);
+      margin-right: 0.3rem;
+    }
     @keyframes tickerScroll {
       0%   { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    /* ── SECTION SHARED ── */
-    .cinema-section {
-      padding: 6rem var(--pad);
-      position: relative;
-      z-index: 2;
-    }
-    .cinema-section-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-    }
-    .cinema-eyebrow {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      color: var(--wkw-amber);
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    .cinema-eyebrow::before {
-      content: '';
-      width: 28px; height: 1px;
-      background: var(--wkw-amber);
-      opacity: 0.5;
-    }
-    .cinema-heading {
-      font-family: var(--serif);
-      font-size: clamp(2rem, 4vw, 3.5rem);
-      font-weight: 300;
-      line-height: 1.1;
-      margin-bottom: 3.5rem;
-    }
-    .cinema-heading em { font-style: italic; color: var(--wkw-amber); }
-
-    /* ── FAVORITE FILMS GRID ── */
+    /* =========================================================================
+       REVAMPED EDITORIAL FILM CARDS (2x2 HORIZONTAL DISPATCHES)
+       ========================================================================= */
     .films-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.05rem;
     }
-    @media (max-width: 1000px) { .films-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px)  { .films-grid { grid-template-columns: 1fr; } }
 
     .film-card {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
       position: relative;
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 1.25rem;
+      padding: 1.15rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      overflow: hidden;
+      will-change: transform;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.28s ease;
+    }
+    .film-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(200px circle at var(--mx) var(--my), rgba(var(--joi-rgb), 0.12), rgba(var(--accent-rgb), 0.06) 50%, transparent 74%);
+      transition: opacity 0.28s ease;
+      z-index: 0;
+    }
+    .film-card:hover::after { opacity: 1; }
+    .film-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-well-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+    .film-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .film-poster-well {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
       border-radius: 4px;
       overflow: hidden;
-      cursor: pointer;
-      aspect-ratio: 2/3;
-      background: var(--bg2);
+      background: var(--la-1);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.7);
+      align-self: start;
     }
-    .film-card img {
+    .film-poster-well img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s;
-      filter: saturate(0.85);
+      display: block;
+      filter: saturate(0.88) contrast(1.03);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
     }
-    .film-card:hover img {
-      transform: scale(1.06);
-      filter: saturate(1.1);
+    .film-card:hover .film-poster-well img {
+      transform: scale(1.04);
+      filter: saturate(1.06) contrast(1.04);
     }
-    .film-card-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(13,8,16,0.97) 0%,
-        rgba(13,8,16,0.4) 50%,
-        transparent 75%
-      );
+
+    .film-body {
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      padding: 1.5rem;
-      transform: translateY(40%);
-      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      min-width: 0;
     }
-    .film-card:hover .film-card-overlay {
-      transform: translateY(0);
-    }
-    .film-card-year {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      color: var(--wkw-amber);
-      letter-spacing: 0.2em;
+
+    .film-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
       margin-bottom: 0.4rem;
     }
-    .film-card-title {
+    .film-year-dir {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--la-5);
+    }
+    .film-tag {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.52rem;
+      border-radius: 3px;
+      background: rgba(var(--joi-deep-rgb), 0.22);
+      border: 1px solid var(--border-joi);
+      color: var(--joi-5);
+      white-space: nowrap;
+    }
+
+    .film-title {
+      margin: 0 0 0.35rem;
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-weight: 500;
+      line-height: 1.22;
+      color: var(--text);
+    }
+
+    .film-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin-bottom: 0.65rem;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    .film-stars .star { color: var(--joi-4); }
+    .film-stars .half-star { color: var(--joi-4); opacity: 0.65; }
+
+    .film-synopsis {
+      margin: 0;
+      font-size: 0.91rem;
+      line-height: 1.64;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 980px) {
+      .films-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 520px) {
+      .film-card {
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: 0.95rem;
+        padding: 0.95rem;
+      }
+      .film-title { font-size: 1.12rem; }
+      .film-synopsis { font-size: 0.87rem; }
+    }
+
+    /* =========================================================================
+       EDITORIAL QUOTE INTERLUDES
+       ========================================================================= */
+    .quote-sheet {
+      padding: clamp(1.85rem, 4vw, 3rem) clamp(1.35rem, 4vw, 3rem);
+      text-align: center;
+    }
+    .quote-sheet blockquote {
+      margin: 0 auto 0.85rem;
+      max-width: 58ch;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.18rem, 2.3vw, 1.65rem);
+      font-weight: 400;
+      line-height: 1.62;
+      color: var(--text);
+    }
+    .quote-sheet cite {
+      font-family: var(--mono);
+      font-style: normal;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--joi-5);
+      opacity: 0.88;
+    }
+
+    /* =========================================================================
+       SIX DIRECTOR & FILM STUDY DOSSIERS
+       ========================================================================= */
+    .directors-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .dir-card {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition: border-color 0.26s ease, box-shadow 0.28s ease;
+    }
+    .dir-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+
+    .dir-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.11;
+      filter: blur(3px) saturate(0.55) hue-rotate(-10deg);
+      transition: opacity 0.45s ease, filter 0.45s ease, transform 0.65s ease;
+      pointer-events: none;
+    }
+    .dir-card:hover .dir-bg {
+      opacity: 0.19;
+      filter: blur(1.5px) saturate(0.75);
+      transform: scale(1.03);
+    }
+    .dir-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(240px circle at var(--mx) var(--my), rgba(var(--joi-rgb), 0.14), transparent 72%);
+      transition: opacity 0.3s ease;
+    }
+    .dir-card:hover::after { opacity: 1; }
+
+    .dir-content {
+      position: relative;
+      z-index: 1;
+      padding: clamp(1.3rem, 2.8vw, 1.85rem);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .dir-label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--la-5);
+      margin-bottom: 0.45rem;
+    }
+    .dir-name {
+      margin: 0 0 0.85rem;
+      font-family: var(--serif);
+      font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--text);
+    }
+    .dir-name em {
+      font-style: italic;
+      color: var(--joi-5);
+      font-weight: 400;
+    }
+
+    .dir-body {
+      margin: 0 0 1.25rem;
+      font-size: 0.94rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .dir-body em { color: var(--text); }
+
+    .dir-strip {
+      display: flex;
+      gap: 0.55rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .dir-strip::-webkit-scrollbar { height: 3px; }
+    .dir-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .dir-thumb {
+      width: 68px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+      opacity: 0.82;
+      filter: saturate(0.8);
+      transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease, border-color 0.25s ease;
+    }
+    .dir-thumb:hover {
+      opacity: 1;
+      filter: saturate(1.08);
+      border-color: var(--border-joi);
+      transform: translateY(-2px);
+    }
+
+    .dir-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+    .dir-tag {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      padding: 0.22rem 0.56rem;
+      border-radius: 4px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border-subtle);
+      color: var(--la-5);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .dir-tag:hover {
+      border-color: var(--border-joi);
+      color: var(--joi-5);
+    }
+
+    @media (max-width: 880px) {
+      .directors-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================================
+       TRIVIA GRID
+       ========================================================================= */
+    .trivia-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .trivia-card {
+      padding: 1.35rem 1.4rem;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: border-color 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .trivia-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-well-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+
+    .trivia-num {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: var(--joi-4);
+    }
+    .trivia-q {
+      margin: 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.06rem;
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--text);
+    }
+    .trivia-a {
+      margin: 0;
+      font-size: 0.91rem;
+      line-height: 1.66;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 940px) {
+      .trivia-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .trivia-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    .site-footer {
+      padding: 1.35rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
       font-family: var(--serif);
       font-size: 1.25rem;
-      font-weight: 400;
-      line-height: 1.2;
-      margin-bottom: 0.6rem;
-      color: #fff;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
     }
-    .film-stars {
+    .footer-logo span {
+      color: var(--joi-4);
+      font-style: italic;
+    }
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: flex;
-      gap: 2px;
-      margin-bottom: 0.75rem;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
     }
-    .film-stars .star {
-      color: var(--wkw-amber);
-      font-size: 0.75rem;
+    .footer-links a {
+      padding: 0.38rem 0.72rem;
+      font-size: 9.5px;
     }
-    .film-stars .half-star {
-      color: var(--wkw-amber);
-      font-size: 0.75rem;
-      opacity: 0.6;
-    }
-    .film-card-synopsis {
-      font-size: 0.78rem;
-      color: rgba(232,228,220,0.7);
-      line-height: 1.65;
-      display: -webkit-box;
-      -webkit-line-clamp: 4;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+
+    /* =========================================================================
+       SCROLL REVEALS
+       ========================================================================= */
+    .reveal {
       opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.3s 0.1s, transform 0.3s 0.1s;
+      transform: translateY(14px);
+      transition: opacity 0.64s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .film-card:hover .film-card-synopsis {
+    .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
-    .film-card-tag {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.1em;
-      color: var(--bg);
-      background: var(--wkw-amber);
-      padding: 0.25rem 0.6rem;
-      text-transform: uppercase;
-    }
 
-    /* ── RECENTLY WATCHED ── */
-    .recent-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .mist-layer,
+      .ticker-track,
+      .reveal,
+      #hal-transition-veil,
+      #page-stage {
+        animation: none !important;
+        transition: opacity 0.2s ease !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
     }
-    @media (max-width: 1000px) { .recent-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px)  { .recent-grid { grid-template-columns: 1fr; } }
-
-    /* ── DIRECTOR TABS ── */
-    .director-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-    @media (max-width: 800px) { .director-tabs { grid-template-columns: 1fr; } }
-
-    .dir-blob {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      background: rgba(26,13,31,0.6);
-      border: 1px solid rgba(240,168,48,0.12);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-      cursor: pointer;
-    }
-    .dir-blob:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(240,168,48,0.1);
-      border-color: rgba(240,168,48,0.3);
-    }
-    .dir-blob-bg {
-      position: absolute;
-      inset: 0;
-      opacity: 0.15;
-      background-size: cover;
-      background-position: center;
-      filter: blur(2px) saturate(0.6);
-      transition: opacity 0.4s, filter 0.4s;
-    }
-    .dir-blob:hover .dir-blob-bg {
-      opacity: 0.25;
-      filter: blur(1px) saturate(0.8);
-    }
-    .dir-blob-content {
-      position: relative;
-      z-index: 1;
-      padding: 2.5rem;
-    }
-    .dir-blob-label {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      color: var(--wkw-amber);
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
-    .dir-blob-name {
-      font-family: var(--serif);
-      font-size: clamp(1.6rem, 3vw, 2.5rem);
-      font-weight: 300;
-      line-height: 1.1;
-      margin-bottom: 1.25rem;
-    }
-    .dir-blob-name em { font-style: italic; color: var(--wkw-amber); }
-    .dir-blob-body {
-      font-size: 0.85rem;
-      color: rgba(232,228,220,0.7);
-      line-height: 1.85;
-      margin-bottom: 1.5rem;
-    }
-    .dir-slideshow {
-      display: flex;
-      gap: 0.75rem;
-      overflow: hidden;
-      margin-bottom: 1.25rem;
-    }
-    .dir-slide-img {
-      width: 80px;
-      height: 115px;
-      object-fit: cover;
-      border-radius: 3px;
-      opacity: 0.75;
-      transition: opacity 0.3s, transform 0.3s;
-      flex-shrink: 0;
-      filter: sepia(0.2);
-    }
-    .dir-blob:hover .dir-slide-img { opacity: 0.9; }
-    .dir-slide-img:hover { transform: scale(1.05); opacity: 1; filter: none; }
-    .dir-films-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .dir-film-tag {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.07em;
-      padding: 0.25rem 0.65rem;
-      border: 1px solid rgba(240,168,48,0.2);
-      color: rgba(240,168,48,0.7);
-      border-radius: 2px;
-      transition: all 0.2s;
-    }
-    .dir-film-tag:hover {
-      border-color: var(--wkw-amber);
-      color: var(--wkw-amber);
-      background: rgba(240,168,48,0.05);
-    }
-
-    /* ── TRIVIA SECTION ── */
-    .trivia-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-    }
-    @media (max-width: 800px) { .trivia-grid { grid-template-columns: 1fr; } }
-
-    .trivia-card {
-      background: rgba(26,13,31,0.5);
-      border: 1px solid rgba(240,168,48,0.08);
-      padding: 1.75rem;
-      border-radius: 4px;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.3s, transform 0.3s;
-    }
-    .trivia-card:hover {
-      border-color: rgba(240,168,48,0.2);
-      transform: translateY(-2px);
-    }
-    .trivia-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 2px;
-      background: linear-gradient(to right, var(--wkw-amber), transparent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s;
-    }
-    .trivia-card:hover::before { transform: scaleX(1); }
-    .trivia-card-num {
-      font-family: var(--serif);
-      font-size: 3rem;
-      font-weight: 300;
-      color: rgba(240,168,48,0.08);
-      line-height: 1;
-      position: absolute;
-      top: 1rem;
-      right: 1.25rem;
-    }
-    .trivia-card-icon {
-      font-size: 1.25rem;
-      margin-bottom: 0.75rem;
-      opacity: 0.7;
-    }
-    .trivia-card-q {
-      font-family: var(--serif);
-      font-size: 0.95rem;
-      font-style: italic;
-      color: var(--wkw-amber);
-      margin-bottom: 0.6rem;
-      line-height: 1.5;
-    }
-    .trivia-card-a {
-      font-size: 0.82rem;
-      color: rgba(232,228,220,0.65);
-      line-height: 1.75;
-    }
-
-    /* ── DECORATIVE RAIN LINES ── */
-    .rain-divider {
-      width: 100%;
-      height: 1px;
-      background: linear-gradient(to right, transparent, rgba(240,168,48,0.2) 30%, rgba(240,168,48,0.2) 70%, transparent);
-      margin: 0;
-    }
-
-    /* ── CLOCK (WKW reference) ── */
-    .wkw-clock {
-      position: fixed;
-      top: calc(var(--nav-h) + 1.5rem);
-      right: var(--pad);
-      z-index: 100;
-      text-align: right;
-      pointer-events: none;
-    }
-    .wkw-clock-time {
-      font-family: var(--serif);
-      font-size: 1.5rem;
-      font-style: italic;
-      color: rgba(240,168,48,0.25);
-      line-height: 1;
-    }
-    .wkw-clock-date {
-      font-family: var(--mono);
-      font-size: 0.55rem;
-      color: rgba(240,168,48,0.12);
-      letter-spacing: 0.15em;
-      margin-top: 0.2rem;
-    }
-
-    /* ── QUOTE BLOCK ── */
-    .wkw-quote {
-      padding: 5rem var(--pad);
-      text-align: center;
-      position: relative;
-      z-index: 2;
-      overflow: hidden;
-    }
-    .wkw-quote::before {
-  content: none;
-}
-    .wkw-quote blockquote {
-      font-family: var(--serif);
-      font-size: clamp(1.2rem, 2.5vw, 1.9rem);
-      font-weight: 300;
-      font-style: italic;
-      line-height: 1.7;
-      color: rgba(232,228,220,0.8);
-      max-width: 760px;
-      margin: 0 auto 1.5rem;
-    }
-    .wkw-quote cite {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--wkw-amber);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      font-style: normal;
-    }
-
-    /* ── AKIRA SPECIAL ── */
-    .akira-blob .dir-blob-bg {
-      background-image: url('https://upload.wikimedia.org/wikipedia/en/5/5d/AKIRA_%281988_poster%29.jpg');
-    }
-    .dv-blob .dir-blob-bg {
-      background-image: url('https://m.media-amazon.com/images/M/MV5BYTlkNzU0NjUtZmY3My00MDU1LTljNGQtZjI4ODZmZmQ3ZWMxXkEyXkFqcGdeQXVyMDM2NDM2MQ@@._V1_.jpg');
-    }
-    .wkw-blob .dir-blob-bg {
-      background-image: url('https://m.media-amazon.com/images/M/MV5BNzA1Njg4NzYxOV5BMl5BanBnXkFtZTgwODk5NjU3MDE@._V1_.jpg');
-    }
-    .kurosawa-blob .dir-blob-bg {
-      background-image: url('https://m.media-amazon.com/images/M/MV5BOGE4NzUzNDMtMmY5ZC00Y2NlLWIwNGMtYzVlMGQxZmQxNDFiXkEyXkFqcGdeQXVyNDk3NzU2MTQ@._V1_.jpg');
-    }
-
-    /* Amber glow around sections */
-    .glow-section {
-      position: relative;
-    }
-    .glow-section::before {
-      content: '';
-      position: absolute;
-      top: -100px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 300px;
-      background: radial-gradient(ellipse, rgba(240,168,48,0.04) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    footer {
-      background: rgba(10,8,12,0.95);
-      border-top: 1px solid rgba(240,168,48,0.1);
-      position: relative;
-      z-index: 2;
-    }
-
-    /* ── RAIN ANIM ── */
-    .rain-container {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-      opacity: 0.23;
-    }
-    .raindrop {
-      position: absolute;
-      top: -20px;
-      width: 1px;
-      height: clamp(40px,8vw,80px);
-      background: linear-gradient(to bottom, transparent, rgba(240,168,48,0.8), transparent);
-      animation: rainFall linear infinite;
-    }
-    @keyframes rainFall {
-      to { transform: translateY(110vh); }
-    }
-
-    /* Mobile */
-    @media (max-width: 768px) {
-      .wkw-clock { display: none; }
-      .films-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-      .recent-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-      .director-tabs { grid-template-columns: 1fr; }
-      .trivia-grid { grid-template-columns: 1fr; }
-    }
-    .cinema-hero > div {
-  width: 100%;
-  max-width: 700px;
-  padding: 0 1.5rem;
-}
-    @media (max-width: 768px) {
-  .wkw-clock { display: none; }
-  .films-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-  .recent-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-  .director-tabs { grid-template-columns: 1fr; }
-  .trivia-grid { grid-template-columns: 1fr; }
-
-  .cinema-hero {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    overflow-x: hidden;
-  }
-
-  .cinema-hero-title {
-    font-size: clamp(3rem, 18vw, 5rem);
-    letter-spacing: -0.01em;
-  }
-
-  .hero-tagline {
-    font-size: 0.88rem;
-    padding: 0 0.5rem;
-  }
-
-  .letterboxd-link {
-    font-size: 0.6rem;
-    padding: 0.6rem 1rem;
-  }
-
-  .cinema-section {
-    padding: 4rem 1.25rem;
-  }
-
-  .dir-blob-content {
-    padding: 1.5rem;
-  }
-
-  .wkw-quote {
-    padding: 3rem 1.25rem;
-  }
-
-  body {
-    overflow-x: hidden;
-  }
-}
   </style>
 </head>
-  <script src="/site-extras.js" defer></script>
 <body>
+  <!-- Atmospheric Cold Rainy Mist + Dual-Depth Dreamy ASCII Rain -->
+  <div class="mist-layer" aria-hidden="true"></div>
+  <canvas id="rain-blur-canvas" aria-hidden="true"></canvas>
+  <canvas id="rain-crisp-canvas" aria-hidden="true"></canvas>
+  <div class="rain-vignette" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-<!-- Ambient rain effect -->
-<div class="rain-container" id="rainContainer"></div>
-
-<!-- City haze BG -->
-<div class="wkw-bg"></div>
-
-<!-- Floating clock (WKW reference) -->
-<div class="wkw-clock">
-  <div class="wkw-clock-time" id="wkwTime">--:--</div>
-  <div class="wkw-clock-date" id="wkwDate">--</div>
-</div>
-
-<!-- ── NAV ── -->
-<nav style="
-  position:fixed; top:0; left:0; right:0;
-  height:56px; z-index:1000;
-  display:flex; align-items:center;
-  justify-content:space-between;
-  padding:0 clamp(24px,5vw,80px);
-  border-bottom:1px solid rgba(240,168,48,0.12);
-  background:rgba(13,8,16,0.92);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-">
-
-  <div style="display:flex;gap:1.25rem;align-items:center;">
-    <a href="/interests/" style="
-      font-family:var(--mono); font-size:0.64rem;
-      letter-spacing:0.15em; text-transform:uppercase;
-      color:var(--text-muted); text-decoration:none;
-      display:flex; align-items:center; gap:0.5rem;
-      transition:color 0.2s;
-    " onmouseover="this.style.color='var(--wkw-amber)'"
-       onmouseout="this.style.color='var(--text-muted)'">
-      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M19 12H5M5 12l7-7M5 12l7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Interests
-    </a>
-    <span style="color:var(--text-dim);font-family:var(--mono);font-size:0.6rem;">/</span>
-    <a href="/" style="
-      font-family:var(--mono); font-size:0.64rem;
-      letter-spacing:0.15em; text-transform:uppercase;
-      color:var(--text-muted); text-decoration:none;
-      transition:color 0.2s;
-    " onmouseover="this.style.color='var(--wkw-amber)'"
-       onmouseout="this.style.color='var(--text-muted)'">
-      Home
-    </a>
-  </div>
-
-  <span style="font-family:var(--mono);font-size:0.62rem;color:var(--text-dim);letter-spacing:0.12em;">電影之愛</span>
-
-</nav>
-
-<!-- ── HERO ── -->
-<section class="cinema-hero">
-  <div style="position:relative;z-index:2;">
-    <div class="hero-timestamp">35mm · letterbox · 24fps</div>
-    <h1 class="cinema-hero-title">
-      <em>Cinema</em>
-      <span class="chinese">電影之愛</span>
-    </h1>
-    <p class="hero-tagline">
-      "The most beautiful things in life are useless: peacocks and lilies for instance — and films."<br>
-      <em style="font-size:0.85em;color:rgba(240,168,48,0.5);">— after John Ruskin</em>
-    </p>
-    <a href="https://boxd.it/3eINx" target="_blank" rel="noopener" class="letterboxd-link">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8.663 14.426c.085.08.17.161.253.241l-.02-.018C8.811 14.543 8.737 14.485 8.663 14.426z"/><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-2.47 13.787c-.67-.599-1.062-1.435-1.062-2.287 0-.52.155-1.024.448-1.464A5.51 5.51 0 0 1 8 10.5c0-3.038 2.462-5.5 5.5-5.5S19 7.462 19 10.5s-2.462 5.5-5.5 5.5c-.603 0-1.182-.098-1.722-.278-.266.225-.57.402-.9.522A3.48 3.48 0 0 1 9.53 15.787z"/></svg>
-      View on Letterboxd →
-    </a>
-  </div>
-</section>
-
-<!-- ── TRIVIA TICKER ── -->
-<div class="trivia-bar">
-  <div class="trivia-track" id="triviaTrack"></div>
-</div>
-
-<div class="rain-divider"></div>
-
-<!-- ── FAVOURITE FILMS ── -->
-<section class="cinema-section glow-section reveal">
-  <div class="cinema-section-inner">
-    <div class="cinema-eyebrow">Favourite Films</div>
-    <h2 class="cinema-heading">Films that <em>changed</em> everything</h2>
-    <div class="films-grid" id="favFilmsGrid"></div>
-  </div>
-</section>
-
-<div class="rain-divider"></div>
-
-<!-- ── WKW QUOTE ── -->
-<div class="wkw-quote">
-  <blockquote>
-    "If memories could be canned, would they also have expiry dates? If so, I hope mine expire on a day I've long forgotten."
-  </blockquote>
-  <cite>— Chungking Express, 1994 · Wong Kar-wai</cite>
-</div>
-
-<div class="rain-divider"></div>
-
-<!-- ── RECENTLY WATCHED ── -->
-<section class="cinema-section glow-section reveal">
-  <div class="cinema-section-inner">
-    <div class="cinema-eyebrow">Recently Watched</div>
-    <h2 class="cinema-heading">Current <em>dispatches</em></h2>
-    <div class="recent-grid" id="recentFilmsGrid"></div>
-  </div>
-</section>
-
-<div class="rain-divider"></div>
-
-<!-- ── DIRECTOR BLOBS ── -->
-<section class="cinema-section reveal">
-  <div class="cinema-section-inner">
-    <div class="cinema-eyebrow">Spotlight</div>
-    <h2 class="cinema-heading">Six <em>visions</em> that haunt me</h2>
-    <div class="director-tabs">
-
-      <!-- Denis Villeneuve -->
-      <div class="dir-blob dv-blob reveal">
-        <div class="dir-blob-bg" style="background-image:url('https://static1.moviewebimages.com/wordpress/wp-content/uploads/2022/01/Blade-Runner-Still-03.jpg')"></div>
-        <div class="dir-blob-content">
-          <div class="dir-blob-label">Director Profile · 01</div>
-          <h3 class="dir-blob-name">Denis <em>Villeneuve</em></h3>
-          <p class="dir-blob-body">
-            Villeneuve constructs cinema as a meditative encounter with the sublime, vast, slow, vertiginous. Where other directors rush to explain, he lingers in the liminal. From the haunted ambiguity of <em>Incendies</em> to the geological patience of <em>Dune</em>, his frames breathe with a kind of cosmic dread. He understands that silence is its own dialogue, and that the most devastating revelations arrive not with a bang but with a held breath. His aesthetic is ruthlessly architectural — every scene a cathedral, every cut a door closing on something irretrievably lost.
-          </p>
-          <div class="dir-slideshow">
-            <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/8/8e/Dune_%282021_film%29.jpg" alt="Dune" title="Dune (2021)">
-            <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/9/9b/Blade_Runner_2049_poster.png" alt="Blade Runner 2049" title="Blade Runner 2049">
-            <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/d/df/Arrival%2C_Movie_Poster.jpg" alt="Arrival" title="Arrival">
-            <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/a/a0/Incendies.jpg" alt="Incendies" title="Incendies">
-            <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/4/4b/Sicario_poster.jpg" alt="Sicario" title="Sicario">
-          </div>
-          <div class="dir-films-list">
-            <span class="dir-film-tag">Dune: Part One</span>
-            <span class="dir-film-tag">Dune: Part Two</span>
-            <span class="dir-film-tag">Blade Runner 2049</span>
-            <span class="dir-film-tag">Arrival</span>
-            <span class="dir-film-tag">Incendies</span>
-            <span class="dir-film-tag">Sicario</span>
-            <span class="dir-film-tag">Enemy</span>
-            <span class="dir-film-tag">Prisoners</span>
-          </div>
-        </div>
+  <!-- Outbound-Only Dense ASCII HAL 9000 Loading Screen -->
+  <div id="hal-transition-veil" role="status" aria-live="polite">
+    <div class="hal-inner">
+      <canvas id="hal-ascii-canvas" width="572" height="680" aria-hidden="true"></canvas>
+      <div class="hal-caption">"Hey, Dave. I can do this!"</div>
+      <div class="hal-track" aria-hidden="true">
+        <div class="hal-bar" id="hal-bar"></div>
       </div>
-
-      <!-- Wong Kar-wai -->
-      <div class="dir-blob wkw-blob reveal">
-        <div class="dir-blob-bg" style="background-image:url('https://tse2.mm.bing.net/th/id/OIP.8Q80kJp4s58z5ZK_60ZJMgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3')"></div>
-        <div class="dir-blob-content">
-          <div class="dir-blob-label">Director Profile · 02</div>
-          <h3 class="dir-blob-name">Wong <em>Kar-wai</em></h3>
-          <p class="dir-blob-body">
-            Wong Kar-wai is a poet of urban solitude. His films are made of rain and neon, of faces glimpsed in passing, of loves that exist only in the amber light of a Hong Kong corridor. He shoots without scripts, improvising entire films from pure feeling, often rewriting a movie in the edit. The step-printing blur, Doyle's swooning handheld, the obsessive calendrical timestamps; everything conspires to make you feel time as a physical weight. To watch <em>In the Mood for Love</em> or <em>Happy Together</em> is to be homesick for a place you have never been, for a love you have never had.
-          </p>
-          <div class="dir-slideshow">
-            <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/4/45/In_the_Mood_for_Love_movie.jpg" alt="In the Mood for Love">
-            <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/c/c0/Chungking_Express.jpg" alt="Chungking Express">
-            <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/a/a3/2046_movie.jpg" alt="2046">
-            <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/d/d1/Happy_Together_poster.jpg" alt="Happy Together">
-            <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/0/04/Fallen-Angels-Poster.jpg" alt="Fallen Angels">
-          </div>
-          <div class="dir-films-list">
-            <span class="dir-film-tag">In the Mood for Love</span>
-            <span class="dir-film-tag">Chungking Express</span>
-            <span class="dir-film-tag">2046</span>
-            <span class="dir-film-tag">Happy Together</span>
-            <span class="dir-film-tag">Fallen Angels</span>
-            <span class="dir-film-tag">Days of Being Wild</span>
-            <span class="dir-film-tag">The Grandmaster</span>
-          </div>
-        </div>
-      </div>
-<!-- Stanley Kubrick -->
-<div class="dir-blob kubrick-blob reveal">
-  <div class="dir-blob-bg" style="background-image:url('https://www.highsnobiety.com/static-assets/thumbor/ioVjtPkxim3r-apJ2YdxveJ6Nho=/1200x800/www.highsnobiety.com/static-assets/wp-content/uploads/2016/08/01164557/kubrick-style-main.jpg')"></div>
-  <div class="dir-blob-content">
-    <div class="dir-blob-label">Director Profile · 03</div>
-    <h3 class="dir-blob-name">Stanley <em>Kubrick</em></h3>
-    <p class="dir-blob-body">
-      Kubrick is the cinema's supreme perfectionist: a man who once shot a single scene 127 times, who relit an entire set because a shadow fell two inches wrong. But the obsession was never vanity; it was in service of something genuinely terrifying: the idea that human beings are fundamentally irrational creatures dressed in the costume of reason. From the bone-to-spacecraft cut of <em>2001</em> to the hedge maze of <em>The Shining</em> to the parade-ground geometry of <em>Full Metal Jacket</em>, his films share a cold, clinical gaze that implicates the viewer in whatever horror unfolds. He made genre films that destroyed their genres from within. He asked, without flinching, whether we deserve to survive.
-    </p>
-    <div class="dir-slideshow">
-      <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/1/11/2001_A_Space_Odyssey_%281968%29.png" alt="2001: A Space Odyssey">
-      <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/1/1d/The_Shining_%281980%29_U.K._release_poster_-_The_tide_of_terror_that_swept_America_IS_HERE.jpg" alt="The Shining">
-      <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/7/73/A_Clockwork_Orange_%281971%29.png" alt="A Clockwork Orange">
-      <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/9/99/Full_Metal_Jacket_poster.jpg" alt="Full Metal Jacket">
-      <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/e/e6/Dr._Strangelove_poster.jpg" alt="Dr. Strangelove">
-    </div>
-    <div class="dir-films-list">
-      <span class="dir-film-tag">2001: A Space Odyssey</span>
-      <span class="dir-film-tag">The Shining</span>
-      <span class="dir-film-tag">A Clockwork Orange</span>
-      <span class="dir-film-tag">Full Metal Jacket</span>
-      <span class="dir-film-tag">Dr. Strangelove</span>
-      <span class="dir-film-tag">Barry Lyndon</span>
-      <span class="dir-film-tag">Eyes Wide Shut</span>
-      <span class="dir-film-tag">Paths of Glory</span>
+      <div class="hal-route-label" id="hal-route-label">REDIRECTING</div>
     </div>
   </div>
-</div>
 
-<!-- Andrei Tarkovsky -->
-<div class="dir-blob tarkovsky-blob reveal">
-  <div class="dir-blob-bg" style="background-image:url('https://wondersinthedark.files.wordpress.com/2021/07/ivans-childhood-8.jpg')"></div>
-  <div class="dir-blob-content">
-    <div class="dir-blob-label">Director Profile · 04</div>
-    <h3 class="dir-blob-name">Andrei <em>Tarkovsky</em></h3>
-    <p class="dir-blob-body">
-      Tarkovsky believed cinema was the only art form capable of sculpting time itself, not representing it, but physically shaping its texture, weight, and passage. His films move like memory: slowly, associatively, with the logic of dreams rather than plots. Water runs through everything: over floors, through ceilings, across faces, as if the material world is slowly dissolving back into something primordial. <em>Stalker</em> is the most precise film ever made about faith and doubt. <em>Andrei Rublev</em> is a meditation on art's survival through catastrophe. <em>Solaris</em> asks whether we can ever truly encounter anything beyond the projections of our own longing. To watch Tarkovsky is to be reminded that cinema, at its most serious, is a form of prayer.
-    </p>
-    <div class="dir-slideshow">
-      <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/d/d4/Stalker_poster.jpg" alt="Stalker">
-      <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/5/54/Solyaris_ussr_poster.jpg" alt="Solaris">
-      <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/a/ae/Andrei_Rublev_Russian_poster.jpg" alt="Andrei Rublev">
-      <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/6/64/Mirror_%281975_film%29_original_poster.jpg" alt="The Mirror">
-      <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/2/28/Nostalghia_1983_Italian_poster.jpeg" alt="Nostalghia">
-    </div>
-    <div class="dir-films-list">
-      <span class="dir-film-tag">Stalker</span>
-      <span class="dir-film-tag">Solaris</span>
-      <span class="dir-film-tag">Andrei Rublev</span>
-      <span class="dir-film-tag">The Mirror</span>
-      <span class="dir-film-tag">Nostalghia</span>
-      <span class="dir-film-tag">The Sacrifice</span>
-      <span class="dir-film-tag">Ivan's Childhood</span>
-    </div>
-  </div>
-</div>
-      <!-- Akira (Otomo) -->
-      <div class="dir-blob akira-blob reveal">
-        <div class="dir-blob-bg" style="background-image:url('https://wallpapers.com/images/hd/akira-background-ooda7y1vafi5ew6k.jpg')"></div>
-        <div class="dir-blob-content">
-          <div class="dir-blob-label">Special Study · 01</div>
-          <h3 class="dir-blob-name">The Beauty of <em>Akira</em></h3>
-          <p class="dir-blob-body">
-            Katsuhiro Otomo's <em>Akira</em> (1988) is not merely an animated film rather a tectonic event in the history of cinema. Hand-drawn at 24fps with 327 distinct shades of colour, 2212 shots, and lip-sync dialogue recorded before animation (the opposite of usual anime practice), it represents a level of craftsmanship that may never be replicated. Neo-Tokyo is a living organism of societal collapse, government conspiracy, and youth rage. The film's final act, as Tetsuo's body unravels into organic horror, remains the most disturbing and genuinely affecting sequence in animation history. It is simultaneously a punk rock manifesto and a meditation on the atomic sublime.
-          </p>
-          <div class="dir-slideshow">
-            <img class="dir-slide-img" src="https://i.pinimg.com/736x/ff/59/f1/ff59f1d7bf6d07647bafdf9a366cee36.jpg" alt="Akira">
-            <img class="dir-slide-img" src="https://tse1.mm.bing.net/th/id/OIP.ackWG4ZrTMuoEonuXc-C_wHaD-?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Neo-Tokyo">
-            <img class="dir-slide-img" src="https://tse2.mm.bing.net/th/id/OIP.7X3_-qjucF31tj-CSOYaEQAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Akira bike scene">
-          </div>
-          <div class="dir-films-list">
-            <span class="dir-film-tag">2212 shots</span>
-            <span class="dir-film-tag">327 color shades</span>
-            <span class="dir-film-tag">24fps hand-drawn</span>
-            <span class="dir-film-tag">Neo-Tokyo</span>
-            <span class="dir-film-tag">Manga (1982–1990)</span>
-            <span class="dir-film-tag">Pre-recorded dialogue</span>
-          </div>
+  <!-- Main Page Stage -->
+  <div id="page-stage">
+    <!-- TOP NAVIGATION -->
+    <header class="cinema-nav">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <a href="/interests/" class="ui-btn nav-crumb-btn mag-target" data-mag="3.5" data-transition-label="RETURNING TO INTERESTS">
+            &larr; Interests
+          </a>
+          <span class="nav-sep">/</span>
+          <a href="/home/" class="ui-btn nav-crumb-btn mag-target" data-mag="3.5" data-transition-label="OPENING HOME">
+            Home
+          </a>
+        </div>
+
+        <span class="nav-center-mark" aria-hidden="true">電影之愛</span>
+
+        <div class="nav-clock" aria-label="Local time">
+          <span class="nav-clock-time" id="cinemaTime">--:--:--</span>
+          <span class="nav-clock-date" id="cinemaDate">---</span>
         </div>
       </div>
+    </header>
 
-      <!-- Akira Kurosawa -->
-      <div class="dir-blob kurosawa-blob reveal">
-        <div class="dir-blob-bg" style="background-image:url('https://m.media-amazon.com/images/M/MV5BZGRlYTBiMDQtOTA4OC00YzkyLTljN2YtMDAzYzM1NzVlMGMyXkEyXkFqcGc@._V1_.jpg')"></div>
-        <div class="dir-blob-content">
-          <div class="dir-blob-label">Director Profile · 05</div>
-          <h3 class="dir-blob-name">Akira <em>Kurosawa</em></h3>
-          <p class="dir-blob-body">
-            Kurosawa is cinema's greatest teacher. His films are lessons in how light becomes moral weight, how rain becomes grief, how the movement of bodies through space can express the entire tragedy of the human condition. He invented the grammar that everyone else borrowed: the telephoto compression, the weather as emotional climate, the psychological depth of ensemble. <em>Seven Samurai</em> contains every action film ever made. <em>Rashomon</em> contains every philosophical thriller. <em>Ran</em> contains all of Shakespeare. He filmed the world as if it had never been filmed before, and it is impossible to watch him without feeling both humbled and electrified.
-          </p>
-          <div class="dir-slideshow">
-            <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/c/c8/Seven_Samurai_Poster.png" alt="Seven Samurai">
-            <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Rashomon_poster.jpg/500px-Rashomon_poster.jpg" alt="Rashomon">
-            <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/f/f2/Kuroran.jpg" alt="Ran">
-            <img class="dir-slide-img" src="https://upload.wikimedia.org/wikipedia/en/7/74/Yojimbo_film_poster.jpg" alt="Yojimbo">
-            <img class="dir-slide-img" src="https://image.tmdb.org/t/p/original/5S6gO0NyRp3y18LIA3dDSpsrS2A.jpg" alt="High and Low">
-          </div>
-          <div class="dir-films-list">
-            <span class="dir-film-tag">Seven Samurai</span>
-            <span class="dir-film-tag">Rashomon</span>
-            <span class="dir-film-tag">Ran</span>
-            <span class="dir-film-tag">Yojimbo</span>
-            <span class="dir-film-tag">Ikiru</span>
-            <span class="dir-film-tag">Kagemusha</span>
-            <span class="dir-film-tag">High and Low</span>
-            <span class="dir-film-tag">Stray Dog</span>
+    <main class="page-shell">
+      <!-- HERO SHEET -->
+      <section class="glass-sheet hero-sheet">
+        <div class="hero-meta-tag">35mm &middot; letterbox &middot; 24fps</div>
+        <h1 class="hero-title">
+          <em>Cinema</em>
+          <span class="hero-cjk">電影之愛</span>
+        </h1>
+        <p class="hero-tagline">
+          "The most beautiful things in life are useless: peacocks and lilies for instance, and films."
+          <span class="hero-tagline-cite">after John Ruskin</span>
+        </p>
+        <div class="hero-actions">
+          <a href="https://boxd.it/3eINx" target="_blank" rel="noopener noreferrer" class="ui-btn is-primary mag-target" data-mag="4.5">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.663 14.426c.085.08.17.161.253.241l-.02-.018C8.811 14.543 8.737 14.485 8.663 14.426z"/><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-2.47 13.787c-.67-.599-1.062-1.435-1.062-2.287 0-.52.155-1.024.448-1.464A5.51 5.51 0 0 1 8 10.5c0-3.038 2.462-5.5 5.5-5.5S19 7.462 19 10.5s-2.462 5.5-5.5 5.5c-.603 0-1.182-.098-1.722-.278-.266.225-.57.402-.9.522A3.48 3.48 0 0 1 9.53 15.787z"/></svg>
+            View on Letterboxd &nearr;
+          </a>
+          <a href="#favourites" class="ui-btn mag-target" data-mag="3.5">Favourites</a>
+          <a href="#recent" class="ui-btn mag-target" data-mag="3.5">Recent</a>
+          <a href="#directors" class="ui-btn mag-target" data-mag="3.5">Six Visions</a>
+          <a href="#trivia" class="ui-btn mag-target" data-mag="3.5">Trivia</a>
+        </div>
+      </section>
+
+      <!-- TRIVIA TICKER -->
+      <div class="glass-sheet ticker-sheet" aria-label="Cinema notes ticker">
+        <div class="ticker-track" id="triviaTrack"></div>
+      </div>
+
+      <!-- FAVOURITE FILMS -->
+      <section id="favourites" class="glass-sheet sheet-pad anchor-target reveal">
+        <div class="section-head-row">
+          <div>
+            <div class="eyebrow">Favourite Films</div>
+            <h2 class="section-title">Films that <em>changed</em> everything</h2>
           </div>
         </div>
-      </div>
+        <div class="films-grid" id="favFilmsGrid"></div>
+      </section>
 
-    </div><!-- /director-tabs -->
+      <!-- CHUNGKING EXPRESS QUOTE -->
+      <section class="glass-sheet quote-sheet reveal" aria-label="Quote from Chungking Express">
+        <blockquote>
+          "If memories could be canned, would they also have expiry dates? If so, I hope mine expire on a day I've long forgotten."
+        </blockquote>
+        <cite>Chungking Express, 1994 &middot; Wong Kar-wai</cite>
+      </section>
+
+      <!-- RECENTLY WATCHED -->
+      <section id="recent" class="glass-sheet sheet-pad anchor-target reveal">
+        <div class="section-head-row">
+          <div>
+            <div class="eyebrow">Recently Watched</div>
+            <h2 class="section-title">Current <em>dispatches</em></h2>
+          </div>
+        </div>
+        <div class="films-grid" id="recentFilmsGrid"></div>
+      </section>
+
+      <!-- SIX VISIONS / DIRECTOR PROFILES -->
+      <section id="directors" class="glass-sheet sheet-pad anchor-target reveal">
+        <div class="section-head-row">
+          <div>
+            <div class="eyebrow">Spotlight</div>
+            <h2 class="section-title">Six <em>visions</em> that haunt me</h2>
+          </div>
+        </div>
+
+        <div class="directors-grid">
+          <!-- 01. Denis Villeneuve -->
+          <article class="dir-card mag-target" data-mag="2.5">
+            <div class="dir-bg" style="background-image:url('https://static1.moviewebimages.com/wordpress/wp-content/uploads/2022/01/Blade-Runner-Still-03.jpg')"></div>
+            <div class="dir-content">
+              <div class="dir-label">Director Profile &middot; 01</div>
+              <h3 class="dir-name">Denis <em>Villeneuve</em></h3>
+              <p class="dir-body">
+                Villeneuve constructs cinema as a meditative encounter with the sublime, vast, slow, vertiginous. Where other directors rush to explain, he lingers in the liminal. From the haunted ambiguity of <em>Incendies</em> to the geological patience of <em>Dune</em>, his frames breathe with a kind of cosmic dread. He understands that silence is its own dialogue, and that the most devastating revelations arrive not with a bang but with a held breath. His aesthetic is ruthlessly architectural: every scene a cathedral, every cut a door closing on something irretrievably lost.
+              </p>
+              <div class="dir-strip">
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/8/8e/Dune_%282021_film%29.jpg" alt="Dune" title="Dune (2021)" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/9/9b/Blade_Runner_2049_poster.png" alt="Blade Runner 2049" title="Blade Runner 2049" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/d/df/Arrival%2C_Movie_Poster.jpg" alt="Arrival" title="Arrival" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/a/a0/Incendies.jpg" alt="Incendies" title="Incendies" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/4/4b/Sicario_poster.jpg" alt="Sicario" title="Sicario" loading="lazy" />
+              </div>
+              <div class="dir-tags">
+                <span class="dir-tag">Dune: Part One</span>
+                <span class="dir-tag">Dune: Part Two</span>
+                <span class="dir-tag">Blade Runner 2049</span>
+                <span class="dir-tag">Arrival</span>
+                <span class="dir-tag">Incendies</span>
+                <span class="dir-tag">Sicario</span>
+                <span class="dir-tag">Enemy</span>
+                <span class="dir-tag">Prisoners</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02. Wong Kar-wai -->
+          <article class="dir-card mag-target" data-mag="2.5">
+            <div class="dir-bg" style="background-image:url('https://tse2.mm.bing.net/th/id/OIP.8Q80kJp4s58z5ZK_60ZJMgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3')"></div>
+            <div class="dir-content">
+              <div class="dir-label">Director Profile &middot; 02</div>
+              <h3 class="dir-name">Wong <em>Kar-wai</em></h3>
+              <p class="dir-body">
+                Wong Kar-wai is a poet of urban solitude. His films are made of rain and neon, of faces glimpsed in passing, of loves that exist only in the amber light of a Hong Kong corridor. He shoots without scripts, improvising entire films from pure feeling, often rewriting a movie in the edit. The step-printing blur, Doyle's swooning handheld, the obsessive calendrical timestamps; everything conspires to make you feel time as a physical weight. To watch <em>In the Mood for Love</em> or <em>Happy Together</em> is to be homesick for a place you have never been, for a love you have never had.
+              </p>
+              <div class="dir-strip">
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/4/45/In_the_Mood_for_Love_movie.jpg" alt="In the Mood for Love" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/c/c0/Chungking_Express.jpg" alt="Chungking Express" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/a/a3/2046_movie.jpg" alt="2046" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/d/d1/Happy_Together_poster.jpg" alt="Happy Together" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/0/04/Fallen-Angels-Poster.jpg" alt="Fallen Angels" loading="lazy" />
+              </div>
+              <div class="dir-tags">
+                <span class="dir-tag">In the Mood for Love</span>
+                <span class="dir-tag">Chungking Express</span>
+                <span class="dir-tag">2046</span>
+                <span class="dir-tag">Happy Together</span>
+                <span class="dir-tag">Fallen Angels</span>
+                <span class="dir-tag">Days of Being Wild</span>
+                <span class="dir-tag">The Grandmaster</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03. Stanley Kubrick -->
+          <article class="dir-card mag-target" data-mag="2.5">
+            <div class="dir-bg" style="background-image:url('https://www.highsnobiety.com/static-assets/thumbor/ioVjtPkxim3r-apJ2YdxveJ6Nho=/1200x800/www.highsnobiety.com/static-assets/wp-content/uploads/2016/08/01164557/kubrick-style-main.jpg')"></div>
+            <div class="dir-content">
+              <div class="dir-label">Director Profile &middot; 03</div>
+              <h3 class="dir-name">Stanley <em>Kubrick</em></h3>
+              <p class="dir-body">
+                Kubrick is the cinema's supreme perfectionist: a man who once shot a single scene 127 times, who relit an entire set because a shadow fell two inches wrong. But the obsession was never vanity; it was in service of something genuinely terrifying: the idea that human beings are fundamentally irrational creatures dressed in the costume of reason. From the bone-to-spacecraft cut of <em>2001</em> to the hedge maze of <em>The Shining</em> to the parade-ground geometry of <em>Full Metal Jacket</em>, his films share a cold, clinical gaze that implicates the viewer in whatever horror unfolds. He made genre films that destroyed their genres from within. He asked, without flinching, whether we deserve to survive.
+              </p>
+              <div class="dir-strip">
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/1/11/2001_A_Space_Odyssey_%281968%29.png" alt="2001: A Space Odyssey" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/1/1d/The_Shining_%281980%29_U.K._release_poster_-_The_tide_of_terror_that_swept_America_IS_HERE.jpg" alt="The Shining" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/7/73/A_Clockwork_Orange_%281971%29.png" alt="A Clockwork Orange" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/9/99/Full_Metal_Jacket_poster.jpg" alt="Full Metal Jacket" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/e/e6/Dr._Strangelove_poster.jpg" alt="Dr. Strangelove" loading="lazy" />
+              </div>
+              <div class="dir-tags">
+                <span class="dir-tag">2001: A Space Odyssey</span>
+                <span class="dir-tag">The Shining</span>
+                <span class="dir-tag">A Clockwork Orange</span>
+                <span class="dir-tag">Full Metal Jacket</span>
+                <span class="dir-tag">Dr. Strangelove</span>
+                <span class="dir-tag">Barry Lyndon</span>
+                <span class="dir-tag">Eyes Wide Shut</span>
+                <span class="dir-tag">Paths of Glory</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04. Andrei Tarkovsky -->
+          <article class="dir-card mag-target" data-mag="2.5">
+            <div class="dir-bg" style="background-image:url('https://wondersinthedark.files.wordpress.com/2021/07/ivans-childhood-8.jpg')"></div>
+            <div class="dir-content">
+              <div class="dir-label">Director Profile &middot; 04</div>
+              <h3 class="dir-name">Andrei <em>Tarkovsky</em></h3>
+              <p class="dir-body">
+                Tarkovsky believed cinema was the only art form capable of sculpting time itself, not representing it, but physically shaping its texture, weight, and passage. His films move like memory: slowly, associatively, with the logic of dreams rather than plots. Water runs through everything: over floors, through ceilings, across faces, as if the material world is slowly dissolving back into something primordial. <em>Stalker</em> is the most precise film ever made about faith and doubt. <em>Andrei Rublev</em> is a meditation on art's survival through catastrophe. <em>Solaris</em> asks whether we can ever truly encounter anything beyond the projections of our own longing. To watch Tarkovsky is to be reminded that cinema, at its most serious, is a form of prayer.
+              </p>
+              <div class="dir-strip">
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/d/d4/Stalker_poster.jpg" alt="Stalker" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/5/54/Solyaris_ussr_poster.jpg" alt="Solaris" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/a/ae/Andrei_Rublev_Russian_poster.jpg" alt="Andrei Rublev" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/6/64/Mirror_%281975_film%29_original_poster.jpg" alt="The Mirror" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/2/28/Nostalghia_1983_Italian_poster.jpeg" alt="Nostalghia" loading="lazy" />
+              </div>
+              <div class="dir-tags">
+                <span class="dir-tag">Stalker</span>
+                <span class="dir-tag">Solaris</span>
+                <span class="dir-tag">Andrei Rublev</span>
+                <span class="dir-tag">The Mirror</span>
+                <span class="dir-tag">Nostalghia</span>
+                <span class="dir-tag">The Sacrifice</span>
+                <span class="dir-tag">Ivan's Childhood</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Special Study 01: The Beauty of Akira -->
+          <article class="dir-card mag-target" data-mag="2.5">
+            <div class="dir-bg" style="background-image:url('https://wallpapers.com/images/hd/akira-background-ooda7y1vafi5ew6k.jpg')"></div>
+            <div class="dir-content">
+              <div class="dir-label">Special Study &middot; 01</div>
+              <h3 class="dir-name">The Beauty of <em>Akira</em></h3>
+              <p class="dir-body">
+                Katsuhiro Otomo's <em>Akira</em> (1988) is not merely an animated film rather a tectonic event in the history of cinema. Hand-drawn at 24fps with 327 distinct shades of colour, 2212 shots, and lip-sync dialogue recorded before animation (the opposite of usual anime practice), it represents a level of craftsmanship that may never be replicated. Neo-Tokyo is a living organism of societal collapse, government conspiracy, and youth rage. The film's final act, as Tetsuo's body unravels into organic horror, remains the most disturbing and genuinely affecting sequence in animation history. It is simultaneously a punk rock manifesto and a meditation on the atomic sublime.
+              </p>
+              <div class="dir-strip">
+                <img class="dir-thumb" src="https://i.pinimg.com/736x/ff/59/f1/ff59f1d7bf6d07647bafdf9a366cee36.jpg" alt="Akira" loading="lazy" />
+                <img class="dir-thumb" src="https://tse1.mm.bing.net/th/id/OIP.ackWG4ZrTMuoEonuXc-C_wHaD-?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Neo-Tokyo" loading="lazy" />
+                <img class="dir-thumb" src="https://tse2.mm.bing.net/th/id/OIP.7X3_-qjucF31tj-CSOYaEQAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Akira bike scene" loading="lazy" />
+              </div>
+              <div class="dir-tags">
+                <span class="dir-tag">2212 shots</span>
+                <span class="dir-tag">327 color shades</span>
+                <span class="dir-tag">24fps hand-drawn</span>
+                <span class="dir-tag">Neo-Tokyo</span>
+                <span class="dir-tag">Manga (1982-1990)</span>
+                <span class="dir-tag">Pre-recorded dialogue</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05. Akira Kurosawa -->
+          <article class="dir-card mag-target" data-mag="2.5">
+            <div class="dir-bg" style="background-image:url('https://m.media-amazon.com/images/M/MV5BZGRlYTBiMDQtOTA4OC00YzkyLTljN2YtMDAzYzM1NzVlMGMyXkEyXkFqcGc@._V1_.jpg')"></div>
+            <div class="dir-content">
+              <div class="dir-label">Director Profile &middot; 05</div>
+              <h3 class="dir-name">Akira <em>Kurosawa</em></h3>
+              <p class="dir-body">
+                Kurosawa is cinema's greatest teacher. His films are lessons in how light becomes moral weight, how rain becomes grief, how the movement of bodies through space can express the entire tragedy of the human condition. He invented the grammar that everyone else borrowed: the telephoto compression, the weather as emotional climate, the psychological depth of ensemble. <em>Seven Samurai</em> contains every action film ever made. <em>Rashomon</em> contains every philosophical thriller. <em>Ran</em> contains all of Shakespeare. He filmed the world as if it had never been filmed before, and it is impossible to watch him without feeling both humbled and electrified.
+              </p>
+              <div class="dir-strip">
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/c/c8/Seven_Samurai_Poster.png" alt="Seven Samurai" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Rashomon_poster.jpg/500px-Rashomon_poster.jpg" alt="Rashomon" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/f/f2/Kuroran.jpg" alt="Ran" loading="lazy" />
+                <img class="dir-thumb" src="https://upload.wikimedia.org/wikipedia/en/7/74/Yojimbo_film_poster.jpg" alt="Yojimbo" loading="lazy" />
+                <img class="dir-thumb" src="https://image.tmdb.org/t/p/original/5S6gO0NyRp3y18LIA3dDSpsrS2A.jpg" alt="High and Low" loading="lazy" />
+              </div>
+              <div class="dir-tags">
+                <span class="dir-tag">Seven Samurai</span>
+                <span class="dir-tag">Rashomon</span>
+                <span class="dir-tag">Ran</span>
+                <span class="dir-tag">Yojimbo</span>
+                <span class="dir-tag">Ikiru</span>
+                <span class="dir-tag">Kagemusha</span>
+                <span class="dir-tag">High and Low</span>
+                <span class="dir-tag">Stray Dog</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FILM TRIVIA -->
+      <section id="trivia" class="glass-sheet sheet-pad anchor-target reveal">
+        <div class="section-head-row">
+          <div>
+            <div class="eyebrow">Film Trivia</div>
+            <h2 class="section-title">Things you might not <em>know</em></h2>
+          </div>
+        </div>
+        <div class="trivia-grid" id="triviaGrid"></div>
+      </section>
+
+      <!-- FINAL QUOTE -->
+      <section class="glass-sheet quote-sheet reveal" aria-label="Quote from Christopher Doyle">
+        <blockquote>
+          "I used to think that there was only one way of looking at a light. But then I realized there were different kinds of light at different times of day."
+        </blockquote>
+        <cite>Christopher Doyle, cinematographer &middot; In the Mood for Love</cite>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="glass-sheet site-footer">
+        <a href="/" class="footer-logo" data-transition-label="ENTERING 3D OBSERVATORY">S<span>.</span>Ganguly</a>
+        <span class="footer-copy">Cinema / Letters / Light</span>
+        <ul class="footer-links">
+          <li><a href="https://boxd.it/3eINx" target="_blank" rel="noopener noreferrer" class="ui-btn mag-target" data-mag="3">Letterboxd &nearr;</a></li>
+          <li><a href="/research/" class="ui-btn mag-target" data-mag="3">Research</a></li>
+          <li><a href="/contact/" class="ui-btn mag-target" data-mag="3">Contact</a></li>
+        </ul>
+      </footer>
+    </main>
   </div>
-</section>
 
-<div class="rain-divider"></div>
+  <!-- =========================================================================
+       DREAMY RAINY ASCII ENGINE, MAGNETIC PHYSICS, CONTENT & HAL 9000 LOADER
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
 
-<!-- ── TRIVIA ── -->
-<section class="cinema-section reveal">
-  <div class="cinema-section-inner">
-    <div class="cinema-eyebrow">Film Trivia</div>
-    <h2 class="cinema-heading">Things you might not <em>know</em></h2>
-    <div class="trivia-grid" id="triviaGrid"></div>
-  </div>
-</section>
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-<div class="rain-divider"></div>
+      /* -----------------------------------------------------------------------
+         1. FILM & TRIVIA DATA (ALL CONTENT PRESERVED, ZERO EM-DASHES)
+         ----------------------------------------------------------------------- */
+      const FAVE_FILMS = [
+        {
+          title: '2001: A Space Odyssey',
+          year: '1968',
+          dir: 'Stanley Kubrick',
+          stars: 5,
+          half: false,
+          poster: 'https://upload.wikimedia.org/wikipedia/en/1/11/2001_A_Space_Odyssey_%281968%29.png',
+          tag: 'ALL-TIME #1',
+          synopsis: "An enigmatic black monolith appears at the dawn of humanity, triggering an evolutionary leap. Millennia later, the discovery of a similar artefact on the Moon sends a mission to Jupiter, attended by the quietly lethal AI, HAL 9000. Kubrick's supreme achievement transforms science fiction into a silent symphony of light, space, and existential terror. Beyond allegory; beyond genre."
+        },
+        {
+          title: 'Memories of Murder',
+          year: '2003',
+          dir: 'Bong Joon-ho',
+          stars: 5,
+          half: false,
+          poster: 'https://upload.wikimedia.org/wikipedia/en/0/01/Salinui-chueok-south-korean-movie-poster-md.jpg',
+          tag: 'ALL-TIME #2',
+          synopsis: "South Korea's first serial killings, 1986. Two detectives, one local, one from Seoul, circle each other and a faceless killer in the rice-paddy dark. Bong's most controlled film pulses with frustration, black comedy, and genuine horror. The final shot is one of cinema's most devastating stares into the abyss, a direct confrontation with the viewer that asks: did you see him?"
+        },
+        {
+          title: 'Everything Everywhere All at Once',
+          year: '2022',
+          dir: 'Daniels',
+          stars: 5,
+          half: false,
+          poster: 'https://m.media-amazon.com/images/M/MV5BYTdiOTIyZTQtNmQ1OS00NjZlLWIyMTgtYzk5Y2M3ZDVmMDk1XkEyXkFqcGdeQXVyMTAzMDg4NzU0._V1_FMjpg_UX400.jpg',
+          tag: 'ALL-TIME #3',
+          synopsis: 'A Chinese-American laundromat owner is swept into a multiverse conspiracy and discovers she alone can save existence. Disguised as absurdist chaos, this is a film of extraordinary emotional precision: a mother-daughter love story about nihilism, immigrant exhaustion, and the radical act of choosing tenderness in the face of meaninglessness. The bagel is the universe. The googly eyes are grace.'
+        },
+        {
+          title: 'Before Sunset',
+          year: '2004',
+          dir: 'Richard Linklater',
+          stars: 5,
+          half: false,
+          poster: 'https://upload.wikimedia.org/wikipedia/en/d/d1/Before_Sunset_poster.jpg',
+          tag: 'ALL-TIME #4',
+          synopsis: 'Nine years after a chance meeting on a Vienna train, Jesse and Céline walk through Paris for eighty minutes. Nothing happens. Everything happens. Linklater films a real-time conversation as though the fate of the world depends on each unfinished sentence. The film ends before it ends, on a gesture and a line so perfect that to describe it would be criminal. The most romantic film ever made about regret.'
+        }
+      ];
 
-<!-- ── FINAL WKW QUOTE ── -->
-<div class="wkw-quote">
-  <blockquote>
-    "I used to think that there was only one way of looking at a light. But then I realized there were different kinds of light at different times of day."
-  </blockquote>
-  <cite>— Christopher Doyle, cinematographer · In the Mood for Love</cite>
-</div>
+      const RECENT_FILMS = [
+        {
+          title: 'Bugonia',
+          year: '2025',
+          dir: 'John Cho',
+          stars: 3,
+          half: false,
+          poster: 'https://upload.wikimedia.org/wikipedia/en/2/27/Bugonia_film_poster.jpg',
+          tag: 'RECENT',
+          synopsis: "A corporate heir and his friend become convinced that their company's CEO is an alien controlling humanity through a mysterious phone line. A darkly comic sci-fi satire about tech obsession, conspiracy thinking, and the lengths people go to believe in something. Stylish but slightly uneven. The premise outshines the execution."
+        },
+        {
+          title: 'Project Hail Mary',
+          year: '2025',
+          dir: 'Phil Lord & Chris Miller',
+          stars: 4,
+          half: true,
+          poster: 'https://upload.wikimedia.org/wikipedia/en/3/3b/Project_Hail_Mary_poster.jpg',
+          tag: 'RECENT',
+          synopsis: "An astronaut wakes alone on a ship millions of miles from Earth with no memory of his mission. Andy Weir's propulsive novel translated into pure cinematic joy: a film about the ecstasy of scientific problem-solving and an unexpected friendship across species. Ryan Gosling is luminous. The film earns every emotional beat it reaches for."
+        },
+        {
+          title: 'One Battle After Another',
+          year: '2025',
+          dir: 'Paul Thomas Anderson',
+          stars: 4,
+          half: false,
+          poster: 'https://upload.wikimedia.org/wikipedia/en/5/5d/One_Battle_After_Another.jpg',
+          tag: 'RECENT',
+          synopsis: "PTA returns with another deep dive into California mythology, this one a sun-drenched saga of men in conflict, loyalty tested by time and circumstance. Leonardo DiCaprio gives a career-defining turn as a figure caught between violence and tenderness. Anderson's camera, as always, watches everything without blinking."
+        },
+        {
+          title: 'Marty Supreme',
+          year: '2025',
+          dir: 'Josh Safdie',
+          stars: 5,
+          half: false,
+          poster: 'https://upload.wikimedia.org/wikipedia/en/b/ba/Marty_Supreme_poster.jpg',
+          tag: 'RECENT 5/5',
+          synopsis: "Timothée Chalamet plays a table tennis prodigy burning through the 1970s New York underground with the ferocity of a comet. Josh Safdie's solo debut is a seismic portrait of obsession, masculinity, and the unbearable lightness of talent. Electrifying pacing, a stunning period evocation, and a central performance of shocking physical and emotional commitment."
+        }
+      ];
 
-<!-- ── FOOTER ── -->
-<footer>
-  <div class="footer-inner">
-    <a href="/" class="footer-logo">S<span>.</span>Ganguly</a>
-    <span class="footer-copy">Cinema / Letters / Light</span>
-    <ul class="footer-links">
-      <li><a href="https://boxd.it/3eINx" target="_blank">Letterboxd</a></li>
-      <li><a href="/research/">Research</a></li>
-      <li><a href="/contact/">Contact</a></li>
-    </ul>
-  </div>
-</footer>
+      const TRIVIA = [
+        { q: 'Why does 2001 have no dialogue for the first 25 minutes?', a: "Kubrick felt that human speech would trivialise the cosmic scope of the Dawn of Man sequence. The film's first spoken word arrives only after the bone-tool edit to the orbiting spacecraft." },
+        { q: "How many takes did Kubrick shoot for The Shining's hedge maze ending?", a: "Over 800 takes of Shelley Duvall's staircase scene were filmed, reportedly reducing Duvall to tears daily. Kubrick believed psychological exhaustion would produce authentic fear." },
+        { q: "How was Akira's colour palette achieved?", a: 'Toho commissioned 327 unique paint colours specifically for the film. The backgrounds alone required teams of over 50 painters. Each frame involved layers of cel animation lit from below on glass-topped light tables.' },
+        { q: 'Did Wong Kar-wai have a script for In the Mood for Love?', a: "No. The film was assembled from improvised footage over 15 months of shooting, largely without his cast knowing the final story. Christopher Doyle said they 'discovered the film in the dark' each night." },
+        { q: 'How long did Seven Samurai take to film?', a: '148 days over a year, an unprecedented length at the time. The rain in the final battle sequence was produced using fire hoses and dyed water. Kurosawa was meticulous to the point of being considered a madman.' },
+        { q: "What is the '2046' in Wong Kar-wai's film?", a: "The room number where the couple in In the Mood for Love conducted their affair, and also the year Hong Kong's 'one country, two systems' arrangement expires. A number haunted by nostalgia and political anxiety." },
+        { q: 'How did Bong Joon-ho find the final shot of Memories of Murder?', a: "The closing shot, a direct address to the camera, was Bong's own idea late in production. The actor was told only 'look into the lens and think about the person you fear most.' The result became one of cinema's most haunting endings." },
+        { q: "What do the monolith's dimensions mean in 2001?", a: "The monolith's proportions are 1:4:9, the squares of 1, 2, and 3. Kubrick intentionally left its purpose unexplained, believing any concrete interpretation would diminish the film's philosophical resonance." },
+        { q: 'Why was Blade Runner 2049 shot on film emulsion for some scenes?', a: "Villeneuve and Roger Deakins used practical elements (actual fire, dust, and water) to create the film's textures rather than CGI. The Las Vegas sequence's amber dust was real volcanic ash sprayed through sprinklers." }
+      ];
 
-<script>
-// ── DATA ──────────────────────────────────────────────
-const FAVE_FILMS = [
-  {
-    title: "2001: A Space Odyssey",
-    year: "1968",
-    dir: "Stanley Kubrick",
-    stars: 5,
-    half: false,
-    poster: "https://upload.wikimedia.org/wikipedia/en/1/11/2001_A_Space_Odyssey_%281968%29.png",
-    tag: "ALL-TIME #1",
-    synopsis: "An enigmatic black monolith appears at the dawn of humanity, triggering an evolutionary leap. Millennia later, the discovery of a similar artefact on the Moon sends a mission to Jupiter — attended by the quietly lethal AI, HAL 9000. Kubrick's supreme achievement transforms science fiction into a silent symphony of light, space, and existential terror. Beyond allegory; beyond genre."
-  },
-  {
-    title: "Memories of Murder",
-    year: "2003",
-    dir: "Bong Joon-ho",
-    stars: 5,
-    half: false,
-    poster: "https://upload.wikimedia.org/wikipedia/en/0/01/Salinui-chueok-south-korean-movie-poster-md.jpg",
-    tag: "ALL-TIME #2",
-    synopsis: "South Korea's first serial killings, 1986. Two detectives, one local, one from Seoul, circle each other and a faceless killer in the rice-paddy dark. Bong's most controlled film pulses with frustration, black comedy, and genuine horror. The final shot is one of cinema's most devastating stares into the abyss, a direct confrontation with the viewer that asks: did you see him?"
-  },
-  {
-    title: "Everything Everywhere All at Once",
-    year: "2022",
-    dir: "Daniels",
-    stars: 5,
-    half: false,
-    poster: "https://m.media-amazon.com/images/M/MV5BYTdiOTIyZTQtNmQ1OS00NjZlLWIyMTgtYzk5Y2M3ZDVmMDk1XkEyXkFqcGdeQXVyMTAzMDg4NzU0._V1_FMjpg_UX400.jpg",
-    tag: "ALL-TIME #3",
-    synopsis: "A Chinese-American laundromat owner is swept into a multiverse conspiracy and discovers she alone can save existence. Disguised as absurdist chaos, this is a film of extraordinary emotional precision: a mother-daughter love story about nihilism, immigrant exhaustion, and the radical act of choosing tenderness in the face of meaninglessness. The bagel is the universe. The googly eyes are grace."
-  },
-  {
-    title: "Before Sunset",
-    year: "2004",
-    dir: "Richard Linklater",
-    stars: 5,
-    half: false,
-    poster: "https://upload.wikimedia.org/wikipedia/en/d/d1/Before_Sunset_poster.jpg",
-    tag: "ALL-TIME #4",
-    synopsis: "Nine years after a chance meeting on a Vienna train, Jesse and Céline walk through Paris for eighty minutes. Nothing happens. Everything happens. Linklater films a real-time conversation as though the fate of the world depends on each unfinished sentence. The film ends before it ends, on a gesture and a line so perfect that to describe it would be criminal. The most romantic film ever made about regret."
-  }
-];
+      const TICKER_TRIVIA = [
+        "<span>FACT:</span> 2001's Star Gate sequence was created using slit-scan photography, a technique requiring weeks to film single minutes",
+        '<span>FACT:</span> Wong Kar-wai shot over 1,000 hours of footage for The Grandmaster, editing it down to 2 hours',
+        '<span>FACT:</span> Kurosawa was colourblind to certain hues and worked with a colour consultant for Ran',
+        "<span>FACT:</span> Akira was Japan's most expensive animated film when released at 1.1 billion yen",
+        '<span>FACT:</span> Denis Villeneuve spent over 5 years developing Dune before a single frame was shot',
+        "<span>FACT:</span> Memories of Murder is based on South Korea's first documented serial killer case, which remained unsolved for 33 years",
+        '<span>FACT:</span> In the Mood for Love has only one original piece of music; all other themes are borrowed from other films',
+        '<span>FACT:</span> Before Sunset was written partly by Ethan Hawke and Julie Delpy alongside Linklater, and they shared the Oscar nomination'
+      ];
 
-const RECENT_FILMS = [
-  {
-    title: "Bugonia",
-    year: "2025",
-    dir: "John Cho",
-    stars: 3,
-    half: false,
-    poster: "https://upload.wikimedia.org/wikipedia/en/2/27/Bugonia_film_poster.jpg",
-    tag: "RECENT",
-    synopsis: "A corporate heir and his friend become convinced that their company's CEO is an alien controlling humanity through a mysterious phone line. A darkly comic sci-fi satire about tech obsession, conspiracy thinking, and the lengths people go to believe in something. Stylish but slightly uneven. The premise outshines the execution."
-  },
-  {
-    title: "Project Hail Mary",
-    year: "2025",
-    dir: "Phil Lord & Chris Miller",
-    stars: 4,
-    half: true,
-    poster: "https://upload.wikimedia.org/wikipedia/en/3/3b/Project_Hail_Mary_poster.jpg",
-    tag: "RECENT",
-    synopsis: "An astronaut wakes alone on a ship millions of miles from Earth with no memory of his mission. Andy Weir's propulsive novel translated into pure cinematic joy: a film about the ecstasy of scientific problem-solving and an unexpected friendship across species. Ryan Gosling is luminous. The film earns every emotional beat it reaches for."
-  },
-  {
-    title: "One Battle After Another",
-    year: "2025",
-    dir: "Paul Thomas Anderson",
-    stars: 4,
-    half: false,
-    poster: "https://upload.wikimedia.org/wikipedia/en/5/5d/One_Battle_After_Another.jpg",
-    tag: "RECENT",
-    synopsis: "PTA returns with another deep dive into California mythology, this one a sun-drenched saga of men in conflict, loyalty tested by time and circumstance. Leonardo DiCaprio gives a career-defining turn as a figure caught between violence and tenderness. Anderson's camera, as always, watches everything without blinking."
-  },
-  {
-    title: "Marty Supreme",
-    year: "2025",
-    dir: "Josh Safdie",
-    stars: 5,
-    half: false,
-    poster: "https://upload.wikimedia.org/wikipedia/en/b/ba/Marty_Supreme_poster.jpg",
-    tag: "RECENT ★★★★★",
-    synopsis: "Timothée Chalamet plays a table tennis prodigy burning through the 1970s New York underground with the ferocity of a comet. Josh Safdie's solo debut is a seismic portrait of obsession, masculinity, and the unbearable lightness of talent. Electrifying pacing, a stunning period evocation, and a central performance of shocking physical and emotional commitment."
-  }
-];
+      function fallbackPoster(title) {
+        const clean = title.replace(/[<>&"]/g, '');
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480" viewBox="0 0 320 480"><rect width="320" height="480" fill="#12232d"/><rect x="14" y="14" width="292" height="452" fill="none" stroke="#4e7480" stroke-opacity="0.4"/><text x="160" y="240" fill="#95b2b8" font-family="Georgia,serif" font-size="18" text-anchor="middle">${clean}</text></svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
 
-const TRIVIA = [
-  { q: "Why does 2001 have no dialogue for the first 25 minutes?", a: "Kubrick felt that human speech would trivialise the cosmic scope of the Dawn of Man sequence. The film's first spoken word arrives only after the bone-tool edit to the orbiting spacecraft.", icon: "🎬" },
-  { q: "How many takes did Kubrick shoot for The Shining's hedge maze ending?", a: "Over 800 takes of Shelley Duvall's staircase scene were filmed, reportedly reducing Duvall to tears daily. Kubrick believed psychological exhaustion would produce authentic fear.", icon: "🎭" },
-  { q: "How was Akira's colour palette achieved?", a: "Toho commissioned 327 unique paint colours specifically for the film. The backgrounds alone required teams of over 50 painters. Each frame involved layers of cel animation lit from below on glass-topped light tables.", icon: "🎨" },
-  { q: "Did Wong Kar-wai have a script for In the Mood for Love?", a: "No. The film was assembled from improvised footage over 15 months of shooting, largely without his cast knowing the final story. Christopher Doyle said they 'discovered the film in the dark' each night.", icon: "🌆" },
-  { q: "How long did Seven Samurai take to film?", a: "148 days over a year — an unprecedented length at the time. The rain in the final battle sequence was produced using fire hoses and dyed water. Kurosawa was meticulous to the point of being considered a madman.", icon: "⚔️" },
-  { q: "What is the '2046' in Wong Kar-wai's film?", a: "The room number where the couple in In the Mood for Love conducted their affair, and also the year Hong Kong's 'one country, two systems' arrangement expires. A number haunted by nostalgia and political anxiety.", icon: "🏙️" },
-  { q: "How did Bong Joon-ho find the final shot of Memories of Murder?", a: "The closing shot, a direct address to the camera was Bong's own idea late in production. The actor was told only 'look into the lens and think about the person you fear most.' The result became one of cinema's most haunting endings.", icon: "👁️" },
-  { q: "What does the monolith's dimensions mean in 2001?", a: "The monolith's proportions are 1:4:9, the squares of 1, 2, and 3. Kubrick intentionally left its purpose unexplained, believing any concrete interpretation would diminish the film's philosophical resonance.", icon: "🌌" },
-  { q: "Why was Blade Runner 2049 shot on film emulsion for some scenes?", a: "Villeneuve and Roger Deakins used practical elements — actual fire, dust, and water — to create the film's textures rather than CGI. The Las Vegas sequence's amber dust was real volcanic ash sprayed through sprinklers.", icon: "🌅" }
-];
+      function renderStars(n, half) {
+        let s = '';
+        for (let i = 0; i < n; i++) s += '<span class="star">&#9733;</span>';
+        if (half) s += '<span class="half-star">&#189;</span>';
+        return `<div class="film-stars" aria-label="${n}${half ? '.5' : ''} out of 5 stars">${s}</div>`;
+      }
 
-const TICKER_TRIVIA = [
-  "<span>FACT:</span> 2001's Star Gate sequence was created using slit-scan photography a technique requiring weeks to film single minutes",
-  "<span>FACT:</span> Wong Kar-wai shot over 1,000 hours of footage for The Grandmaster, editing it down to 2 hours",
-  "<span>FACT:</span> Kurosawa was colourblind to certain hues and worked with a colour consultant for Ran",
-  "<span>FACT:</span> Akira was Japan's most expensive animated film when released ¥1.1 billion",
-  "<span>FACT:</span> Denis Villeneuve spent over 5 years developing Dune before a single frame was shot",
-  "<span>FACT:</span> Memories of Murder is based on South Korea's first documented serial killer case, which remained unsolved for 33 years",
-  "<span>FACT:</span> In the Mood for Love has only one original piece of music all other themes are borrowed from other films",
-  "<span>FACT:</span> Before Sunset was written partly by Ethan Hawke and Julie Delpy alongside Linklater they shared the Oscar nomination",
-];
+      function renderFilmCard(f) {
+        const fb = fallbackPoster(f.title);
+        return `
+          <article class="film-card mag-target" data-mag="2.5">
+            <div class="film-poster-well">
+              <img src="${f.poster}" alt="${f.title}" loading="lazy" onerror="this.onerror=null;this.src='${fb}';" />
+            </div>
+            <div class="film-body">
+              <div class="film-top-meta">
+                <span class="film-year-dir">${f.year} &middot; ${f.dir}</span>
+                ${f.tag ? `<span class="film-tag">${f.tag}</span>` : ''}
+              </div>
+              <h3 class="film-title">${f.title}</h3>
+              ${renderStars(f.stars, f.half)}
+              <p class="film-synopsis">${f.synopsis}</p>
+            </div>
+          </article>
+        `;
+      }
 
-// ── RENDER ────────────────────────────────────────────
-function stars(n, half) {
-  let s = '';
-  for (let i = 0; i < n; i++) s += '<span class="star">★</span>';
-  if (half) s += '<span class="half-star">½</span>';
-  return `<div class="film-stars">${s}</div>`;
-}
+      document.getElementById('favFilmsGrid').innerHTML = FAVE_FILMS.map(renderFilmCard).join('');
+      document.getElementById('recentFilmsGrid').innerHTML = RECENT_FILMS.map(renderFilmCard).join('');
 
-function renderFilmCard(f) {
-  return `
-    <div class="film-card reveal">
-      ${f.tag ? `<div class="film-card-tag">${f.tag}</div>` : ''}
-      <img src="${f.poster}" alt="${f.title}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x600/1c1c27/c8a96e?text=${encodeURIComponent(f.title)}'">
-      <div class="film-card-overlay">
-        <div class="film-card-year">${f.year} · ${f.dir}</div>
-        <div class="film-card-title">${f.title}</div>
-        ${stars(f.stars, f.half)}
-        <div class="film-card-synopsis">${f.synopsis}</div>
-      </div>
-    </div>`;
-}
+      document.getElementById('triviaGrid').innerHTML = TRIVIA.map((t, i) => `
+        <article class="trivia-card">
+          <div class="trivia-num">${String(i + 1).padStart(2, '0')} / ${String(TRIVIA.length).padStart(2, '0')}</div>
+          <h3 class="trivia-q">${t.q}</h3>
+          <p class="trivia-a">${t.a}</p>
+        </article>
+      `).join('');
 
-document.getElementById('favFilmsGrid').innerHTML = FAVE_FILMS.map(renderFilmCard).join('');
-document.getElementById('recentFilmsGrid').innerHTML = RECENT_FILMS.map(renderFilmCard).join('');
+      const track = document.getElementById('triviaTrack');
+      const doubled = [...TICKER_TRIVIA, ...TICKER_TRIVIA];
+      track.innerHTML = doubled.map((t) => `<div class="ticker-item">${t}</div>`).join('');
 
-// Trivia cards
-document.getElementById('triviaGrid').innerHTML = TRIVIA.map((t, i) => `
-  <div class="trivia-card reveal">
-    <div class="trivia-card-num">${String(i+1).padStart(2,'0')}</div>
-    <div class="trivia-card-icon">${t.icon}</div>
-    <div class="trivia-card-q">${t.q}</div>
-    <div class="trivia-card-a">${t.a}</div>
-  </div>`).join('');
+      /* -----------------------------------------------------------------------
+         2. LIVE CLOCK
+         ----------------------------------------------------------------------- */
+      const timeEl = document.getElementById('cinemaTime');
+      const dateEl = document.getElementById('cinemaDate');
 
-// Ticker
-const track = document.getElementById('triviaTrack');
-const doubled = [...TICKER_TRIVIA, ...TICKER_TRIVIA];
-track.innerHTML = doubled.map(t => `<div class="trivia-item">${t}</div>`).join('');
+      function updateClock() {
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2, '0');
+        const m = String(now.getMinutes()).padStart(2, '0');
+        const s = String(now.getSeconds()).padStart(2, '0');
+        timeEl.textContent = `${h}:${m}:${s}`;
+        const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+        const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+        dateEl.textContent = `${days[now.getDay()]} · ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
 
-// ── RAIN ──────────────────────────────────────────────
-const rain = document.getElementById('rainContainer');
-for (let i = 0; i < 30; i++) {
-  const drop = document.createElement('div');
-  drop.className = 'raindrop';
-  drop.style.left = Math.random() * 100 + '%';
-  drop.style.animationDuration = (2 + Math.random() * 4) + 's';
-  drop.style.animationDelay = (Math.random() * 5) + 's';
-  drop.style.height = (30 + Math.random() * 60) + 'px';
-  rain.appendChild(drop);
-}
+      /* -----------------------------------------------------------------------
+         3. DREAMY RAINY ASCII ENGINE (BLURRED BOKEH LAYER + CRISP DRIZZLE LAYER)
+         ----------------------------------------------------------------------- */
+      const blurCanvas = document.getElementById('rain-blur-canvas');
+      const crispCanvas = document.getElementById('rain-crisp-canvas');
+      const bCtx = blurCanvas ? blurCanvas.getContext('2d') : null;
+      const cCtx = crispCanvas ? crispCanvas.getContext('2d') : null;
 
-// ── CLOCK ─────────────────────────────────────────────
-function updateClock() {
-  const now = new Date();
-  const h = String(now.getHours()).padStart(2,'0');
-  const m = String(now.getMinutes()).padStart(2,'0');
-  const s = String(now.getSeconds()).padStart(2,'0');
-  document.getElementById('wkwTime').textContent = `${h}:${m}:${s}`;
-  const days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
-  const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-  document.getElementById('wkwDate').textContent = `${days[now.getDay()]} · ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
-}
-updateClock();
-setInterval(updateClock, 1000);
+      const RAIN_GLYPHS = ['|', ':', '.', '·', '¦', "'", ',', '/', '°', '`'];
+      const DREAM_GLYPHS = ['|', ':', '¦', '.', '·', '░', '▒', '/'];
 
+      let rW = 0, rH = 0, rDpr = 1;
+      let blurDrops = [];
+      let crispDrops = [];
+      let bokehOrbs = [];
+      let smoothWind = 0;
+      let targetWind = 0;
+      let rainLastTime = 0;
 
-// ── SCROLL REVEAL ─────────────────────────────────────
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
-}, { threshold: 0.08 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
+      function setupRain() {
+        if (!bCtx || !cCtx) return;
+        rW = window.innerWidth;
+        rH = window.innerHeight;
+        rDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        blurCanvas.width = Math.floor((rW + 24) * rDpr);
+        blurCanvas.height = Math.floor((rH + 24) * rDpr);
+        bCtx.setTransform(rDpr, 0, 0, rDpr, 0, 0);
+
+        crispCanvas.width = Math.floor(rW * rDpr);
+        crispCanvas.height = Math.floor(rH * rDpr);
+        cCtx.setTransform(rDpr, 0, 0, rDpr, 0, 0);
+
+        const isSmall = rW < 700;
+
+        // Soft distant city bokeh orbs (mostly cold LA teals, subtle Joi pink/violet reflections)
+        const orbCount = isSmall ? 8 : 14;
+        bokehOrbs = [];
+        const orbColors = [
+          'rgba(45, 92, 105, 0.22)',
+          'rgba(78, 116, 128, 0.16)',
+          'rgba(29, 65, 77, 0.24)',
+          'rgba(149, 178, 184, 0.1)',
+          'rgba(87, 76, 116, 0.16)',
+          'rgba(168, 86, 126, 0.11)',
+          'rgba(222, 121, 168, 0.08)'
+        ];
+        for (let i = 0; i < orbCount; i++) {
+          bokehOrbs.push({
+            x: Math.random() * rW,
+            y: Math.random() * rH,
+            r: 45 + Math.random() * 115,
+            vx: (Math.random() - 0.5) * 6,
+            vy: (Math.random() - 0.5) * 4,
+            col: orbColors[i % orbColors.length]
+          });
+        }
+
+        // Layer A: Dreamy soft-focus falling ASCII streaks
+        const bCount = isSmall ? 46 : 86;
+        blurDrops = [];
+        for (let i = 0; i < bCount; i++) {
+          const isJoi = Math.random() < 0.15;
+          blurDrops.push({
+            x: Math.random() * (rW + 24),
+            y: Math.random() * (rH + 24),
+            len: 5 + Math.floor(Math.random() * 7),
+            speed: 55 + Math.random() * 85,
+            size: 13 + Math.random() * 5,
+            alpha: isJoi ? (0.12 + Math.random() * 0.14) : (0.14 + Math.random() * 0.22),
+            isJoi,
+            glyph: DREAM_GLYPHS[i % DREAM_GLYPHS.length],
+            shiftPhase: Math.random() * 10
+          });
+        }
+
+        // Layer B: Crisp fine foreground ASCII drizzle
+        const cCount = isSmall ? 54 : 112;
+        crispDrops = [];
+        for (let i = 0; i < cCount; i++) {
+          const isJoi = Math.random() < 0.1;
+          crispDrops.push({
+            x: Math.random() * rW,
+            y: Math.random() * rH,
+            len: 3 + Math.floor(Math.random() * 5),
+            speed: 105 + Math.random() * 135,
+            size: 10 + Math.random() * 3,
+            alpha: isJoi ? (0.16 + Math.random() * 0.16) : (0.16 + Math.random() * 0.24),
+            isJoi,
+            glyph: RAIN_GLYPHS[i % RAIN_GLYPHS.length]
+          });
+        }
+
+        if (prefersReducedMotion()) {
+          renderRainFrame(0, 0.016);
+        }
+      }
+
+      function renderRainFrame(now, dt) {
+        if (!bCtx || !cCtx) return;
+
+        smoothWind += (targetWind - smoothWind) * Math.min(1, dt * 3.5);
+
+        // 1. Blurred Dreamy Layer
+        bCtx.clearRect(0, 0, rW + 24, rH + 24);
+
+        for (let i = 0; i < bokehOrbs.length; i++) {
+          const o = bokehOrbs[i];
+          if (!prefersReducedMotion()) {
+            o.x += (o.vx + smoothWind * 4) * dt;
+            o.y += o.vy * dt;
+            if (o.x < -o.r) o.x = rW + o.r;
+            if (o.x > rW + o.r) o.x = -o.r;
+            if (o.y < -o.r) o.y = rH + o.r;
+            if (o.y > rH + o.r) o.y = -o.r;
+          }
+          const g = bCtx.createRadialGradient(o.x, o.y, 4, o.x, o.y, o.r);
+          g.addColorStop(0, o.col);
+          g.addColorStop(1, 'rgba(11, 22, 29, 0)');
+          bCtx.fillStyle = g;
+          bCtx.beginPath();
+          bCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+          bCtx.fill();
+        }
+
+        bCtx.textAlign = 'center';
+        bCtx.textBaseline = 'middle';
+        for (let i = 0; i < blurDrops.length; i++) {
+          const d = blurDrops[i];
+          if (!prefersReducedMotion()) {
+            d.y += d.speed * dt;
+            d.x += smoothWind * 14 * dt;
+            if (d.y - d.len * d.size > rH + 24) {
+              d.y = -Math.random() * 80;
+              d.x = Math.random() * (rW + 24);
+            }
+            if (d.x < -20) d.x = rW + 20;
+            if (d.x > rW + 24) d.x = -16;
+          }
+
+          bCtx.font = `400 ${d.size.toFixed(0)}px "IBM Plex Mono", monospace`;
+          for (let k = 0; k < d.len; k++) {
+            const fade = (1 - k / d.len) * d.alpha;
+            bCtx.fillStyle = d.isJoi
+              ? `rgba(222, 121, 168, ${fade.toFixed(3)})`
+              : `rgba(149, 178, 184, ${fade.toFixed(3)})`;
+            const ch = k === 0 ? d.glyph : (k % 2 === 0 ? ':' : '.');
+            bCtx.fillText(ch, d.x - k * smoothWind * 0.45, d.y - k * (d.size * 0.92));
+          }
+        }
+
+        // 2. Crisp Micro-ASCII Drizzle Layer
+        cCtx.clearRect(0, 0, rW, rH);
+        cCtx.textAlign = 'center';
+        cCtx.textBaseline = 'middle';
+
+        for (let i = 0; i < crispDrops.length; i++) {
+          const d = crispDrops[i];
+          if (!prefersReducedMotion()) {
+            d.y += d.speed * dt;
+            d.x += smoothWind * 22 * dt;
+            if (d.y - d.len * d.size > rH + 10) {
+              d.y = -Math.random() * 60;
+              d.x = Math.random() * rW;
+              if (Math.random() < 0.25) {
+                d.glyph = RAIN_GLYPHS[Math.floor(Math.random() * RAIN_GLYPHS.length)];
+              }
+            }
+            if (d.x < -10) d.x = rW + 10;
+            if (d.x > rW + 10) d.x = -10;
+          }
+
+          cCtx.font = `400 ${d.size.toFixed(0)}px "IBM Plex Mono", monospace`;
+          for (let k = 0; k < d.len; k++) {
+            const fade = (1 - k / d.len) * d.alpha;
+            if (k === 0) {
+              cCtx.fillStyle = d.isJoi
+                ? `rgba(243, 185, 210, ${(fade * 1.2).toFixed(3)})`
+                : `rgba(149, 178, 184, ${(fade * 1.15).toFixed(3)})`;
+            } else {
+              cCtx.fillStyle = d.isJoi
+                ? `rgba(168, 86, 126, ${(fade * 0.72).toFixed(3)})`
+                : `rgba(78, 116, 128, ${(fade * 0.85).toFixed(3)})`;
+            }
+            const ch = k === 0 ? d.glyph : (k === d.len - 1 ? '.' : ':');
+            cCtx.fillText(ch, d.x - k * smoothWind * 0.6, d.y - k * (d.size * 1.05));
+          }
+        }
+      }
+
+      function rainLoop(now) {
+        if (prefersReducedMotion()) return;
+        requestAnimationFrame(rainLoop);
+        const dt = Math.min((now - rainLastTime) / 1000, 0.05);
+        rainLastTime = now;
+        renderRainFrame(now, dt);
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+        targetWind = nx * 1.35;
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', () => {
+        targetWind = 0;
+      });
+
+      setupRain();
+      if (!prefersReducedMotion()) {
+        rainLastTime = performance.now();
+        requestAnimationFrame(rainLoop);
+      }
+
+      let rainResizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(rainResizeTimer);
+        rainResizeTimer = setTimeout(setupRain, 120);
+      });
+
+      /* -----------------------------------------------------------------------
+         4. DAMPED MAGNETIC BUTTON & CARD PHYSICS CONTROLLER
+         ----------------------------------------------------------------------- */
+      const magneticStates = new Map();
+      const canMagnet = () =>
+        window.matchMedia &&
+        window.matchMedia('(pointer: fine)').matches &&
+        !prefersReducedMotion();
+
+      let activeMagnetEl = null;
+      let magRafId = null;
+      let magLastTime = 0;
+
+      function ensureMagLoop() {
+        if (magRafId) return;
+        magLastTime = performance.now();
+        magRafId = requestAnimationFrame(stepMagneticButtons);
+      }
+
+      function stepMagneticButtons(now) {
+        const dt = Math.min((now - magLastTime) / 1000, 0.05);
+        magLastTime = now;
+
+        const factor = 1 - Math.exp(-13 * dt);
+        magneticStates.forEach((st, el) => {
+          if (!el.isConnected) {
+            magneticStates.delete(el);
+            return;
+          }
+          st.cx += (st.tx - st.cx) * factor;
+          st.cy += (st.ty - st.cy) * factor;
+          if (Math.abs(st.cx) < 0.04 && Math.abs(st.cy) < 0.04 && st.tx === 0 && st.ty === 0) {
+            el.style.setProperty('--mag-x', '0px');
+            el.style.setProperty('--mag-y', '0px');
+            magneticStates.delete(el);
+          } else {
+            el.style.setProperty('--mag-x', `${st.cx.toFixed(2)}px`);
+            el.style.setProperty('--mag-y', `${st.cy.toFixed(2)}px`);
+          }
+        });
+
+        if (magneticStates.size > 0) {
+          magRafId = requestAnimationFrame(stepMagneticButtons);
+        } else {
+          magRafId = null;
+        }
+      }
+
+      document.addEventListener('pointermove', (e) => {
+        if (!canMagnet()) return;
+        const target = e.target.closest('.mag-target');
+
+        if (activeMagnetEl && activeMagnetEl !== target) {
+          const prev = magneticStates.get(activeMagnetEl);
+          if (prev) { prev.tx = 0; prev.ty = 0; }
+          activeMagnetEl = null;
+        }
+
+        if (target) {
+          activeMagnetEl = target;
+          const rect = target.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const relX = (e.clientX - rect.left) / rect.width;
+            const relY = (e.clientY - rect.top) / rect.height;
+            const nx = Math.max(-1, Math.min(1, (relX - 0.5) * 2));
+            const ny = Math.max(-1, Math.min(1, (relY - 0.5) * 2));
+            const strength = parseFloat(target.dataset.mag || '4');
+
+            target.style.setProperty('--mx', `${(relX * 100).toFixed(1)}%`);
+            target.style.setProperty('--my', `${(relY * 100).toFixed(1)}%`);
+
+            let st = magneticStates.get(target);
+            if (!st) {
+              st = { cx: 0, cy: 0, tx: 0, ty: 0 };
+              magneticStates.set(target, st);
+            }
+            st.tx = nx * strength;
+            st.ty = ny * (strength * 0.78);
+            ensureMagLoop();
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', () => {
+        magneticStates.forEach((st) => { st.tx = 0; st.ty = 0; });
+        activeMagnetEl = null;
+        if (magneticStates.size > 0) ensureMagLoop();
+      });
+
+      /* -----------------------------------------------------------------------
+         5. DENSE ASCII HAL 9000 OUTBOUND LOADING SCREEN
+         ----------------------------------------------------------------------- */
+      const pageStage = document.getElementById('page-stage');
+      const halVeil = document.getElementById('hal-transition-veil');
+      const halCanvas = document.getElementById('hal-ascii-canvas');
+      const halBar = document.getElementById('hal-bar');
+      const halRouteLabel = document.getElementById('hal-route-label');
+
+      let halRafId = null;
+      let halRunning = false;
+      let isNavigatingOut = false;
+      let navTimer = null;
+      let halStartTime = 0;
+      let halDuration = 1420;
+
+      const DENSE_RAMP = ' .:-=+*#%@';
+      const METAL_CHARS = ['=', ':', '-', '.', '+', '#', '%', 'I', 'H'];
+      const CORE_CHARS = ['@', 'W', 'M', '#', '8', '&', '%', '*'];
+
+      function startHalAscii(durationMs) {
+        halStartTime = performance.now();
+        halDuration = durationMs || 1420;
+        if (halBar) halBar.style.width = '0%';
+        if (halRunning || !halCanvas) return;
+
+        const ctx = halCanvas.getContext('2d');
+        if (!ctx) return;
+        halRunning = true;
+
+        function renderHal(now) {
+          if (!halRunning) return;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const cssW = window.innerWidth >= 640 ? 286 : 248;
+          const cssH = window.innerWidth >= 640 ? 340 : 296;
+          const targetW = Math.floor(cssW * dpr);
+          const targetH = Math.floor(cssH * dpr);
+          if (halCanvas.width !== targetW || halCanvas.height !== targetH) {
+            halCanvas.width = targetW;
+            halCanvas.height = targetH;
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          // Progress bar update
+          const rawP = Math.max(0, Math.min(1, (now - halStartTime) / Math.max(1, halDuration)));
+          const easedP = 1 - Math.pow(1 - rawP, 2.3);
+          if (halBar) halBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+
+          const t = now * 0.001;
+          const pulse = 0.86 + 0.14 * Math.sin(t * 3.6);
+
+          ctx.clearRect(0, 0, cssW, cssH);
+
+          // Dense character grid dimensions
+          const cols = 45;
+          const rows = 44;
+          const cellW = cssW / cols;
+          const cellH = cssH / rows;
+
+          ctx.font = `500 ${(cellH * 0.96).toFixed(1)}px "IBM Plex Mono", monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          const cx = (cols - 1) * 0.5;
+          const lensCy = rows * 0.51;
+          const lensR = cols * 0.31;
+
+          // Subtle radial crimson ambient glow behind ASCII lens
+          const eyeGlow = ctx.createRadialGradient(
+            cssW * 0.5,
+            lensCy * cellH,
+            2,
+            cssW * 0.5,
+            lensCy * cellH,
+            lensR * cellW * 1.45
+          );
+          eyeGlow.addColorStop(0, `rgba(255, 58, 42, ${(0.28 * pulse).toFixed(3)})`);
+          eyeGlow.addColorStop(0.45, `rgba(175, 16, 20, ${(0.14 * pulse).toFixed(3)})`);
+          eyeGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = eyeGlow;
+          ctx.fillRect(0, 0, cssW, cssH);
+
+          const padX = 3;
+          const padY = 1;
+          const maxCol = cols - 1 - padX;
+          const maxRow = rows - 1 - padY;
+
+          for (let r = padY; r <= maxRow; r++) {
+            for (let c = padX; c <= maxCol; c++) {
+              const px = (c + 0.5) * cellW;
+              const py = (r + 0.5) * cellH;
+
+              const onOuterFrame = (c === padX || c === maxCol || r === padY || r === maxRow);
+              const onInnerFrame = (c === padX + 1 || c === maxCol - 1 || r === padY + 1 || r === maxRow - 1);
+
+              // Aspect-corrected radial distance from lens center
+              const dx = (c - cx);
+              const dy = (r - lensCy) * (cellH / cellW);
+              const dist = Math.hypot(dx, dy);
+              const normR = dist / lensR;
+              const ang = Math.atan2(dy, dx);
+
+              let ch = '';
+              let fill = '';
+
+              // 1. Metallic Rectangular Chassis Frame
+              if (onOuterFrame) {
+                ch = (r === padY || r === maxRow) ? '=' : '|';
+                if ((c === padX || c === maxCol) && (r === padY || r === maxRow)) ch = '+';
+                fill = 'rgba(176, 192, 202, 0.78)';
+              } else if (onInnerFrame) {
+                ch = (r === padY + 1 || r === maxRow - 1) ? '-' : ':';
+                fill = 'rgba(104, 120, 132, 0.52)';
+              } else if (r === padY + 4 && c > padX + 4 && c < maxCol - 4) {
+                // Iconic top "HAL 9000" nameplate band in dense ASCII
+                const badgeStr = ':: HAL 9000 ::';
+                const startC = Math.floor(cx - badgeStr.length * 0.5);
+                const bi = c - startC;
+                if (bi >= 0 && bi < badgeStr.length) {
+                  ch = badgeStr[bi];
+                  fill = (bi >= 3 && bi <= 10) ? 'rgba(220, 234, 244, 0.92)' : 'rgba(122, 146, 160, 0.55)';
+                } else {
+                  ch = '=';
+                  fill = 'rgba(74, 96, 112, 0.35)';
+                }
+              } else if (r >= maxRow - 7 && r <= maxRow - 3 && c > padX + 2 && c < maxCol - 2) {
+                // Lower brushed-metal speaker grille
+                const grillePulse = 0.35 + 0.2 * Math.sin(t * 5.2 + c * 0.35);
+                ch = ((c + r) % 2 === 0) ? ':' : '.';
+                fill = `rgba(148, 164, 174, ${grillePulse.toFixed(3)})`;
+              } else if (normR <= 1.26) {
+                // 2. Concentric HAL 9000 Optical Lens Assembly
+                if (normR > 1.07) {
+                  // Outer brushed chrome bezel with directional sheen
+                  const sheen = 0.5 + 0.5 * Math.cos(ang + 0.85 + Math.sin(t * 0.7) * 0.15);
+                  const idx = Math.min(METAL_CHARS.length - 1, Math.floor(sheen * METAL_CHARS.length));
+                  ch = METAL_CHARS[idx];
+                  const lum = Math.round(115 + sheen * 125);
+                  fill = `rgba(${lum}, ${Math.min(255, lum + 8)}, ${Math.min(255, lum + 16)}, 0.9)`;
+                } else if (normR > 0.95) {
+                  // Recessed dark lens barrel ring
+                  ch = '#';
+                  fill = 'rgba(32, 38, 44, 0.95)';
+                } else if (normR > 0.85) {
+                  // Inner thin metallic rim with crimson reflection
+                  const sheen = 0.5 + 0.5 * Math.cos(ang - 2.2);
+                  ch = sheen > 0.55 ? '%' : '+';
+                  fill = `rgba(${Math.round(130 + sheen * 75)}, ${Math.round(42 + sheen * 40)}, ${Math.round(46 + sheen * 42)}, 0.88)`;
+                } else {
+                  // Deep optical glass & glowing crimson eye
+                  // Curved upper-left specular glass reflection arc
+                  const inSpecArc = (normR > 0.52 && normR < 0.74 && ang > -2.55 && ang < -1.15);
+                  // Secondary smaller lower-right glass reflection
+                  const inSubSpec = (normR > 0.56 && normR < 0.68 && ang > 0.45 && ang < 1.05);
+
+                  if (inSpecArc) {
+                    const arcIntensity = 1 - Math.abs(ang + 1.85) / 0.8;
+                    ch = arcIntensity > 0.55 ? '@' : '*';
+                    fill = `rgba(255, 226, 224, ${(0.5 + arcIntensity * 0.44).toFixed(3)})`;
+                  } else if (inSubSpec) {
+                    ch = '+';
+                    fill = 'rgba(255, 175, 168, 0.42)';
+                  } else if (normR < 0.17) {
+                    // White-amber burning optical core
+                    const ci = Math.floor((t * 14 + c + r) % CORE_CHARS.length);
+                    ch = CORE_CHARS[ci];
+                    fill = `rgba(255, ${Math.round(215 * pulse + 30)}, ${Math.round(125 * pulse + 20)}, 1)`;
+                  } else if (normR < 0.34) {
+                    // Intense bright red inner iris
+                    const ci = Math.floor((t * 10 + c * 3 + r) % CORE_CHARS.length);
+                    ch = CORE_CHARS[ci];
+                    fill = `rgba(255, ${Math.round(52 * pulse)}, ${Math.round(28 * pulse)}, 0.98)`;
+                  } else if (normR < 0.58) {
+                    // Saturated crimson mid-lens
+                    const rampIdx = Math.min(DENSE_RAMP.length - 1, Math.max(4, Math.floor((1 - normR) * 11 * pulse)));
+                    ch = DENSE_RAMP[rampIdx];
+                    fill = `rgba(${Math.round(220 * pulse)}, 18, 22, 0.95)`;
+                  } else {
+                    // Deep blood-red outer optical depth
+                    const depthFactor = Math.max(0.25, 1 - (normR - 0.58) / 0.34);
+                    ch = depthFactor > 0.6 ? '%' : (depthFactor > 0.35 ? ':' : '.');
+                    fill = `rgba(${Math.round(138 * depthFactor * pulse)}, 10, 14, 0.9)`;
+                  }
+                }
+              } else {
+                // 3. Dark Brushed Aluminum Faceplate Texture
+                const shimmer = Math.sin(r * 0.45 + c * 0.15 - t * 2.2) * 0.5 + 0.5;
+                ch = ((r + c) % 3 === 0) ? '.' : ' ';
+                if (ch === '.') {
+                  fill = `rgba(110, 128, 140, ${(0.12 + shimmer * 0.14).toFixed(3)})`;
+                }
+              }
+
+              if (ch && ch !== ' ') {
+                ctx.fillStyle = fill;
+                ctx.fillText(ch, px, py);
+              }
+            }
+          }
+
+          halRafId = requestAnimationFrame(renderHal);
+        }
+
+        halRafId = requestAnimationFrame(renderHal);
+      }
+
+      function stopHalAscii() {
+        halRunning = false;
+        if (halRafId) {
+          cancelAnimationFrame(halRafId);
+          halRafId = null;
+        }
+      }
+
+      function inferRouteLabel(urlStr, explicitLabel) {
+        if (explicitLabel) return explicitLabel.toUpperCase();
+        try {
+          const parsed = new URL(urlStr, window.location.origin);
+          const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
+          if (!clean) return 'ENTERING 3D OBSERVATORY';
+          const map = {
+            home: 'OPENING HOME',
+            cv: 'OPENING CURRICULUM VITAE',
+            research: 'OPENING RESEARCH',
+            publications: 'OPENING PUBLICATIONS',
+            open_board: 'OPENING OPEN_BOARD',
+            resources: 'OPENING PHYSICS LIBRARY',
+            courses: 'OPENING COURSEWORK',
+            blog: 'OPENING ESSAYS',
+            gallery: 'OPENING GALLERY',
+            reading: 'OPENING READING ROOM',
+            interests: 'OPENING INTERESTS',
+            contact: 'OPENING CORRESPONDENCE'
+          };
+          const firstSeg = clean.split('/')[0].toLowerCase();
+          return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
+        } catch (e) {
+          return 'REDIRECTING';
+        }
+      }
+
+      function normalizePath(pathname) {
+        return pathname.replace(/\/+$/, '') || '/';
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (link.target && link.target !== '_self') return;
+        if (link.hasAttribute('download')) return;
+
+        const rawHref = link.getAttribute('href') || '';
+        if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+          return;
+        }
+
+        try {
+          const dest = new URL(link.href, window.location.origin);
+          if (dest.origin === window.location.origin && normalizePath(dest.pathname) === normalizePath(window.location.pathname)) {
+            return;
+          }
+        } catch (err) {}
+
+        e.preventDefault();
+        if (isNavigatingOut) return;
+        isNavigatingOut = true;
+
+        const dwell = prefersReducedMotion() ? 360 : 1420;
+        const customLabel = link.getAttribute('data-transition-label') || '';
+        halRouteLabel.textContent = inferRouteLabel(link.href, customLabel);
+
+        pageStage.classList.add('stage-hidden');
+        halVeil.classList.add('visible');
+        startHalAscii(dwell);
+
+        navTimer = setTimeout(() => {
+          window.location.href = link.href;
+        }, dwell);
+      });
+
+      window.addEventListener('pageshow', () => {
+        isNavigatingOut = false;
+        if (navTimer) {
+          clearTimeout(navTimer);
+          navTimer = null;
+        }
+        halVeil.classList.remove('visible');
+        pageStage.classList.remove('stage-hidden');
+        stopHalAscii();
+      });
+
+      /* -----------------------------------------------------------------------
+         6. SMOOTH SCROLL PROGRESS & INTERSECTION REVEALS
+         ----------------------------------------------------------------------- */
+      const scrollProgress = document.getElementById('scroll-progress');
+      let scrollTicking = false;
+
+      function updateScrollProgress() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        scrollProgress.style.width = `${pct.toFixed(2)}%`;
+        scrollTicking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollProgress);
+        }
+      }, { passive: true });
+      updateScrollProgress();
+
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !prefersReducedMotion()) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
+    })();
+  </script>
 </body>
 </html>
