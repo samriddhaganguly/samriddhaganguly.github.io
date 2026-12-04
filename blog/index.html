@@ -34,148 +34,167 @@
 
   <style>
     /* =========================================================================
-       MATERIAL OBSERVATORY PALETTE
-       Dark Mode  = Cobalt Glass (#020A24, #0A297E, #1F68FF, #BAD6FF)
-       Light Mode = Terracotta   (#3B160C, #9C4126, #DD8259, #F6D2BA)
+       MOON HAZE PALETTE (--gradient-moon-haze)
+       Stops: #3A404E (0%), #A19D9B (25%), #E2D6C7 (50%), #747683 (75%), #232636 (100%)
+       Effect: Film Grain (5% lightness)
+       Dark Mode  = Midnight Slate (#232636) & Luminous Moonlit Ivory (#E2D6C7)
+       Light Mode = Moonlit Parchment (#E2D6C7) & Deep Slate Ink (#232636)
        ========================================================================= */
     :root {
       --serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
       --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --gradient-moon-haze: linear-gradient(180deg, #3a404e 0%, #a19d9b 25%, #e2d6c7 50%, #747683 75%, #232636 100%);
 
-      --bg: #020a24;
-      --bg-intermediary: #020a24;
-      --bg-intermediary-glow: rgba(10, 41, 126, 0.34);
-      --intermediary-ink: #bad6ff;
-      --intermediary-sub: rgba(237, 243, 255, 0.74);
-      --intermediary-track: rgba(186, 214, 255, 0.16);
-      --intermediary-bar: #bad6ff;
-      --intermediary-rule: rgba(186, 214, 255, 0.12);
+      --bg: #232636;
+      --bg-intermediary: #1b1e2b;
+      --bg-intermediary-glow: rgba(116, 118, 131, 0.22);
+      --intermediary-ink: #e2d6c7;
+      --intermediary-sub: rgba(226, 214, 199, 0.72);
+      --intermediary-track: rgba(226, 214, 199, 0.14);
+      --intermediary-bar: #e2d6c7;
+      --intermediary-rule: rgba(226, 214, 199, 0.14);
 
-      --bg-nav: rgba(2, 10, 34, 0.82);
-      --bg-panel: rgba(3, 12, 40, 0.88);
-      --bg-well: rgba(1, 6, 22, 0.85);
-      --bg-well-hover: rgba(8, 28, 88, 0.82);
-      --bg-well-active: rgba(16, 56, 168, 0.48);
-      --bg-chip: rgba(10, 41, 126, 0.36);
+      --hal-bezel: #a19d9b;
+      --hal-ring: #747683;
+      --hal-core: #ff2b1f;
+      --hal-core-bright: #ffe1cc;
+      --hal-glow: rgba(255, 43, 31, 0.56);
+      --hal-panel-bg: rgba(27, 30, 43, 0.9);
+      --hal-panel-border: rgba(226, 214, 199, 0.22);
 
-      --reader-bg: rgba(2, 8, 28, 0.94);
-      --reader-bar: rgba(3, 11, 36, 0.9);
-      --reader-glow: rgba(31, 104, 255, 0.16);
+      --bg-nav: rgba(35, 38, 54, 0.82);
+      --bg-panel: rgba(29, 32, 46, 0.9);
+      --bg-well: rgba(26, 29, 42, 0.84);
+      --bg-well-hover: rgba(58, 64, 78, 0.82);
+      --bg-well-active: rgba(116, 118, 131, 0.36);
+      --bg-chip: rgba(58, 64, 78, 0.42);
 
-      --accent: #6da3ff;
-      --accent-vivid: #1f68ff;
-      --accent-ice: #bad6ff;
-      --accent-rgb: 31, 104, 255;
-      --accent-ice-rgb: 186, 214, 255;
-      --accent2: #8aaee6;
+      --reader-bg: rgba(22, 24, 36, 0.95);
+      --reader-bar: rgba(29, 32, 46, 0.92);
+      --reader-glow: rgba(226, 214, 199, 0.12);
 
-      --text: #edf3ff;
-      --text-muted: #a6bce2;
-      --text-dim: #6f88b8;
+      --accent: #e2d6c7;
+      --accent-vivid: #e2d6c7;
+      --accent-ice: #f3ebe0;
+      --accent-rgb: 226, 214, 199;
+      --accent-ice-rgb: 243, 235, 224;
+      --accent2: #a19d9b;
 
-      --border: rgba(186, 214, 255, 0.18);
-      --border-hover: rgba(109, 163, 255, 0.68);
-      --border-subtle: rgba(186, 214, 255, 0.09);
+      --text: #f3ede5;
+      --text-muted: #c8c3bd;
+      --text-dim: #92939e;
+
+      --border: rgba(226, 214, 199, 0.2);
+      --border-hover: rgba(226, 214, 199, 0.64);
+      --border-subtle: rgba(226, 214, 199, 0.11);
 
       --well-shadow:
-        inset 0 2px 5px rgba(0, 3, 12, 0.92),
-        inset 0 1px 1px rgba(0, 3, 12, 0.96),
-        inset 0 -1px 0 rgba(186, 214, 255, 0.14),
-        0 1px 0 rgba(186, 214, 255, 0.05);
+        inset 0 2px 5px rgba(15, 17, 26, 0.88),
+        inset 0 1px 1px rgba(15, 17, 26, 0.94),
+        inset 0 -1px 0 rgba(226, 214, 199, 0.14),
+        0 1px 0 rgba(226, 214, 199, 0.06);
       --well-shadow-hover:
-        inset 0 2px 6px rgba(0, 4, 16, 0.88),
-        inset 0 -1px 0 rgba(186, 214, 255, 0.26),
-        0 0 0 1px rgba(31, 104, 255, 0.24),
-        0 6px 18px -8px rgba(31, 104, 255, 0.36);
+        inset 0 2px 6px rgba(15, 17, 26, 0.82),
+        inset 0 -1px 0 rgba(226, 214, 199, 0.26),
+        0 0 0 1px rgba(226, 214, 199, 0.24),
+        0 6px 18px -8px rgba(35, 38, 54, 0.6);
       --well-shadow-active:
-        inset 0 3px 8px rgba(0, 4, 18, 0.95),
-        inset 0 0 0 1px rgba(109, 163, 255, 0.36),
-        0 1px 0 rgba(186, 214, 255, 0.1);
+        inset 0 3px 8px rgba(15, 17, 26, 0.92),
+        inset 0 0 0 1px rgba(226, 214, 199, 0.38),
+        0 1px 0 rgba(226, 214, 199, 0.12);
       --panel-shadow:
-        0 24px 60px -18px rgba(0, 4, 18, 0.72),
-        inset 0 1px 0 rgba(186, 214, 255, 0.14),
-        0 0 0 1px rgba(31, 104, 255, 0.14);
+        0 24px 60px -18px rgba(12, 14, 22, 0.78),
+        inset 0 1px 0 rgba(226, 214, 199, 0.16),
+        0 0 0 1px rgba(116, 118, 131, 0.24);
       --book-shadow:
-        -10px 26px 56px rgba(0, 4, 18, 0.72),
-        0 6px 18px rgba(0, 4, 18, 0.42),
-        inset 10px 0 18px rgba(0, 4, 18, 0.32);
+        -10px 26px 56px rgba(12, 14, 22, 0.72),
+        0 6px 18px rgba(12, 14, 22, 0.42),
+        inset 10px 0 18px rgba(12, 14, 22, 0.32);
       --book-active-shadow:
-        -12px 32px 72px rgba(0, 4, 18, 0.82),
-        0 0 0 1px rgba(109, 163, 255, 0.38),
-        inset 10px 0 18px rgba(0, 4, 18, 0.28);
-      --panel-top-rule: linear-gradient(90deg, transparent, #0a297e 18%, #1f68ff 50%, #bad6ff 82%, transparent);
-      --vignette-edge: rgba(1, 5, 20, 0.72);
-      --swatch-next: #dd8259;
+        -12px 32px 72px rgba(12, 14, 22, 0.84),
+        0 0 0 1px rgba(226, 214, 199, 0.36),
+        inset 10px 0 18px rgba(12, 14, 22, 0.28);
+      --panel-top-rule: linear-gradient(90deg, transparent, #3a404e 18%, #747683 44%, #a19d9b 68%, #e2d6c7 88%, transparent);
+      --vignette-edge: rgba(20, 22, 34, 0.68);
+      --swatch-next: #e2d6c7;
 
       --max-w: 1120px;
       --nav-h: 64px;
     }
 
     [data-theme="light"] {
-      --bg: #dd8259;
-      --bg-intermediary: #f6d2ba;
-      --bg-intermediary-glow: rgba(221, 130, 89, 0.36);
-      --intermediary-ink: #3b160c;
-      --intermediary-sub: rgba(59, 22, 12, 0.78);
-      --intermediary-track: rgba(59, 22, 12, 0.16);
-      --intermediary-bar: #9c4126;
-      --intermediary-rule: rgba(59, 22, 12, 0.14);
+      --bg: #e2d6c7;
+      --bg-intermediary: #e2d6c7;
+      --bg-intermediary-glow: rgba(161, 157, 155, 0.34);
+      --intermediary-ink: #232636;
+      --intermediary-sub: rgba(58, 64, 78, 0.82);
+      --intermediary-track: rgba(35, 38, 54, 0.15);
+      --intermediary-bar: #3a404e;
+      --intermediary-rule: rgba(58, 64, 78, 0.18);
 
-      --bg-nav: rgba(251, 234, 222, 0.88);
-      --bg-panel: rgba(252, 238, 228, 0.91);
-      --bg-well: rgba(242, 207, 184, 0.84);
-      --bg-well-hover: rgba(235, 190, 161, 0.94);
-      --bg-well-active: rgba(156, 65, 38, 0.22);
-      --bg-chip: rgba(156, 65, 38, 0.12);
+      --hal-bezel: #3a404e;
+      --hal-ring: #747683;
+      --hal-core: #c81e14;
+      --hal-core-bright: #ff7e52;
+      --hal-glow: rgba(200, 30, 20, 0.36);
+      --hal-panel-bg: rgba(237, 229, 218, 0.88);
+      --hal-panel-border: rgba(58, 64, 78, 0.24);
 
-      --reader-bg: rgba(42, 16, 9, 0.94);
-      --reader-bar: rgba(59, 22, 12, 0.92);
-      --reader-glow: rgba(221, 130, 89, 0.18);
+      --bg-nav: rgba(235, 226, 214, 0.88);
+      --bg-panel: rgba(242, 235, 226, 0.92);
+      --bg-well: rgba(221, 211, 199, 0.84);
+      --bg-well-hover: rgba(204, 195, 185, 0.92);
+      --bg-well-active: rgba(116, 118, 131, 0.22);
+      --bg-chip: rgba(116, 118, 131, 0.16);
 
-      --accent: #9c4126;
-      --accent-vivid: #9c4126;
-      --accent-ice: #f6d2ba;
-      --accent-rgb: 156, 65, 38;
-      --accent-ice-rgb: 246, 210, 186;
-      --accent2: #6d2a17;
+      --reader-bg: rgba(29, 32, 46, 0.95);
+      --reader-bar: rgba(35, 38, 54, 0.92);
+      --reader-glow: rgba(226, 214, 199, 0.14);
 
-      --text: #3b160c;
-      --text-muted: #5f2918;
-      --text-dim: #7f412d;
+      --accent: #3a404e;
+      --accent-vivid: #232636;
+      --accent-ice: #e2d6c7;
+      --accent-rgb: 58, 64, 78;
+      --accent-ice-rgb: 226, 214, 199;
+      --accent2: #5c606e;
 
-      --border: rgba(59, 22, 12, 0.24);
-      --border-hover: rgba(59, 22, 12, 0.62);
-      --border-subtle: rgba(59, 22, 12, 0.13);
+      --text: #232636;
+      --text-muted: #3a404e;
+      --text-dim: #656875;
+
+      --border: rgba(35, 38, 54, 0.22);
+      --border-hover: rgba(35, 38, 54, 0.58);
+      --border-subtle: rgba(35, 38, 54, 0.12);
 
       --well-shadow:
-        inset 0 2px 4px rgba(59, 22, 12, 0.22),
-        inset 0 1px 1px rgba(59, 22, 12, 0.16),
-        inset 0 -1px 0 rgba(255, 245, 238, 0.86),
-        0 1px 0 rgba(255, 245, 238, 0.5);
+        inset 0 2px 4px rgba(35, 38, 54, 0.16),
+        inset 0 1px 1px rgba(35, 38, 54, 0.12),
+        inset 0 -1px 0 rgba(250, 246, 240, 0.86),
+        0 1px 0 rgba(250, 246, 240, 0.52);
       --well-shadow-hover:
-        inset 0 2px 5px rgba(59, 22, 12, 0.26),
-        inset 0 -1px 0 rgba(255, 245, 238, 0.92),
-        0 0 0 1px rgba(156, 65, 38, 0.22),
-        0 6px 16px -8px rgba(59, 22, 12, 0.3);
+        inset 0 2px 5px rgba(35, 38, 54, 0.2),
+        inset 0 -1px 0 rgba(250, 246, 240, 0.94),
+        0 0 0 1px rgba(58, 64, 78, 0.22),
+        0 6px 16px -8px rgba(35, 38, 54, 0.26);
       --well-shadow-active:
-        inset 0 3px 7px rgba(59, 22, 12, 0.32),
-        inset 0 0 0 1px rgba(156, 65, 38, 0.4),
-        0 1px 0 rgba(255, 245, 238, 0.78);
+        inset 0 3px 7px rgba(35, 38, 54, 0.24),
+        inset 0 0 0 1px rgba(58, 64, 78, 0.36),
+        0 1px 0 rgba(250, 246, 240, 0.78);
       --panel-shadow:
-        0 24px 56px -18px rgba(59, 22, 12, 0.32),
-        inset 0 1px 0 rgba(255, 245, 238, 0.88),
-        0 0 0 1px rgba(59, 22, 12, 0.18);
+        0 24px 56px -18px rgba(35, 38, 54, 0.28),
+        inset 0 1px 0 rgba(250, 246, 240, 0.9),
+        0 0 0 1px rgba(58, 64, 78, 0.18);
       --book-shadow:
-        -8px 22px 48px rgba(59, 22, 12, 0.3),
-        0 6px 16px rgba(59, 22, 12, 0.16),
-        inset 8px 0 14px rgba(59, 22, 12, 0.12);
+        -8px 22px 48px rgba(35, 38, 54, 0.26),
+        0 6px 16px rgba(35, 38, 54, 0.14),
+        inset 8px 0 14px rgba(35, 38, 54, 0.12);
       --book-active-shadow:
-        -10px 28px 64px rgba(59, 22, 12, 0.38),
-        0 0 0 1px rgba(156, 65, 38, 0.42),
-        inset 8px 0 14px rgba(59, 22, 12, 0.1);
-      --panel-top-rule: linear-gradient(90deg, transparent, #3b160c 16%, #9c4126 48%, #dd8259 78%, #f6d2ba 94%, transparent);
-      --vignette-edge: rgba(59, 22, 12, 0.32);
-      --swatch-next: #1f68ff;
+        -10px 28px 64px rgba(35, 38, 54, 0.34),
+        0 0 0 1px rgba(58, 64, 78, 0.4),
+        inset 8px 0 14px rgba(35, 38, 54, 0.1);
+      --panel-top-rule: linear-gradient(90deg, transparent, #232636 16%, #3a404e 38%, #747683 62%, #a19d9b 84%, #e2d6c7 96%, transparent);
+      --vignette-edge: rgba(58, 64, 78, 0.26);
+      --swatch-next: #3a404e;
     }
 
     *, *::before, *::after {
@@ -260,13 +279,13 @@
     }
 
     /* =========================================================================
-       OUTBOUND-ONLY INTERMEDIARY PHYSICS PAGE
+       OUTBOUND-ONLY HAL 9000 ASCII INTERMEDIARY PAGE
        ========================================================================= */
     #page-stage {
       position: relative;
       z-index: 2;
       opacity: 1;
-      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
     }
     #page-stage.stage-hidden {
       opacity: 0;
@@ -282,12 +301,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
       background-color: var(--bg-intermediary);
-      background-image: radial-gradient(circle at 50% 45%, var(--bg-intermediary-glow) 0%, var(--bg-intermediary) 66%);
+      background-image:
+        radial-gradient(circle at 50% 44%, var(--bg-intermediary-glow) 0%, transparent 62%),
+        radial-gradient(circle at 50% 50%, rgba(255, 43, 31, 0.045) 0%, transparent 48%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s ease;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
     }
     #physics-transition-veil.visible {
       opacity: 1;
@@ -297,7 +319,7 @@
     #physics-transition-veil::before {
       content: '';
       position: absolute;
-      inset: 18px;
+      inset: 12px;
       border: 1px solid var(--intermediary-rule);
       border-radius: 6px;
       pointer-events: none;
@@ -312,31 +334,120 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
-      padding: 24px;
-      transform: translateY(8px) scale(0.97);
+      gap: 14px;
+      padding: 14px 16px;
+      width: 100%;
+      max-width: 396px;
+      transform: translateY(10px) scale(0.975);
       opacity: 0;
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+      transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.42s ease;
     }
     #physics-transition-veil.visible .loader-inner {
       transform: translateY(0) scale(1);
       opacity: 1;
     }
 
-    #physics-glyph-canvas {
-      width: 144px;
-      height: 144px;
-      display: block;
+    .hal-console {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 348px;
+      padding: 12px 14px 15px;
+      border-radius: 8px;
+      background: var(--hal-panel-bg);
+      border: 1px solid var(--hal-panel-border);
+      box-shadow:
+        0 22px 58px -18px rgba(10, 12, 20, 0.68),
+        0 0 42px -14px var(--hal-glow),
+        inset 0 1px 0 rgba(226, 214, 199, 0.15);
+      overflow: hidden;
     }
-    @media (min-width: 640px) {
-      #physics-glyph-canvas {
-        width: 172px;
-        height: 172px;
-      }
+    .hal-console::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 56%, rgba(255, 43, 31, 0.12) 0%, transparent 56%);
+    }
+    .hal-console::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        rgba(18, 20, 30, 0.09) 2px,
+        rgba(18, 20, 30, 0.09) 3px
+      );
+    }
+
+    .hal-header {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--intermediary-rule);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--intermediary-ink);
+    }
+    .hal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    .hal-badge-led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--hal-core);
+      box-shadow: 0 0 9px var(--hal-glow);
+      animation: halLedPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes halLedPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.42; transform: scale(0.84); }
+    }
+
+    #hal-ascii-stage {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-family: var(--mono);
+      font-size: clamp(6px, 2.15vw, 10px);
+      line-height: 1.04;
+      letter-spacing: 0.05em;
+      white-space: pre;
+      text-align: center;
+      color: var(--hal-bezel);
+      user-select: none;
+      will-change: contents;
+    }
+    #hal-ascii-stage .hal-r { color: var(--hal-ring); opacity: 0.85; }
+    #hal-ascii-stage .hal-b { color: var(--hal-bezel); }
+    #hal-ascii-stage .hal-c {
+      color: var(--hal-core);
+      text-shadow: 0 0 10px var(--hal-glow);
+    }
+    #hal-ascii-stage .hal-h {
+      color: var(--hal-core-bright);
+      text-shadow: 0 0 14px var(--hal-glow);
     }
 
     .loader-track {
-      width: 138px;
+      width: 172px;
       height: 2px;
       border-radius: 2px;
       overflow: hidden;
@@ -344,7 +455,7 @@
       position: relative;
     }
     @media (min-width: 640px) {
-      .loader-track { width: 162px; }
+      .loader-track { width: 212px; }
     }
     .loader-bar {
       position: absolute;
@@ -353,24 +464,30 @@
       bottom: 0;
       width: 0%;
       border-radius: 2px;
-      background: var(--intermediary-bar);
+      background: linear-gradient(90deg, var(--hal-ring), var(--hal-core) 58%, var(--intermediary-bar));
       will-change: width;
     }
     .loader-label {
       font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.25em;
+      font-size: 9px;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--intermediary-ink);
       text-align: center;
     }
+    @media (min-width: 640px) {
+      .loader-label {
+        font-size: 9.5px;
+        letter-spacing: 0.24em;
+      }
+    }
     .loader-sub {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--intermediary-sub);
       letter-spacing: 0.02em;
-      margin-top: -8px;
+      margin-top: -6px;
       text-align: center;
     }
 
@@ -477,8 +594,8 @@
     .glass-sheet {
       position: relative;
       background: var(--bg-panel);
-      backdrop-filter: blur(22px) saturate(128%);
-      -webkit-backdrop-filter: blur(22px) saturate(128%);
+      backdrop-filter: blur(22px) saturate(124%);
+      -webkit-backdrop-filter: blur(22px) saturate(124%);
       border: 1px solid var(--border);
       border-radius: 8px;
       box-shadow: var(--panel-shadow);
@@ -506,8 +623,8 @@
       z-index: 60;
       height: var(--nav-h);
       background: var(--bg-nav);
-      backdrop-filter: blur(22px) saturate(130%);
-      -webkit-backdrop-filter: blur(22px) saturate(130%);
+      backdrop-filter: blur(22px) saturate(125%);
+      -webkit-backdrop-filter: blur(22px) saturate(125%);
       border-bottom: 1px solid var(--border);
       transition: background-color 0.35s ease, border-color 0.35s ease;
     }
@@ -630,7 +747,7 @@
       position: fixed;
       inset: 0;
       z-index: 70;
-      background: rgba(1, 5, 18, 0.55);
+      background: rgba(18, 20, 30, 0.56);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       opacity: 0;
@@ -649,8 +766,8 @@
       width: min(320px, 86vw);
       z-index: 75;
       background: var(--bg-panel);
-      backdrop-filter: blur(26px) saturate(135%);
-      -webkit-backdrop-filter: blur(26px) saturate(135%);
+      backdrop-filter: blur(26px) saturate(130%);
+      -webkit-backdrop-filter: blur(26px) saturate(130%);
       border-left: 1px solid var(--border);
       box-shadow: var(--panel-shadow);
       padding: calc(1.1rem + env(safe-area-inset-top, 0px)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
@@ -968,19 +1085,19 @@
       font-size: 9px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #edf3ff;
+      color: #f3ede5;
       padding: 0.26rem 0.58rem;
       border-radius: 4px;
-      background: rgba(2, 10, 36, 0.72);
-      border: 1px solid rgba(186, 214, 255, 0.24);
+      background: rgba(35, 38, 54, 0.78);
+      border: 1px solid rgba(226, 214, 199, 0.26);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       pointer-events: none;
     }
     [data-theme="light"] .book-cover-badge {
-      color: #f6d2ba;
-      background: rgba(59, 22, 12, 0.8);
-      border-color: rgba(246, 210, 186, 0.28);
+      color: #e2d6c7;
+      background: rgba(35, 38, 54, 0.84);
+      border-color: rgba(226, 214, 199, 0.3);
     }
 
     .book-open-overlay {
@@ -988,7 +1105,7 @@
       inset: auto 0 0 0;
       z-index: 6;
       padding: 2.2rem 1rem 0.95rem;
-      background: linear-gradient(to top, rgba(2, 8, 28, 0.82), transparent);
+      background: linear-gradient(to top, rgba(22, 24, 36, 0.84), transparent);
       display: flex;
       justify-content: center;
       opacity: 0;
@@ -997,7 +1114,7 @@
       pointer-events: none;
     }
     [data-theme="light"] .book-open-overlay {
-      background: linear-gradient(to top, rgba(59, 22, 12, 0.8), transparent);
+      background: linear-gradient(to top, rgba(35, 38, 54, 0.82), transparent);
     }
     .book-card.is-active:hover .book-open-overlay {
       opacity: 1;
@@ -1007,14 +1124,14 @@
       pointer-events: auto;
       padding: 0.44rem 1rem;
       font-size: 9.5px;
-      background: rgba(2, 10, 36, 0.88);
-      color: #edf3ff;
-      border-color: rgba(186, 214, 255, 0.5);
+      background: rgba(35, 38, 54, 0.9);
+      color: #f3ede5;
+      border-color: rgba(226, 214, 199, 0.5);
     }
     [data-theme="light"] .book-open-chip {
-      background: rgba(59, 22, 12, 0.9);
-      color: #f6d2ba;
-      border-color: rgba(246, 210, 186, 0.55);
+      background: rgba(35, 38, 54, 0.92);
+      color: #e2d6c7;
+      border-color: rgba(226, 214, 199, 0.55);
     }
 
     /* Side Shelf Arrows (Magnetic + Centered) */
@@ -1299,9 +1416,9 @@
       justify-content: space-between;
       gap: 1rem;
       padding: calc(0.75rem + env(safe-area-inset-top, 0px)) clamp(0.85rem, 2.5vw, 1.5rem) 0.75rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(226, 214, 199, 0.14);
       background: var(--reader-bar);
-      color: #f3f6ff;
+      color: #f3ede5;
       flex-shrink: 0;
     }
 
@@ -1312,7 +1429,7 @@
       font-family: var(--mono);
       font-size: 9.5px;
       letter-spacing: 0.16em;
-      color: var(--accent-ice);
+      color: #e2d6c7;
       text-transform: uppercase;
     }
     .reader-title {
@@ -1347,24 +1464,24 @@
       text-transform: uppercase;
       padding: 0.46rem 0.78rem;
       border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(0, 0, 0, 0.34);
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.12);
-      color: #e8eefc;
+      border: 1px solid rgba(226, 214, 199, 0.22);
+      background: rgba(15, 17, 26, 0.42);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(226, 214, 199, 0.14);
+      color: #e2d6c7;
       text-decoration: none;
       cursor: pointer;
       transform: translate3d(var(--mag-x), var(--mag-y), 0);
       transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
     .reader-btn:hover {
-      border-color: var(--accent-ice);
+      border-color: #f3ebe0;
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(226, 214, 199, 0.14);
     }
     .reader-btn.active {
-      border-color: var(--accent-ice);
-      color: var(--accent-ice);
-      background: rgba(255, 255, 255, 0.08);
+      border-color: #e2d6c7;
+      color: #f3ebe0;
+      background: rgba(226, 214, 199, 0.12);
     }
     .reader-close {
       width: 34px;
@@ -1393,7 +1510,7 @@
       border-radius: 5px;
       box-shadow:
         0 34px 85px rgba(0, 0, 0, 0.78),
-        0 0 0 1px rgba(255, 255, 255, 0.14);
+        0 0 0 1px rgba(226, 214, 199, 0.16);
       transform: scale(0.95) rotateX(4deg);
       opacity: 0;
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
@@ -1537,8 +1654,8 @@
       align-items: center;
       justify-content: center;
       gap: 0.85rem;
-      background: rgba(2, 8, 24, 0.56);
-      color: #f3f6ff;
+      background: rgba(22, 24, 36, 0.62);
+      color: #f3ede5;
       font-family: var(--mono);
       font-size: 10px;
       letter-spacing: 0.18em;
@@ -1549,8 +1666,8 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
-      border-top-color: var(--accent-ice);
+      border: 1.5px solid rgba(226, 214, 199, 0.22);
+      border-top-color: #e2d6c7;
       animation: spin 0.75s linear infinite;
     }
     @keyframes spin {
@@ -1564,9 +1681,9 @@
       justify-content: center;
       gap: 1rem;
       padding: 0.72rem 1.25rem calc(0.72rem + env(safe-area-inset-bottom, 0px));
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(226, 214, 199, 0.14);
       background: var(--reader-bar);
-      color: #dbe4fa;
+      color: #e2d6c7;
       font-family: var(--mono);
       font-size: 10px;
       letter-spacing: 0.12em;
@@ -1574,7 +1691,7 @@
     }
     .page-scrubber {
       width: min(280px, 48vw);
-      accent-color: var(--accent-ice);
+      accent-color: #e2d6c7;
       cursor: pointer;
     }
 
@@ -1632,7 +1749,8 @@
       ::view-transition-new(root),
       #physics-transition-veil,
       #page-stage,
-      .book-card {
+      .book-card,
+      .hal-badge-led {
         animation: none !important;
         transition: opacity 0.2s ease !important;
       }
@@ -1640,15 +1758,21 @@
   </style>
 </head>
 <body>
-  <!-- Fixed Procedural Material Backdrop: Cobalt Glass (Dark) / Dense Terracotta (Light) -->
+  <!-- Fixed Procedural Moon Haze Film Grain Backdrop (Dark & Light) -->
   <canvas id="texture-backdrop" aria-hidden="true"></canvas>
   <div class="atmosphere-vignette" aria-hidden="true"></div>
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Outbound-Only Intermediary Physics Page (activates only when navigating to another page) -->
+  <!-- Outbound-Only HAL 9000 ASCII Intermediary Page (activates only when navigating to another page) -->
   <div id="physics-transition-veil" role="status" aria-live="polite">
     <div class="loader-inner">
-      <canvas id="physics-glyph-canvas" width="344" height="344" aria-hidden="true"></canvas>
+      <div class="hal-console">
+        <div class="hal-header">
+          <span class="hal-badge"><span class="hal-badge-led" aria-hidden="true"></span>HAL 9000</span>
+          <span id="hal-status-code">OPTIC // ONLINE</span>
+        </div>
+        <pre id="hal-ascii-stage" aria-hidden="true"></pre>
+      </div>
       <div class="loader-track" aria-hidden="true">
         <div class="loader-bar" id="loader-bar"></div>
       </div>
@@ -1840,7 +1964,7 @@
   </div>
 
   <!-- =========================================================================
-       MATERIAL TEXTURES, MAGNETICS, BOOKLET SHELF, 3D READER & TRANSITIONS
+       MOON HAZE FILM GRAIN, MAGNETICS, BOOKLET SHELF, 3D READER & HAL 9000
        ========================================================================= -->
   <script>
     (function () {
@@ -1859,37 +1983,50 @@
       document.body.classList.toggle('light', currentThemeKey === 'light');
 
       /* -----------------------------------------------------------------------
-         1. PROCEDURAL TEXTURE BACKDROP
-            DARK  = COBALT GLASS LED MATRIX
-            LIGHT = VERY SMALL, DENSE MICRO-TERRACOTTA TRUCHET WEAVE
+         1. PROCEDURAL MOON HAZE FILM GRAIN BACKDROP (5% LIGHTNESS FILM GRAIN)
+            Palette: #3A404E (0%) -> #A19D9B (25%) -> #E2D6C7 (50%) -> #747683 (75%) -> #232636 (100%)
          ----------------------------------------------------------------------- */
       const textureCanvas = document.getElementById('texture-backdrop');
-
-      function lerpVal(a, b, t) {
-        return a + (b - a) * t;
-      }
-
-      function samplePalette(stops, t) {
-        const clamped = Math.max(0, Math.min(1, t));
-        for (let i = 0; i < stops.length - 1; i++) {
-          const s0 = stops[i];
-          const s1 = stops[i + 1];
-          if (clamped >= s0.p && clamped <= s1.p) {
-            const localT = (clamped - s0.p) / (s1.p - s0.p || 1);
-            return [
-              Math.round(lerpVal(s0.c[0], s1.c[0], localT)),
-              Math.round(lerpVal(s0.c[1], s1.c[1], localT)),
-              Math.round(lerpVal(s0.c[2], s1.c[2], localT))
-            ];
-          }
-        }
-        return stops[stops.length - 1].c;
-      }
 
       function hash2D(ix, iy) {
         const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
         return n - Math.floor(n);
       }
+
+      function buildFilmGrainTile(themeKey) {
+        const size = 256;
+        const tile = document.createElement('canvas');
+        tile.width = size;
+        tile.height = size;
+        const tctx = tile.getContext('2d');
+        const img = tctx.createImageData(size, size);
+        const data = img.data;
+
+        const isLight = themeKey === 'light';
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const idx = (y * size + x) * 4;
+            const g = (hash2D(x * 1.17 + 13.4, y * 1.63 + 27.9) + hash2D(x * 2.41 + 71.2, y * 1.29 + 5.7)) * 0.5;
+            const delta = (g - 0.5) * 2;
+
+            if (delta >= 0) {
+              data[idx] = isLight ? 248 : 232;
+              data[idx + 1] = isLight ? 242 : 222;
+              data[idx + 2] = isLight ? 234 : 210;
+              data[idx + 3] = Math.round(delta * (isLight ? 22 : 26));
+            } else {
+              data[idx] = 35;
+              data[idx + 1] = 38;
+              data[idx + 2] = 54;
+              data[idx + 3] = Math.round(-delta * (isLight ? 24 : 30));
+            }
+          }
+        }
+        tctx.putImageData(img, 0, 0);
+        return tile;
+      }
+
+      const grainTileCache = {};
 
       function renderBackdropTexture(themeKey) {
         const ctx = textureCanvas.getContext('2d');
@@ -1898,160 +2035,61 @@
         const w = window.innerWidth;
         const h = window.innerHeight;
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
-        const pxW = Math.floor(w * ratio);
-        const pxH = Math.floor(h * ratio);
-        textureCanvas.width = pxW;
-        textureCanvas.height = pxH;
+        textureCanvas.width = Math.floor(w * ratio);
+        textureCanvas.height = Math.floor(h * ratio);
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
+        if (!grainTileCache[themeKey]) {
+          grainTileCache[themeKey] = buildFilmGrainTile(themeKey);
+        }
+
         if (themeKey === 'dark') {
-          const baseGrad = ctx.createLinearGradient(0, 0, 0, h);
-          baseGrad.addColorStop(0.0, '#020a24');
-          baseGrad.addColorStop(0.45, '#030e30');
-          baseGrad.addColorStop(0.82, '#071d5c');
-          baseGrad.addColorStop(1.0, '#0a297e');
+          const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
+          baseGrad.addColorStop(0.0,  '#2d3242');
+          baseGrad.addColorStop(0.28, '#3a404e');
+          baseGrad.addColorStop(0.54, '#4e5261');
+          baseGrad.addColorStop(0.80, '#2f3344');
+          baseGrad.addColorStop(1.0,  '#232636');
           ctx.fillStyle = baseGrad;
           ctx.fillRect(0, 0, w, h);
 
-          const cobaltStops = [
-            { p: 0.0,  c: [2, 10, 36] },
-            { p: 0.34, c: [10, 41, 126] },
-            { p: 0.68, c: [31, 104, 255] },
-            { p: 1.0,  c: [186, 214, 255] }
-          ];
-
-          const cell = w < 768 ? 14 : 16;
-          const dotR = w < 768 ? 2.3 : 2.8;
-          const cx = w * 0.5;
-          const cy = h * 0.45;
-          const maxDist = Math.hypot(cx, cy);
-
-          for (let y = cell * 0.5; y < h + cell; y += cell) {
-            const yn = y / h;
-            const [r, g, b] = samplePalette(cobaltStops, Math.pow(yn, 1.12));
-            const rowAlpha = 0.08 + Math.pow(yn, 1.5) * 0.28;
-
-            for (let x = cell * 0.5; x < w + cell; x += cell) {
-              const distNorm = Math.hypot(x - cx, y - cy) / maxDist;
-              const centerDamp = 0.45 + 0.55 * Math.min(1, distNorm * 1.12);
-              const alpha = rowAlpha * centerDamp;
-
-              ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.arc(x, y, dotR, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-
-          const lowerWash = ctx.createRadialGradient(w * 0.5, h * 1.08, 20, w * 0.5, h * 1.08, Math.max(w, h) * 0.68);
-          lowerWash.addColorStop(0, 'rgba(31, 104, 255, 0.18)');
-          lowerWash.addColorStop(0.55, 'rgba(10, 41, 126, 0.08)');
-          lowerWash.addColorStop(1, 'rgba(2, 10, 36, 0)');
-          ctx.fillStyle = lowerWash;
+          const moonSheen = ctx.createRadialGradient(
+            w * 0.68, h * 0.46, 10,
+            w * 0.62, h * 0.48, Math.max(w, h) * 0.72
+          );
+          moonSheen.addColorStop(0.0,  'rgba(226, 214, 199, 0.24)');
+          moonSheen.addColorStop(0.32, 'rgba(161, 157, 155, 0.16)');
+          moonSheen.addColorStop(0.65, 'rgba(116, 118, 131, 0.08)');
+          moonSheen.addColorStop(1.0,  'rgba(35, 38, 54, 0)');
+          ctx.fillStyle = moonSheen;
           ctx.fillRect(0, 0, w, h);
         } else {
-          const groundGrad = ctx.createLinearGradient(0, 0, 0, h);
-          groundGrad.addColorStop(0.0,  '#ebb190');
-          groundGrad.addColorStop(0.32, '#dd8259');
-          groundGrad.addColorStop(0.72, '#b65434');
-          groundGrad.addColorStop(1.0,  '#9c4126');
-          ctx.fillStyle = groundGrad;
+          const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
+          baseGrad.addColorStop(0.0,  '#b5b2b0');
+          baseGrad.addColorStop(0.24, '#cfc6ba');
+          baseGrad.addColorStop(0.50, '#e2d6c7');
+          baseGrad.addColorStop(0.78, '#b4b1b3');
+          baseGrad.addColorStop(1.0,  '#747683');
+          ctx.fillStyle = baseGrad;
           ctx.fillRect(0, 0, w, h);
 
-          const tile = w < 768 ? 10 : 12;
-          const r = tile * 0.5;
-          const strokeW = w < 768 ? 1.35 : 1.6;
-          const period = 28;
-          const patPx = Math.round(period * tile * ratio);
+          const moonGlow = ctx.createRadialGradient(
+            w * 0.62, h * 0.46, 16,
+            w * 0.56, h * 0.48, Math.max(w, h) * 0.76
+          );
+          moonGlow.addColorStop(0.0,  'rgba(247, 240, 232, 0.58)');
+          moonGlow.addColorStop(0.42, 'rgba(226, 214, 199, 0.28)');
+          moonGlow.addColorStop(1.0,  'rgba(58, 64, 78, 0.12)');
+          ctx.fillStyle = moonGlow;
+          ctx.fillRect(0, 0, w, h);
+        }
 
-          function tracePeriodicTruchet(pctx, offsetX, offsetY) {
-            pctx.beginPath();
-            for (let row = -1; row <= period; row++) {
-              const wr = ((row % period) + period) % period;
-              const y = row * tile + offsetY;
-              for (let col = -1; col <= period; col++) {
-                const wc = ((col % period) + period) % period;
-                const x = col * tile + offsetX;
-                const flip = hash2D(wc * 1.37 + 17.3, wr * 2.13 + 9.1) < 0.5;
-                if (flip) {
-                  pctx.moveTo(x + r, y);
-                  pctx.arc(x, y, r, 0, Math.PI * 0.5, false);
-                  pctx.moveTo(x + r, y + tile);
-                  pctx.arc(x + tile, y + tile, r, Math.PI, Math.PI * 1.5, false);
-                } else {
-                  pctx.moveTo(x + tile, y + r);
-                  pctx.arc(x + tile, y, r, Math.PI * 0.5, Math.PI, false);
-                  pctx.moveTo(x, y + r);
-                  pctx.arc(x, y + tile, r, -Math.PI * 0.5, 0, false);
-                }
-              }
-            }
-          }
-
-          function buildPatternCanvas(offsetX, offsetY, strokeStyle, lineWidth) {
-            const pc = document.createElement('canvas');
-            pc.width = patPx;
-            pc.height = patPx;
-            const pctx = pc.getContext('2d');
-            pctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-            pctx.lineCap = 'round';
-            pctx.lineJoin = 'round';
-            tracePeriodicTruchet(pctx, offsetX, offsetY);
-            pctx.strokeStyle = strokeStyle;
-            pctx.lineWidth = lineWidth;
-            pctx.stroke();
-            return pc;
-          }
-
-          const shadowTile = buildPatternCanvas(0, 0.75, 'rgba(59, 22, 12, 0.28)', strokeW + 0.35);
-          const ribbonMaskTile = buildPatternCanvas(0, 0, '#ffffff', strokeW);
-          const specularTile = buildPatternCanvas(0, -0.35, 'rgba(255, 245, 236, 0.22)', 0.55);
-
+        const pat = ctx.createPattern(grainTileCache[themeKey], 'repeat');
+        if (pat) {
           ctx.save();
-          ctx.setTransform(1, 0, 0, 1, 0, 0);
-
-          const shadowPat = ctx.createPattern(shadowTile, 'repeat');
-          if (shadowPat) {
-            ctx.fillStyle = shadowPat;
-            ctx.fillRect(0, 0, pxW, pxH);
-          }
-
-          const ribbonLayer = document.createElement('canvas');
-          ribbonLayer.width = pxW;
-          ribbonLayer.height = pxH;
-          const rctx = ribbonLayer.getContext('2d');
-          const maskPat = rctx.createPattern(ribbonMaskTile, 'repeat');
-          if (maskPat) {
-            rctx.fillStyle = maskPat;
-            rctx.fillRect(0, 0, pxW, pxH);
-            rctx.globalCompositeOperation = 'source-in';
-            const arcGrad = rctx.createLinearGradient(0, 0, 0, pxH);
-            arcGrad.addColorStop(0.0,  '#fbe4d4');
-            arcGrad.addColorStop(0.32, '#f6d2ba');
-            arcGrad.addColorStop(0.72, '#e8a280');
-            arcGrad.addColorStop(1.0,  '#dd8259');
-            rctx.fillStyle = arcGrad;
-            rctx.fillRect(0, 0, pxW, pxH);
-
-            ctx.globalAlpha = 0.76;
-            ctx.drawImage(ribbonLayer, 0, 0);
-            ctx.globalAlpha = 1;
-          }
-
-          const specPat = ctx.createPattern(specularTile, 'repeat');
-          if (specPat) {
-            ctx.fillStyle = specPat;
-            ctx.fillRect(0, 0, pxW, pxH);
-          }
-
-          ctx.restore();
-
-          const kilnGlaze = ctx.createRadialGradient(w * 0.2, h * 0.14, 24, w * 0.3, h * 0.26, Math.max(w, h) * 0.78);
-          kilnGlaze.addColorStop(0, 'rgba(252, 231, 216, 0.26)');
-          kilnGlaze.addColorStop(0.5, 'rgba(246, 210, 186, 0.05)');
-          kilnGlaze.addColorStop(1, 'rgba(59, 22, 12, 0.16)');
-          ctx.fillStyle = kilnGlaze;
+          ctx.fillStyle = pat;
           ctx.fillRect(0, 0, w, h);
+          ctx.restore();
         }
       }
 
@@ -3090,11 +3128,12 @@
       });
 
       /* -----------------------------------------------------------------------
-         8. OUTBOUND-ONLY INTERMEDIARY PHYSICS PAGE (OTHER-PAGE LINKS ONLY)
+         8. OUTBOUND-ONLY SMOOTH HAL 9000 ASCII INTERMEDIARY PAGE
          ----------------------------------------------------------------------- */
       const pageStage = document.getElementById('page-stage');
       const transitionVeil = document.getElementById('physics-transition-veil');
-      const glyphCanvas = document.getElementById('physics-glyph-canvas');
+      const halAsciiStage = document.getElementById('hal-ascii-stage');
+      const halStatusCode = document.getElementById('hal-status-code');
       const loaderBar = document.getElementById('loader-bar');
       const loaderLabel = document.getElementById('loader-label');
       const loaderSub = document.getElementById('loader-sub');
@@ -3106,171 +3145,114 @@
       let progressStartTime = 0;
       let progressDuration = 1220;
 
+      function renderHalAsciiFrame(t) {
+        const cols = 37;
+        const rows = 19;
+        const cx = (cols - 1) * 0.5;
+        const cy = (rows - 1) * 0.5;
+        const breath = 0.5 + 0.5 * Math.sin(t * 2.6);
+        const scanAng = t * 1.85;
+        const glintX = -0.34 + Math.cos(t * 0.75) * 0.035;
+        const glintY = -0.31 + Math.sin(t * 0.75) * 0.035;
+
+        const lines = new Array(rows);
+        for (let y = 0; y < rows; y++) {
+          let rowHtml = '';
+          let runCls = '';
+          let runBuf = '';
+
+          const flushRun = () => {
+            if (!runBuf) return;
+            rowHtml += runCls ? `<span class="${runCls}">${runBuf}</span>` : runBuf;
+            runBuf = '';
+          };
+
+          for (let x = 0; x < cols; x++) {
+            const nx = (x - cx) / (cx * 0.92);
+            const ny = (y - cy) / (cy * 0.94);
+            const r = Math.hypot(nx, ny);
+            const ang = Math.atan2(ny, nx);
+
+            let cls = '';
+            let ch = ' ';
+
+            if (r <= 1.02) {
+              if (r > 0.91) {
+                cls = 'hal-b';
+                const sheen = Math.sin(ang * 2 + 0.8);
+                ch = sheen > 0.45 ? '=' : (sheen > -0.35 ? '-' : '.');
+              } else if (r > 0.78) {
+                cls = 'hal-r';
+                const wave = Math.sin(ang * 6 - scanAng);
+                ch = wave > 0.42 ? '#' : (wave > -0.2 ? '+' : ':');
+              } else if (r > 0.55) {
+                const dGlint = Math.hypot(nx - glintX * 1.42, ny - glintY * 1.42);
+                if (dGlint < 0.19) {
+                  cls = 'hal-b';
+                  ch = dGlint < 0.09 ? '*' : '.';
+                } else {
+                  cls = 'hal-r';
+                  ch = ((x + y) % 3 === 0) ? '.' : ' ';
+                }
+              } else if (r > 0.30) {
+                const dGlint = Math.hypot(nx - glintX * 0.92, ny - glintY * 0.92);
+                if (dGlint < 0.14) {
+                  cls = 'hal-h';
+                  ch = '+';
+                } else {
+                  cls = 'hal-c';
+                  const radial = Math.sin(r * 13.5 - t * 4.2);
+                  ch = (radial + breath * 0.55) > 0.38 ? '%' : '*';
+                }
+              } else if (r > 0.125) {
+                cls = 'hal-c';
+                ch = breath > 0.42 ? '@' : '#';
+              } else {
+                cls = 'hal-h';
+                ch = breath > 0.48 ? 'O' : '@';
+              }
+            }
+
+            if (cls !== runCls) {
+              flushRun();
+              runCls = cls;
+            }
+            runBuf += ch;
+          }
+          flushRun();
+          lines[y] = rowHtml;
+        }
+        return lines.join('\n');
+      }
+
       function startPhysicsGlyph(durationMs) {
         progressStartTime = performance.now();
         progressDuration = durationMs || 1220;
         if (loaderBar) loaderBar.style.width = '0%';
-        if (glyphRunning || !glyphCanvas) return;
+        if (glyphRunning || !halAsciiStage) return;
 
-        const ctx = glyphCanvas.getContext('2d');
-        if (!ctx) return;
         glyphRunning = true;
+        let lastAsciiUpdate = 0;
+
+        halAsciiStage.innerHTML = renderHalAsciiFrame(performance.now() * 0.001);
 
         function drawFrame(now) {
           if (!glyphRunning) return;
 
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          const cssSize = window.innerWidth >= 640 ? 172 : 144;
-          const targetPx = Math.floor(cssSize * dpr);
-          if (glyphCanvas.width !== targetPx || glyphCanvas.height !== targetPx) {
-            glyphCanvas.width = targetPx;
-            glyphCanvas.height = targetPx;
-          }
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
           const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
-          const easedP = 1 - Math.pow(1 - rawP, 2.4);
+          const easedP = 1 - Math.pow(1 - rawP, 2.8);
           if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
 
-          const t = now * 0.001;
-          const isLight = currentThemeKey === 'light';
-
-          const primary = isLight ? '#3b160c' : '#bad6ff';
-          const vivid = isLight ? '#9c4126' : '#1f68ff';
-          const mid = isLight ? '#dd8259' : '#6da3ff';
-          const dim = isLight ? 'rgba(59, 22, 12, 0.24)' : 'rgba(186, 214, 255, 0.22)';
-          const faint = isLight ? 'rgba(59, 22, 12, 0.12)' : 'rgba(186, 214, 255, 0.11)';
-
-          const cx = cssSize * 0.5;
-          const cy = cssSize * 0.5;
-          const R = cssSize * 0.34;
-
-          ctx.clearRect(0, 0, cssSize, cssSize);
-
-          ctx.beginPath();
-          ctx.arc(cx, cy, R + 9, 0, Math.PI * 2);
-          ctx.strokeStyle = faint;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-
-          for (let k = 0; k < 12; k++) {
-            const ang = (k / 12) * Math.PI * 2;
-            const r0 = R + 6.5;
-            const r1 = k % 3 === 0 ? R + 12.5 : R + 9.5;
-            ctx.beginPath();
-            ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
-            ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
-            ctx.strokeStyle = k % 3 === 0 ? dim : faint;
-            ctx.lineWidth = 1;
-            ctx.stroke();
+          if (halStatusCode) {
+            const pct = String(Math.round(easedP * 100)).padStart(3, '0');
+            halStatusCode.textContent = `OPTIC // ${pct}%`;
           }
 
-          ctx.beginPath();
-          ctx.arc(cx, cy, R, 0, Math.PI * 2);
-          ctx.strokeStyle = dim;
-          ctx.lineWidth = 1.15;
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(cx, cy - R);
-          ctx.lineTo(cx, cy + R);
-          ctx.strokeStyle = faint;
-          ctx.setLineDash([2.5, 3.5]);
-          ctx.lineWidth = 1;
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, R, R * 0.27, 0, 0, Math.PI * 2);
-          ctx.strokeStyle = faint;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-
-          const tiltA = 0.44 + Math.sin(t * 0.85) * 0.08;
-          const tiltB = -0.44 + Math.sin(t * 0.85 + Math.PI) * 0.08;
-
-          [
-            { tilt: tiltA, col: primary, alpha: 0.62, ry: 0.36 },
-            { tilt: tiltB, col: vivid,   alpha: 0.82, ry: 0.36 }
-          ].forEach((orb) => {
-            ctx.save();
-            ctx.translate(cx, cy);
-            ctx.rotate(orb.tilt);
-            ctx.beginPath();
-            ctx.ellipse(0, 0, R, R * orb.ry, 0, 0, Math.PI * 2);
-            ctx.strokeStyle = orb.col;
-            ctx.globalAlpha = orb.alpha;
-            ctx.lineWidth = 1.25;
-            ctx.stroke();
-            ctx.restore();
-          });
-
-          ctx.beginPath();
-          const samples = 64;
-          for (let i = 0; i <= samples; i++) {
-            const u = (i / samples) * 2 - 1;
-            const x = cx + u * (R * 0.88);
-            const env = Math.exp(-u * u * 3.2);
-            const y = cy + Math.sin(u * 11.5 - t * 5.0) * (R * 0.17) * env;
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
+          if (!prefersReducedMotion() && now - lastAsciiUpdate >= 34) {
+            lastAsciiUpdate = now;
+            halAsciiStage.innerHTML = renderHalAsciiFrame(now * 0.001);
           }
-          ctx.strokeStyle = mid;
-          ctx.globalAlpha = 0.92;
-          ctx.lineWidth = 1.45;
-          ctx.stroke();
 
-          const phi1 = t * 2.35;
-          const px1 = Math.cos(phi1) * R;
-          const py1 = Math.sin(phi1) * R * 0.36;
-          const rx1 = cx + px1 * Math.cos(tiltA) - py1 * Math.sin(tiltA);
-          const ry1 = cy + px1 * Math.sin(tiltA) + py1 * Math.cos(tiltA);
-
-          const phi2 = -t * 1.9 + Math.PI * 0.7;
-          const px2 = Math.cos(phi2) * R;
-          const py2 = Math.sin(phi2) * R * 0.36;
-          const rx2 = cx + px2 * Math.cos(tiltB) - py2 * Math.sin(tiltB);
-          const ry2 = cy + px2 * Math.sin(tiltB) + py2 * Math.cos(tiltB);
-
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.lineTo(rx1, ry1);
-          ctx.strokeStyle = primary;
-          ctx.globalAlpha = 0.55;
-          ctx.lineWidth = 1.15;
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.arc(cx, cy, 3.0, 0, Math.PI * 2);
-          ctx.fillStyle = primary;
-          ctx.globalAlpha = 0.95;
-          ctx.fill();
-
-          [
-            { x: rx1, y: ry1, col: primary, r: 3.6 },
-            { x: rx2, y: ry2, col: vivid,   r: 3.1 }
-          ].forEach((pt) => {
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, pt.r * 2.5, 0, Math.PI * 2);
-            ctx.fillStyle = pt.col;
-            ctx.globalAlpha = 0.16;
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, pt.r * 1.55, 0, Math.PI * 2);
-            ctx.strokeStyle = pt.col;
-            ctx.globalAlpha = 0.45;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-            ctx.fillStyle = pt.col;
-            ctx.globalAlpha = 1;
-            ctx.fill();
-          });
-
-          ctx.globalAlpha = 1;
           glyphRafId = requestAnimationFrame(drawFrame);
         }
 
