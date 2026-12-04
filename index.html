@@ -1228,10 +1228,13 @@
         }, 120);
       }
 
-      function inferRouteLabel(urlStr, explicitLabel) {
+function inferRouteLabel(urlStr, explicitLabel) {
         if (explicitLabel) return explicitLabel.toUpperCase();
         try {
           const parsed = new URL(urlStr, window.location.origin);
+          if (parsed.hash.toLowerCase() === '#publications') {
+            return 'OPENING PUBLICATIONS';
+          }
           const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
           if (!clean) return 'LOADING LANDING PAGE';
           const map = {
@@ -1726,7 +1729,7 @@
           panelTitle: 'Selected Publications',
           shortDesc: 'Peer-reviewed articles in J. Phys.: Condens. Matter and IEEE Sensors Letters.',
           telemetry: '2 PEER-REVIEWED ARTICLES',
-          fullUrl: '/publications/',
+          fullUrl: '/research/#publications',
           fullLabel: 'All Publications',
           tabs: [
             {
