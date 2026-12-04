@@ -21,11 +21,9 @@
 
   <style>
     /* =========================================================================
-       AUTUMN FOLIO PALETTE (SINGLE MODE: AGED YELLOWED BOOK PAPER & RUST INK)
-       Ground: Warm Ochre Parchment (#DFCEB0 / #E6D7BC)
+       AUTUMN PAPER PALETTE (SINGLE MODE: WARM AGED BOOK PAPER & RUST INK)
+       Ground: Yellowed Parchment (#DCC9A8 / #E6D8BC)
        Accents: Burnished Rust (#9B3E1D), Deep Umber (#5F2712), Sepia Ink (#271B12)
-       Locked identically across root / dark / light attributes so the room
-       always preserves its warm archival book-paper atmosphere.
        ========================================================================= */
     :root,
     [data-theme="dark"],
@@ -35,27 +33,35 @@
 
       --bg: #dcc9a8;
       --bg-intermediary: #d8c39f;
-      --bg-intermediary-glow: rgba(155, 62, 29, 0.16);
-      --intermediary-ink: #2a1c12;
+      --bg-intermediary-glow: rgba(155, 62, 29, 0.18);
+      --intermediary-ink: #271b12;
       --intermediary-sub: rgba(74, 49, 31, 0.84);
       --intermediary-track: rgba(42, 28, 18, 0.16);
       --intermediary-bar: #9b3e1d;
       --intermediary-rule: rgba(74, 49, 31, 0.22);
 
+      --hal-bezel: #5f2712;
+      --hal-ring: #8c6945;
+      --hal-core: #c42314;
+      --hal-core-bright: #ff8e5c;
+      --hal-glow: rgba(196, 35, 20, 0.36);
+      --hal-panel-bg: rgba(236, 222, 196, 0.92);
+      --hal-panel-border: rgba(95, 39, 18, 0.28);
+
       --bg-nav: rgba(226, 209, 179, 0.88);
-      --bg-page: rgba(235, 221, 195, 0.9);
-      --bg-page-verso: rgba(232, 217, 189, 0.92);
-      --bg-well: rgba(217, 198, 166, 0.82);
+      --bg-page: rgba(236, 223, 198, 0.9);
+      --bg-page-left: rgba(232, 217, 190, 0.92);
+      --bg-well: rgba(217, 198, 166, 0.8);
       --bg-well-hover: rgba(209, 187, 151, 0.92);
       --bg-well-active: rgba(155, 62, 29, 0.15);
       --bg-chip: rgba(155, 62, 29, 0.1);
-      --bg-slip: rgba(240, 228, 205, 0.88);
+      --bg-card: rgba(241, 230, 207, 0.86);
 
       --accent: #9b3e1d;
       --accent-deep: #6e2810;
       --accent-warm: #bc6a34;
       --accent-rgb: 155, 62, 29;
-      --accent-ice-rgb: 247, 236, 214;
+      --accent-ice-rgb: 252, 243, 225;
       --accent2: #6c462b;
 
       --spine-reading: #9b3e1d;
@@ -78,26 +84,26 @@
       --rule-line: rgba(112, 78, 48, 0.18);
 
       --well-shadow:
-        inset 0 2px 4px rgba(45, 29, 15, 0.18),
-        inset 0 1px 1px rgba(45, 29, 15, 0.14),
+        inset 0 2px 4px rgba(45, 29, 15, 0.17),
+        inset 0 1px 1px rgba(45, 29, 15, 0.12),
         inset 0 -1px 0 rgba(252, 244, 228, 0.72),
         0 1px 0 rgba(252, 244, 228, 0.45);
       --well-shadow-hover:
-        inset 0 2px 5px rgba(45, 29, 15, 0.22),
-        inset 0 -1px 0 rgba(252, 244, 228, 0.85),
+        inset 0 2px 5px rgba(45, 29, 15, 0.2),
+        inset 0 -1px 0 rgba(252, 244, 228, 0.86),
         0 0 0 1px rgba(155, 62, 29, 0.24),
-        0 6px 16px -8px rgba(62, 37, 18, 0.26);
+        0 8px 20px -10px rgba(62, 37, 18, 0.28);
       --well-shadow-active:
-        inset 0 3px 7px rgba(45, 29, 15, 0.26),
+        inset 0 3px 7px rgba(45, 29, 15, 0.25),
         inset 0 0 0 1px rgba(155, 62, 29, 0.42),
         0 1px 0 rgba(252, 244, 228, 0.7);
-      --folio-shadow:
-        0 26px 58px -20px rgba(45, 27, 12, 0.34),
-        0 4px 14px -4px rgba(45, 27, 12, 0.16),
+      --sheet-shadow:
+        0 24px 56px -20px rgba(45, 27, 12, 0.32),
+        0 4px 14px -4px rgba(45, 27, 12, 0.14),
         inset 0 1px 0 rgba(252, 244, 228, 0.82),
-        0 0 0 1px rgba(74, 49, 31, 0.18);
+        0 0 0 1px rgba(74, 49, 31, 0.16);
       --panel-top-rule: linear-gradient(90deg, transparent, #6e2810 18%, #9b3e1d 50%, #c88749 82%, transparent);
-      --vignette-edge: rgba(66, 42, 21, 0.32);
+      --vignette-edge: rgba(66, 42, 21, 0.3);
 
       --max-w: 1120px;
       --nav-h: 64px;
@@ -134,17 +140,19 @@
     }
 
     /* =========================================================================
-       AGED BOOK PAPER TEXTURE CANVAS & WARM EDGE VIGNETTE
+       AGED BOOK PAPER TEXTURE + SUBTLE AMBIENT DUST MOTES
        ========================================================================= */
-    #paper-backdrop {
+    #paper-backdrop,
+    #dust-layer {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
       pointer-events: none;
       display: block;
     }
+    #paper-backdrop { z-index: 0; }
+    #dust-layer { z-index: 1; opacity: 0.72; }
 
     .paper-vignette {
       position: fixed;
@@ -167,7 +175,7 @@
     }
 
     /* =========================================================================
-       OUTBOUND-ONLY ASCII BOOK-CLOSING EXIT LOADER
+       OUTBOUND-ONLY HAL 9000 ASCII INTERMEDIARY PAGE
        ========================================================================= */
     #page-stage {
       position: relative;
@@ -181,7 +189,7 @@
       pointer-events: none;
     }
 
-    #book-exit-veil {
+    #physics-transition-veil {
       position: fixed;
       inset: 0;
       z-index: 200;
@@ -193,65 +201,89 @@
       background-color: var(--bg-intermediary);
       background-image:
         radial-gradient(circle at 50% 44%, var(--bg-intermediary-glow) 0%, transparent 62%),
-        radial-gradient(circle at 50% 50%, rgba(155, 62, 29, 0.06) 0%, transparent 56%);
+        radial-gradient(circle at 50% 50%, rgba(196, 35, 20, 0.05) 0%, transparent 48%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.44s ease;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
     }
-    #book-exit-veil.visible {
+    #physics-transition-veil.visible {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
     }
-    #book-exit-veil::before {
+    #physics-transition-veil::before {
       content: '';
       position: absolute;
-      inset: 14px;
+      inset: 12px;
       border: 1px solid var(--intermediary-rule);
       border-radius: 6px;
       pointer-events: none;
     }
     @media (min-width: 640px) {
-      #book-exit-veil::before { inset: 28px; }
+      #physics-transition-veil::before { inset: 28px; }
     }
 
-    .exit-inner {
+    .loader-inner {
       position: relative;
       z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      padding: 16px;
+      padding: 14px 16px;
       width: 100%;
-      max-width: 430px;
+      max-width: 396px;
       transform: translateY(10px) scale(0.975);
       opacity: 0;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+      transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.42s ease;
     }
-    #book-exit-veil.visible .exit-inner {
+    #physics-transition-veil.visible .loader-inner {
       transform: translateY(0) scale(1);
       opacity: 1;
     }
 
-    .book-ascii-plate {
+    .hal-console {
       position: relative;
-      width: 100%;
-      max-width: 392px;
-      padding: 12px 14px 16px;
-      border-radius: 7px;
-      background: rgba(235, 221, 195, 0.92);
-      border: 1px solid var(--border);
-      box-shadow:
-        0 20px 52px -18px rgba(45, 27, 12, 0.38),
-        inset 0 1px 0 rgba(252, 244, 228, 0.88);
       display: flex;
       flex-direction: column;
       align-items: center;
+      width: 100%;
+      max-width: 348px;
+      padding: 12px 14px 15px;
+      border-radius: 8px;
+      background: var(--hal-panel-bg);
+      border: 1px solid var(--hal-panel-border);
+      box-shadow:
+        0 22px 58px -18px rgba(45, 27, 12, 0.44),
+        0 0 38px -14px var(--hal-glow),
+        inset 0 1px 0 rgba(252, 244, 228, 0.85);
+      overflow: hidden;
+    }
+    .hal-console::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 56%, rgba(196, 35, 20, 0.1) 0%, transparent 56%);
+    }
+    .hal-console::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        rgba(45, 27, 12, 0.05) 2px,
+        rgba(45, 27, 12, 0.05) 3px
+      );
     }
 
-    .book-ascii-header {
+    .hal-header {
+      position: relative;
+      z-index: 1;
       width: 100%;
       display: flex;
       align-items: center;
@@ -259,36 +291,59 @@
       gap: 10px;
       padding-bottom: 8px;
       margin-bottom: 10px;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--intermediary-rule);
       font-family: var(--mono);
       font-size: 9px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--text-dim);
+      color: var(--intermediary-ink);
     }
-    .book-ascii-header strong {
-      color: var(--accent);
+    .hal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-weight: 500;
     }
+    .hal-badge-led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--hal-core);
+      box-shadow: 0 0 9px var(--hal-glow);
+      animation: halLedPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes halLedPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.42; transform: scale(0.84); }
+    }
 
-    #book-ascii-stage {
+    #hal-ascii-stage {
+      position: relative;
+      z-index: 1;
       margin: 0;
       font-family: var(--mono);
-      font-size: clamp(7.2px, 2.35vw, 11.2px);
-      line-height: 1.15;
-      letter-spacing: 0.04em;
+      font-size: clamp(6px, 2.15vw, 10px);
+      line-height: 1.04;
+      letter-spacing: 0.05em;
       white-space: pre;
-      text-align: left;
-      color: var(--text);
+      text-align: center;
+      color: var(--hal-bezel);
       user-select: none;
+      will-change: contents;
     }
-    #book-ascii-stage .bk-c { color: #5f2712; font-weight: 500; }
-    #book-ascii-stage .bk-p { color: #8c6a43; }
-    #book-ascii-stage .bk-i { color: #6e5236; opacity: 0.72; }
-    #book-ascii-stage .bk-r { color: #9b3e1d; font-weight: 500; }
+    #hal-ascii-stage .hal-r { color: var(--hal-ring); opacity: 0.85; }
+    #hal-ascii-stage .hal-b { color: var(--hal-bezel); }
+    #hal-ascii-stage .hal-c {
+      color: var(--hal-core);
+      text-shadow: 0 0 10px var(--hal-glow);
+    }
+    #hal-ascii-stage .hal-h {
+      color: var(--hal-core-bright);
+      text-shadow: 0 0 14px var(--hal-glow);
+    }
 
     .loader-track {
-      width: 176px;
+      width: 172px;
       height: 2px;
       border-radius: 2px;
       overflow: hidden;
@@ -296,7 +351,7 @@
       position: relative;
     }
     @media (min-width: 640px) {
-      .loader-track { width: 214px; }
+      .loader-track { width: 212px; }
     }
     .loader-bar {
       position: absolute;
@@ -305,16 +360,22 @@
       bottom: 0;
       width: 0%;
       border-radius: 2px;
-      background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--accent-warm));
+      background: linear-gradient(90deg, var(--hal-ring), var(--hal-core) 58%, var(--intermediary-bar));
       will-change: width;
     }
     .loader-label {
       font-family: var(--mono);
-      font-size: 9.5px;
+      font-size: 9px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--intermediary-ink);
       text-align: center;
+    }
+    @media (min-width: 640px) {
+      .loader-label {
+        font-size: 9.5px;
+        letter-spacing: 0.24em;
+      }
     }
     .loader-sub {
       font-family: var(--serif);
@@ -327,7 +388,7 @@
     }
 
     /* =========================================================================
-       INDENTED MAGNETIC BUTTONS & ARCHITECTURAL SURFACES
+       INDENTED MAGNETIC BUTTONS & SURFACES
        ========================================================================= */
     .ui-btn,
     .ui-pill {
@@ -370,7 +431,7 @@
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.35), transparent 72%);
+      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.36), transparent 72%);
       transition: opacity 0.25s ease;
     }
     .ui-btn:hover::after,
@@ -417,17 +478,17 @@
       padding: 0;
     }
 
-    .folio-sheet {
+    .paper-sheet {
       position: relative;
       background: var(--bg-page);
       backdrop-filter: blur(14px) saturate(110%);
       -webkit-backdrop-filter: blur(14px) saturate(110%);
       border: 1px solid var(--border);
       border-radius: 7px;
-      box-shadow: var(--folio-shadow);
+      box-shadow: var(--sheet-shadow);
       overflow: hidden;
     }
-    .folio-sheet::before {
+    .paper-sheet::before {
       content: '';
       position: absolute;
       top: 0;
@@ -536,28 +597,6 @@
       gap: 0.5rem;
       flex-shrink: 0;
     }
-    .folio-badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-      padding: 0.4rem 0.78rem;
-      border-radius: 5px;
-      background: var(--bg-well);
-      border: 1px solid var(--border);
-      box-shadow: var(--well-shadow);
-      font-family: var(--mono);
-      font-size: 9.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      user-select: none;
-    }
-    .folio-badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 1px;
-      background: var(--accent);
-    }
 
     .nav-menu-btn {
       display: none;
@@ -610,7 +649,7 @@
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border-left: 1px solid var(--border);
-      box-shadow: var(--folio-shadow);
+      box-shadow: var(--sheet-shadow);
       padding: calc(1.1rem + env(safe-area-inset-top, 0px)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
@@ -646,49 +685,53 @@
     }
 
     /* =========================================================================
-       PAGE SHELL & EX LIBRIS BOOKPLATE HEADER
+       PAGE SHELL & HEADER
        ========================================================================= */
     .page-shell {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: clamp(1.35rem, 3.2vw, 2.5rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 4.5rem);
+      padding: clamp(1.35rem, 3.2vw, 2.4rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 4.5rem);
       display: flex;
       flex-direction: column;
-      gap: clamp(1.4rem, 2.6vw, 2rem);
+      gap: clamp(1.35rem, 2.5vw, 1.9rem);
     }
 
-    .ex-libris-header {
-      position: relative;
-      padding: clamp(1.4rem, 3.2vw, 2.45rem);
+    .sheet-pad {
+      padding: clamp(1.35rem, 3.2vw, 2.4rem);
     }
 
     /* Hanging Rust Silk Bookmark Ribbon */
     .silk-ribbon {
       position: absolute;
       top: 0;
-      right: clamp(1.25rem, 4vw, 2.6rem);
-      width: 24px;
-      height: 54px;
+      right: clamp(1.25rem, 3.8vw, 2.4rem);
+      width: 22px;
+      height: 50px;
       background: linear-gradient(180deg, #7e2e14 0%, #9b3e1d 68%, #b34f27 100%);
       clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
       box-shadow: 0 6px 12px rgba(45, 27, 12, 0.24);
       pointer-events: none;
+      transform-origin: top center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .header-sheet:hover .silk-ribbon {
+      transform: scaleY(1.07);
     }
     @media (max-width: 600px) {
       .silk-ribbon {
-        width: 18px;
-        height: 40px;
+        width: 17px;
+        height: 36px;
         right: 1rem;
       }
     }
 
-    .ex-libris-top {
+    .header-top {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 1.25rem;
       flex-wrap: wrap;
-      padding-right: 2.2rem;
+      padding-right: 2rem;
     }
 
     .eyebrow {
@@ -710,11 +753,11 @@
     }
 
     .page-title {
-      margin: 0 0 0.6rem;
+      margin: 0 0 0.55rem;
       font-family: var(--serif);
-      font-size: clamp(2.25rem, 5vw, 3.85rem);
+      font-size: clamp(2.25rem, 5vw, 3.8rem);
       font-weight: 400;
-      line-height: 1.04;
+      line-height: 1.05;
       letter-spacing: -0.018em;
       color: var(--text);
     }
@@ -739,68 +782,17 @@
       flex-wrap: wrap;
     }
 
-    /* Ex Libris Ledger Strip */
-    .ex-libris-ledger {
-      margin-top: 1.55rem;
-      padding-top: 1.15rem;
-      border-top: 1px double var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
-    .ledger-cell {
-      padding: 0.7rem 0.95rem;
-      border-radius: 5px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-    .ledger-val {
-      font-family: var(--serif);
-      font-size: 1.45rem;
-      font-weight: 500;
-      color: var(--accent);
-      line-height: 1;
-    }
-    .ledger-lbl {
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      text-align: right;
-    }
-
-    @media (max-width: 820px) {
-      .ex-libris-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 480px) {
-      .ex-libris-top { padding-right: 1.2rem; }
-      .header-nav-pills { width: 100%; }
-      .header-nav-pills .ui-btn { flex: 1; }
-      .ledger-cell {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.2rem;
-      }
-      .ledger-lbl { text-align: left; }
-    }
-
     /* =========================================================================
-       OPEN BOOK SPREAD: ON THE NIGHTSTAND (VERSO) & ON THE DESK (RECTO)
+       OPEN TWO-PAGE BOOK SPREAD (CURRENTLY READING + ON THE DESK)
        ========================================================================= */
     .open-spread {
       position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.08fr 0.92fr;
       border-radius: 8px;
       background: var(--bg-page);
       border: 1px solid var(--border);
-      box-shadow: var(--folio-shadow);
+      box-shadow: var(--sheet-shadow);
       overflow: hidden;
     }
     .open-spread::before {
@@ -814,21 +806,21 @@
       z-index: 4;
       pointer-events: none;
     }
-    /* Central Stitched Gutter Shadow */
+    /* Central Book Gutter Crease */
     .open-spread::after {
       content: '';
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 50%;
-      width: 42px;
-      margin-left: -21px;
+      left: 54%;
+      width: 38px;
+      margin-left: -19px;
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(62, 39, 20, 0.08) 34%,
-        rgba(42, 26, 12, 0.2) 50%,
-        rgba(62, 39, 20, 0.08) 66%,
+        rgba(62, 39, 20, 0.07) 34%,
+        rgba(42, 26, 12, 0.18) 50%,
+        rgba(62, 39, 20, 0.07) 66%,
         transparent 100%
       );
       pointer-events: none;
@@ -837,45 +829,61 @@
 
     .spread-page {
       position: relative;
-      padding: clamp(1.35rem, 3vw, 2.35rem);
+      padding: clamp(1.35rem, 3vw, 2.25rem);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1.15rem;
     }
-    .spread-page.verso {
-      background: var(--bg-page-verso);
-      padding-right: clamp(1.5rem, 3.2vw, 2.75rem);
+    .spread-page.left-page {
+      background: var(--bg-page-left);
+      padding-right: clamp(1.5rem, 3.2vw, 2.6rem);
     }
-    .spread-page.recto {
-      padding-left: clamp(1.5rem, 3.2vw, 2.75rem);
+    .spread-page.right-page {
+      padding-left: clamp(1.5rem, 3.2vw, 2.6rem);
     }
 
-    .folio-running-head {
+    .spread-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 0.7rem;
+      gap: 0.75rem;
+      padding-bottom: 0.65rem;
       border-bottom: 1px solid var(--rule-line);
       font-family: var(--mono);
       font-size: 9.5px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--text-dim);
     }
-    .folio-running-head strong {
+    .spread-head-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       color: var(--accent);
       font-weight: 500;
     }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.55);
+      animation: softPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
 
-    .verso-body {
+    .left-spread-body {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
       gap: 1.45rem;
       align-items: center;
     }
 
-    /* Tactile Hardcover Plaque */
+    /* Interactive 3D Pointer-Tracking Book Cover */
     .book-stage {
       display: flex;
       flex-direction: column;
@@ -883,9 +891,11 @@
       gap: 0.45rem;
     }
     .book-plaque-btn {
-      width: 112px;
-      height: 158px;
-      perspective: 680px;
+      --rx: 2deg;
+      --ry: -14deg;
+      width: 114px;
+      height: 162px;
+      perspective: 720px;
       background: none;
       border: none;
       padding: 0;
@@ -896,14 +906,13 @@
       height: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transform: rotateY(-14deg) rotateX(2deg);
-      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .book-plaque-btn:hover .book-plaque-inner {
-      transform: rotateY(-24deg) rotateX(4deg) translateY(-2px);
+      transform: rotateY(var(--ry)) rotateX(var(--rx));
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
     .book-plaque-btn.peeking .book-plaque-inner {
-      transform: rotateY(-42deg) rotateX(6deg) scale(1.03);
+      transform: rotateY(-44deg) rotateX(6deg) scale(1.04);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .book-cover {
       position: absolute;
@@ -912,7 +921,7 @@
       background: var(--book-bg);
       border: 1px solid rgba(52, 18, 7, 0.55);
       box-shadow:
-        -8px 14px 24px rgba(45, 27, 12, 0.35),
+        -9px 14px 26px rgba(45, 27, 12, 0.36),
         inset 6px 0 0 var(--book-spine),
         inset -2px 0 6px rgba(0, 0, 0, 0.32);
       padding: 1rem 0.7rem 1rem 0.95rem;
@@ -922,6 +931,14 @@
       justify-content: space-between;
       text-align: center;
     }
+    .book-cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(125deg, rgba(255, 245, 224, 0.14) 0%, transparent 45%, rgba(0, 0, 0, 0.18) 100%);
+      pointer-events: none;
+    }
     .book-rule {
       width: 38px;
       height: 1px;
@@ -929,7 +946,7 @@
     }
     .book-cover-title {
       font-family: var(--serif);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 500;
       line-height: 1.24;
       color: var(--book-ink);
@@ -943,9 +960,9 @@
     }
     .book-pages-edge {
       position: absolute;
-      right: -7px;
+      right: -8px;
       top: 3px;
-      width: 7px;
+      width: 8px;
       height: calc(100% - 6px);
       background: repeating-linear-gradient(
         to bottom,
@@ -965,9 +982,9 @@
     }
 
     .spread-book-title {
-      margin: 0 0 0.2rem;
+      margin: 0 0 0.22rem;
       font-family: var(--serif);
-      font-size: clamp(1.38rem, 2.3vw, 1.72rem);
+      font-size: clamp(1.36rem, 2.3vw, 1.72rem);
       font-weight: 500;
       line-height: 1.2;
       color: var(--text);
@@ -976,7 +993,14 @@
       font-family: var(--mono);
       font-size: 10.5px;
       color: var(--accent2);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
+    }
+    .spread-venue {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
     }
     .marginalia-quote {
       margin: 0 0 0.9rem;
@@ -1048,25 +1072,22 @@
       width: var(--prog);
     }
 
-    .recto-venue {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--text-dim);
-      letter-spacing: 0.06em;
-      margin-bottom: 0.85rem;
-    }
-
-    .folio-foot-note {
-      padding-top: 0.75rem;
+    .spread-foot {
+      padding-top: 0.7rem;
       border-top: 1px solid var(--rule-line);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.65rem;
       font-family: var(--mono);
       font-size: 9px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text-dim);
+    }
+    .spread-jump-btn {
+      padding: 0.3rem 0.68rem;
+      font-size: 9px;
     }
 
     @media (max-width: 900px) {
@@ -1076,16 +1097,16 @@
       .open-spread::after {
         display: none;
       }
-      .spread-page.verso {
+      .spread-page.left-page {
         border-bottom: 1px dashed var(--border);
-        padding-right: clamp(1.35rem, 3vw, 2.35rem);
+        padding-right: clamp(1.35rem, 3vw, 2.25rem);
       }
-      .spread-page.recto {
-        padding-left: clamp(1.35rem, 3vw, 2.35rem);
+      .spread-page.right-page {
+        padding-left: clamp(1.35rem, 3vw, 2.25rem);
       }
     }
     @media (max-width: 540px) {
-      .verso-body {
+      .left-spread-body {
         grid-template-columns: 1fr;
         gap: 1.15rem;
       }
@@ -1095,20 +1116,16 @@
     }
 
     /* =========================================================================
-       CATALOGUE FOLIO: CHAPTER TABS, BOOK-SPINE SHELF & LIBRARY INDEX SLIPS
+       READING LISTS SECTION (SMOOTH TABS, FILTERS, SPINE SHELF & CARDS)
        ========================================================================= */
-    .catalogue-pad {
-      padding: clamp(1.35rem, 3.2vw, 2.45rem);
-    }
-
     .rd-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.85rem;
-      padding-bottom: 1.25rem;
-      margin-bottom: 1.55rem;
+      padding-bottom: 1.2rem;
+      margin-bottom: 1.5rem;
       border-bottom: 1px solid var(--rule-line);
     }
 
@@ -1155,14 +1172,17 @@
     .read-panel.active {
       display: flex;
       flex-direction: column;
-      gap: 1.75rem;
-      animation: panelFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      gap: 1.65rem;
+      animation: panelFadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes panelFadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .shelf-group {
+      transition: opacity 0.26s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
     .shelf-group.is-hidden {
       display: none;
     }
@@ -1171,7 +1191,7 @@
       display: flex;
       align-items: center;
       gap: 0.8rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
       font-family: var(--mono);
       font-size: 10px;
       letter-spacing: 0.18em;
@@ -1190,12 +1210,12 @@
       letter-spacing: 0.1em;
     }
 
-    /* Interactive Mini Wooden Bookshelf Strip (Pleasure Shelf) */
+    /* Interactive Mini Shelf Strip */
     .spine-rack {
       display: flex;
       align-items: flex-end;
       gap: 0.5rem;
-      padding: 1rem 1.15rem 0;
+      padding: 0.95rem 1.05rem 0;
       border-radius: 6px;
       background: var(--bg-well);
       border: 1px solid var(--border-subtle);
@@ -1212,26 +1232,26 @@
       right: 0;
       bottom: 0;
       height: 6px;
-      background: linear-gradient(180deg, rgba(110, 40, 16, 0.25), rgba(45, 27, 12, 0.34));
+      background: linear-gradient(180deg, rgba(110, 40, 16, 0.24), rgba(45, 27, 12, 0.34));
       pointer-events: none;
     }
 
     .book-spine-btn {
-      flex: 1 0 118px;
+      flex: 1 0 132px;
       min-height: 76px;
-      padding: 0.65rem 0.75rem 0.9rem;
+      padding: 0.65rem 0.78rem 0.9rem;
       border: 1px solid var(--border);
       border-bottom: none;
       border-radius: 4px 4px 0 0;
-      background: var(--bg-slip);
+      background: var(--bg-card);
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.35rem;
+      gap: 0.32rem;
       position: relative;
-      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.24s ease;
     }
     .book-spine-btn::before {
       content: '';
@@ -1246,11 +1266,12 @@
     .book-spine-btn[data-spine="queue"]    { --spine: var(--spine-queue); min-height: 78px; }
     .book-spine-btn[data-spine="finished"] { --spine: var(--spine-finished); min-height: 82px; }
     .book-spine-btn:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       border-color: var(--border-hover);
       background: #efe2c8;
+      box-shadow: 0 -4px 14px -6px rgba(62, 37, 18, 0.25);
     }
-    .spine-call {
+    .spine-meta {
       font-family: var(--mono);
       font-size: 8.5px;
       letter-spacing: 0.12em;
@@ -1265,33 +1286,35 @@
       color: var(--text);
     }
 
-    /* Library Card-Catalog Slips */
-    .slip-grid {
+    /* Ruled Book Cards */
+    .card-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.95rem;
     }
 
-    .catalog-slip {
+    .book-card {
+      --mx: 50%;
+      --my: 50%;
       position: relative;
       padding: 1.25rem 1.35rem 1.2rem 1.5rem;
       border-radius: 6px;
-      background-color: var(--bg-slip);
+      background-color: var(--bg-card);
       background-image: repeating-linear-gradient(
         to bottom,
         transparent 0px,
         transparent 27px,
-        rgba(112, 78, 48, 0.08) 27px,
-        rgba(112, 78, 48, 0.08) 28px
+        rgba(112, 78, 48, 0.075) 27px,
+        rgba(112, 78, 48, 0.075) 28px
       );
       border: 1px solid var(--border);
       box-shadow: var(--well-shadow);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+      transition: border-color 0.22s ease, box-shadow 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .catalog-slip::before {
+    .book-card::before {
       content: '';
       position: absolute;
       left: 0;
@@ -1302,26 +1325,44 @@
       opacity: 0.78;
       transition: width 0.22s ease, opacity 0.22s ease;
     }
-    .catalog-slip[data-spine="reading"]   { --spine: var(--spine-reading); }
-    .catalog-slip[data-spine="queue"]     { --spine: var(--spine-queue); }
-    .catalog-slip[data-spine="finished"]  { --spine: var(--spine-finished); }
-    .catalog-slip[data-spine="reference"] { --spine: var(--spine-reference); }
+    /* Subtle dog-ear paper fold highlight on hover */
+    .book-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 0 0 0;
+      border-color: transparent rgba(155, 62, 29, 0.22) transparent transparent;
+      transition: border-width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .book-card[data-spine="reading"]   { --spine: var(--spine-reading); }
+    .book-card[data-spine="queue"]     { --spine: var(--spine-queue); }
+    .book-card[data-spine="finished"]  { --spine: var(--spine-finished); }
+    .book-card[data-spine="reference"] { --spine: var(--spine-reference); }
 
-    .catalog-slip:hover {
+    .book-card:hover {
       border-color: var(--border-hover);
       box-shadow: var(--well-shadow-hover);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
-    .catalog-slip:hover::before {
+    .book-card:hover::before {
       opacity: 1;
       width: 4px;
     }
-    .catalog-slip.is-highlighted {
+    .book-card:hover::after {
+      border-width: 0 16px 16px 0;
+    }
+    .book-card.is-highlighted {
       border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.24), var(--well-shadow-hover);
+      box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.26), var(--well-shadow-hover);
+      transform: translateY(-2px);
     }
 
-    .slip-top {
+    .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1332,29 +1373,25 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
-    .slip-stamp {
+    .status-tag {
       color: var(--accent);
       padding: 0.16rem 0.48rem;
       border-radius: 3px;
       border: 1px solid rgba(var(--accent-rgb), 0.34);
       background: rgba(var(--accent-rgb), 0.08);
     }
-    .slip-stamp.is-dim {
+    .status-tag.is-dim {
       color: var(--text-dim);
       border-color: var(--border-subtle);
       background: transparent;
     }
-    .slip-stamp.is-done {
+    .status-tag.is-done {
       color: #3a4a2d;
       border-color: rgba(63, 79, 50, 0.36);
       background: rgba(63, 79, 50, 0.09);
     }
-    .slip-callno {
-      color: var(--text-dim);
-      font-size: 8.5px;
-    }
 
-    .slip-title {
+    .book-card-title {
       margin: 0 0 0.2rem;
       font-family: var(--serif);
       font-size: 1.2rem;
@@ -1362,13 +1399,13 @@
       line-height: 1.28;
       color: var(--text);
     }
-    .slip-author {
+    .book-card-author {
       font-family: var(--mono);
       font-size: 10.5px;
       color: var(--accent2);
       margin-bottom: 0.6rem;
     }
-    .slip-note {
+    .book-card-note {
       margin: 0;
       font-size: 0.94rem;
       font-style: italic;
@@ -1376,42 +1413,45 @@
       line-height: 1.62;
       flex: 1;
     }
-    .slip-meter {
+    .card-meter {
       margin-top: 0.95rem;
     }
 
-    /* Academic Annotated Bibliography Ledger */
-    .bib-ledger {
+    /* Academic Papers List */
+    .paper-ledger {
       display: flex;
       flex-direction: column;
       border-radius: 6px;
-      background: var(--bg-slip);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       box-shadow: var(--well-shadow);
       overflow: hidden;
     }
-    .bib-entry {
+    .paper-row {
       position: relative;
       display: grid;
-      grid-template-columns: 44px minmax(0, 1fr) auto;
+      grid-template-columns: 38px minmax(0, 1fr) auto;
       gap: 1rem;
       align-items: start;
-      padding: 1.15rem 1.3rem;
+      padding: 1.12rem 1.3rem;
       border-bottom: 1px solid var(--rule-line);
-      transition: background-color 0.2s ease;
+      transition: background-color 0.22s ease, padding-left 0.22s ease;
     }
-    .bib-entry:last-child { border-bottom: none; }
-    .bib-entry:hover { background: rgba(217, 198, 166, 0.45); }
-    .bib-entry.is-hidden { display: none; }
+    .paper-row:last-child { border-bottom: none; }
+    .paper-row:hover {
+      background: rgba(217, 198, 166, 0.48);
+      padding-left: 1.48rem;
+    }
+    .paper-row.is-hidden { display: none; }
 
-    .bib-num {
+    .paper-num {
       font-family: var(--mono);
       font-size: 10px;
       letter-spacing: 0.1em;
       color: var(--accent);
       padding-top: 3px;
     }
-    .bib-title {
+    .paper-title {
       margin: 0 0 0.22rem;
       font-family: var(--serif);
       font-size: 1.14rem;
@@ -1419,26 +1459,26 @@
       line-height: 1.3;
       color: var(--text);
     }
-    .bib-authors {
+    .paper-authors {
       font-size: 0.91rem;
       color: var(--text-muted);
       line-height: 1.5;
       margin-bottom: 0.2rem;
     }
-    .bib-venue {
+    .paper-venue {
       font-family: var(--mono);
       font-size: 10px;
       color: var(--text-dim);
       letter-spacing: 0.04em;
     }
-    .bib-right {
+    .paper-right {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       gap: 0.35rem;
       flex-shrink: 0;
     }
-    .bib-area {
+    .paper-area {
       font-family: var(--mono);
       font-size: 8.5px;
       letter-spacing: 0.1em;
@@ -1451,13 +1491,16 @@
     }
 
     @media (max-width: 780px) {
-      .slip-grid { grid-template-columns: 1fr; }
-      .bib-entry {
+      .card-grid { grid-template-columns: 1fr; }
+      .paper-row {
         grid-template-columns: 1fr;
-        gap: 0.55rem;
+        gap: 0.5rem;
         padding: 1.05rem 1.1rem;
       }
-      .bib-right {
+      .paper-row:hover {
+        padding-left: 1.1rem;
+      }
+      .paper-right {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
@@ -1465,6 +1508,9 @@
     }
 
     @media (max-width: 560px) {
+      .header-top { padding-right: 1.2rem; }
+      .header-nav-pills { width: 100%; }
+      .header-nav-pills .ui-btn { flex: 1; }
       .rd-controls {
         flex-direction: column;
         align-items: stretch;
@@ -1512,7 +1558,9 @@
       html { scroll-behavior: auto; }
       .read-panel.active,
       .meter-fill,
-      #book-exit-veil,
+      .live-dot,
+      .hal-badge-led,
+      #physics-transition-veil,
       #page-stage {
         animation: none !important;
         transition: opacity 0.2s ease !important;
@@ -1522,25 +1570,26 @@
   </style>
 </head>
 <body>
-  <!-- Procedural Aged Book-Paper Texture Backdrop -->
+  <!-- Procedural Aged Book-Paper Texture + Subtle Floating Dust Motes -->
   <canvas id="paper-backdrop" aria-hidden="true"></canvas>
+  <canvas id="dust-layer" aria-hidden="true"></canvas>
   <div class="paper-vignette" aria-hidden="true"></div>
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Outbound-Only ASCII Book-Closing Exit Page -->
-  <div id="book-exit-veil" role="status" aria-live="polite">
-    <div class="exit-inner">
-      <div class="book-ascii-plate">
-        <div class="book-ascii-header">
-          <span><strong>EX LIBRIS</strong> // READING ROOM</span>
-          <span id="book-status-code">CLOSING 000%</span>
+  <!-- Outbound-Only HAL 9000 ASCII Intermediary Page -->
+  <div id="physics-transition-veil" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <div class="hal-console">
+        <div class="hal-header">
+          <span class="hal-badge"><span class="hal-badge-led" aria-hidden="true"></span>HAL 9000</span>
+          <span id="hal-status-code">OPTIC // ONLINE</span>
         </div>
-        <pre id="book-ascii-stage" aria-hidden="true"></pre>
+        <pre id="hal-ascii-stage" aria-hidden="true"></pre>
       </div>
       <div class="loader-track" aria-hidden="true">
         <div class="loader-bar" id="loader-bar"></div>
       </div>
-      <div class="loader-label" id="loader-label">CLOSING READING ROOM</div>
+      <div class="loader-label" id="loader-label">TRANSITIONING</div>
       <div class="loader-sub" id="loader-sub">Samriddha Ganguly</div>
     </div>
   </div>
@@ -1588,10 +1637,6 @@
         </ul>
 
         <div class="nav-actions">
-          <span class="folio-badge-pill" aria-label="Autumn Folio Reading Room">
-            <span class="folio-badge-dot" aria-hidden="true"></span>
-            FOLIO
-          </span>
           <button id="menu-btn" type="button" class="ui-pill nav-menu-btn mag-target" data-mag="4" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
             <span></span><span></span><span></span>
           </button>
@@ -1600,12 +1645,12 @@
     </header>
 
     <main class="page-shell">
-      <!-- EX LIBRIS BOOKPLATE HEADER -->
-      <header class="folio-sheet ex-libris-header">
+      <!-- PAGE HEADER -->
+      <header class="paper-sheet sheet-pad header-sheet">
         <div class="silk-ribbon" aria-hidden="true"></div>
-        <div class="ex-libris-top">
+        <div class="header-top">
           <div>
-            <div class="eyebrow">Ex Libris &middot; Shelf &amp; Stack</div>
+            <div class="eyebrow">Shelf &amp; Stack</div>
             <h1 class="page-title">What I'm <em>Reading</em></h1>
             <p class="page-subtitle">
               Two lists: what I read for pleasure, and what I read for physics. Updated when I remember to.
@@ -1616,38 +1661,19 @@
             <a href="/movies/" class="ui-btn mag-target" data-mag="4" data-transition-label="OPENING CINEMA ROOM">Cinema &rarr;</a>
           </div>
         </div>
-
-        <div class="ex-libris-ledger" aria-label="Reading room counts">
-          <div class="ledger-cell">
-            <span class="ledger-val">05</span>
-            <span class="ledger-lbl">Pleasure Books</span>
-          </div>
-          <div class="ledger-cell">
-            <span class="ledger-val">06</span>
-            <span class="ledger-lbl">Active Papers</span>
-          </div>
-          <div class="ledger-cell">
-            <span class="ledger-val">04</span>
-            <span class="ledger-lbl">Textbooks</span>
-          </div>
-          <div class="ledger-cell">
-            <span class="ledger-val">02</span>
-            <span class="ledger-lbl">Open Spreads</span>
-          </div>
-        </div>
       </header>
 
-      <!-- OPEN TWO-PAGE FOLIO SPREAD: CURRENTLY ON THE NIGHTSTAND & DESK -->
-      <section class="open-spread" aria-label="Currently Reading Spread">
-        <!-- LEFT PAGE (VERSO): CURRENTLY READING FOR PLEASURE -->
-        <div class="spread-page verso">
+      <!-- OPEN TWO-PAGE BOOK SPREAD: ACTIVE READS SIDE BY SIDE -->
+      <section class="open-spread" aria-label="Currently Reading">
+        <!-- LEFT PAGE: PLEASURE -->
+        <div class="spread-page left-page">
           <div>
-            <div class="folio-running-head">
-              <span><strong>VERSO</strong> &middot; ON THE NIGHTSTAND</span>
-              <span>p. 01</span>
+            <div class="spread-head">
+              <span class="spread-head-label"><span class="live-dot" aria-hidden="true"></span>Currently Reading</span>
+              <span>For Pleasure</span>
             </div>
 
-            <div class="verso-body" style="margin-top: 1.25rem;">
+            <div class="left-spread-body" style="margin-top: 1.2rem;">
               <div class="book-stage">
                 <button type="button" class="book-plaque-btn" id="heroBook" aria-label="Tilt book cover">
                   <div class="book-plaque-inner">
@@ -1660,7 +1686,7 @@
                     <div class="book-pages-edge"></div>
                   </div>
                 </button>
-                <span class="book-tap-hint">Tap book</span>
+                <span class="book-tap-hint">Move or tap</span>
               </div>
 
               <div>
@@ -1687,43 +1713,43 @@
             </div>
           </div>
 
-          <div class="folio-foot-note">
-            <span>Status: Currently Reading</span>
-            <span>Pleasure Folio</span>
+          <div class="spread-foot">
+            <span>On the Nightstand</span>
+            <button type="button" class="ui-btn spread-jump-btn mag-target" data-mag="3" data-open-tab="leisure">Full Shelf &darr;</button>
           </div>
         </div>
 
-        <!-- RIGHT PAGE (RECTO): CURRENTLY WORKING THROUGH (ACADEMIC) -->
-        <div class="spread-page recto">
+        <!-- RIGHT PAGE: ACADEMIC -->
+        <div class="spread-page right-page">
           <div>
-            <div class="folio-running-head">
-              <span><strong>RECTO</strong> &middot; ON THE DESK</span>
-              <span>p. 02</span>
+            <div class="spread-head">
+              <span class="spread-head-label"><span class="live-dot" aria-hidden="true"></span>Working Through</span>
+              <span>Academic Stack</span>
             </div>
 
-            <div style="margin-top: 1.25rem;">
+            <div style="margin-top: 1.2rem;">
               <h2 class="spread-book-title">Bogoliubov Quasiparticles in Superconducting Qubits</h2>
               <div class="spread-book-author">L. I. Glazman, G. Catelani</div>
-              <div class="recto-venue">SciPost Physics Lecture Notes &middot; 2021</div>
+              <div class="spread-venue">SciPost Physics Lecture Notes &middot; 2021</div>
               <p class="marginalia-quote">
                 Foundations of superconducting quasiparticles, their dynamics, interaction with qubits, relaxation processes, and trapping mechanisms.
               </p>
               <div class="chip-row" style="margin-bottom: 0;">
-                <span class="tag-chip is-rust">Currently Working Through</span>
-                <span class="tag-chip">Superconductivity</span>
+                <span class="tag-chip is-rust">Superconductivity</span>
+                <span class="tag-chip">Lecture Notes</span>
               </div>
             </div>
           </div>
 
-          <div class="folio-foot-note">
-            <span>Status: Active Notes</span>
-            <span>Academic Stack</span>
+          <div class="spread-foot">
+            <span>On the Desk</span>
+            <button type="button" class="ui-btn spread-jump-btn mag-target" data-mag="3" data-open-tab="academic">Full Stack &darr;</button>
           </div>
         </div>
       </section>
 
-      <!-- CATALOGUE FOLIO: INTERACTIVE SHELVES & LIBRARY SLIPS -->
-      <section class="folio-sheet catalogue-pad" aria-label="Reading Catalogue">
+      <!-- INTERACTIVE SHELF & STACK -->
+      <section class="paper-sheet sheet-pad" id="listsSection" aria-label="Reading Lists">
         <div class="rd-controls">
           <div class="rd-tabs" role="tablist" aria-label="Reading List Mode">
             <button type="button" class="ui-btn read-tab is-active mag-target" data-mag="3.5" data-panel="leisure" role="tab" aria-selected="true" aria-controls="panel-leisure">
@@ -1754,65 +1780,41 @@
         </div>
 
         <!-- ===================================================================
-             CHAPTER I: FOR PLEASURE (SPINE RACK + LIBRARY CHECKOUT SLIPS)
+             PANEL 1: FOR PLEASURE
              =================================================================== -->
         <div class="read-panel active" id="panel-leisure" role="tabpanel">
           <!-- Interactive Book Spine Shelf -->
-          <div class="spine-rack" aria-label="Quick book spine shelf">
-            <button type="button" class="book-spine-btn" data-spine="reading" data-jump="slip-master">
-              <span class="spine-call">01 / 10%</span>
-              <span class="spine-title">The Master and Margarita</span>
-            </button>
-            <button type="button" class="book-spine-btn" data-spine="reading" data-jump="slip-feynman">
-              <span class="spine-call">02 / 45%</span>
+          <div class="spine-rack" aria-label="Books on the shelf">
+            <button type="button" class="book-spine-btn" data-spine="reading" data-jump="card-feynman">
+              <span class="spine-meta">45% &middot; Reading</span>
               <span class="spine-title">Surely You're Joking, Mr. Feynman!</span>
             </button>
-            <button type="button" class="book-spine-btn" data-spine="queue" data-jump="slip-crime">
-              <span class="spine-call">03 / Queue</span>
+            <button type="button" class="book-spine-btn" data-spine="queue" data-jump="card-crime">
+              <span class="spine-meta">Up Next</span>
               <span class="spine-title">Crime and Punishment</span>
             </button>
-            <button type="button" class="book-spine-btn" data-spine="queue" data-jump="slip-geb">
-              <span class="spine-call">04 / Queue</span>
+            <button type="button" class="book-spine-btn" data-spine="queue" data-jump="card-geb">
+              <span class="spine-meta">Up Next</span>
               <span class="spine-title">G&ouml;del, Escher, Bach</span>
             </button>
-            <button type="button" class="book-spine-btn" data-spine="finished" data-jump="slip-qed">
-              <span class="spine-call">05 / Done</span>
+            <button type="button" class="book-spine-btn" data-spine="finished" data-jump="card-qed">
+              <span class="spine-meta">Finished</span>
               <span class="spine-title">QED: Light and Matter</span>
             </button>
           </div>
 
-          <!-- READING SLIPS -->
+          <!-- ALSO READING -->
           <div class="shelf-group" data-lgroup="reading">
-            <div class="shelf-heading">Currently &amp; Also Reading <span class="shelf-count">02</span></div>
-            <div class="slip-grid">
-              <article class="catalog-slip" id="slip-master" data-spine="reading">
-                <div class="slip-top">
-                  <span class="slip-stamp">Currently Reading</span>
-                  <span class="slip-callno">FOL. 01</span>
+            <div class="shelf-heading">Also Reading <span class="shelf-count">01</span></div>
+            <div class="card-grid">
+              <article class="book-card" id="card-feynman" data-spine="reading">
+                <div class="card-top">
+                  <span class="status-tag">In Progress</span>
                 </div>
-                <h3 class="slip-title">The Master and Margarita</h3>
-                <div class="slip-author">Mikhail Bulgakov</div>
-                <p class="slip-note">"Cowardice is the greatest sin." Haven't met a book that felt this simultaneously absurd and devastating. The Devil visits Soviet Moscow and chaos ensues. Reading it slowly.</p>
-                <div class="slip-meter">
-                  <div class="meter-head">
-                    <span>Progress</span>
-                    <strong>10%</strong>
-                  </div>
-                  <div class="meter-track">
-                    <div class="meter-fill" style="--prog: 10%;"></div>
-                  </div>
-                </div>
-              </article>
-
-              <article class="catalog-slip" id="slip-feynman" data-spine="reading">
-                <div class="slip-top">
-                  <span class="slip-stamp">In Progress</span>
-                  <span class="slip-callno">FOL. 02</span>
-                </div>
-                <h3 class="slip-title">Surely You're Joking, Mr. Feynman!</h3>
-                <div class="slip-author">Richard P. Feynman</div>
-                <p class="slip-note">Fun to re-read.</p>
-                <div class="slip-meter">
+                <h3 class="book-card-title">Surely You're Joking, Mr. Feynman!</h3>
+                <div class="book-card-author">Richard P. Feynman</div>
+                <p class="book-card-note">Fun to re-read.</p>
+                <div class="card-meter">
                   <div class="meter-head">
                     <span>Progress</span>
                     <strong>45%</strong>
@@ -1825,132 +1827,116 @@
             </div>
           </div>
 
-          <!-- UP NEXT SLIPS -->
+          <!-- UP NEXT -->
           <div class="shelf-group" data-lgroup="queue">
             <div class="shelf-heading">Up Next <span class="shelf-count">02</span></div>
-            <div class="slip-grid">
-              <article class="catalog-slip" id="slip-crime" data-spine="queue">
-                <div class="slip-top">
-                  <span class="slip-stamp is-dim">Queue</span>
-                  <span class="slip-callno">FOL. 03</span>
+            <div class="card-grid">
+              <article class="book-card" id="card-crime" data-spine="queue">
+                <div class="card-top">
+                  <span class="status-tag is-dim">Queue</span>
                 </div>
-                <h3 class="slip-title">Crime and Punishment</h3>
-                <div class="slip-author">Fyodor Dostoevsky</div>
-                <p class="slip-note">About time.</p>
+                <h3 class="book-card-title">Crime and Punishment</h3>
+                <div class="book-card-author">Fyodor Dostoevsky</div>
+                <p class="book-card-note">About time.</p>
               </article>
 
-              <article class="catalog-slip" id="slip-geb" data-spine="queue">
-                <div class="slip-top">
-                  <span class="slip-stamp is-dim">Queue</span>
-                  <span class="slip-callno">FOL. 04</span>
+              <article class="book-card" id="card-geb" data-spine="queue">
+                <div class="card-top">
+                  <span class="status-tag is-dim">Queue</span>
                 </div>
-                <h3 class="slip-title">G&ouml;del, Escher, Bach</h3>
-                <div class="slip-author">Douglas Hofstadter</div>
-                <p class="slip-note">Recently feel its more relevant</p>
+                <h3 class="book-card-title">G&ouml;del, Escher, Bach</h3>
+                <div class="book-card-author">Douglas Hofstadter</div>
+                <p class="book-card-note">Recently feel its more relevant</p>
               </article>
             </div>
           </div>
 
-          <!-- RECENTLY FINISHED SLIPS -->
+          <!-- RECENTLY FINISHED -->
           <div class="shelf-group" data-lgroup="finished">
             <div class="shelf-heading">Recently Finished <span class="shelf-count">01</span></div>
-            <div class="slip-grid">
-              <article class="catalog-slip" id="slip-qed" data-spine="finished">
-                <div class="slip-top">
-                  <span class="slip-stamp is-done">Finished</span>
-                  <span class="slip-callno">FOL. 05</span>
+            <div class="card-grid">
+              <article class="book-card" id="card-qed" data-spine="finished">
+                <div class="card-top">
+                  <span class="status-tag is-done">Finished</span>
                 </div>
-                <h3 class="slip-title">QED: The Strange Theory of Light and Matter</h3>
-                <div class="slip-author">Richard Feynman</div>
-                <p class="slip-note">The best popular physics book. No contest.</p>
+                <h3 class="book-card-title">QED: The Strange Theory of Light and Matter</h3>
+                <div class="book-card-author">Richard Feynman</div>
+                <p class="book-card-note">The best popular physics book. No contest.</p>
               </article>
             </div>
           </div>
         </div>
 
         <!-- ===================================================================
-             CHAPTER II: ACADEMIC STACK (ANNOTATED BIBLIOGRAPHY + MONOGRAPHS)
+             PANEL 2: ACADEMIC STACK
              =================================================================== -->
         <div class="read-panel" id="panel-academic" role="tabpanel">
-          <!-- PAPERS LEDGER -->
+          <!-- PAPERS -->
           <div class="shelf-group" id="papersGroup">
-            <div class="shelf-heading">Papers &amp; Reviews <span class="shelf-count">06</span></div>
-            <div class="bib-ledger">
-              <article class="bib-entry" data-astatus="reading">
-                <span class="bib-num">[01]</span>
+            <div class="shelf-heading">Papers <span class="shelf-count">05</span></div>
+            <div class="paper-ledger">
+              <article class="paper-row" data-astatus="reading">
+                <span class="paper-num">01</span>
                 <div>
-                  <h3 class="bib-title">Bogoliubov Quasiparticles in Superconducting Qubits</h3>
-                  <div class="bib-authors">L. I. Glazman, G. Catelani</div>
-                  <div class="bib-venue">SciPost Physics Lecture Notes &middot; 2021</div>
+                  <h3 class="paper-title">Introduction to the Functional Renormalization Group</h3>
+                  <div class="paper-authors">Peter Kopietz, Lorenz Bartosch, Florian Sch&uuml;tz</div>
+                  <div class="paper-venue">Lecture Notes in Physics 798 &middot; Springer &middot; 2010</div>
                 </div>
-                <div class="bib-right">
+                <div class="paper-right">
                   <span class="tag-chip is-rust">Reading</span>
-                  <span class="bib-area">SC Qubits</span>
+                  <span class="paper-area">FRG</span>
                 </div>
               </article>
 
-              <article class="bib-entry" data-astatus="reading">
-                <span class="bib-num">[02]</span>
+              <article class="paper-row" data-astatus="reading">
+                <span class="paper-num">02</span>
                 <div>
-                  <h3 class="bib-title">Introduction to the Functional Renormalization Group</h3>
-                  <div class="bib-authors">Peter Kopietz, Lorenz Bartosch, Florian Sch&uuml;tz</div>
-                  <div class="bib-venue">Lecture Notes in Physics 798 &middot; Springer &middot; 2010</div>
+                  <h3 class="paper-title">Nonequilibrium physics of brain dynamics</h3>
+                  <div class="paper-authors">Ram&oacute;n Nartallo-Kaluarachchi, Morten Kringelbach, Gustavo Deco, Renaud Lambiotte, Alain Goriely</div>
+                  <div class="paper-venue">Physics Reports 1152 &middot; 2026</div>
                 </div>
-                <div class="bib-right">
+                <div class="paper-right">
                   <span class="tag-chip is-rust">Reading</span>
-                  <span class="bib-area">FRG</span>
+                  <span class="paper-area">Nonequilibrium</span>
                 </div>
               </article>
 
-              <article class="bib-entry" data-astatus="reading">
-                <span class="bib-num">[03]</span>
+              <article class="paper-row" data-astatus="reading">
+                <span class="paper-num">03</span>
                 <div>
-                  <h3 class="bib-title">Nonequilibrium physics of brain dynamics</h3>
-                  <div class="bib-authors">Ram&oacute;n Nartallo-Kaluarachchi, Morten Kringelbach, Gustavo Deco, Renaud Lambiotte, Alain Goriely</div>
-                  <div class="bib-venue">Physics Reports 1152 &middot; 2026</div>
+                  <h3 class="paper-title">Quantum Cognition</h3>
+                  <div class="paper-authors">Emmanuel M. Pothos, Jerome R. Busemeyer</div>
+                  <div class="paper-venue">Annual Review of Psychology 73 &middot; 2022</div>
                 </div>
-                <div class="bib-right">
+                <div class="paper-right">
                   <span class="tag-chip is-rust">Reading</span>
-                  <span class="bib-area">Nonequilibrium</span>
+                  <span class="paper-area">Quantum Cognition</span>
                 </div>
               </article>
 
-              <article class="bib-entry" data-astatus="reading">
-                <span class="bib-num">[04]</span>
+              <article class="paper-row" data-astatus="queue">
+                <span class="paper-num">04</span>
                 <div>
-                  <h3 class="bib-title">Quantum Cognition</h3>
-                  <div class="bib-authors">Emmanuel M. Pothos, Jerome R. Busemeyer</div>
-                  <div class="bib-venue">Annual Review of Psychology 73 &middot; 2022</div>
+                  <h3 class="paper-title">Quantum geometry phenomena in condensed matter systems</h3>
+                  <div class="paper-authors">Anyuan Gao, Naoto Nagaosa, Ni Ni, Su-Yang Xu</div>
+                  <div class="paper-venue">Rev. Mod. Phys. 98 &middot; 2026</div>
                 </div>
-                <div class="bib-right">
-                  <span class="tag-chip is-rust">Reading</span>
-                  <span class="bib-area">Quantum Cognition</span>
-                </div>
-              </article>
-
-              <article class="bib-entry" data-astatus="queue">
-                <span class="bib-num">[05]</span>
-                <div>
-                  <h3 class="bib-title">Quantum geometry phenomena in condensed matter systems</h3>
-                  <div class="bib-authors">Anyuan Gao, Naoto Nagaosa, Ni Ni, Su-Yang Xu</div>
-                  <div class="bib-venue">Rev. Mod. Phys. 98 &middot; 2026</div>
-                </div>
-                <div class="bib-right">
+                <div class="paper-right">
                   <span class="tag-chip is-dim">Queue</span>
-                  <span class="bib-area">Quantum Geometry</span>
+                  <span class="paper-area">Quantum Geometry</span>
                 </div>
               </article>
 
-              <article class="bib-entry" data-astatus="queue">
-                <span class="bib-num">[06]</span>
+              <article class="paper-row" data-astatus="queue">
+                <span class="paper-num">05</span>
                 <div>
-                  <h3 class="bib-title">On-chip phonon-magnon reservoir for neuromorphic computing</h3>
-                  <div class="bib-authors">Dmytro D. Yaremkevich, Alexey V. Scherbakov, Luke De Clerk, Serhii M. Kukhtaruk, Achim Nadzeyka, Richard Campion, Andrew W. Rushforth, Sergey Savel'ev, Alexander G. Balanov, Manfred Bayer</div>
-                  <div class="bib-venue">Nature Communications 14 &middot; 2023</div>
+                  <h3 class="paper-title">On-chip phonon-magnon reservoir for neuromorphic computing</h3>
+                  <div class="paper-authors">Dmytro D. Yaremkevich, Alexey V. Scherbakov, Luke De Clerk, Serhii M. Kukhtaruk, Achim Nadzeyka, Richard Campion, Andrew W. Rushforth, Sergey Savel'ev, Alexander G. Balanov, Manfred Bayer</div>
+                  <div class="paper-venue">Nature Communications 14 &middot; 2023</div>
                 </div>
-                <div class="bib-right">
+                <div class="paper-right">
                   <span class="tag-chip is-dim">Queue</span>
-                  <span class="bib-area">Magnon-Phonon</span>
+                  <span class="paper-area">Magnon-Phonon</span>
                 </div>
               </article>
             </div>
@@ -1959,41 +1945,37 @@
           <!-- TEXTBOOKS & REFERENCES -->
           <div class="shelf-group" id="textbooksGroup">
             <div class="shelf-heading">Textbooks &amp; References <span class="shelf-count">04</span></div>
-            <div class="slip-grid">
-              <article class="catalog-slip abook-card" data-spine="reference" data-astatus="reference">
-                <div class="slip-top">
-                  <span class="slip-stamp">Reference</span>
-                  <span class="slip-callno">MONO. 01</span>
+            <div class="card-grid">
+              <article class="book-card abook-card" data-spine="reference" data-astatus="reference">
+                <div class="card-top">
+                  <span class="status-tag">Reference</span>
                 </div>
-                <h3 class="slip-title">Introduction to Many-Body Physics</h3>
-                <div class="slip-author">Piers Coleman</div>
+                <h3 class="book-card-title">Introduction to Many-Body Physics</h3>
+                <div class="book-card-author">Piers Coleman</div>
               </article>
 
-              <article class="catalog-slip abook-card" data-spine="reference" data-astatus="reference">
-                <div class="slip-top">
-                  <span class="slip-stamp">Reference</span>
-                  <span class="slip-callno">MONO. 02</span>
+              <article class="book-card abook-card" data-spine="reference" data-astatus="reference">
+                <div class="card-top">
+                  <span class="status-tag">Reference</span>
                 </div>
-                <h3 class="slip-title">Methods of Quantum Field Theory in Statistical Physics</h3>
-                <div class="slip-author">Abrikosov, Gorkov, Dzyaloshinski</div>
+                <h3 class="book-card-title">Methods of Quantum Field Theory in Statistical Physics</h3>
+                <div class="book-card-author">Abrikosov, Gorkov, Dzyaloshinski</div>
               </article>
 
-              <article class="catalog-slip abook-card" data-spine="queue" data-astatus="queue">
-                <div class="slip-top">
-                  <span class="slip-stamp is-dim">Queue</span>
-                  <span class="slip-callno">MONO. 03</span>
+              <article class="book-card abook-card" data-spine="queue" data-astatus="queue">
+                <div class="card-top">
+                  <span class="status-tag is-dim">Queue</span>
                 </div>
-                <h3 class="slip-title">Theoretical Neuroscience: Computational and Mathematical Modeling of Neural Systems</h3>
-                <div class="slip-author">Peter Dayan, L.F. Abbott</div>
+                <h3 class="book-card-title">Theoretical Neuroscience: Computational and Mathematical Modeling of Neural Systems</h3>
+                <div class="book-card-author">Peter Dayan, L.F. Abbott</div>
               </article>
 
-              <article class="catalog-slip abook-card" data-spine="queue" data-astatus="queue">
-                <div class="slip-top">
-                  <span class="slip-stamp is-dim">Queue</span>
-                  <span class="slip-callno">MONO. 04</span>
+              <article class="book-card abook-card" data-spine="queue" data-astatus="queue">
+                <div class="card-top">
+                  <span class="status-tag is-dim">Queue</span>
                 </div>
-                <h3 class="slip-title">Dynamical Systems in Neuroscience: The Geometry of Excitability and Bursting</h3>
-                <div class="slip-author">Eugene M. Izhikevich</div>
+                <h3 class="book-card-title">Dynamical Systems in Neuroscience: The Geometry of Excitability and Bursting</h3>
+                <div class="book-card-author">Eugene M. Izhikevich</div>
               </article>
             </div>
           </div>
@@ -2001,7 +1983,7 @@
       </section>
 
       <!-- FOOTER -->
-      <footer class="folio-sheet site-footer">
+      <footer class="paper-sheet site-footer">
         <a href="/" class="nav-logo" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
         <ul class="footer-links">
           <li><a href="/research/" class="ui-btn mag-target" data-mag="3">Research</a></li>
@@ -2014,7 +1996,7 @@
   </div>
 
   <!-- =========================================================================
-       AGED BOOK-PAPER TEXTURE, MAGNETICS, FOLIO INTERACTION & ASCII BOOK EXIT
+       BOOK PAPER TEXTURE, AMBIENT DUST, 3D BOOK TILT, MAGNETICS & HAL 9000
        ========================================================================= -->
   <script>
     (function () {
@@ -2024,8 +2006,7 @@
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /* -----------------------------------------------------------------------
-         1. PROCEDURAL AGED AUTUMN BOOK-PAPER TEXTURE
-            Cotton rag grain, faint laid-paper lines, and subtle warm foxing
+         1. PROCEDURAL AGED BOOK-PAPER TEXTURE
          ----------------------------------------------------------------------- */
       const paperCanvas = document.getElementById('paper-backdrop');
 
@@ -2046,15 +2027,13 @@
         const data = img.data;
 
         for (let y = 0; y < size; y++) {
-          // Subtle laid-paper horizontal rib every 4px
           const laidRib = (y % 4 === 0) ? -6 : 0;
           for (let x = 0; x < size; x++) {
             const idx = (y * size + x) * 4;
             const g1 = hash2D(x * 1.13 + 7.2, y * 1.71 + 19.4);
             const g2 = hash2D(x * 2.39 + 43.1, y * 1.19 + 5.3);
-            const grain = ((g1 + g2) * 0.5 - 0.5) * 2; // -1 to 1
+            const grain = ((g1 + g2) * 0.5 - 0.5) * 2;
 
-            // Occasional subtle warm rust foxing flecks
             const fox = hash2D(x * 0.37 + 91.5, y * 0.41 + 13.7);
             if (fox > 0.9965) {
               data[idx] = 138;
@@ -2065,13 +2044,11 @@
             }
 
             if (grain >= 0) {
-              // Pale parchment cotton fiber highlights
               data[idx] = 252;
               data[idx + 1] = 244;
               data[idx + 2] = 224;
               data[idx + 3] = Math.round(grain * 24);
             } else {
-              // Warm sepia fiber pores and laid ribs
               data[idx] = 92;
               data[idx + 1] = 62;
               data[idx + 2] = 32;
@@ -2081,7 +2058,6 @@
         }
         tctx.putImageData(img, 0, 0);
 
-        // Very faint organic cotton threads
         tctx.strokeStyle = 'rgba(110, 74, 40, 0.055)';
         tctx.lineWidth = 0.7;
         for (let f = 0; f < 34; f++) {
@@ -2108,7 +2084,6 @@
         paperCanvas.height = Math.floor(h * ratio);
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-        // Warm yellowed autumn book-page base gradient
         const baseGrad = ctx.createLinearGradient(0, 0, w * 0.25, h);
         baseGrad.addColorStop(0.0,  '#e6d8bc');
         baseGrad.addColorStop(0.35, '#dfceae');
@@ -2117,7 +2092,6 @@
         ctx.fillStyle = baseGrad;
         ctx.fillRect(0, 0, w, h);
 
-        // Soft warm rust-ochre aging bloom along lower-right corner
         const ageWash = ctx.createRadialGradient(
           w * 0.84, h * 0.86, 20,
           w * 0.78, h * 0.8, Math.max(w, h) * 0.78
@@ -2128,7 +2102,6 @@
         ctx.fillStyle = ageWash;
         ctx.fillRect(0, 0, w, h);
 
-        // Soft sunlit parchment center
         const pageLight = ctx.createRadialGradient(
           w * 0.32, h * 0.22, 16,
           w * 0.36, h * 0.28, Math.max(w, h) * 0.72
@@ -2149,14 +2122,87 @@
       }
 
       renderPaperBackdrop();
+
+      /* -----------------------------------------------------------------------
+         2. SUBTLE SUNLIT DUST MOTES (MAKES THE READING ROOM FEEL ALIVE)
+         ----------------------------------------------------------------------- */
+      const dustCanvas = document.getElementById('dust-layer');
+      const dustCtx = dustCanvas ? dustCanvas.getContext('2d') : null;
+      let motes = [];
+      let dustW = 0, dustH = 0;
+
+      function initDust() {
+        if (!dustCtx) return;
+        dustW = window.innerWidth;
+        dustH = window.innerHeight;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        dustCanvas.width = Math.floor(dustW * ratio);
+        dustCanvas.height = Math.floor(dustH * ratio);
+        dustCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        const count = dustW < 640 ? 18 : 30;
+        motes = [];
+        for (let i = 0; i < count; i++) {
+          motes.push({
+            x: Math.random() * dustW,
+            y: Math.random() * dustH,
+            r: 0.9 + Math.random() * 1.7,
+            vx: (Math.random() - 0.5) * 6,
+            vy: -3 - Math.random() * 6,
+            phase: Math.random() * Math.PI * 2,
+            warm: Math.random() < 0.45
+          });
+        }
+      }
+
+      let lastDustTime = performance.now();
+      function stepDust(now) {
+        if (!dustCtx || prefersReducedMotion()) return;
+        requestAnimationFrame(stepDust);
+        const dt = Math.min((now - lastDustTime) / 1000, 0.05);
+        lastDustTime = now;
+
+        dustCtx.clearRect(0, 0, dustW, dustH);
+        const t = now * 0.001;
+
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          m.x += (m.vx + Math.sin(t * 0.6 + m.phase) * 3.5) * dt;
+          m.y += m.vy * dt;
+
+          if (m.y < -10) {
+            m.y = dustH + 10;
+            m.x = Math.random() * dustW;
+          }
+          if (m.x < -10) m.x = dustW + 10;
+          if (m.x > dustW + 10) m.x = -10;
+
+          const alpha = 0.14 + 0.14 * Math.sin(t * 1.1 + m.phase);
+          dustCtx.fillStyle = m.warm
+            ? `rgba(155, 62, 29, ${(alpha * 0.85).toFixed(3)})`
+            : `rgba(252, 244, 224, ${(alpha * 1.4).toFixed(3)})`;
+          dustCtx.beginPath();
+          dustCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          dustCtx.fill();
+        }
+      }
+
+      initDust();
+      if (!prefersReducedMotion()) {
+        requestAnimationFrame(stepDust);
+      }
+
       let resizeTimer = null;
       window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(renderPaperBackdrop, 90);
+        resizeTimer = setTimeout(() => {
+          renderPaperBackdrop();
+          initDust();
+        }, 90);
       });
 
       /* -----------------------------------------------------------------------
-         2. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER
+         3. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER
          ----------------------------------------------------------------------- */
       const magneticStates = new Map();
       const canMagnet = () =>
@@ -2245,7 +2291,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         3. MOBILE DRAWER NAVIGATION
+         4. MOBILE DRAWER NAVIGATION
          ----------------------------------------------------------------------- */
       const menuBtn = document.getElementById('menu-btn');
       const mobileDrawer = document.getElementById('mobile-drawer');
@@ -2264,22 +2310,39 @@
       menuBtn.addEventListener('click', () => setDrawer(!mobileDrawer.classList.contains('open')));
       drawerClose.addEventListener('click', () => setDrawer(false));
       drawerBackdrop.addEventListener('click', () => setDrawer(false));
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
-          setDrawer(false);
-        }
-      });
 
       /* -----------------------------------------------------------------------
-         4. TABS, HASH DEEP-LINKING, FILTERS, SPINE JUMP & BOOK PLAQUE
+         5. INTERACTIVE 3D BOOK TILT, TABS, FILTERS & SPINE SHELF JUMP
          ----------------------------------------------------------------------- */
+      const heroBook = document.getElementById('heroBook');
+      if (heroBook) {
+        heroBook.addEventListener('pointermove', (e) => {
+          if (!canMagnet() || heroBook.classList.contains('peeking')) return;
+          const rect = heroBook.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          const ry = -16 + nx * 16;
+          const rx = -ny * 10;
+          heroBook.style.setProperty('--ry', `${ry.toFixed(1)}deg`);
+          heroBook.style.setProperty('--rx', `${rx.toFixed(1)}deg`);
+        });
+        heroBook.addEventListener('pointerleave', () => {
+          heroBook.style.setProperty('--ry', '-14deg');
+          heroBook.style.setProperty('--rx', '2deg');
+        });
+        heroBook.addEventListener('click', () => {
+          heroBook.classList.toggle('peeking');
+        });
+      }
+
       const tabs = document.querySelectorAll('.read-tab');
       const panels = document.querySelectorAll('.read-panel');
       const leisureFilters = document.getElementById('leisureFilters');
       const academicFilters = document.getElementById('academicFilters');
-      const heroBook = document.getElementById('heroBook');
+      const listsSection = document.getElementById('listsSection');
 
       function animateBarsIn(root) {
+        if (!root) return;
         root.querySelectorAll('.meter-fill').forEach((el) => {
           el.classList.remove('animated');
           requestAnimationFrame(() => {
@@ -2316,17 +2379,23 @@
         });
       });
 
-      if (heroBook) {
-        heroBook.addEventListener('click', () => {
-          heroBook.classList.toggle('peeking');
+      document.querySelectorAll('[data-open-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.openTab;
+          switchTab(target);
+          try {
+            history.replaceState(null, '', target === 'academic' ? '#academic' : '#leisure');
+          } catch (e) {}
+          if (listsSection) {
+            listsSection.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+          }
         });
-      }
+      });
 
-      // Spine rack quick jump & highlight
+      // Spine shelf quick jump & highlight
       let highlightTimer = null;
       document.querySelectorAll('.book-spine-btn[data-jump]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          // Reset leisure filter to All so target slip is visible
           leisureFilters.querySelectorAll('.rd-filter-pill').forEach((p) => {
             p.classList.toggle('is-active', p.dataset.lfilter === 'all');
           });
@@ -2334,7 +2403,7 @@
 
           const target = document.getElementById(btn.dataset.jump);
           if (!target) return;
-          document.querySelectorAll('.catalog-slip.is-highlighted').forEach((el) => el.classList.remove('is-highlighted'));
+          document.querySelectorAll('.book-card.is-highlighted').forEach((el) => el.classList.remove('is-highlighted'));
           target.classList.add('is-highlighted');
           target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
           clearTimeout(highlightTimer);
@@ -2364,7 +2433,7 @@
           const filter = pill.dataset.afilter;
 
           let visiblePapers = 0;
-          document.querySelectorAll('#papersGroup .bib-entry').forEach((item) => {
+          document.querySelectorAll('#papersGroup .paper-row').forEach((item) => {
             const match = filter === 'all' || item.dataset.astatus === filter;
             item.classList.toggle('is-hidden', !match);
             if (match) visiblePapers++;
@@ -2382,188 +2451,150 @@
         });
       });
 
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+          setDrawer(false);
+        }
+      });
+
       /* -----------------------------------------------------------------------
-         5. OUTBOUND-ONLY ASCII BOOK-CLOSING EXIT ANIMATION
+         6. OUTBOUND-ONLY SMOOTH HAL 9000 ASCII INTERMEDIARY PAGE
          ----------------------------------------------------------------------- */
       const pageStage = document.getElementById('page-stage');
-      const exitVeil = document.getElementById('book-exit-veil');
-      const bookAsciiStage = document.getElementById('book-ascii-stage');
-      const bookStatusCode = document.getElementById('book-status-code');
+      const transitionVeil = document.getElementById('physics-transition-veil');
+      const halAsciiStage = document.getElementById('hal-ascii-stage');
+      const halStatusCode = document.getElementById('hal-status-code');
       const loaderBar = document.getElementById('loader-bar');
       const loaderLabel = document.getElementById('loader-label');
       const loaderSub = document.getElementById('loader-sub');
 
-      // 7 crisp keyframes: wide-open spread -> pages turning -> book closing shut with rust ribbon
-      const BOOK_FRAMES = [
-        [
-          '    .______________.  .______________.',
-          '  ."  ============  ""  ============  ".',
-          ' /  .------------.  ||  .------------.  \\',
-          ' |  |  ~~~~~~~~  |  ||  |  ~~~~~~~~  |  |',
-          ' |  |  ~~~~~~~~  |  ||  |  ~~~~~~~~  |  |',
-          ' |  |  ~~~~~~    |  ||  |  ~~~~~~~~  |  |',
-          ' |  |  ~~~~~~~~  |  ||  |  ~~~~~~    |  |',
-          ' |  |____________|  ||  |____________|  |',
-          ' \\__________________||__________________/',
-          '                    ||',
-          '                    \\/'
-        ],
-        [
-          '      .____________.  ._____________.',
-          '    ."  ==========  ""  ==========  ".',
-          '   /  .----------.  ||  .----------.  \\',
-          '   |  |  ~~~~~~  |  ||  |  ~~~~~~  |  |',
-          '   |  |  ~~~~~~  |  ||  |  ~~~~~~  |  |',
-          '   |  |  ~~~~    |  ||  |  ~~~~~~  |  |',
-          '   |  |  ~~~~~~  |  ||  |  ~~~~    |  |',
-          '   |  |__________|  ||  |__________|  |',
-          '   \\________________||________________/',
-          '                    ||',
-          '                    \\/'
-        ],
-        [
-          '        .__________.  ._________.',
-          '      ."  ========  ""  ======  ".',
-          '     /  .--------.  ||  .------.  \\',
-          '     |  |  ~~~~  |  ||  |  ~~  |  |',
-          '     |  |  ~~~~  |  ||  |  ~~  |  |',
-          '     |  |  ~~~~  |  ||  |  ~~  |  |',
-          '     |  |  ~~~~  |  ||  |  ~~  |  |',
-          '     |  |________|  ||  |______|  |',
-          '     \\______________||____________/',
-          '                    ||',
-          '                    \\/'
-        ],
-        [
-          '          .________.  .______.',
-          '        ."  ======  ""  ===  ".',
-          '       /  .------.  ||  .--.   \\',
-          '       |  |  ~~  |  ||  |  |   |',
-          '       |  |  ~~  |  ||  |  |   |',
-          '       |  |  ~~  |  ||  |  |   |',
-          '       |  |  ~~  |  ||  |  |   |',
-          '       |  |______|  ||  |__|   |',
-          '       \\____________||_________/',
-          '                   ||',
-          '                   \\/'
-        ],
-        [
-          '            ._______.____.',
-          '          ."  ===== "" = ".',
-          '         /  .-----. || .  \\',
-          '         |  | ~~~ | || |  |',
-          '         |  | ~~~ | || |  |',
-          '         |  | ~~~ | || |  |',
-          '         |  |_____| ||_|  |',
-          '         |  \\_______||___/',
-          '         \\__________||__/',
-          '                   ||',
-          '                   \\/'
-        ],
-        [
-          '             ._____________.',
-          '            /  EX LIBRIS  /|',
-          '           /  ========== / |',
-          '          /             /  |',
-          '         /_____________/   |',
-          '         |             |   |',
-          '         |  READING    |  /',
-          '         |  FOLIO      | /',
-          '         |_____________|/',
-          '               ||',
-          '               \\/'
-        ],
-        [
-          '            ._______________.',
-          '           /   EX  LIBRIS  /|',
-          '          /   =========== / |',
-          '         /               /  |',
-          '        /_______________/   |',
-          '        |               |   |',
-          '        |  [ FOLIO ]    |  /',
-          '        |  S. GANGULY   | /',
-          '        |_______________|/',
-          '               ||',
-          '               \\/'
-        ]
-      ];
-
-      function colorizeBookFrame(lines) {
-        return lines.map((line, rowIdx) => {
-          if (rowIdx >= 9) {
-            // Silk bookmark ribbon hanging out the bottom
-            return `<span class="bk-r">${line}</span>`;
-          }
-          let out = '';
-          for (let i = 0; i < line.length; i++) {
-            const ch = line[i];
-            if (ch === '~') {
-              out += `<span class="bk-i">${ch}</span>`;
-            } else if (ch === '=' || ch === '-') {
-              out += `<span class="bk-p">${ch}</span>`;
-            } else if (ch === '|' || ch === '/' || ch === '\\' || ch === '_' || ch === '.' || ch === '"') {
-              out += `<span class="bk-c">${ch}</span>`;
-            } else if (ch !== ' ') {
-              out += `<span class="bk-r">${ch}</span>`;
-            } else {
-              out += ' ';
-            }
-          }
-          return out;
-        }).join('\n');
-      }
-
-      const PRECOLORED_FRAMES = BOOK_FRAMES.map(colorizeBookFrame);
-
-      let exitRafId = null;
-      let exitRunning = false;
+      let glyphRafId = null;
+      let glyphRunning = false;
       let isNavigatingOut = false;
       let navTimer = null;
       let progressStartTime = 0;
-      let progressDuration = 1180;
+      let progressDuration = 1220;
 
-      function startBookExit(durationMs) {
-        progressStartTime = performance.now();
-        progressDuration = durationMs || 1180;
-        if (loaderBar) loaderBar.style.width = '0%';
-        if (exitRunning || !bookAsciiStage) return;
+      function renderHalAsciiFrame(t) {
+        const cols = 37;
+        const rows = 19;
+        const cx = (cols - 1) * 0.5;
+        const cy = (rows - 1) * 0.5;
+        const breath = 0.5 + 0.5 * Math.sin(t * 2.6);
+        const scanAng = t * 1.85;
+        const glintX = -0.34 + Math.cos(t * 0.75) * 0.035;
+        const glintY = -0.31 + Math.sin(t * 0.75) * 0.035;
 
-        exitRunning = true;
-        let lastFrameIdx = -1;
-        bookAsciiStage.innerHTML = PRECOLORED_FRAMES[0];
+        const lines = new Array(rows);
+        for (let y = 0; y < rows; y++) {
+          let rowHtml = '';
+          let runCls = '';
+          let runBuf = '';
 
-        function drawFrame(now) {
-          if (!exitRunning) return;
+          const flushRun = () => {
+            if (!runBuf) return;
+            rowHtml += runCls ? `<span class="${runCls}">${runBuf}</span>` : runBuf;
+            runBuf = '';
+          };
 
-          const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
-          const easedP = 1 - Math.pow(1 - rawP, 2.5);
-          if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+          for (let x = 0; x < cols; x++) {
+            const nx = (x - cx) / (cx * 0.92);
+            const ny = (y - cy) / (cy * 0.94);
+            const r = Math.hypot(nx, ny);
+            const ang = Math.atan2(ny, nx);
 
-          if (bookStatusCode) {
-            const pct = String(Math.round(easedP * 100)).padStart(3, '0');
-            bookStatusCode.textContent = rawP > 0.86 ? 'FOLIO // CLOSED' : `CLOSING ${pct}%`;
+            let cls = '';
+            let ch = ' ';
+
+            if (r <= 1.02) {
+              if (r > 0.91) {
+                cls = 'hal-b';
+                const sheen = Math.sin(ang * 2 + 0.8);
+                ch = sheen > 0.45 ? '=' : (sheen > -0.35 ? '-' : '.');
+              } else if (r > 0.78) {
+                cls = 'hal-r';
+                const wave = Math.sin(ang * 6 - scanAng);
+                ch = wave > 0.42 ? '#' : (wave > -0.2 ? '+' : ':');
+              } else if (r > 0.55) {
+                const dGlint = Math.hypot(nx - glintX * 1.42, ny - glintY * 1.42);
+                if (dGlint < 0.19) {
+                  cls = 'hal-b';
+                  ch = dGlint < 0.09 ? '*' : '.';
+                } else {
+                  cls = 'hal-r';
+                  ch = ((x + y) % 3 === 0) ? '.' : ' ';
+                }
+              } else if (r > 0.30) {
+                const dGlint = Math.hypot(nx - glintX * 0.92, ny - glintY * 0.92);
+                if (dGlint < 0.14) {
+                  cls = 'hal-h';
+                  ch = '+';
+                } else {
+                  cls = 'hal-c';
+                  const radial = Math.sin(r * 13.5 - t * 4.2);
+                  ch = (radial + breath * 0.55) > 0.38 ? '%' : '*';
+                }
+              } else if (r > 0.125) {
+                cls = 'hal-c';
+                ch = breath > 0.42 ? '@' : '#';
+              } else {
+                cls = 'hal-h';
+                ch = breath > 0.48 ? 'O' : '@';
+              }
+            }
+
+            if (cls !== runCls) {
+              flushRun();
+              runCls = cls;
+            }
+            runBuf += ch;
           }
-
-          const frameIdx = prefersReducedMotion()
-            ? PRECOLORED_FRAMES.length - 1
-            : Math.min(PRECOLORED_FRAMES.length - 1, Math.floor(easedP * PRECOLORED_FRAMES.length));
-
-          if (frameIdx !== lastFrameIdx) {
-            lastFrameIdx = frameIdx;
-            bookAsciiStage.innerHTML = PRECOLORED_FRAMES[frameIdx];
-          }
-
-          exitRafId = requestAnimationFrame(drawFrame);
+          flushRun();
+          lines[y] = rowHtml;
         }
-
-        exitRafId = requestAnimationFrame(drawFrame);
+        return lines.join('\n');
       }
 
-      function stopBookExit() {
-        exitRunning = false;
-        if (exitRafId) {
-          cancelAnimationFrame(exitRafId);
-          exitRafId = null;
+      function startPhysicsGlyph(durationMs) {
+        progressStartTime = performance.now();
+        progressDuration = durationMs || 1220;
+        if (loaderBar) loaderBar.style.width = '0%';
+        if (glyphRunning || !halAsciiStage) return;
+
+        glyphRunning = true;
+        let lastAsciiUpdate = 0;
+
+        halAsciiStage.innerHTML = renderHalAsciiFrame(performance.now() * 0.001);
+
+        function drawFrame(now) {
+          if (!glyphRunning) return;
+
+          const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
+          const easedP = 1 - Math.pow(1 - rawP, 2.8);
+          if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+
+          if (halStatusCode) {
+            const pct = String(Math.round(easedP * 100)).padStart(3, '0');
+            halStatusCode.textContent = `OPTIC // ${pct}%`;
+          }
+
+          if (!prefersReducedMotion() && now - lastAsciiUpdate >= 34) {
+            lastAsciiUpdate = now;
+            halAsciiStage.innerHTML = renderHalAsciiFrame(now * 0.001);
+          }
+
+          glyphRafId = requestAnimationFrame(drawFrame);
+        }
+
+        glyphRafId = requestAnimationFrame(drawFrame);
+      }
+
+      function stopPhysicsGlyph() {
+        glyphRunning = false;
+        if (glyphRafId) {
+          cancelAnimationFrame(glyphRafId);
+          glyphRafId = null;
         }
       }
 
@@ -2591,7 +2622,7 @@
           const firstSeg = clean.split('/')[0].toLowerCase();
           return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
         } catch (e) {
-          return 'CLOSING READING ROOM';
+          return 'TRANSITIONING';
         }
       }
 
@@ -2624,7 +2655,7 @@
         isNavigatingOut = true;
         if (mobileDrawer.classList.contains('open')) setDrawer(false);
 
-        const dwell = prefersReducedMotion() ? 280 : 1180;
+        const dwell = prefersReducedMotion() ? 300 : 1220;
         const customLabel = link.getAttribute('data-transition-label') || '';
         const textHint = (link.textContent || '').replace(/[→←\s]+/g, ' ').trim();
 
@@ -2632,8 +2663,8 @@
         loaderSub.textContent = textHint && textHint.length < 34 ? textHint : 'Samriddha Ganguly';
 
         pageStage.classList.add('stage-hidden');
-        exitVeil.classList.add('visible');
-        startBookExit(dwell);
+        transitionVeil.classList.add('visible');
+        startPhysicsGlyph(dwell);
 
         navTimer = setTimeout(() => {
           window.location.href = link.href;
@@ -2646,13 +2677,13 @@
           clearTimeout(navTimer);
           navTimer = null;
         }
-        exitVeil.classList.remove('visible');
+        transitionVeil.classList.remove('visible');
         pageStage.classList.remove('stage-hidden');
-        stopBookExit();
+        stopPhysicsGlyph();
       });
 
       /* -----------------------------------------------------------------------
-         6. SCROLL PROGRESS & INIT
+         7. SCROLL PROGRESS & INIT
          ----------------------------------------------------------------------- */
       const scrollProgress = document.getElementById('scroll-progress');
       let scrollTicking = false;
@@ -2672,7 +2703,6 @@
         }
       }, { passive: true });
 
-      // Animate progress bars in the open spread and active panel
       animateBarsIn(document.querySelector('.open-spread'));
       const initialTab = window.location.hash === '#academic' ? 'academic' : 'leisure';
       switchTab(initialTab);
