@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="C_Im14mGfPaQwH1G1sTvueh9C_huqQwkSxNMBVBDMaA" />
@@ -12,17 +12,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
 
-  <!-- Pre-paint theme sync -->
+  <!-- Pre-paint theme sync (defaults to sunlit parchment woodblock print unless dark is saved) -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        var saved = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', saved);
       } catch (e) {}
     })();
   </script>
 
-  <!-- Aligned Japanese Editorial Serif (Shippori Mincho) + Technical Mono (IBM Plex Mono) -->
+  <!-- Refined Japanese Editorial Serif (Shippori Mincho) + Technical Mono (IBM Plex Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -32,47 +32,55 @@
 
   <style>
     /* =========================================================================
-       KANAGAWA WASHI & INDIGO PALETTE
-       Reference Stops: #F2EADA (0%), #FFE9AE (24%), #24548C (39%), #0A1B3A (100%)
+       HOKUSAI WOODBLOCK PALETTE
+       Light Mode: Aged Ochre & Warm Parchment (#E9DEC4 / #C79F5B) with Prussian Indigo (#122645)
+       Dark Mode:  Nocturnal Aizuri-e Indigo (#0C1B33) with Warm Washi Ivory (#EFE6D2)
        ========================================================================= */
-    :root {
-      /* Dark Mode: Nocturnal Sea (#0A1B3A / #24548C) with Moonlit Washi (#F2EADA / #FFE9AE) */
-      --bg: #0a1b3a;
-      --ink: #f2eada;
-      --ink-muted: rgba(242, 234, 218, 0.78);
-      --ink-dim: rgba(242, 234, 218, 0.52);
-      --accent: #ffe9ae;
-      --accent-soft: rgba(255, 233, 174, 0.16);
-      --indigo: #24548c;
-      --seal: #c84b31;
-      --rule: rgba(242, 234, 218, 0.18);
-      --rule-strong: rgba(255, 233, 174, 0.48);
+    :root,
+    [data-theme="light"] {
+      --bg: #e7dcc2;
+      --ink: #12243f;
+      --ink-strong: #0c192e;
+      --ink-muted: rgba(18, 36, 63, 0.82);
+      --ink-dim: rgba(18, 36, 63, 0.58);
+      --prussian: #1d4478;
+      --ochre: #9f7535;
+      --seal: #a93b29;
+      --rule: rgba(18, 36, 63, 0.2);
+      --rule-strong: rgba(18, 36, 63, 0.48);
 
-      --drawer-bg: rgba(10, 27, 58, 0.84);
-      --drawer-backdrop: rgba(6, 15, 34, 0.34);
-      --item-hover: rgba(242, 234, 218, 0.06);
-      --hero-shadow: 0 2px 24px rgba(7, 18, 38, 0.62);
-      --swatch: #ffe9ae;
+      --drawer-bg: rgba(238, 230, 210, 0.92);
+      --drawer-backdrop: rgba(14, 27, 48, 0.24);
+      --row-hover: rgba(29, 68, 120, 0.06);
+      --bar-scrim: linear-gradient(180deg, rgba(235, 224, 198, 0) 0%, rgba(15, 31, 56, 0.72) 100%);
+      --bottom-ink: #f2ead8;
+      --bottom-ink-muted: rgba(242, 234, 216, 0.78);
+      --bottom-rule: rgba(242, 234, 216, 0.24);
+      --hero-glow: 0 1px 18px rgba(236, 224, 196, 0.78);
+      --swatch: #12243f;
     }
 
-    [data-theme="light"] {
-      /* Light Mode: Sunlit Washi (#F2EADA / #FFE9AE) with Deep Indigo Ink (#0A1B3A / #24548C) */
-      --bg: #f2eada;
-      --ink: #0a1b3a;
-      --ink-muted: rgba(10, 27, 58, 0.78);
-      --ink-dim: rgba(10, 27, 58, 0.56);
-      --accent: #24548c;
-      --accent-soft: rgba(36, 84, 140, 0.1);
-      --indigo: #24548c;
-      --seal: #b63d26;
-      --rule: rgba(10, 27, 58, 0.16);
-      --rule-strong: rgba(36, 84, 140, 0.48);
+    [data-theme="dark"] {
+      --bg: #0c1a30;
+      --ink: #efe6d2;
+      --ink-strong: #f8f2e4;
+      --ink-muted: rgba(239, 230, 210, 0.8);
+      --ink-dim: rgba(239, 230, 210, 0.54);
+      --prussian: #d8be88;
+      --ochre: #d8be88;
+      --seal: #c9523c;
+      --rule: rgba(239, 230, 210, 0.18);
+      --rule-strong: rgba(216, 190, 136, 0.52);
 
-      --drawer-bg: rgba(242, 234, 218, 0.88);
-      --drawer-backdrop: rgba(10, 27, 58, 0.18);
-      --item-hover: rgba(36, 84, 140, 0.06);
-      --hero-shadow: 0 1px 18px rgba(242, 234, 218, 0.85);
-      --swatch: #0a1b3a;
+      --drawer-bg: rgba(12, 25, 47, 0.9);
+      --drawer-backdrop: rgba(5, 11, 22, 0.42);
+      --row-hover: rgba(239, 230, 210, 0.06);
+      --bar-scrim: linear-gradient(180deg, rgba(10, 22, 42, 0) 0%, rgba(6, 14, 28, 0.82) 100%);
+      --bottom-ink: #efe6d2;
+      --bottom-ink-muted: rgba(239, 230, 210, 0.74);
+      --bottom-rule: rgba(239, 230, 210, 0.2);
+      --hero-glow: 0 2px 22px rgba(7, 15, 30, 0.76);
+      --swatch: #e7dcc2;
     }
 
     *, *::before, *::after {
@@ -108,7 +116,7 @@
       mix-blend-mode: normal;
     }
     ::view-transition-new(root) {
-      animation: themeIrisReveal 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: themeIrisReveal 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes themeIrisReveal {
       from { clip-path: circle(0px at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
@@ -116,9 +124,9 @@
     }
 
     /* =========================================================================
-       FULL-VIEWPORT LIVING UKIYO-E PHYSICS CANVAS
+       FULL-VIEWPORT LIVING WOODBLOCK PAINTING CANVAS
        ========================================================================= */
-    #wave-canvas {
+    #great-wave-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -128,25 +136,20 @@
       touch-action: none;
     }
 
-    /* Subtle edge vignette so text stays crisp over bright foam or sky */
-    .sky-veil {
+    /* Subtle bottom readability wash over the dark foreground wave */
+    .bottom-wash {
       position: fixed;
-      inset: 0;
-      z-index: 1;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 112px;
+      z-index: 2;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 18% 24%, rgba(10, 27, 58, 0.28) 0%, transparent 54%),
-        linear-gradient(180deg, rgba(10, 27, 58, 0.22) 0%, transparent 24%, transparent 78%, rgba(10, 27, 58, 0.34) 100%);
-      transition: opacity 0.45s ease;
-    }
-    [data-theme="light"] .sky-veil {
-      background:
-        radial-gradient(circle at 18% 24%, rgba(242, 234, 218, 0.42) 0%, transparent 56%),
-        linear-gradient(180deg, rgba(242, 234, 218, 0.24) 0%, transparent 26%, transparent 80%, rgba(10, 27, 58, 0.14) 100%);
+      background: var(--bar-scrim);
     }
 
     /* =========================================================================
-       MAIN EDITORIAL STAGE (OPEN, AIRY, UNCLUTTERED)
+       EDITORIAL OVERLAY STAGE (90% PAINTING, 10% RESTRAINED TYPOGRAPHY)
        ========================================================================= */
     .stage {
       position: fixed;
@@ -156,9 +159,9 @@
       flex-direction: column;
       justify-content: space-between;
       padding:
-        calc(22px + env(safe-area-inset-top, 0px))
-        clamp(20px, 5vw, 56px)
-        calc(20px + env(safe-area-inset-bottom, 0px));
+        calc(18px + env(safe-area-inset-top, 0px))
+        clamp(18px, 4.5vw, 52px)
+        calc(16px + env(safe-area-inset-bottom, 0px));
       pointer-events: none;
     }
 
@@ -173,203 +176,216 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--rule);
     }
 
-    .brand-mark {
+    .seal-group {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
       color: var(--ink);
     }
 
-    /* Minimalist Hanko-inspired square stamp mark */
+    /* Traditional Hanko Seal Mark */
     .hanko {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border: 1px solid var(--seal);
       color: var(--seal);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: 'Shippori Mincho', serif;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
       line-height: 1;
-      border-radius: 2px;
-      flex-shrink: 0;
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, color 0.3s ease;
+      border-radius: 1px;
+      background: rgba(235, 224, 198, 0.25);
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
     }
-    .brand-mark:hover .hanko {
+    [data-theme="dark"] .hanko {
+      background: rgba(12, 26, 48, 0.35);
+    }
+    .seal-group:hover .hanko {
       background-color: var(--seal);
-      color: #f2eada;
-      transform: rotate(-3deg);
+      color: #f4ecdb;
+      transform: rotate(-2deg);
     }
 
-    .brand-meta {
+    .top-affiliation {
       font-size: 10px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--ink-muted);
+      text-shadow: var(--hero-glow);
     }
 
-    .topbar-actions {
+    .top-controls {
       display: flex;
       align-items: center;
-      gap: clamp(14px, 2.4vw, 28px);
+      gap: clamp(14px, 2.2vw, 26px);
     }
 
-    .text-link {
+    .nav-link {
       position: relative;
       background: none;
       border: none;
       padding: 4px 0;
       color: var(--ink-muted);
       text-decoration: none;
-      font-size: 10.5px;
-      letter-spacing: 0.18em;
+      font-size: 10px;
+      letter-spacing: 0.19em;
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      text-shadow: var(--hero-glow);
       transition: color 0.25s ease;
     }
-    .text-link::after {
+    .nav-link::after {
       content: '';
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
       height: 1px;
-      background: var(--accent);
+      background: currentColor;
       transform: scaleX(0);
       transform-origin: left center;
       transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .text-link:hover,
-    .text-link.is-active {
-      color: var(--ink);
+    .nav-link:hover {
+      color: var(--ink-strong);
     }
-    .text-link:hover::after,
-    .text-link.is-active::after {
+    .nav-link:hover::after {
       transform: scaleX(1);
     }
 
-    .theme-dot {
+    .theme-swatch {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: var(--swatch);
-      transition: background-color 0.35s ease, transform 0.3s ease;
+      transition: transform 0.25s ease, background-color 0.35s ease;
     }
-    .text-link:hover .theme-dot {
+    .nav-link:hover .theme-swatch {
       transform: scale(1.25);
     }
 
-    /* Hero Composition: Positioned in the upper-left sky above the breaking wave */
+    /* Hero Typography: Positioned in the open upper-right golden sky above Mount Fuji */
+    .hero-wrap {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding-top: clamp(18px, 6.5vh, 72px);
+      padding-right: clamp(0px, 2.5vw, 34px);
+    }
+
     .hero {
-      max-width: 600px;
-      margin-top: clamp(20px, 6vh, 68px);
-      margin-bottom: auto;
-      text-shadow: var(--hero-shadow);
-      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      width: min(430px, 40vw);
+      text-align: left;
+      text-shadow: var(--hero-glow);
+      transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     body.drawer-open .hero {
-      opacity: 0.26;
-      transform: translateX(-14px);
-    }
-    @media (max-width: 820px) {
-      body.drawer-open .hero {
-        opacity: 0;
-        transform: translateY(-10px);
-        pointer-events: none;
-      }
+      opacity: 0.12;
+      transform: translateX(-18px);
+      pointer-events: none;
     }
 
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 10.5px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--accent);
+    .hero-rule {
+      width: 34px;
+      height: 1px;
+      background: var(--ink);
+      opacity: 0.55;
       margin-bottom: 14px;
     }
-    .hero-kicker::before {
-      content: '';
-      width: 24px;
-      height: 1px;
-      background: var(--accent);
+
+    .hero-name {
+      margin: 0;
+      font-size: clamp(34px, 4.4vw, 58px);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      color: var(--ink-strong);
     }
 
-    .hero-title {
-      margin: 0;
-      font-size: clamp(38px, 6.2vw, 76px);
-      font-weight: 500;
-      line-height: 1.04;
-      letter-spacing: -0.018em;
+    .hero-subtitle {
+      margin: 12px 0 0;
+      font-size: clamp(10px, 0.95vw, 11.5px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.65;
       color: var(--ink);
     }
-    .hero-title .surname {
-      font-weight: 400;
-      color: var(--accent);
-    }
 
-    .hero-sub {
-      margin: 18px 0 0;
-      max-width: 470px;
-      font-size: clamp(15px, 1.55vw, 17.5px);
-      line-height: 1.72;
+    .hero-affiliation {
+      margin: 8px 0 0;
+      font-size: clamp(13.5px, 1.25vw, 15.5px);
       color: var(--ink-muted);
-      font-weight: 400;
+      letter-spacing: 0.03em;
     }
 
-    .hero-links {
-      margin-top: 26px;
+    .hero-actions {
+      margin-top: 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px 26px;
+      gap: 12px 24px;
     }
 
-    .primary-cta {
-      position: relative;
+    .enter-link {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 0;
+      gap: 9px;
+      padding: 6px 0;
       text-decoration: none;
-      color: var(--ink);
-      font-size: 11px;
+      color: var(--ink-strong);
+      font-size: 10.5px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      border-bottom: 1px solid var(--accent);
-      transition: color 0.25s ease, gap 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      border-bottom: 1px solid var(--ink);
+      transition: gap 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
     }
-    .primary-cta:hover {
-      color: var(--accent);
+    .enter-link:hover {
       gap: 14px;
+      opacity: 0.78;
     }
 
-    /* Bottom Floating Index Bar (Clean Hairline, No Bulky Box) */
+    /* Mobile Recomposition: Title floats cleanly at top-left over the sky */
+    @media (max-width: 900px) {
+      .hero-wrap {
+        justify-content: flex-start;
+        padding-top: clamp(14px, 3.8vh, 34px);
+        padding-right: 0;
+      }
+      .hero {
+        width: min(360px, 86vw);
+        padding: 10px 14px 12px 0;
+      }
+      .hide-mobile {
+        display: none !important;
+      }
+    }
+
+    /* Bottom Understated Navigation Bar */
     .bottombar {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      padding-top: 14px;
-      border-top: 1px solid var(--rule);
+      gap: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--bottom-rule);
+      color: var(--bottom-ink);
     }
 
     .section-nav {
       display: flex;
       align-items: center;
-      gap: clamp(14px, 2.8vw, 34px);
+      gap: clamp(14px, 2.2vw, 28px);
       overflow-x: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
@@ -379,83 +395,59 @@
       display: none;
     }
 
-    .nav-item {
+    .sec-btn {
       position: relative;
       background: none;
       border: none;
       padding: 4px 0 6px;
-      color: var(--ink-muted);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: baseline;
-      gap: 7px;
+      color: var(--bottom-ink-muted);
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       white-space: nowrap;
-      transition: color 0.25s ease, transform 0.25s ease;
+      cursor: pointer;
+      transition: color 0.25s ease;
     }
-    .nav-item .nav-num {
-      font-size: 9.5px;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      opacity: 0.85;
-    }
-    .nav-item .nav-label {
-      font-family: 'Shippori Mincho', Georgia, serif;
-      font-size: clamp(14px, 1.35vw, 16px);
-      letter-spacing: 0.02em;
-    }
-    .nav-item::after {
+    .sec-btn::after {
       content: '';
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 1.5px;
-      background: var(--accent);
+      height: 1px;
+      background: var(--bottom-ink);
       transform: scaleX(0);
       transform-origin: left center;
-      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .nav-item:hover,
-    .nav-item.is-active {
-      color: var(--ink);
+    .sec-btn:hover,
+    .sec-btn.is-active {
+      color: var(--bottom-ink);
     }
-    .nav-item:hover::after,
-    .nav-item.is-active::after {
+    .sec-btn:hover::after,
+    .sec-btn.is-active::after {
       transform: scaleX(1);
     }
 
-    .wave-readout {
+    .coords-note {
       font-size: 9.5px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--ink-dim);
+      color: var(--bottom-ink-muted);
       white-space: nowrap;
-      text-align: right;
-    }
-
-    @media (max-width: 760px) {
-      .hide-mobile {
-        display: none !important;
-      }
-      .bottombar {
-        justify-content: center;
-      }
-      .section-nav {
-        width: 100%;
-        justify-content: space-between;
-        gap: 12px;
-      }
     }
 
     /* =========================================================================
-       SMOOTH STAGGERED ENTRANCE ANIMATIONS
+       RESTRAINED INK-REVEAL ENTRANCE
        ========================================================================= */
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(12px);
       transition:
-        opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
       transition-delay: var(--delay, 0ms);
     }
     body.is-ready .reveal {
@@ -464,7 +456,7 @@
     }
 
     /* =========================================================================
-       LIGHTWEIGHT EDITORIAL DRAWER (NO BULKY BLOCKY CARDS)
+       PAPER-UNFOLDING EDITORIAL DRAWER (MINIMAL TRANSLUCENT PARCHMENT)
        ========================================================================= */
     .drawer-backdrop {
       position: fixed;
@@ -473,7 +465,7 @@
       background: var(--drawer-backdrop);
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+      transition: opacity 0.42s ease, visibility 0.42s ease;
     }
     body.drawer-open .drawer-backdrop {
       opacity: 1;
@@ -486,15 +478,15 @@
       right: 0;
       bottom: 0;
       z-index: 30;
-      width: min(490px, 100vw);
+      width: min(480px, 100vw);
       background: var(--drawer-bg);
-      backdrop-filter: blur(22px) saturate(118%);
-      -webkit-backdrop-filter: blur(22px) saturate(118%);
+      backdrop-filter: blur(18px) saturate(110%);
+      -webkit-backdrop-filter: blur(18px) saturate(110%);
       border-left: 1px solid var(--rule);
       display: flex;
       flex-direction: column;
       transform: translateX(100%);
-      transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+      transition: transform 0.56s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -507,7 +499,7 @@
         top: auto;
         left: 0;
         width: 100%;
-        max-height: 78dvh;
+        max-height: 80dvh;
         border-left: none;
         border-top: 1px solid var(--rule-strong);
         transform: translateY(100%);
@@ -528,45 +520,45 @@
     }
 
     .drawer-code {
-      font-size: 10px;
+      font-size: 9.5px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--prussian);
     }
 
     .drawer-title {
       margin: 4px 0 0;
-      font-size: clamp(22px, 3vw, 28px);
+      font-size: clamp(22px, 2.8vw, 27px);
       font-weight: 500;
       line-height: 1.15;
-      color: var(--ink);
+      color: var(--ink-strong);
     }
 
     .drawer-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
     .icon-btn {
       background: none;
       border: 1px solid var(--rule);
-      border-radius: 2px;
+      border-radius: 1px;
       color: var(--ink-muted);
-      width: 30px;
-      height: 30px;
+      width: 29px;
+      height: 29px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       font-size: 13px;
-      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+      transition: border-color 0.22s ease, color 0.22s ease, background-color 0.22s ease;
     }
     .icon-btn:hover {
-      border-color: var(--accent);
-      color: var(--ink);
-      background: var(--item-hover);
+      border-color: var(--ink);
+      color: var(--ink-strong);
+      background: var(--row-hover);
     }
 
     .drawer-tabs {
@@ -603,13 +595,13 @@
       right: 0;
       bottom: 0;
       height: 1.5px;
-      background: var(--accent);
+      background: var(--prussian);
       transform: scaleX(0);
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .tab-btn:hover,
     .tab-btn.is-active {
-      color: var(--ink);
+      color: var(--ink-strong);
     }
     .tab-btn.is-active::after {
       transform: scaleX(1);
@@ -645,11 +637,11 @@
       flex-shrink: 0;
     }
 
-    /* Clean Hairline Content Primitives inside Drawer */
+    /* Editorial Drawer Content Elements */
     .tab-pane {
-      animation: paneFade 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: paneReveal 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    @keyframes paneFade {
+    @keyframes paneReveal {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
@@ -666,12 +658,9 @@
       object-fit: cover;
       object-position: top;
       border: 1px solid var(--rule-strong);
-      border-radius: 2px;
+      border-radius: 1px;
       flex-shrink: 0;
     }
-    .muted { color: var(--ink-muted); }
-    .dim { color: var(--ink-dim); }
-    .accent { color: var(--accent); }
 
     .kv-grid {
       display: grid;
@@ -689,7 +678,7 @@
     .kv-val {
       margin-top: 3px;
       font-size: 12px;
-      color: var(--ink);
+      color: var(--ink-strong);
     }
 
     .entry-list {
@@ -710,7 +699,7 @@
       font-size: 9.5px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--prussian);
       display: flex;
       justify-content: space-between;
       gap: 12px;
@@ -720,7 +709,7 @@
       font-size: 18px;
       font-weight: 500;
       line-height: 1.3;
-      color: var(--ink);
+      color: var(--ink-strong);
     }
     .entry-text {
       margin: 0;
@@ -731,18 +720,18 @@
 
     .link-row {
       display: block;
-      padding: 14px 10px;
+      padding: 13px 10px;
       margin: 0 -10px;
       border-bottom: 1px solid var(--rule);
       text-decoration: none;
       color: inherit;
-      transition: background-color 0.22s ease, padding-left 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: background-color 0.22s ease, padding-left 0.26s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .link-row:last-child {
       border-bottom: none;
     }
     .link-row:hover {
-      background: var(--item-hover);
+      background: var(--row-hover);
       padding-left: 16px;
     }
     .link-row-head {
@@ -752,15 +741,15 @@
       gap: 10px;
     }
     .link-row-title {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 500;
-      color: var(--ink);
+      color: var(--ink-strong);
     }
     .link-row-tag {
       font-size: 9.5px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--prussian);
     }
 
     .chip-wrap {
@@ -785,17 +774,17 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       text-decoration: none;
-      color: var(--accent);
+      color: var(--prussian);
       border-bottom: 1px solid var(--rule-strong);
       padding-bottom: 3px;
       transition: border-color 0.22s ease, gap 0.25s ease;
     }
     .inline-action:hover {
-      border-color: var(--accent);
+      border-color: var(--prussian);
       gap: 10px;
     }
 
-    /* Subtle Page Departure Veil */
+    /* Book-Page Departure Veil */
     #route-veil {
       position: fixed;
       inset: 0;
@@ -803,7 +792,7 @@
       background: var(--bg);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #route-veil.active {
       opacity: 1;
@@ -822,62 +811,67 @@
   </style>
 </head>
 <body>
-  <!-- Living Japanese Wave + Quantum Physics Canvas -->
-  <canvas id="wave-canvas" aria-hidden="true"></canvas>
-  <div class="sky-veil" aria-hidden="true"></div>
+  <!-- Living Multi-Layer Woodblock Painting Canvas -->
+  <canvas id="great-wave-canvas" aria-hidden="true"></canvas>
+  <div class="bottom-wash" aria-hidden="true"></div>
 
-  <!-- Main Open Editorial Landing Stage -->
+  <!-- Restrained Editorial Overlay -->
   <div class="stage">
-    <!-- Top Hairline Navigation -->
     <header class="topbar reveal" style="--delay: 80ms;">
-      <a href="https://samriddhaganguly.github.io/" class="brand-mark">
+      <a href="https://samriddhaganguly.github.io/" class="seal-group" aria-label="Samriddha Ganguly Home">
         <span class="hanko" aria-hidden="true">波</span>
-        <span class="brand-meta font-mono">IISER Bhopal &middot; CEA Grenoble</span>
+        <span class="top-affiliation font-mono hide-mobile">IISER Bhopal &middot; CEA Grenoble</span>
       </a>
 
-      <div class="topbar-actions">
-        <a href="/home/" class="text-link font-mono hide-mobile">Home</a>
-        <a href="/research/" class="text-link font-mono hide-mobile">Research</a>
-        <a href="/cv/" class="text-link font-mono hide-mobile">CV</a>
-        <button id="theme-btn" type="button" class="text-link font-mono" aria-label="Switch Light or Dark Theme">
-          <span class="theme-dot" aria-hidden="true"></span>
-          <span id="theme-label">LIGHT</span>
+      <div class="top-controls">
+        <a href="/home/" class="nav-link font-mono">Home</a>
+        <a href="/cv/" class="nav-link font-mono hide-mobile">CV</a>
+        <button id="theme-btn" type="button" class="nav-link font-mono" aria-label="Switch Light or Dark Theme">
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span id="theme-label">NIGHT</span>
         </button>
       </div>
     </header>
 
-    <!-- Hero Typography Floating in the Open Sky -->
-    <main class="hero">
-      <div class="hero-kicker font-mono reveal" style="--delay: 220ms;">
-        Quantum Condensed Matter
-      </div>
-      <h1 class="hero-title reveal" style="--delay: 340ms;">
-        Samriddha <span class="surname">Ganguly</span>
-      </h1>
-      <p class="hero-sub reveal" style="--delay: 480ms;">
-        BS-MS Physics at IISER Bhopal and CEA Grenoble. Research in unconventional superconductivity, topology, and quantum materials.
-      </p>
-      <div class="hero-links reveal" style="--delay: 620ms;">
-        <a href="/home/" class="primary-cta font-mono">
-          Enter Portfolio <span aria-hidden="true">&rarr;</span>
-        </a>
-        <a href="/research/" class="text-link font-mono">Research</a>
-        <a href="/assets/Samriddha_Ganguly_CV.pdf" target="_blank" rel="noopener noreferrer" class="text-link font-mono">CV (PDF)</a>
+    <!-- Main Identity Framed in the Open Golden Sky -->
+    <main class="hero-wrap">
+      <div class="hero">
+        <div class="hero-rule reveal" style="--delay: 180ms;"></div>
+        <h1 class="hero-name reveal" style="--delay: 280ms;">Samriddha Ganguly</h1>
+        <p class="hero-subtitle font-mono reveal" style="--delay: 400ms;">
+          Physics Research | Quantum Materials | Condensed Matter Physics
+        </p>
+        <p class="hero-affiliation reveal" style="--delay: 520ms;">
+          IISER Bhopal &middot; CEA Grenoble
+        </p>
+        <div class="hero-actions reveal" style="--delay: 640ms;">
+          <a href="/home/" class="enter-link font-mono">
+            Enter Portfolio <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="/assets/Samriddha_Ganguly_CV.pdf" target="_blank" rel="noopener noreferrer" class="nav-link font-mono">
+            Curriculum Vitae
+          </a>
+        </div>
       </div>
     </main>
 
-    <!-- Bottom Hairline Section Index -->
+    <!-- Bottom Understated Section Navigation -->
     <footer class="bottombar reveal" style="--delay: 760ms;">
       <nav id="section-nav" class="section-nav" aria-label="Portfolio Sections">
-        <!-- Populated by JS -->
+        <button type="button" class="sec-btn" data-module="0">Profile</button>
+        <button type="button" class="sec-btn" data-module="1">Research</button>
+        <button type="button" class="sec-btn" data-module="2">Publications</button>
+        <button type="button" class="sec-btn" data-module="3">Resources</button>
+        <a href="/blog/" class="sec-btn">Essays</a>
+        <a href="/gallery/" class="sec-btn">Gallery</a>
+        <a href="/reading/" class="sec-btn">Reading</a>
+        <button type="button" class="sec-btn" data-module="4">Contact</button>
       </nav>
-      <div class="wave-readout font-mono hide-mobile" id="wave-readout">
-        &psi;(k, t) &middot; 23.26&deg;N / 45.19&deg;N
-      </div>
+      <div class="coords-note font-mono hide-mobile">23.26&deg;N &middot; 45.19&deg;N</div>
     </footer>
   </div>
 
-  <!-- Editorial Inspection Drawer -->
+  <!-- Paper-Unfolding Inspection Drawer -->
   <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
   <aside id="drawer" class="drawer" aria-hidden="true" aria-live="polite">
     <div class="drawer-header">
@@ -896,8 +890,8 @@
     <div id="dp-body" class="drawer-body"></div>
 
     <div class="drawer-footer font-mono">
-      <span class="dim" id="dp-telemetry">IISER BHOPAL &middot; CEA GRENOBLE</span>
-      <a id="dp-full-link" href="/cv/" class="text-link font-mono">Full CV &rarr;</a>
+      <span style="color: var(--ink-dim);" id="dp-telemetry">IISER BHOPAL &middot; CEA GRENOBLE</span>
+      <a id="dp-full-link" href="/cv/" class="nav-link font-mono" style="text-shadow:none;">Full CV &rarr;</a>
     </div>
   </aside>
 
@@ -908,9 +902,9 @@
       'use strict';
 
       /* -----------------------------------------------------------------------
-         1. THEME STATE & SYNC (WITH /site-extras.js COMPATIBILITY)
+         1. THEME MANAGEMENT (LIGHT = SUNLIT OCHRE PRINT, DARK = NOCTURNAL AIZURI-E)
          ----------------------------------------------------------------------- */
-      let currentTheme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      let currentTheme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', currentTheme);
 
       const themeBtn = document.getElementById('theme-btn');
@@ -919,12 +913,12 @@
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       function syncThemeLabel() {
-        themeLabel.textContent = currentTheme === 'dark' ? 'LIGHT' : 'DARK';
+        themeLabel.textContent = currentTheme === 'light' ? 'NIGHT' : 'DAY';
       }
       syncThemeLabel();
 
       /* -----------------------------------------------------------------------
-         2. PORTFOLIO CONTENT (ALL ORIGINAL INFO & LINKS PRESERVED)
+         2. PORTFOLIO CONTENT (EXACT ORIGINAL CONTENT & DESTINATIONS)
          ----------------------------------------------------------------------- */
       const MODULES = [
         {
@@ -942,7 +936,7 @@
                 <div class="profile-intro">
                   <img src="assets/photo.jpg" alt="Samriddha Ganguly" onerror="this.style.display='none'" class="profile-photo" />
                   <p style="margin:0;">
-                    Final-year BS-MS Physics student at <strong class="accent">IISER Bhopal</strong> (2022-2027, CPI 9.48/10.00), working at the intersection of topology, quantum geometry, and unconventional superconductivity.
+                    Final-year BS-MS Physics student at <strong style="color:var(--prussian);">IISER Bhopal</strong> (2022-2027, CPI 9.48/10.00), working at the intersection of topology, quantum geometry, and unconventional superconductivity.
                   </p>
                 </div>
                 <div class="kv-grid font-mono">
@@ -956,11 +950,11 @@
                   </div>
                   <div>
                     <div class="kv-label">Standing</div>
-                    <div class="kv-val accent">9.48 / 10.00 CPI</div>
+                    <div class="kv-val" style="color:var(--prussian);">9.48 / 10.00 CPI</div>
                   </div>
                   <div>
                     <div class="kv-label">CV Document</div>
-                    <div class="kv-val"><a href="/assets/Samriddha_Ganguly_CV.pdf" target="_blank" rel="noopener noreferrer" class="accent" style="text-decoration:none;border-bottom:1px solid var(--rule-strong);">Download PDF &rarr;</a></div>
+                    <div class="kv-val"><a href="/assets/Samriddha_Ganguly_CV.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--prussian);text-decoration:none;border-bottom:1px solid var(--rule-strong);">Download PDF &rarr;</a></div>
                   </div>
                 </div>
               `
@@ -971,7 +965,7 @@
                 <div class="entry-list">
                   <div class="entry-row">
                     <div class="entry-meta font-mono"><span>DEC 2026</span></div>
-                    <p class="entry-text" style="margin-top:6px;">Presenting a poster on <em style="color:var(--ink);">Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</em> at GDR 2426 Physique Quantique Mésoscopique in Aussois, France.</p>
+                    <p class="entry-text" style="margin-top:6px;">Presenting a poster on <em style="color:var(--ink-strong);">Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</em> at GDR 2426 Physique Quantique Mésoscopique in Aussois, France.</p>
                   </div>
                   <div class="entry-row">
                     <div class="entry-meta font-mono"><span>MAY 2026</span></div>
@@ -1097,7 +1091,7 @@
                     <span>2025</span>
                   </div>
                   <h3 class="entry-heading">A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning</h3>
-                  <div class="muted" style="font-size:14px;margin-bottom:6px;">M. Biswas, A. Narayan, D. Ghosh, <strong style="color:var(--ink);">S. Ganguly</strong>, R. Rakshit, C. Bhaumik</div>
+                  <div style="font-size:14px;margin-bottom:6px;color:var(--ink-muted);">M. Biswas, A. Narayan, D. Ghosh, <strong style="color:var(--ink-strong);">S. Ganguly</strong>, R. Rakshit, C. Bhaumik</div>
                   <a href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank" rel="noopener noreferrer" class="inline-action font-mono">
                     DOI: 10.1109/LSENS.2025.3638602 &rarr;
                   </a>
@@ -1109,8 +1103,8 @@
         {
           id: 'archive',
           code: '04',
-          name: 'Archive',
-          panelTitle: 'Initiatives & Archive',
+          name: 'Resources',
+          panelTitle: 'Resources & Archive',
           telemetry: 'PORTFOLIO DIRECTORY',
           fullUrl: '/resources/',
           fullLabel: 'Physics Resources',
@@ -1221,12 +1215,12 @@
                   <div>
                     <div class="kv-label">Bhopal, India</div>
                     <div class="kv-val" style="margin-top:6px;">IISER Bhopal</div>
-                    <div class="kv-val accent" style="font-size:11px;margin-top:4px;">23.26&deg; N, 77.41&deg; E</div>
+                    <div class="kv-val" style="color:var(--prussian);font-size:11px;margin-top:4px;">23.26&deg; N, 77.41&deg; E</div>
                   </div>
                   <div>
                     <div class="kv-label">Grenoble, France</div>
                     <div class="kv-val" style="margin-top:6px;">CEA Grenoble</div>
-                    <div class="kv-val accent" style="font-size:11px;margin-top:4px;">45.19&deg; N, 5.72&deg; E</div>
+                    <div class="kv-val" style="color:var(--prussian);font-size:11px;margin-top:4px;">45.19&deg; N, 5.72&deg; E</div>
                   </div>
                 </div>
                 <div style="margin-top:18px;">
@@ -1241,9 +1235,8 @@
       ];
 
       /* -----------------------------------------------------------------------
-         3. DRAWER & SECTION NAVIGATION CONTROLLER
+         3. EDITORIAL DRAWER CONTROLLER
          ----------------------------------------------------------------------- */
-      const sectionNav = document.getElementById('section-nav');
       const drawer = document.getElementById('drawer');
       const drawerBackdrop = document.getElementById('drawer-backdrop');
       const dpCode = document.getElementById('dp-code');
@@ -1252,25 +1245,9 @@
       const dpBody = document.getElementById('dp-body');
       const dpTelemetry = document.getElementById('dp-telemetry');
       const dpFullLink = document.getElementById('dp-full-link');
-      const navButtons = [];
+      const moduleButtons = Array.from(document.querySelectorAll('.sec-btn[data-module]'));
 
-      let activeModuleIdx = -1;
-
-      MODULES.forEach((mod, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'nav-item';
-        btn.innerHTML = `<span class="nav-num font-mono">${mod.code}</span><span class="nav-label">${mod.name}</span>`;
-        btn.addEventListener('click', () => {
-          if (activeModuleIdx === idx) {
-            closeDrawer();
-          } else {
-            openDrawer(idx, 0);
-          }
-        });
-        sectionNav.appendChild(btn);
-        navButtons.push(btn);
-      });
+      let activeIdx = -1;
 
       function renderDrawer(idx, tabIdx) {
         const mod = MODULES[idx];
@@ -1282,70 +1259,156 @@
 
         dpTabs.innerHTML = '';
         mod.tabs.forEach((tab, ti) => {
-          const tBtn = document.createElement('button');
-          tBtn.type = 'button';
-          tBtn.className = `tab-btn font-mono ${ti === tabIdx ? 'is-active' : ''}`;
-          tBtn.textContent = tab.label;
-          tBtn.addEventListener('click', () => renderDrawer(idx, ti));
-          dpTabs.appendChild(tBtn);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `tab-btn font-mono ${ti === tabIdx ? 'is-active' : ''}`;
+          btn.textContent = tab.label;
+          btn.addEventListener('click', () => renderDrawer(idx, ti));
+          dpTabs.appendChild(btn);
         });
 
         dpBody.innerHTML = `<div class="tab-pane">${mod.tabs[tabIdx].html}</div>`;
       }
 
       function openDrawer(idx, tabIdx) {
-        activeModuleIdx = idx;
+        activeIdx = idx;
         renderDrawer(idx, tabIdx || 0);
         document.body.classList.add('drawer-open');
         drawer.setAttribute('aria-hidden', 'false');
-        navButtons.forEach((b, i) => b.classList.toggle('is-active', i === idx));
-        injectRipple(window.innerWidth * 0.65, window.innerHeight * 0.64, 0.85);
+        moduleButtons.forEach(b => b.classList.toggle('is-active', Number(b.dataset.module) === idx));
       }
 
       function closeDrawer() {
-        activeModuleIdx = -1;
+        activeIdx = -1;
         document.body.classList.remove('drawer-open');
         drawer.setAttribute('aria-hidden', 'true');
-        navButtons.forEach(b => b.classList.remove('is-active'));
+        moduleButtons.forEach(b => b.classList.remove('is-active'));
       }
+
+      moduleButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.module);
+          if (activeIdx === idx) closeDrawer();
+          else openDrawer(idx, 0);
+        });
+      });
 
       document.getElementById('close-btn').addEventListener('click', closeDrawer);
       drawerBackdrop.addEventListener('click', closeDrawer);
       document.getElementById('prev-btn').addEventListener('click', () => {
-        if (activeModuleIdx === -1) return;
-        openDrawer((activeModuleIdx - 1 + MODULES.length) % MODULES.length, 0);
+        if (activeIdx === -1) return;
+        openDrawer((activeIdx - 1 + MODULES.length) % MODULES.length, 0);
       });
       document.getElementById('next-btn').addEventListener('click', () => {
-        if (activeModuleIdx === -1) return;
-        openDrawer((activeModuleIdx + 1) % MODULES.length, 0);
+        if (activeIdx === -1) return;
+        openDrawer((activeIdx + 1) % MODULES.length, 0);
       });
 
       window.addEventListener('keydown', (e) => {
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-        if (e.key === 'Escape' && activeModuleIdx !== -1) closeDrawer();
-        if (activeModuleIdx !== -1 && e.key === 'ArrowRight') {
-          openDrawer((activeModuleIdx + 1) % MODULES.length, 0);
-        }
-        if (activeModuleIdx !== -1 && e.key === 'ArrowLeft') {
-          openDrawer((activeModuleIdx - 1 + MODULES.length) % MODULES.length, 0);
-        }
+        if (e.key === 'Escape' && activeIdx !== -1) closeDrawer();
+        if (activeIdx !== -1 && e.key === 'ArrowRight') openDrawer((activeIdx + 1) % MODULES.length, 0);
+        if (activeIdx !== -1 && e.key === 'ArrowLeft') openDrawer((activeIdx - 1 + MODULES.length) % MODULES.length, 0);
       });
 
       /* -----------------------------------------------------------------------
-         4. LIVING JAPANESE UKIYO-E + QUANTUM WAVE CANVAS ENGINE
-            Palette: #F2EADA, #FFE9AE, #24548C, #0A1B3A
+         4. LIVING GREAT WAVE OFF KANAGAWA (7-LAYER WOODBLOCK ENGINE)
+            Virtual oban woodblock print coordinate space: 1500 x 1000
          ----------------------------------------------------------------------- */
-      const canvas = document.getElementById('wave-canvas');
+      const canvas = document.getElementById('great-wave-canvas');
       const ctx = canvas.getContext('2d', { alpha: false });
 
+      const AW = 1500;
+      const AH = 1000;
       let W = window.innerWidth;
       let H = window.innerHeight;
-      let DPR = Math.min(window.devicePixelRatio || 1, 2);
+      let DPR = Math.min(window.devicePixelRatio || 1, 1.85);
 
-      // Cached procedural washi paper fiber + woodblock grain tile
-      const washiTiles = {};
-      function getWashiTile(theme) {
-        if (washiTiles[theme]) return washiTiles[theme];
+      // Viewport transform (cover with art-directed mobile crop on main wave + Fuji)
+      let scale = 1;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      function computeViewportTransform() {
+        const aspect = W / Math.max(1, H);
+        if (aspect >= 1.15) {
+          // Desktop / landscape: preserve full Hokusai composition
+          scale = Math.max(W / AW, H / AH);
+          offsetX = (W - AW * scale) * 0.45;
+          offsetY = (H - AH * scale) * 0.55;
+        } else {
+          // Mobile / portrait: deliberate crop focusing on the curling wave and Mount Fuji
+          scale = (H / AH) * 0.96;
+          if (AW * scale < W * 1.15) scale = (W * 1.15) / AW;
+          // Anchor horizontally so crest (x=540) and Fuji (x=985) sit cleanly in frame
+          offsetX = W * 0.5 - 630 * scale;
+          offsetX = Math.min(0, Math.max(W - AW * scale, offsetX));
+          offsetY = H - AH * scale;
+        }
+      }
+
+      // Deterministic pseudo-random helper for handmade woodblock consistency
+      function hash(n) {
+        const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+        return x - Math.floor(x);
+      }
+
+      // Authentic woodblock palettes (Light: Original Ochre/Prussian; Dark: Nocturnal Aizuri-e)
+      const PALETTES = {
+        light: {
+          skyTop: '#dfd2b2',
+          skyMid: '#e8dec5',
+          skyOchre: 'rgba(198, 154, 78, 0.72)',
+          skyOchreDeep: 'rgba(176, 130, 56, 0.55)',
+          cloudLight: 'rgba(247, 241, 227, 0.76)',
+          mistBank: 'rgba(92, 89, 82, 0.62)',
+          mistSoft: 'rgba(138, 130, 114, 0.36)',
+          ink: '#152236',
+          inkSoft: 'rgba(21, 34, 54, 0.65)',
+          prussianDeep: '#102446',
+          prussianMid: '#214578',
+          prussianLight: '#4d73a1',
+          prussianPale: '#9fb4cb',
+          foamMain: '#f1ead8',
+          foamShadow: '#b8c6d4',
+          fujiBase: '#162947',
+          fujiSnow: '#f2ece0',
+          boatWood: '#c9a367',
+          boatShadow: '#8d6b3c',
+          boatRower: '#152b4f',
+          droplet: '#f5efe2',
+          dropletEdge: 'rgba(21, 34, 54, 0.32)'
+        },
+        dark: {
+          skyTop: '#091529',
+          skyMid: '#122645',
+          skyOchre: 'rgba(62, 86, 122, 0.42)',
+          skyOchreDeep: 'rgba(182, 152, 98, 0.16)',
+          cloudLight: 'rgba(214, 206, 186, 0.14)',
+          mistBank: 'rgba(12, 22, 40, 0.74)',
+          mistSoft: 'rgba(34, 58, 92, 0.4)',
+          ink: '#07101f',
+          inkSoft: 'rgba(226, 214, 190, 0.32)',
+          prussianDeep: '#091830',
+          prussianMid: '#183766',
+          prussianLight: '#366094',
+          prussianPale: '#7494b8',
+          foamMain: '#dfd6c2',
+          foamShadow: '#7f95ae',
+          fujiBase: '#0a1830',
+          fujiSnow: '#d9d0bd',
+          boatWood: '#8c724c',
+          boatShadow: '#57442a',
+          boatRower: '#0c1b33',
+          droplet: '#e8dec8',
+          dropletEdge: 'rgba(10, 22, 42, 0.5)'
+        }
+      };
+
+      // Procedural Washi Paper Grain & Kozo Fiber Tile (Cached per theme)
+      const paperPatterns = {};
+      function getPaperPattern(theme) {
+        if (paperPatterns[theme]) return paperPatterns[theme];
         const size = 256;
         const tile = document.createElement('canvas');
         tile.width = size;
@@ -1357,36 +1420,31 @@
 
         for (let y = 0; y < size; y++) {
           for (let x = 0; x < size; x++) {
-            const i = (y * size + x) * 4;
-            const n1 = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
-            const g1 = n1 - Math.floor(n1);
-            const n2 = Math.sin(x * 39.346 + y * 11.135) * 24634.6345;
-            const g2 = n2 - Math.floor(n2);
-            const grain = (g1 + g2) * 0.5 - 0.5;
-
-            if (grain >= 0) {
-              d[i] = 242;
-              d[i + 1] = 234;
-              d[i + 2] = 218;
-              d[i + 3] = Math.round(grain * (isLight ? 24 : 20));
+            const idx = (y * size + x) * 4;
+            const n = (hash(x * 1.13 + y * 57.3) + hash(x * 2.71 + y * 19.9)) * 0.5 - 0.5;
+            if (n >= 0) {
+              d[idx] = 244;
+              d[idx + 1] = 236;
+              d[idx + 2] = 216;
+              d[idx + 3] = Math.round(n * (isLight ? 30 : 18));
             } else {
-              d[i] = 10;
-              d[i + 1] = 27;
-              d[i + 2] = 58;
-              d[i + 3] = Math.round(-grain * (isLight ? 20 : 28));
+              d[idx] = 48;
+              d[idx + 1] = 40;
+              d[idx + 2] = 28;
+              d[idx + 3] = Math.round(-n * (isLight ? 28 : 26));
             }
           }
         }
         tctx.putImageData(img, 0, 0);
 
-        // Delicate organic kozo washi paper fibers
-        tctx.strokeStyle = isLight ? 'rgba(10, 27, 58, 0.04)' : 'rgba(242, 234, 218, 0.035)';
-        tctx.lineWidth = 0.7;
-        for (let f = 0; f < 34; f++) {
-          const fx = (Math.sin(f * 91.7) * 0.5 + 0.5) * size;
-          const fy = (Math.cos(f * 47.3) * 0.5 + 0.5) * size;
-          const len = 10 + (f % 16);
-          const ang = (f * 1.13) % Math.PI;
+        // Handmade kozo mulberry paper fibers
+        tctx.strokeStyle = isLight ? 'rgba(92, 74, 48, 0.065)' : 'rgba(235, 224, 198, 0.04)';
+        tctx.lineWidth = 0.75;
+        for (let i = 0; i < 42; i++) {
+          const fx = hash(i * 3.1) * size;
+          const fy = hash(i * 7.7) * size;
+          const len = 8 + hash(i * 11.3) * 18;
+          const ang = hash(i * 5.9) * Math.PI * 2;
           tctx.beginPath();
           tctx.moveTo(fx, fy);
           tctx.quadraticCurveTo(
@@ -1398,411 +1456,650 @@
           tctx.stroke();
         }
 
-        washiTiles[theme] = ctx.createPattern(tile, 'repeat');
-        return washiTiles[theme];
+        paperPatterns[theme] = ctx.createPattern(tile, 'repeat');
+        return paperPatterns[theme];
       }
 
-      // Theme palettes derived directly from the reference image
-      const PALETTES = {
-        light: {
-          sky: [
-            [0.00, '#F2EADA'],
-            [0.34, '#FAF0D6'],
-            [0.64, '#FFE9AE'],
-            [1.00, '#DFCDA2']
-          ],
-          sunCore: 'rgba(255, 250, 232, 0.94)',
-          sunHalo: 'rgba(255, 233, 174, 0.34)',
-          ringColor: 'rgba(36, 84, 140, 0.14)',
-          fujiFill: 'rgba(36, 84, 140, 0.24)',
-          fujiSnow: 'rgba(242, 234, 218, 0.92)',
-          psiGlow: 'rgba(255, 233, 174, 0.75)',
-          psiStroke: 'rgba(242, 234, 218, 0.9)',
-          sprayColor: 'rgba(242, 234, 218, 0.88)',
-          sprayOutline: 'rgba(10, 27, 58, 0.22)',
-          layers: [
-            { top: '#4B74A3', bot: '#24548C', stroke: 'rgba(10, 27, 58, 0.24)', foam: 'rgba(242, 234, 218, 0.55)', stria: 'rgba(242, 234, 218, 0.16)' },
-            { top: '#2E5E96', bot: '#1A3E6E', stroke: 'rgba(10, 27, 58, 0.38)', foam: 'rgba(242, 234, 218, 0.78)', stria: 'rgba(242, 234, 218, 0.2)' },
-            { top: '#24548C', bot: '#112B54', stroke: 'rgba(10, 27, 58, 0.58)', foam: 'rgba(242, 234, 218, 0.94)', stria: 'rgba(242, 234, 218, 0.26)' },
-            { top: '#183C6B', bot: '#0A1B3A', stroke: 'rgba(10, 27, 58, 0.74)', foam: 'rgba(255, 246, 224, 0.96)', stria: 'rgba(255, 233, 174, 0.22)' },
-            { top: '#0E264D', bot: '#07142B', stroke: 'rgba(242, 234, 218, 0.26)', foam: 'rgba(242, 234, 218, 0.64)', stria: 'rgba(242, 234, 218, 0.14)' }
-          ]
-        },
-        dark: {
-          sky: [
-            [0.00, '#071329'],
-            [0.42, '#0A1B3A'],
-            [0.78, '#14315E'],
-            [1.00, '#24548C']
-          ],
-          sunCore: 'rgba(242, 234, 218, 0.92)',
-          sunHalo: 'rgba(255, 233, 174, 0.18)',
-          ringColor: 'rgba(255, 233, 174, 0.14)',
-          fujiFill: 'rgba(10, 27, 58, 0.76)',
-          fujiSnow: 'rgba(242, 234, 218, 0.42)',
-          psiGlow: 'rgba(255, 233, 174, 0.82)',
-          psiStroke: 'rgba(255, 233, 174, 0.92)',
-          sprayColor: 'rgba(242, 234, 218, 0.86)',
-          sprayOutline: 'rgba(255, 233, 174, 0.25)',
-          layers: [
-            { top: '#1B3F72', bot: '#0D2246', stroke: 'rgba(242, 234, 218, 0.2)', foam: 'rgba(242, 234, 218, 0.34)', stria: 'rgba(242, 234, 218, 0.1)' },
-            { top: '#24548C', bot: '#112B54', stroke: 'rgba(242, 234, 218, 0.34)', foam: 'rgba(242, 234, 218, 0.54)', stria: 'rgba(255, 233, 174, 0.14)' },
-            { top: '#1A3F70', bot: '#0A1B3A', stroke: 'rgba(255, 233, 174, 0.45)', foam: 'rgba(242, 234, 218, 0.86)', stria: 'rgba(242, 234, 218, 0.19)' },
-            { top: '#122C56', bot: '#07142B', stroke: 'rgba(242, 234, 218, 0.56)', foam: 'rgba(255, 233, 174, 0.88)', stria: 'rgba(255, 233, 174, 0.18)' },
-            { top: '#0A1B3A', bot: '#040C1C', stroke: 'rgba(242, 234, 218, 0.24)', foam: 'rgba(242, 234, 218, 0.44)', stria: 'rgba(242, 234, 218, 0.11)' }
-          ]
-        }
-      };
-
-      // Wave geometry parameters (asymmetric trochoidal superposition for authentic ukiyo-e crests)
-      const WAVE_SPECS = [
-        { yFrac: 0.62, amp: 0.036, k1: 0.0044, k2: 0.0089, speed: 0.28, skew: 0.32, phase: 0.4, foamThreshold: 0.58, striaCount: 2 },
-        { yFrac: 0.68, amp: 0.048, k1: 0.0052, k2: 0.0110, speed: 0.38, skew: 0.44, phase: 1.9, foamThreshold: 0.50, striaCount: 3 },
-        { yFrac: 0.74, amp: 0.072, k1: 0.0048, k2: 0.0096, speed: 0.48, skew: 0.64, phase: 3.1, foamThreshold: 0.38, striaCount: 4, isHeroWave: true },
-        { yFrac: 0.82, amp: 0.056, k1: 0.0060, k2: 0.0124, speed: 0.60, skew: 0.52, phase: 4.7, foamThreshold: 0.46, striaCount: 3 },
-        { yFrac: 0.90, amp: 0.038, k1: 0.0072, k2: 0.0145, speed: 0.74, skew: 0.36, phase: 5.8, foamThreshold: 0.55, striaCount: 2 }
-      ];
-
-      // Interactive dispersive wavepacket ripples
-      const ripples = [];
-      function injectRipple(x, y, strength) {
-        if (ripples.length > 5) ripples.shift();
-        ripples.push({ x, y, born: performance.now() * 0.001, strength: strength || 1 });
-      }
-
-      // Pointer parallax state
-      const pointer = { x: 0.5, y: 0.45, tx: 0.5, ty: 0.45 };
+      // Pointer parallax (subtle and natural)
+      const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
       window.addEventListener('pointermove', (e) => {
-        pointer.tx = e.clientX / Math.max(1, W);
-        pointer.ty = e.clientY / Math.max(1, H);
+        pointer.tx = (e.clientX / Math.max(1, W) - 0.5) * 2;
+        pointer.ty = (e.clientY / Math.max(1, H) - 0.5) * 2;
       }, { passive: true });
 
-      window.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('a, button, .drawer')) return;
-        injectRipple(e.clientX, e.clientY, 1.0);
-      }, { passive: true });
-
-      // Foam spray particles curling off breaking wave crests
-      const sprayParticles = [];
-      function initSpray() {
-        sprayParticles.length = 0;
-        const count = W < 640 ? 38 : 78;
+      // Independent Spray & Mist Droplets (Layer 7)
+      const droplets = [];
+      function initDroplets() {
+        droplets.length = 0;
+        const count = W < 700 ? 64 : 118;
         for (let i = 0; i < count; i++) {
-          sprayParticles.push({
-            x: Math.random() * W,
-            y: H * 0.7,
-            vx: -18 - Math.random() * 26,
-            vy: -16 - Math.random() * 34,
-            r: 1.1 + Math.random() * 2.5,
-            life: Math.random(),
-            maxLife: 1.4 + Math.random() * 2.2
+          const isMistParticle = i < count * 0.58;
+          droplets.push({
+            mist: isMistParticle,
+            // Mist droplets drift across the grey hollow between the claw and Fuji
+            x: isMistParticle ? (560 + hash(i * 1.9) * 440) : (640 + hash(i * 2.3) * 240),
+            y: isMistParticle ? (280 + hash(i * 4.1) * 420) : (160 + hash(i * 3.7) * 220),
+            vx: isMistParticle ? (3 + hash(i * 5.3) * 7) : (10 + hash(i * 6.1) * 24),
+            vy: isMistParticle ? (-2 + hash(i * 7.1) * 5) : (-16 + hash(i * 8.3) * 26),
+            r: isMistParticle ? (1.4 + hash(i * 9.7) * 2.8) : (2.0 + hash(i * 10.1) * 3.6),
+            depth: 0.4 + hash(i * 12.7) * 0.9,
+            phase: hash(i * 14.3) * Math.PI * 2,
+            life: hash(i * 16.9),
+            maxLife: 4.5 + hash(i * 18.1) * 6.0
           });
         }
       }
 
-      function resizeCanvas() {
+      function resize() {
         W = window.innerWidth;
         H = window.innerHeight;
-        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        DPR = Math.min(window.devicePixelRatio || 1, W < 700 ? 1.5 : 1.85);
         canvas.width = Math.floor(W * DPR);
         canvas.height = Math.floor(H * DPR);
-        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        initSpray();
+        computeViewportTransform();
+        initDroplets();
       }
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
+      resize();
+      window.addEventListener('resize', resize);
 
-      // Evaluate asymmetric trochoidal ukiyo-e wave height + interactive ripple perturbation
-      function evalWaveY(spec, x, t, baseY, ampPx) {
-        const theta1 = x * spec.k1 - t * spec.speed + spec.phase;
-        const theta2 = x * spec.k2 - t * spec.speed * 1.42 + spec.phase * 1.7;
-        // Steepened Gerstner-like profile: sharp crests, wide troughs
-        const s1 = Math.sin(theta1 + spec.skew * Math.sin(theta1));
-        const s2 = 0.42 * Math.sin(theta2 + spec.skew * 0.5 * Math.sin(theta2));
-        // Subtle Great-Wave envelope swelling on the right/center-right
-        const envCenter = W * (W < 640 ? 0.62 : 0.72);
-        const envWidth = W * 0.28;
-        const dxEnv = (x - envCenter) / Math.max(1, envWidth);
-        const greatSwell = spec.isHeroWave
-          ? Math.exp(-dxEnv * dxEnv) * (0.85 + 0.25 * Math.sin(t * 0.55)) * ampPx * 1.18
-          : 0;
-
-        let y = baseY - (s1 * 0.68 + s2 * 0.32) * ampPx - greatSwell;
-
-        // Add dispersive quantum wavepacket ripples from clicks/taps
-        for (let r = 0; r < ripples.length; r++) {
-          const rp = ripples[r];
-          const age = t - rp.born;
-          if (age < 0 || age > 4.2) continue;
-          const dist = Math.abs(x - rp.x);
-          const front = age * 210;
-          const envelope = Math.exp(-Math.pow((dist - front) / 110, 2)) * Math.exp(-age * 0.85);
-          y -= Math.cos((dist - front) * 0.045) * envelope * 22 * rp.strength;
-        }
-
-        return { y, crestFactor: (s1 * 0.68 + s2 * 0.32) + (greatSwell / Math.max(1, ampPx)) * 0.65 };
-      }
-
-      function drawSkyAndCelestial(pal, t, introEase) {
-        // 1. Base gradient matching reference stops
-        const grad = ctx.createLinearGradient(0, 0, 0, H);
-        pal.sky.forEach(([stop, col]) => grad.addColorStop(stop, col));
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
-
-        // 2. Celestial Sun/Moon Disc + Concentric Quantum Phase / Interference Contours
-        const px = (pointer.x - 0.5) * 26;
-        const py = (pointer.y - 0.5) * 16;
-        const cx = W * (W < 640 ? 0.78 : 0.76) - px * 0.4;
-        const cy = H * (W < 640 ? 0.23 : 0.26) - py * 0.4;
-        const discR = Math.min(W, H) * (W < 640 ? 0.075 : 0.068);
-
+      /* -----------------------------------------------------------------------
+         HELPER: DRAW TRADITIONAL FOAM TALON CLUSTERS ALONG A CURVE
+         ----------------------------------------------------------------------- */
+      function drawFoamCluster(cx, cy, radius, angle, talonCount, t, seed, pal, inkScale) {
         ctx.save();
-        ctx.globalAlpha = introEase;
+        ctx.translate(cx, cy);
+        ctx.rotate(angle + Math.sin(t * 0.95 + seed) * 0.045);
 
-        // Soft halo
-        const halo = ctx.createRadialGradient(cx, cy, discR * 0.4, cx, cy, discR * 3.4);
-        halo.addColorStop(0, pal.sunHalo);
-        halo.addColorStop(1, 'rgba(255, 233, 174, 0)');
-        ctx.fillStyle = halo;
+        const breath = 1 + Math.sin(t * 1.15 + seed * 1.7) * 0.055;
+        ctx.scale(breath, breath);
+
+        // Pale blue shadow lobe underneath
+        ctx.fillStyle = pal.foamShadow;
         ctx.beginPath();
-        ctx.arc(cx, cy, discR * 3.4, 0, Math.PI * 2);
+        ctx.ellipse(-radius * 0.14, radius * 0.18, radius * 0.9, radius * 0.62, 0.2, 0, Math.PI * 2);
         ctx.fill();
 
-        // Concentric quantum phase rings (standing wave / Brillouin contours)
-        ctx.strokeStyle = pal.ringColor;
-        ctx.lineWidth = 1;
-        for (let ring = 1; ring <= 4; ring++) {
-          const r = discR * (1.55 + ring * 0.92) + Math.sin(t * 0.6 + ring) * 3.5;
-          ctx.beginPath();
-          ctx.setLineDash(ring % 2 === 0 ? [3, 6] : []);
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.stroke();
+        // Main ivory foam body with Hokusai claw-like lobes
+        ctx.fillStyle = pal.foamMain;
+        ctx.strokeStyle = pal.ink;
+        ctx.lineWidth = 1.65 * inkScale;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+
+        const steps = talonCount * 2;
+        for (let i = 0; i <= steps; i++) {
+          const frac = i / steps;
+          const a = -Math.PI * 0.72 + frac * Math.PI * 1.62;
+          const isTip = i % 2 === 1;
+          const wobble = Math.sin(t * 1.6 + seed + i * 1.3) * radius * 0.06;
+          const r = (isTip ? radius * (1.28 + hash(seed + i) * 0.45) : radius * 0.62) + wobble;
+          const px = Math.cos(a) * r;
+          const py = Math.sin(a) * r;
+          if (i === 0) {
+            ctx.moveTo(px, py);
+          } else {
+            const prevA = -Math.PI * 0.72 + ((i - 0.5) / steps) * Math.PI * 1.62;
+            const ctrlR = isTip ? radius * 0.98 : radius * 0.82;
+            ctx.quadraticCurveTo(Math.cos(prevA) * ctrlR, Math.sin(prevA) * ctrlR, px, py);
+          }
         }
-        ctx.setLineDash([]);
-
-        // Sun / Moon Disc
-        ctx.fillStyle = pal.sunCore;
-        ctx.beginPath();
-        ctx.arc(cx, cy, discR, 0, Math.PI * 2);
-        ctx.fill();
-
-        // 3. Distant Mt. Fuji / Dirac-Dispersion Peak Silhouette on Horizon
-        const peakX = W * (W < 640 ? 0.52 : 0.56) - px * 0.22;
-        const peakBaseY = H * 0.66 + (1 - introEase) * 30;
-        const peakH = Math.min(W, H) * (W < 640 ? 0.11 : 0.13);
-        const peakW = peakH * 2.4;
-
-        ctx.fillStyle = pal.fujiFill;
-        ctx.beginPath();
-        ctx.moveTo(peakX - peakW, peakBaseY);
-        ctx.quadraticCurveTo(peakX - peakW * 0.34, peakBaseY - peakH * 0.38, peakX - peakW * 0.08, peakBaseY - peakH);
-        ctx.lineTo(peakX + peakW * 0.08, peakBaseY - peakH);
-        ctx.quadraticCurveTo(peakX + peakW * 0.34, peakBaseY - peakH * 0.38, peakX + peakW, peakBaseY);
         ctx.closePath();
         ctx.fill();
+        ctx.stroke();
 
-        // Snow cap / saddle highlight
+        // Delicate detached tip beads
+        ctx.fillStyle = pal.foamMain;
+        for (let b = 0; b < 3; b++) {
+          const ba = -0.5 + b * 0.55;
+          const br = radius * (1.42 + hash(seed * 2 + b) * 0.35) + Math.sin(t * 1.4 + seed + b) * 3.5;
+          const dr = 2.4 + hash(seed + b * 4) * 2.6;
+          ctx.beginPath();
+          ctx.arc(Math.cos(ba) * br, Math.sin(ba) * br, dr, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      /* -----------------------------------------------------------------------
+         HELPER: DRAW TRADITIONAL OSHIOKURI-BUNE FISHING BOAT
+         ----------------------------------------------------------------------- */
+      function drawFishingBoat(x, y, rot, boatScale, flipX, rowersCount, pal) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.scale(boatScale * (flipX ? -1 : 1), boatScale);
+
+        // Huddled blue-clad rowers along the gunwale
+        ctx.fillStyle = pal.boatRower;
+        ctx.strokeStyle = pal.ink;
+        ctx.lineWidth = 1.4;
+        for (let r = 0; r < rowersCount; r++) {
+          const rx = -52 + r * 17;
+          const ry = -10 - Math.sin((r / Math.max(1, rowersCount)) * Math.PI) * 3;
+          ctx.beginPath();
+          ctx.ellipse(rx, ry, 7.5, 6, -0.15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // Pale head/headband dot
+          ctx.fillStyle = pal.foamMain;
+          ctx.beginPath();
+          ctx.arc(rx + 2, ry - 4.5, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = pal.boatRower;
+        }
+
+        // Main curved wooden hull (lower plank)
+        ctx.fillStyle = pal.boatShadow;
+        ctx.strokeStyle = pal.ink;
+        ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        ctx.moveTo(-138, -28);
+        ctx.quadraticCurveTo(-55, 24, 134, -8);
+        ctx.quadraticCurveTo(108, 22, 26, 26);
+        ctx.quadraticCurveTo(-78, 28, -138, -28);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Upper ochre gunwale plank
+        ctx.fillStyle = pal.boatWood;
+        ctx.beginPath();
+        ctx.moveTo(-142, -33);
+        ctx.quadraticCurveTo(-45, 11, 138, -14);
+        ctx.lineTo(132, -3);
+        ctx.quadraticCurveTo(-48, 21, -134, -22);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Subtle plank rib lines
+        ctx.strokeStyle = pal.inkSoft;
+        ctx.lineWidth = 1.1;
+        for (let k = -90; k <= 90; k += 24) {
+          ctx.beginPath();
+          ctx.moveTo(k, -2 + Math.abs(k) * 0.04);
+          ctx.lineTo(k + 5, 14 - Math.abs(k) * 0.03);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      /* -----------------------------------------------------------------------
+         LAYER 1: AGED OCHRE SKY, CLOUDS & GREY HORIZON MIST
+         ----------------------------------------------------------------------- */
+      function drawSkyLayer(pal, t, px, py) {
+        const lum = Math.sin(t * 0.28) * 0.035;
+
+        // Base parchment-ochre sky
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, AH * 0.85);
+        skyGrad.addColorStop(0, pal.skyTop);
+        skyGrad.addColorStop(0.55, pal.skyMid);
+        skyGrad.addColorStop(1, pal.skyTop);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(-40, -40, AW + 80, AH + 80);
+
+        // Signature warm antique-gold / ochre cloud wash in upper-right and top
+        ctx.save();
+        ctx.translate(px * 4, py * 3);
+        const drift1 = Math.sin(t * 0.14) * 18;
+        const drift2 = Math.cos(t * 0.11) * 14;
+
+        const ochreGrad = ctx.createRadialGradient(1080 + drift1, 150, 40, 1080 + drift1, 190, 620);
+        ochreGrad.addColorStop(0, pal.skyOchreDeep);
+        ochreGrad.addColorStop(0.55, pal.skyOchre);
+        ochreGrad.addColorStop(1, 'rgba(198, 154, 78, 0)');
+        ctx.fillStyle = ochreGrad;
+        ctx.fillRect(0, 0, AW, AH * 0.72);
+
+        // Luminous sunlit cloud clearing (upper right-center, exact Hokusai bright cloud)
+        ctx.globalAlpha = 0.85 + lum;
+        const cloudGrad = ctx.createRadialGradient(1110 + drift2, 270, 20, 1110 + drift2, 270, 240);
+        cloudGrad.addColorStop(0, pal.cloudLight);
+        cloudGrad.addColorStop(0.65, pal.cloudLight);
+        cloudGrad.addColorStop(1, 'rgba(247, 241, 227, 0)');
+        ctx.fillStyle = cloudGrad;
+        ctx.beginPath();
+        ctx.ellipse(1110 + drift2, 268, 225, 112, -0.18, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Atmospheric charcoal-grey mist bank behind Mount Fuji & wave hollow
+        const mistGrad = ctx.createRadialGradient(880 - drift1 * 0.6, 610, 40, 880 - drift1 * 0.6, 610, 440);
+        mistGrad.addColorStop(0, pal.mistBank);
+        mistGrad.addColorStop(0.58, pal.mistSoft);
+        mistGrad.addColorStop(1, 'rgba(92, 89, 82, 0)');
+        ctx.fillStyle = mistGrad;
+        ctx.fillRect(340, 250, 1020, 560);
+        ctx.restore();
+      }
+
+      /* -----------------------------------------------------------------------
+         LAYER 2: MOUNT FUJI & DISTANT HORIZON
+         ----------------------------------------------------------------------- */
+      function drawMountFuji(pal, px, py) {
+        ctx.save();
+        ctx.translate(px * 6, py * 4);
+
+        const fx = 980;
+        const fyBase = 745;
+        const fyPeak = 626;
+
+        // Concave volcanic silhouette
+        ctx.fillStyle = pal.fujiBase;
+        ctx.strokeStyle = pal.ink;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(fx - 155, fyBase);
+        ctx.quadraticCurveTo(fx - 54, fyBase - 42, fx - 11, fyPeak);
+        ctx.lineTo(fx + 10, fyPeak);
+        ctx.quadraticCurveTo(fx + 56, fyBase - 44, fx + 158, fyBase);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Crisp jagged snow cap cascading down the slopes
         ctx.fillStyle = pal.fujiSnow;
         ctx.beginPath();
-        ctx.moveTo(peakX - peakW * 0.08, peakBaseY - peakH);
-        ctx.lineTo(peakX + peakW * 0.08, peakBaseY - peakH);
-        ctx.lineTo(peakX + peakW * 0.23, peakBaseY - peakH * 0.64);
-        ctx.lineTo(peakX + peakW * 0.08, peakBaseY - peakH * 0.72);
-        ctx.lineTo(peakX, peakBaseY - peakH * 0.59);
-        ctx.lineTo(peakX - peakW * 0.09, peakBaseY - peakH * 0.72);
-        ctx.lineTo(peakX - peakW * 0.23, peakBaseY - peakH * 0.64);
+        ctx.moveTo(fx - 11, fyPeak);
+        ctx.lineTo(fx + 10, fyPeak);
+        ctx.lineTo(fx + 46, fyPeak + 56);
+        ctx.lineTo(fx + 27, fyPeak + 44);
+        ctx.lineTo(fx + 24, fyPeak + 68);
+        ctx.lineTo(fx + 8, fyPeak + 49);
+        ctx.lineTo(fx - 2, fyPeak + 65);
+        ctx.lineTo(fx - 16, fyPeak + 46);
+        ctx.lineTo(fx - 29, fyPeak + 64);
+        ctx.lineTo(fx - 34, fyPeak + 44);
+        ctx.lineTo(fx - 52, fyPeak + 58);
         ctx.closePath();
         ctx.fill();
 
         ctx.restore();
       }
 
-      function drawWaveLayers(pal, t, dt, introRaw) {
-        const step = W < 640 ? 10 : 6;
-        const px = (pointer.x - 0.5) * 32;
-        const py = (pointer.y - 0.5) * 18;
-        let heroPoints = null;
+      /* -----------------------------------------------------------------------
+         LAYER 3: RIGHT-SIDE BACKGROUND SWELL & DISTANT FISHING BOAT
+         ----------------------------------------------------------------------- */
+      function drawRightSwellAndBoat(pal, t, px, py) {
+        ctx.save();
+        ctx.translate(px * 12, py * 8);
 
-        for (let li = 0; li < WAVE_SPECS.length; li++) {
-          const spec = WAVE_SPECS[li];
-          const style = pal.layers[li];
+        const swellShift = Math.sin(t * 0.58 + 0.6) * 11;
 
-          // Staggered smooth entrance for each wave layer rising from below
-          const layerDelay = li * 0.1;
-          const layerProg = Math.max(0, Math.min(1, (introRaw - layerDelay) / (1 - layerDelay * 0.7)));
-          const ease = 1 - Math.pow(1 - layerProg, 3);
-          const riseOffset = (1 - ease) * (H * 0.34 + li * 26);
+        // Distant fishing boat tucked right in front of Fuji
+        const b2Heave = Math.sin(t * 0.85 + 1.1) * 5.5;
+        const b2Pitch = -0.22 + Math.sin(t * 0.72 + 0.4) * 0.022;
+        drawFishingBoat(1125, 686 + b2Heave, b2Pitch, 1.32, false, 6, pal);
 
-          const depthFactor = (li + 1) / WAVE_SPECS.length;
-          const baseY = H * spec.yFrac + py * depthFactor * 0.55 + riseOffset;
-          const ampPx = Math.min(H, W * 1.1) * spec.amp;
-          const xShift = px * depthFactor * 0.8;
+        // Right-side sweeping wave rising toward the upper-right margin
+        ctx.beginPath();
+        ctx.moveTo(740, 775 + swellShift * 0.4);
+        ctx.bezierCurveTo(960, 785 + swellShift, 1220, 720, 1525, 392 + swellShift);
+        ctx.lineTo(1525, 1020);
+        ctx.lineTo(700, 1020);
+        ctx.closePath();
 
-          const pts = [];
-          for (let x = -step; x <= W + step; x += step) {
-            const res = evalWaveY(spec, x + xShift, t, baseY, ampPx);
-            pts.push({ x, y: res.y, crest: res.crestFactor });
-          }
+        const rGrad = ctx.createLinearGradient(980, 440, 1420, 960);
+        rGrad.addColorStop(0, pal.foamMain);
+        rGrad.addColorStop(0.28, pal.prussianPale);
+        rGrad.addColorStop(0.62, pal.prussianMid);
+        rGrad.addColorStop(1, pal.prussianDeep);
+        ctx.fillStyle = rGrad;
+        ctx.fill();
 
-          if (spec.isHeroWave) heroPoints = pts;
-
-          // 1. Filled Ukiyo-e Wave Body
-          const fillGrad = ctx.createLinearGradient(0, baseY - ampPx * 1.6, 0, H);
-          fillGrad.addColorStop(0, style.top);
-          fillGrad.addColorStop(1, style.bot);
-
+        // Clipped woodblock striations along right wave
+        ctx.save();
+        ctx.clip();
+        for (let i = 0; i < 8; i++) {
+          const off = i * 38;
+          const glide = Math.sin(t * 0.65 + i * 0.7) * 8;
+          ctx.strokeStyle = i % 2 === 0 ? pal.prussianDeep : pal.foamMain;
+          ctx.globalAlpha = i % 2 === 0 ? 0.55 : 0.45;
+          ctx.lineWidth = i % 2 === 0 ? 11 : 4;
           ctx.beginPath();
-          ctx.moveTo(-step, H + 4);
-          for (let i = 0; i < pts.length; i++) {
-            ctx.lineTo(pts[i].x, pts[i].y);
-          }
-          ctx.lineTo(W + step, H + 4);
-          ctx.closePath();
-          ctx.fillStyle = fillGrad;
-          ctx.fill();
-
-          // 2. Internal Japanese Woodblock Striation Lines (following the wave contour)
-          ctx.strokeStyle = style.stria;
-          ctx.lineWidth = 1;
-          for (let s = 1; s <= spec.striaCount; s++) {
-            const offset = s * (13 + li * 3);
-            ctx.beginPath();
-            for (let i = 0; i < pts.length; i++) {
-              const p = pts[i];
-              const sy = p.y + offset + Math.sin(p.x * 0.015 - t * spec.speed + s) * 2.5;
-              if (i === 0) ctx.moveTo(p.x, sy);
-              else ctx.lineTo(p.x, sy);
-            }
-            ctx.stroke();
-          }
-
-          // 3. Sculptural Foam Crests on Breaking Peaks
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          ctx.strokeStyle = style.foam;
-          ctx.lineWidth = spec.isHeroWave ? 3.2 : 2.0;
-          ctx.beginPath();
-          let drawingFoam = false;
-          for (let i = 0; i < pts.length; i++) {
-            const p = pts[i];
-            if (p.crest > spec.foamThreshold) {
-              if (!drawingFoam) {
-                ctx.moveTo(p.x, p.y - 0.8);
-                drawingFoam = true;
-              } else {
-                ctx.lineTo(p.x, p.y - 0.8);
-              }
-            } else {
-              drawingFoam = false;
-            }
-          }
+          ctx.moveTo(740, 795 + off + glide);
+          ctx.bezierCurveTo(1010, 810 + off, 1270, 735 + off * 0.7, 1530, 430 + off * 0.9 + glide);
           ctx.stroke();
-
-          // 4. Crisp Woodblock Ink Contour Line
-          ctx.strokeStyle = style.stroke;
-          ctx.lineWidth = spec.isHeroWave ? 1.5 : 1.05;
-          ctx.beginPath();
-          for (let i = 0; i < pts.length; i++) {
-            if (i === 0) ctx.moveTo(pts[i].x, pts[i].y);
-            else ctx.lineTo(pts[i].x, pts[i].y);
-          }
-          ctx.stroke();
-
-          // 5. Physics Fusion: Luminous Quantum Phase Wavefunction Along the Main Wave
-          if (spec.isHeroWave && ease > 0.2) {
-            ctx.save();
-            ctx.globalAlpha = ease * 0.85;
-            ctx.strokeStyle = pal.psiStroke;
-            ctx.lineWidth = 1.25;
-            ctx.beginPath();
-            for (let i = 0; i < pts.length; i++) {
-              const p = pts[i];
-              const envelope = Math.exp(-Math.pow((p.x - W * 0.66) / (W * 0.34), 2));
-              const carrier = Math.sin(p.x * 0.055 - t * 3.1) * 9.5 * envelope;
-              const qy = p.y - 6 + carrier;
-              if (i === 0) ctx.moveTo(p.x, qy);
-              else ctx.lineTo(p.x, qy);
-            }
-            ctx.stroke();
-            ctx.restore();
-          }
         }
+        ctx.restore();
 
-        // 6. Curling Ukiyo-e Sea Spray & Phase Droplets
-        if (heroPoints && introRaw > 0.35) {
-          ctx.save();
-          ctx.fillStyle = pal.sprayColor;
-          ctx.strokeStyle = pal.sprayOutline;
-          ctx.lineWidth = 0.6;
-          for (let i = 0; i < sprayParticles.length; i++) {
-            const sp = sprayParticles[i];
-            sp.life += dt;
-            if (sp.life >= sp.maxLife) {
-              // Respawn along high crests of the hero wave
-              const idx = Math.floor(Math.random() * heroPoints.length);
-              const hp = heroPoints[idx];
-              sp.x = hp.x + (Math.random() - 0.5) * 14;
-              sp.y = hp.y - 2 - Math.random() * 8;
-              sp.vx = -14 - Math.random() * 28;
-              sp.vy = -14 - Math.random() * 34;
-              sp.life = 0;
-              sp.maxLife = 1.1 + Math.random() * 1.8;
-            }
-            sp.x += sp.vx * dt;
-            sp.y += sp.vy * dt;
-            sp.vy += 32 * dt; // soft gravity arc
+        // Crisp ink contour
+        ctx.strokeStyle = pal.ink;
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(740, 775 + swellShift * 0.4);
+        ctx.bezierCurveTo(960, 785 + swellShift, 1220, 720, 1525, 392 + swellShift);
+        ctx.stroke();
 
-            const alpha = Math.sin((sp.life / sp.maxLife) * Math.PI);
-            ctx.globalAlpha = Math.max(0, alpha * 0.85);
-            ctx.beginPath();
-            ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
+        ctx.restore();
       }
 
+      /* -----------------------------------------------------------------------
+         LAYER 4: THE ENORMOUS CURLING GREAT WAVE (LEFT & UPPER-MIDDLE)
+         ----------------------------------------------------------------------- */
+      function drawGreatWave(pal, t, px, py) {
+        ctx.save();
+        ctx.translate(px * 20, py * 12);
+
+        // Organic breathing deformation along the main arch
+        const curlX = Math.sin(t * 0.52) * 14;
+        const curlY = Math.cos(t * 0.46) * 10;
+        const bellyFlex = Math.sin(t * 0.64 + 1.2) * 10;
+
+        // 1. Main Great Wave Silhouette (Outer White Ridge + Indigo Arch)
+        const wavePath = new Path2D();
+        wavePath.moveTo(-30, 385 + bellyFlex * 0.5);
+        // Sweeping outer left back rising to the monumental apex
+        wavePath.bezierCurveTo(120, 350, 225, 130 + curlY * 0.5, 458 + curlX * 0.5, 62 + curlY);
+        // Overhanging upper arch curving right into the claw
+        wavePath.bezierCurveTo(640 + curlX, 34 + curlY, 795 + curlX * 1.15, 135 + curlY, 832 + curlX * 1.2, 275 + curlY * 1.1);
+        // Inner hollow vault curving back left and plunging down toward the trough
+        wavePath.bezierCurveTo(735 + curlX * 0.8, 225 + curlY, 635 + curlX * 0.4, 295, 616 + bellyFlex * 0.6, 445);
+        wavePath.bezierCurveTo(606 + bellyFlex, 575, 730, 695, 865, 755);
+        wavePath.lineTo(865, 960);
+        wavePath.lineTo(-30, 960);
+        wavePath.closePath();
+
+        // Fill base warm ivory outer crest
+        ctx.fillStyle = pal.foamMain;
+        ctx.fill(wavePath);
+
+        // 2. Clipped Multi-Tone Prussian Blue Body & Gliding Woodblock Striations
+        ctx.save();
+        ctx.clip(wavePath);
+
+        // Inner Prussian blue body (leaving the iconic white foam back along the outer left rim)
+        const blueBody = new Path2D();
+        blueBody.moveTo(-20, 445);
+        blueBody.bezierCurveTo(180, 465, 340, 215 + curlY * 0.6, 510 + curlX * 0.5, 152 + curlY);
+        blueBody.bezierCurveTo(655 + curlX, 128 + curlY, 760 + curlX, 200 + curlY, 800 + curlX, 285 + curlY);
+        blueBody.bezierCurveTo(700, 245, 625, 325, 618, 455);
+        blueBody.bezierCurveTo(612, 585, 735, 705, 875, 770);
+        blueBody.lineTo(875, 960);
+        blueBody.lineTo(-20, 960);
+        blueBody.closePath();
+
+        const indigoGrad = ctx.createLinearGradient(260, 140, 690, 660);
+        indigoGrad.addColorStop(0, pal.prussianDeep);
+        indigoGrad.addColorStop(0.42, pal.prussianMid);
+        indigoGrad.addColorStop(0.82, pal.prussianLight);
+        indigoGrad.addColorStop(1, pal.prussianDeep);
+        ctx.fillStyle = indigoGrad;
+        ctx.fill(blueBody);
+
+        // Curved woodblock striations flowing up the belly into the curl
+        ctx.save();
+        ctx.clip(blueBody);
+        for (let s = 0; s < 14; s++) {
+          const frac = s / 13;
+          const phase = Math.sin(t * 0.78 - s * 0.45) * 9;
+          ctx.strokeStyle = s % 3 === 0 ? pal.foamMain : (s % 2 === 0 ? pal.prussianDeep : pal.prussianPale);
+          ctx.globalAlpha = s % 3 === 0 ? 0.52 : (s % 2 === 0 ? 0.72 : 0.48);
+          ctx.lineWidth = s % 3 === 0 ? 3.2 : (6 + frac * 7);
+          ctx.beginPath();
+          ctx.moveTo(40 + frac * 310, 740 + phase);
+          ctx.bezierCurveTo(
+            240 + frac * 240, 560 + phase,
+            395 + frac * 200 + curlX * 0.4, 305 + frac * 110 + curlY * 0.5,
+            560 + frac * 195 + curlX, 168 + frac * 135 + curlY
+          );
+          ctx.stroke();
+        }
+
+        // Characteristic white speckled spray dots embedded in the dark blue underside
+        ctx.fillStyle = pal.foamMain;
+        ctx.globalAlpha = 0.85;
+        for (let d = 0; d < 64; d++) {
+          const u = hash(d * 2.13);
+          const v = hash(d * 5.71);
+          const sx = 310 + u * 350 + curlX * (1 - v) * 0.7 + Math.sin(t * 0.9 + d) * 3;
+          const sy = 165 + v * 465 + curlY * (1 - v) * 0.6 + Math.cos(t * 0.8 + d) * 2.5;
+          const sr = 1.6 + hash(d * 8.9) * 3.1;
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Dark ink contour separating the white outer crest from the Prussian-blue body
+        ctx.strokeStyle = pal.ink;
+        ctx.lineWidth = 2.0;
+        ctx.stroke(blueBody);
+        ctx.restore();
+
+        // Crisp outer woodblock ink outline of the Great Wave
+        ctx.strokeStyle = pal.ink;
+        ctx.lineWidth = 2.4;
+        ctx.stroke(wavePath);
+
+        // 3. Articulated Claw-Like Foam Talons Along the Breaking Arch
+        const clawNodes = [
+          { x: 525, y: 112, r: 34, a: -0.35, n: 5 },
+          { x: 605, y: 118, r: 42, a: -0.08, n: 6 },
+          { x: 688, y: 152, r: 48, a: 0.25, n: 6 },
+          { x: 758, y: 204, r: 52, a: 0.52, n: 7 },
+          { x: 822, y: 266, r: 46, a: 0.85, n: 6 },
+          { x: 874, y: 318, r: 34, a: 1.05, n: 5 },
+          { x: 762, y: 304, r: 32, a: 1.45, n: 5 },
+          { x: 695, y: 262, r: 28, a: 1.72, n: 4 },
+          // Secondary mid-left churning foam crest
+          { x: 242, y: 392, r: 46, a: -0.45, n: 6 },
+          { x: 162, y: 446, r: 38, a: -0.65, n: 5 },
+          { x: 318, y: 452, r: 32, a: 0.2, n: 5 }
+        ];
+
+        for (let i = 0; i < clawNodes.length; i++) {
+          const c = clawNodes[i];
+          const localFlex = i < 8 ? 1 : 0.45;
+          drawFoamCluster(
+            c.x + curlX * localFlex + Math.sin(t * 0.9 + i) * 3.5,
+            c.y + curlY * localFlex + Math.cos(t * 0.85 + i) * 3.0,
+            c.r,
+            c.a,
+            c.n,
+            t,
+            i * 3.7,
+            pal,
+            1
+          );
+        }
+
+        // Boat 1: Left fishing boat plunging into the flank of the Great Wave
+        const b1Heave = Math.sin(t * 0.92 + 2.1) * 7;
+        const b1Pitch = 0.58 + Math.sin(t * 0.78 + 1.4) * 0.032;
+        drawFishingBoat(232, 608 + b1Heave, b1Pitch, 1.24, false, 6, pal);
+
+        ctx.restore();
+      }
+
+      /* -----------------------------------------------------------------------
+         LAYER 6: FOREGROUND FUJI-ECHO WAVE, LOWER BOAT & ROLLING SWELLS
+         ----------------------------------------------------------------------- */
+      function drawForegroundLayer(pal, t, px, py) {
+        ctx.save();
+        ctx.translate(px * 32, py * 18);
+
+        const fgLift = Math.sin(t * 0.72 + 0.5) * 9;
+        const fgRoll = Math.cos(t * 0.66) * 11;
+
+        // 1. Lower-Center Foreground Fishing Boat (Boat 3) riding the bottom swell
+        const b3Heave = Math.sin(t * 0.88 + 0.3) * 6.5;
+        const b3Pitch = 0.14 + Math.sin(t * 0.74 + 2.2) * 0.025;
+        drawFishingBoat(920, 868 + b3Heave, b3Pitch, 1.56, false, 7, pal);
+
+        // 2. Iconic Foreground Triangular Wave Peak (Echoing Mount Fuji on the Left-Center)
+        const echoPath = new Path2D();
+        echoPath.moveTo(-40, 745 + fgLift * 0.5);
+        echoPath.bezierCurveTo(160, 765, 345, 710, 535 + fgRoll * 0.5, 532 + fgLift);
+        echoPath.bezierCurveTo(645, 615, 790, 795, 1020, 925 + fgLift * 0.5);
+        echoPath.bezierCurveTo(1195, 955, 1365, 845, 1540, 715 - fgLift * 0.6);
+        echoPath.lineTo(1540, 1060);
+        echoPath.lineTo(-40, 1060);
+        echoPath.closePath();
+
+        const fgGrad = ctx.createLinearGradient(0, 520, 0, 1020);
+        fgGrad.addColorStop(0, pal.foamMain);
+        fgGrad.addColorStop(0.26, pal.prussianPale);
+        fgGrad.addColorStop(0.62, pal.prussianMid);
+        fgGrad.addColorStop(1, pal.prussianDeep);
+        ctx.fillStyle = fgGrad;
+        ctx.fill(echoPath);
+
+        // Internal foreground woodblock wave bands
+        ctx.save();
+        ctx.clip(echoPath);
+
+        // Deep indigo foreground trough at bottom left & bottom right
+        const fgIndigo = new Path2D();
+        fgIndigo.moveTo(-40, 865 + fgLift);
+        fgIndigo.bezierCurveTo(220, 790, 445, 795, 675, 920);
+        fgIndigo.bezierCurveTo(960, 1015, 1270, 920, 1540, 785 - fgLift);
+        fgIndigo.lineTo(1540, 1060);
+        fgIndigo.lineTo(-40, 1060);
+        fgIndigo.closePath();
+        ctx.fillStyle = pal.prussianDeep;
+        ctx.fill(fgIndigo);
+
+        for (let s = 0; s < 10; s++) {
+          const yOff = 695 + s * 34;
+          const glide = Math.sin(t * 0.82 - s * 0.5) * 10;
+          ctx.strokeStyle = s % 2 === 0 ? pal.prussianDeep : pal.foamMain;
+          ctx.globalAlpha = s % 2 === 0 ? 0.55 : 0.34;
+          ctx.lineWidth = s % 2 === 0 ? 9 : 3.2;
+          ctx.beginPath();
+          ctx.moveTo(-40, yOff + glide);
+          ctx.bezierCurveTo(380, yOff - 55, 860, yOff + 85, 1540, yOff - 75 - glide);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Crisp ink outline of the foreground wave
+        ctx.strokeStyle = pal.ink;
+        ctx.lineWidth = 2.2;
+        ctx.stroke(echoPath);
+
+        // Foreground curling foam talons along the lower-left turbulent swell
+        const fgFoams = [
+          { x: 118, y: 838, r: 44, a: -0.3, n: 6 },
+          { x: 245, y: 815, r: 48, a: -0.1, n: 6 },
+          { x: 378, y: 842, r: 42, a: 0.22, n: 5 },
+          { x: 492, y: 878, r: 38, a: 0.38, n: 5 },
+          { x: 1385, y: 855, r: 36, a: -0.55, n: 5 }
+        ];
+        for (let i = 0; i < fgFoams.length; i++) {
+          const f = fgFoams[i];
+          drawFoamCluster(
+            f.x + fgRoll * 0.5 + Math.sin(t * 1.05 + i) * 4,
+            f.y + fgLift * 0.6 + Math.cos(t * 0.95 + i) * 3.5,
+            f.r,
+            f.a,
+            f.n,
+            t,
+            20 + i * 4.1,
+            pal,
+            1.05
+          );
+        }
+
+        ctx.restore();
+      }
+
+      /* -----------------------------------------------------------------------
+         LAYER 7: INDEPENDENT SPRAY DROPLETS & DRIFTING MIST PARTICLES
+         ----------------------------------------------------------------------- */
+      function drawDropletsLayer(pal, t, dt, px, py) {
+        ctx.save();
+        for (let i = 0; i < droplets.length; i++) {
+          const d = droplets[i];
+          if (!prefersReducedMotion()) {
+            d.life += dt;
+            if (d.life >= d.maxLife) {
+              d.life = 0;
+              if (d.mist) {
+                d.x = 570 + hash(i * 3.1 + t) * 420;
+                d.y = 285 + hash(i * 5.7 + t) * 410;
+              } else {
+                // Detach organically from the overhanging Great Wave claws
+                d.x = 670 + hash(i * 2.7 + t) * 210;
+                d.y = 165 + hash(i * 4.9 + t) * 165;
+                d.vx = 10 + hash(i * 7.3 + t) * 26;
+                d.vy = -18 + hash(i * 9.1 + t) * 24;
+              }
+            }
+            d.x += (d.vx + Math.sin(t * 0.9 + d.phase) * 4) * dt;
+            d.y += d.vy * dt;
+            if (!d.mist) {
+              d.vy += 12 * dt; // Gentle gravity arc for falling spray
+            }
+          }
+
+          const alphaEnv = Math.sin((d.life / d.maxLife) * Math.PI);
+          const drawX = d.x + px * 38 * d.depth;
+          const drawY = d.y + py * 24 * d.depth;
+
+          ctx.globalAlpha = Math.max(0, alphaEnv * (d.mist ? 0.72 : 0.9));
+          ctx.fillStyle = pal.droplet;
+          ctx.strokeStyle = pal.dropletEdge;
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.arc(drawX, drawY, d.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      /* -----------------------------------------------------------------------
+         MAIN RENDER LOOP
+         ----------------------------------------------------------------------- */
       let startTime = performance.now();
       let lastTime = startTime;
 
-      function renderFrame(now) {
+      function render(now) {
         const dt = Math.min(0.05, (now - lastTime) * 0.001);
         lastTime = now;
         const t = prefersReducedMotion() ? 0 : (now - startTime) * 0.001;
-        const introDuration = prefersReducedMotion() ? 0.01 : 1.75;
-        const introRaw = Math.min(1, (now - startTime) * 0.001 / introDuration);
-        const introEase = 1 - Math.pow(1 - introRaw, 3);
 
-        // Smooth pointer damping
-        const damp = 1 - Math.exp(-5.5 * dt);
+        // Smooth, almost imperceptible parallax damping
+        const damp = 1 - Math.exp(-3.2 * dt);
         pointer.x += (pointer.tx - pointer.x) * damp;
         pointer.y += (pointer.ty - pointer.y) * damp;
 
-        // Prune expired ripples
-        while (ripples.length > 0 && (now * 0.001 - ripples[0].born) > 4.5) {
-          ripples.shift();
-        }
-
         const pal = PALETTES[currentTheme];
-        drawSkyAndCelestial(pal, t, introEase);
-        drawWaveLayers(pal, t, dt, introRaw);
 
-        // Composite tactile washi paper & woodblock grain over the full scene
-        const pat = getWashiTile(currentTheme);
-        if (pat) {
-          ctx.fillStyle = pat;
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        ctx.fillStyle = pal.skyTop;
+        ctx.fillRect(0, 0, W, H);
+
+        // Map virtual 1500x1000 Hokusai artwork space into the viewport
+        ctx.save();
+        ctx.translate(offsetX, offsetY);
+        ctx.scale(scale, scale);
+
+        drawSkyLayer(pal, t, pointer.x, pointer.y);
+        drawMountFuji(pal, pointer.x, pointer.y);
+        drawRightSwellAndBoat(pal, t, pointer.x, pointer.y);
+        drawGreatWave(pal, t, pointer.x, pointer.y);
+        drawForegroundLayer(pal, t, pointer.x, pointer.y);
+        drawDropletsLayer(pal, t, dt, pointer.x, pointer.y);
+
+        ctx.restore();
+
+        // Composite tactile washi paper grain over the entire viewport
+        const paper = getPaperPattern(currentTheme);
+        if (paper) {
+          ctx.fillStyle = paper;
           ctx.fillRect(0, 0, W, H);
         }
 
         if (!prefersReducedMotion()) {
-          requestAnimationFrame(renderFrame);
+          requestAnimationFrame(render);
         }
       }
 
       /* -----------------------------------------------------------------------
-         5. THEME SWITCHER & OUTBOUND ROUTE FADE
+         5. THEME SWITCHER & BOOK-PAGE OUTBOUND TRANSITION
          ----------------------------------------------------------------------- */
       function applyTheme(next) {
         currentTheme = next;
@@ -1811,7 +2108,7 @@
         localStorage.setItem('theme', next);
         syncThemeLabel();
         if (prefersReducedMotion()) {
-          renderFrame(performance.now());
+          render(performance.now());
         }
       }
 
@@ -1819,7 +2116,7 @@
         if (window.SGExtras && typeof window.SGExtras.toggleTheme === 'function') {
           window.SGExtras.toggleTheme(e);
         } else {
-          const next = currentTheme === 'dark' ? 'light' : 'dark';
+          const next = currentTheme === 'light' ? 'dark' : 'light';
           document.documentElement.style.setProperty('--sg-tx', `${e.clientX || W / 2}px`);
           document.documentElement.style.setProperty('--sg-ty', `${e.clientY || H / 2}px`);
           if (document.startViewTransition && !prefersReducedMotion()) {
@@ -1831,11 +2128,10 @@
       });
 
       window.addEventListener('site-theme-changed', (e) => {
-        const next = e.detail && e.detail.theme === 'light' ? 'light' : 'dark';
+        const next = e.detail && e.detail.theme === 'dark' ? 'dark' : 'light';
         if (next !== currentTheme) applyTheme(next);
       });
 
-      // Smooth fade on internal page navigation
       const routeVeil = document.getElementById('route-veil');
       document.addEventListener('click', (e) => {
         if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -1848,17 +2144,16 @@
         routeVeil.classList.add('active');
         setTimeout(() => {
           window.location.href = link.href;
-        }, prefersReducedMotion() ? 80 : 320);
+        }, prefersReducedMotion() ? 60 : 340);
       });
 
       window.addEventListener('pageshow', () => {
         routeVeil.classList.remove('active');
       });
 
-      // Kick off smooth entrance and animation loop
       requestAnimationFrame(() => {
         document.body.classList.add('is-ready');
-        requestAnimationFrame(renderFrame);
+        requestAnimationFrame(render);
       });
     })();
   </script>
