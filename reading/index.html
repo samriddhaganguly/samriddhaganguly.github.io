@@ -11,10 +11,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
 
-  <!-- Formal Physics Literature Typography (STIX Two Text + IBM Plex Mono) -->
+  <!-- Typography: Neue Montreal (display), Inter (body), IBM Plex Mono (metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/neue-montreal" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Site-wide Search, Keyboard Shortcuts & Controller -->
   <script src="/site-extras.js" defer></script>
@@ -28,7 +29,8 @@
     :root,
     [data-theme="dark"],
     [data-theme="light"] {
-      --serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+      --display: 'Neue Montreal', 'PP Neue Montreal', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
       --bg: #dcc9a8;
@@ -38,15 +40,6 @@
       --intermediary-sub: rgba(74, 49, 31, 0.84);
       --intermediary-track: rgba(42, 28, 18, 0.16);
       --intermediary-bar: #9b3e1d;
-      --intermediary-rule: rgba(74, 49, 31, 0.22);
-
-      --hal-bezel: #5f2712;
-      --hal-ring: #8c6945;
-      --hal-core: #c42314;
-      --hal-core-bright: #ff8e5c;
-      --hal-glow: rgba(196, 35, 20, 0.36);
-      --hal-panel-bg: rgba(236, 222, 196, 0.92);
-      --hal-panel-border: rgba(95, 39, 18, 0.28);
 
       --bg-nav: rgba(226, 209, 179, 0.88);
       --bg-page: rgba(236, 223, 198, 0.9);
@@ -126,10 +119,10 @@
       min-height: 100dvh;
       background-color: var(--bg);
       color: var(--text);
-      font-family: var(--serif);
+      font-family: var(--body);
       font-weight: 400;
-      font-size: 16px;
-      line-height: 1.65;
+      font-size: 15.5px;
+      line-height: 1.66;
       font-variant-numeric: lining-nums;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -175,7 +168,7 @@
     }
 
     /* =========================================================================
-       OUTBOUND-ONLY HAL 9000 ASCII INTERMEDIARY PAGE
+       OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION OVERLAY
        ========================================================================= */
     #page-stage {
       position: relative;
@@ -197,31 +190,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+      padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
       background-color: var(--bg-intermediary);
-      background-image:
-        radial-gradient(circle at 50% 44%, var(--bg-intermediary-glow) 0%, transparent 62%),
-        radial-gradient(circle at 50% 50%, rgba(196, 35, 20, 0.05) 0%, transparent 48%);
+      background-image: radial-gradient(circle at 50% 48%, var(--bg-intermediary-glow) 0%, transparent 60%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
     }
     #physics-transition-veil.visible {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-    }
-    #physics-transition-veil::before {
-      content: '';
-      position: absolute;
-      inset: 12px;
-      border: 1px solid var(--intermediary-rule);
-      border-radius: 6px;
-      pointer-events: none;
-    }
-    @media (min-width: 640px) {
-      #physics-transition-veil::before { inset: 28px; }
     }
 
     .loader-inner {
@@ -231,128 +211,35 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      padding: 14px 16px;
       width: 100%;
-      max-width: 396px;
-      transform: translateY(10px) scale(0.975);
+      max-width: 260px;
+      transform: translateY(6px);
       opacity: 0;
-      transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.42s ease;
+      transition: transform 0.46s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
     }
     #physics-transition-veil.visible .loader-inner {
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
       opacity: 1;
     }
 
-    .hal-console {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      max-width: 348px;
-      padding: 12px 14px 15px;
-      border-radius: 8px;
-      background: var(--hal-panel-bg);
-      border: 1px solid var(--hal-panel-border);
-      box-shadow:
-        0 22px 58px -18px rgba(45, 27, 12, 0.44),
-        0 0 38px -14px var(--hal-glow),
-        inset 0 1px 0 rgba(252, 244, 228, 0.85);
-      overflow: hidden;
-    }
-    .hal-console::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 56%, rgba(196, 35, 20, 0.1) 0%, transparent 56%);
-    }
-    .hal-console::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent 0px,
-        transparent 2px,
-        rgba(45, 27, 12, 0.05) 2px,
-        rgba(45, 27, 12, 0.05) 3px
-      );
-    }
-
-    .hal-header {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--intermediary-rule);
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--intermediary-ink);
-    }
-    .hal-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .loader-name {
+      font-family: var(--display);
+      font-size: 18px;
       font-weight: 500;
-    }
-    .hal-badge-led {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--hal-core);
-      box-shadow: 0 0 9px var(--hal-glow);
-      animation: halLedPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes halLedPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.42; transform: scale(0.84); }
-    }
-
-    #hal-ascii-stage {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      font-family: var(--mono);
-      font-size: clamp(6px, 2.15vw, 10px);
-      line-height: 1.04;
-      letter-spacing: 0.05em;
-      white-space: pre;
+      letter-spacing: -0.01em;
+      color: var(--intermediary-ink);
       text-align: center;
-      color: var(--hal-bezel);
-      user-select: none;
-      will-change: contents;
-    }
-    #hal-ascii-stage .hal-r { color: var(--hal-ring); opacity: 0.85; }
-    #hal-ascii-stage .hal-b { color: var(--hal-bezel); }
-    #hal-ascii-stage .hal-c {
-      color: var(--hal-core);
-      text-shadow: 0 0 10px var(--hal-glow);
-    }
-    #hal-ascii-stage .hal-h {
-      color: var(--hal-core-bright);
-      text-shadow: 0 0 14px var(--hal-glow);
     }
 
     .loader-track {
-      width: 172px;
-      height: 2px;
+      width: 100%;
+      height: 1.5px;
       border-radius: 2px;
       overflow: hidden;
       background: var(--intermediary-track);
       position: relative;
     }
-    @media (min-width: 640px) {
-      .loader-track { width: 212px; }
-    }
+
     .loader-bar {
       position: absolute;
       left: 0;
@@ -360,31 +247,64 @@
       bottom: 0;
       width: 0%;
       border-radius: 2px;
-      background: linear-gradient(90deg, var(--hal-ring), var(--hal-core) 58%, var(--intermediary-bar));
+      background: var(--intermediary-bar);
       will-change: width;
     }
-    .loader-label {
+
+    .loader-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       font-family: var(--mono);
       font-size: 9px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--intermediary-ink);
-      text-align: center;
-    }
-    @media (min-width: 640px) {
-      .loader-label {
-        font-size: 9.5px;
-        letter-spacing: 0.24em;
-      }
-    }
-    .loader-sub {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 14.5px;
       color: var(--intermediary-sub);
-      letter-spacing: 0.02em;
-      margin-top: -6px;
-      text-align: center;
+    }
+
+    .loader-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       WORD-BY-WORD MASKED REVEAL & STAGGERED TEXT ENTRANCE ANIMATIONS
+       ========================================================================= */
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+    .word-inner {
+      display: inline-block;
+      transform: translateY(108%);
+      opacity: 0;
+      transition:
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--wd, 0ms),
+        opacity 0.52s ease var(--wd, 0ms);
+      will-change: transform, opacity;
+    }
+    .in-view .word-inner {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .anim-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+      will-change: transform, opacity;
+    }
+    .in-view .anim-item {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* =========================================================================
@@ -524,10 +444,10 @@
       gap: 1rem;
     }
     .nav-logo {
-      font-family: var(--serif);
-      font-size: 1.28rem;
+      font-family: var(--display);
+      font-size: 1.24rem;
       font-weight: 500;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       color: var(--text);
       text-decoration: none;
       white-space: nowrap;
@@ -536,7 +456,6 @@
     }
     .nav-logo span {
       color: var(--accent);
-      font-style: italic;
     }
     .nav-logo:hover { color: var(--accent); }
 
@@ -750,27 +669,33 @@
       width: 22px;
       height: 1px;
       background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+    }
+    .in-view .eyebrow::before {
+      transform: scaleX(1);
     }
 
     .page-title {
       margin: 0 0 0.55rem;
-      font-family: var(--serif);
-      font-size: clamp(2.25rem, 5vw, 3.8rem);
-      font-weight: 400;
-      line-height: 1.05;
-      letter-spacing: -0.018em;
+      font-family: var(--display);
+      font-size: clamp(2.35rem, 5.2vw, 3.95rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.026em;
       color: var(--text);
     }
     .page-title em {
-      font-style: italic;
+      font-style: normal;
       color: var(--accent);
       font-weight: 400;
     }
 
     .page-subtitle {
       margin: 0;
-      font-size: clamp(0.98rem, 1.3vw, 1.1rem);
-      line-height: 1.68;
+      font-size: clamp(0.95rem, 1.25vw, 1.05rem);
+      line-height: 1.7;
       color: var(--text-muted);
       max-width: 58ch;
     }
@@ -945,8 +870,8 @@
       background: var(--book-spine);
     }
     .book-cover-title {
-      font-family: var(--serif);
-      font-size: 0.92rem;
+      font-family: var(--display);
+      font-size: 0.9rem;
       font-weight: 500;
       line-height: 1.24;
       color: var(--book-ink);
@@ -983,9 +908,10 @@
 
     .spread-book-title {
       margin: 0 0 0.22rem;
-      font-family: var(--serif);
-      font-size: clamp(1.36rem, 2.3vw, 1.72rem);
+      font-family: var(--display);
+      font-size: clamp(1.32rem, 2.2vw, 1.66rem);
       font-weight: 500;
+      letter-spacing: -0.016em;
       line-height: 1.2;
       color: var(--text);
     }
@@ -1004,8 +930,7 @@
     }
     .marginalia-quote {
       margin: 0 0 0.9rem;
-      font-size: 0.94rem;
-      font-style: italic;
+      font-size: 0.92rem;
       color: var(--text-muted);
       line-height: 1.66;
       padding-left: 0.85rem;
@@ -1279,8 +1204,8 @@
       color: var(--accent);
     }
     .spine-title {
-      font-family: var(--serif);
-      font-size: 0.92rem;
+      font-family: var(--display);
+      font-size: 0.9rem;
       font-weight: 500;
       line-height: 1.2;
       color: var(--text);
@@ -1325,7 +1250,6 @@
       opacity: 0.78;
       transition: width 0.22s ease, opacity 0.22s ease;
     }
-    /* Subtle dog-ear paper fold highlight on hover */
     .book-card::after {
       content: '';
       position: absolute;
@@ -1393,9 +1317,10 @@
 
     .book-card-title {
       margin: 0 0 0.2rem;
-      font-family: var(--serif);
-      font-size: 1.2rem;
+      font-family: var(--display);
+      font-size: 1.16rem;
       font-weight: 500;
+      letter-spacing: -0.012em;
       line-height: 1.28;
       color: var(--text);
     }
@@ -1407,8 +1332,7 @@
     }
     .book-card-note {
       margin: 0;
-      font-size: 0.94rem;
-      font-style: italic;
+      font-size: 0.92rem;
       color: var(--text-muted);
       line-height: 1.62;
       flex: 1;
@@ -1453,14 +1377,15 @@
     }
     .paper-title {
       margin: 0 0 0.22rem;
-      font-family: var(--serif);
-      font-size: 1.14rem;
+      font-family: var(--display);
+      font-size: 1.1rem;
       font-weight: 500;
+      letter-spacing: -0.01em;
       line-height: 1.3;
       color: var(--text);
     }
     .paper-authors {
-      font-size: 0.91rem;
+      font-size: 0.89rem;
       color: var(--text-muted);
       line-height: 1.5;
       margin-bottom: 0.2rem;
@@ -1559,11 +1484,19 @@
       .read-panel.active,
       .meter-fill,
       .live-dot,
-      .hal-badge-led,
+      .eyebrow::before,
+      .word-inner,
+      .anim-item,
       #physics-transition-veil,
       #page-stage {
         animation: none !important;
-        transition: opacity 0.2s ease !important;
+        transition: none !important;
+      }
+      .eyebrow::before { transform: scaleX(1) !important; }
+      .word-inner,
+      .anim-item {
+        opacity: 1 !important;
+        transform: none !important;
       }
       .meter-fill { width: var(--prog); }
     }
@@ -1576,21 +1509,17 @@
   <div class="paper-vignette" aria-hidden="true"></div>
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Outbound-Only HAL 9000 ASCII Intermediary Page -->
+  <!-- Outbound-Only Minimalist Route Transition Overlay -->
   <div id="physics-transition-veil" role="status" aria-live="polite">
     <div class="loader-inner">
-      <div class="hal-console">
-        <div class="hal-header">
-          <span class="hal-badge"><span class="hal-badge-led" aria-hidden="true"></span>HAL 9000</span>
-          <span id="hal-status-code">OPTIC // ONLINE</span>
-        </div>
-        <pre id="hal-ascii-stage" aria-hidden="true"></pre>
-      </div>
+      <div class="loader-name" id="loader-sub">Samriddha Ganguly</div>
       <div class="loader-track" aria-hidden="true">
         <div class="loader-bar" id="loader-bar"></div>
       </div>
-      <div class="loader-label" id="loader-label">TRANSITIONING</div>
-      <div class="loader-sub" id="loader-sub">Samriddha Ganguly</div>
+      <div class="loader-meta">
+        <span class="loader-label" id="loader-label">LOADING</span>
+        <span id="loader-pct">00%</span>
+      </div>
     </div>
   </div>
 
@@ -1612,7 +1541,7 @@
       <a href="/gallery/" class="ui-btn"><span>Gallery</span><span>&rarr;</span></a>
       <a href="/interests/" class="ui-btn is-active"><span>Interests</span><span>&rarr;</span></a>
       <a href="/contact/" class="ui-btn"><span>Contact</span><span>&rarr;</span></a>
-      <a href="/" class="ui-btn" data-transition-label="ENTERING LANDING PAGE"><span>Start Here</span><span>&rarr;</span></a>
+      <a href="/" class="ui-btn" data-transition-label="LANDING PAGE"><span>Start Here</span><span>&rarr;</span></a>
     </nav>
   </aside>
 
@@ -1621,7 +1550,7 @@
     <!-- TOP NAVIGATION -->
     <header class="site-nav">
       <div class="nav-inner">
-        <a href="/" class="nav-logo" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
+        <a href="/" class="nav-logo" data-transition-label="LANDING PAGE">S<span>.</span>Ganguly</a>
 
         <ul class="nav-links" aria-label="Primary Navigation">
           <li><a href="/home/" class="mag-target" data-mag="3">Home</a></li>
@@ -1646,27 +1575,27 @@
 
     <main class="page-shell">
       <!-- PAGE HEADER -->
-      <header class="paper-sheet sheet-pad header-sheet">
+      <header id="reading-hero" class="paper-sheet sheet-pad header-sheet anim-section">
         <div class="silk-ribbon" aria-hidden="true"></div>
         <div class="header-top">
           <div>
-            <div class="eyebrow">Shelf &amp; Stack</div>
-            <h1 class="page-title">What I'm <em>Reading</em></h1>
-            <p class="page-subtitle">
+            <div class="eyebrow anim-item" style="--d: 40ms;">Shelf &amp; Stack</div>
+            <h1 class="page-title word-reveal" data-word-delay="85" data-word-step="70">What I'm <em>Reading</em></h1>
+            <p class="page-subtitle anim-item" style="--d: 250ms;">
               Two lists: what I read for pleasure, and what I read for physics. Updated when I remember to.
             </p>
           </div>
-          <div class="header-nav-pills">
+          <div class="header-nav-pills anim-item" style="--d: 320ms;">
             <a href="/interests/" class="ui-btn mag-target" data-mag="4">&larr; Interests</a>
-            <a href="/movies/" class="ui-btn mag-target" data-mag="4" data-transition-label="OPENING CINEMA ROOM">Cinema &rarr;</a>
+            <a href="/movies/" class="ui-btn mag-target" data-mag="4" data-transition-label="CINEMA ROOM">Cinema &rarr;</a>
           </div>
         </div>
       </header>
 
       <!-- OPEN TWO-PAGE BOOK SPREAD: ACTIVE READS SIDE BY SIDE -->
-      <section class="open-spread" aria-label="Currently Reading">
+      <section class="open-spread anim-section" aria-label="Currently Reading">
         <!-- LEFT PAGE: PLEASURE -->
-        <div class="spread-page left-page">
+        <div class="spread-page left-page anim-item" style="--d: 80ms;">
           <div>
             <div class="spread-head">
               <span class="spread-head-label"><span class="live-dot" aria-hidden="true"></span>Currently Reading</span>
@@ -1690,7 +1619,7 @@
               </div>
 
               <div>
-                <h2 class="spread-book-title">The Master and Margarita</h2>
+                <h2 class="spread-book-title word-reveal" data-word-delay="120" data-word-step="50">The Master and Margarita</h2>
                 <div class="spread-book-author">Mikhail Bulgakov</div>
                 <p class="marginalia-quote">
                   "Cowardice is the greatest sin." Haven't met a book that felt this simultaneously absurd and devastating. The Devil visits Soviet Moscow and chaos ensues. Reading it slowly.
@@ -1720,7 +1649,7 @@
         </div>
 
         <!-- RIGHT PAGE: ACADEMIC -->
-        <div class="spread-page right-page">
+        <div class="spread-page right-page anim-item" style="--d: 180ms;">
           <div>
             <div class="spread-head">
               <span class="spread-head-label"><span class="live-dot" aria-hidden="true"></span>Working Through</span>
@@ -1728,7 +1657,7 @@
             </div>
 
             <div style="margin-top: 1.2rem;">
-              <h2 class="spread-book-title">Bogoliubov Quasiparticles in Superconducting Qubits</h2>
+              <h2 class="spread-book-title word-reveal" data-word-delay="180" data-word-step="45">Bogoliubov Quasiparticles in Superconducting Qubits</h2>
               <div class="spread-book-author">L. I. Glazman, G. Catelani</div>
               <div class="spread-venue">SciPost Physics Lecture Notes &middot; 2021</div>
               <p class="marginalia-quote">
@@ -1749,8 +1678,8 @@
       </section>
 
       <!-- INTERACTIVE SHELF & STACK -->
-      <section class="paper-sheet sheet-pad" id="listsSection" aria-label="Reading Lists">
-        <div class="rd-controls">
+      <section class="paper-sheet sheet-pad anim-section" id="listsSection" aria-label="Reading Lists">
+        <div class="rd-controls anim-item" style="--d: 60ms;">
           <div class="rd-tabs" role="tablist" aria-label="Reading List Mode">
             <button type="button" class="ui-btn read-tab is-active mag-target" data-mag="3.5" data-panel="leisure" role="tab" aria-selected="true" aria-controls="panel-leisure">
               <span class="tab-dot" aria-hidden="true"></span>
@@ -1784,7 +1713,7 @@
              =================================================================== -->
         <div class="read-panel active" id="panel-leisure" role="tabpanel">
           <!-- Interactive Book Spine Shelf -->
-          <div class="spine-rack" aria-label="Books on the shelf">
+          <div class="spine-rack anim-item" style="--d: 120ms;" aria-label="Books on the shelf">
             <button type="button" class="book-spine-btn" data-spine="reading" data-jump="card-feynman">
               <span class="spine-meta">45% &middot; Reading</span>
               <span class="spine-title">Surely You're Joking, Mr. Feynman!</span>
@@ -1804,7 +1733,7 @@
           </div>
 
           <!-- ALSO READING -->
-          <div class="shelf-group" data-lgroup="reading">
+          <div class="shelf-group anim-item" style="--d: 180ms;" data-lgroup="reading">
             <div class="shelf-heading">Also Reading <span class="shelf-count">01</span></div>
             <div class="card-grid">
               <article class="book-card" id="card-feynman" data-spine="reading">
@@ -1828,7 +1757,7 @@
           </div>
 
           <!-- UP NEXT -->
-          <div class="shelf-group" data-lgroup="queue">
+          <div class="shelf-group anim-item" style="--d: 240ms;" data-lgroup="queue">
             <div class="shelf-heading">Up Next <span class="shelf-count">02</span></div>
             <div class="card-grid">
               <article class="book-card" id="card-crime" data-spine="queue">
@@ -1852,7 +1781,7 @@
           </div>
 
           <!-- RECENTLY FINISHED -->
-          <div class="shelf-group" data-lgroup="finished">
+          <div class="shelf-group anim-item" style="--d: 300ms;" data-lgroup="finished">
             <div class="shelf-heading">Recently Finished <span class="shelf-count">01</span></div>
             <div class="card-grid">
               <article class="book-card" id="card-qed" data-spine="finished">
@@ -1983,20 +1912,20 @@
       </section>
 
       <!-- FOOTER -->
-      <footer class="paper-sheet site-footer">
-        <a href="/" class="nav-logo" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
-        <ul class="footer-links">
+      <footer class="paper-sheet site-footer anim-section">
+        <a href="/" class="nav-logo anim-item" style="--d: 40ms;" data-transition-label="LANDING PAGE">S<span>.</span>Ganguly</a>
+        <ul class="footer-links anim-item" style="--d: 110ms;">
           <li><a href="/research/" class="ui-btn mag-target" data-mag="3">Research</a></li>
           <li><a href="/research/#publications" class="ui-btn mag-target" data-mag="3">Publications</a></li>
           <li><a href="/contact/" class="ui-btn mag-target" data-mag="3">Contact</a></li>
         </ul>
-        <span class="footer-copy">&copy; 2026 Samriddha Ganguly</span>
+        <span class="footer-copy anim-item" style="--d: 180ms;">&copy; 2026 Samriddha Ganguly</span>
       </footer>
     </main>
   </div>
 
   <!-- =========================================================================
-       BOOK PAPER TEXTURE, AMBIENT DUST, 3D BOOK TILT, MAGNETICS & HAL 9000
+       BOOK PAPER TEXTURE, AMBIENT DUST, 3D BOOK TILT, WORD REVEALS & LOADER
        ========================================================================= -->
   <script>
     (function () {
@@ -2004,6 +1933,92 @@
 
       const prefersReducedMotion = () =>
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* -----------------------------------------------------------------------
+         0. WORD-BY-WORD MASKED HEADER SPLITTER & ENTRANCE CHOREOGRAPHY
+         ----------------------------------------------------------------------- */
+      function prepareWordReveals() {
+        const els = document.querySelectorAll('.word-reveal');
+        els.forEach((el) => {
+          const baseDelay = parseInt(el.dataset.wordDelay || '60', 10);
+          const stepDelay = parseInt(el.dataset.wordStep || '55', 10);
+          let wordIndex = 0;
+
+          function wrapNode(node) {
+            if (node.nodeType === Node.TEXT_NODE) {
+              const frag = document.createDocumentFragment();
+              const parts = node.textContent.split(/(\s+)/);
+              parts.forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  frag.appendChild(document.createTextNode(part));
+                } else {
+                  const mask = document.createElement('span');
+                  mask.className = 'word-mask';
+                  const inner = document.createElement('span');
+                  inner.className = 'word-inner';
+                  inner.style.setProperty('--wd', `${baseDelay + wordIndex * stepDelay}ms`);
+                  inner.textContent = part;
+                  mask.appendChild(inner);
+                  frag.appendChild(mask);
+                  wordIndex++;
+                }
+              });
+              return frag;
+            }
+            if (node.nodeType === Node.ELEMENT_NODE) {
+              const clone = node.cloneNode(false);
+              Array.from(node.childNodes).forEach((child) => {
+                clone.appendChild(wrapNode(child));
+              });
+              return clone;
+            }
+            return node.cloneNode(true);
+          }
+
+          const newChildren = Array.from(el.childNodes).map((child) => wrapNode(child));
+          el.textContent = '';
+          newChildren.forEach((c) => el.appendChild(c));
+        });
+      }
+
+      prepareWordReveals();
+
+      function initEntranceAnimations() {
+        const sections = document.querySelectorAll('.anim-section');
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+          sections.forEach((s) => s.classList.add('in-view'));
+          return;
+        }
+
+        const hero = document.getElementById('reading-hero');
+        if (hero) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              hero.classList.add('in-view');
+            });
+          });
+        }
+
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+        sections.forEach((s) => {
+          if (s !== hero) io.observe(s);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initEntranceAnimations, { once: true });
+      } else {
+        initEntranceAnimations();
+      }
 
       /* -----------------------------------------------------------------------
          1. PROCEDURAL AGED BOOK-PAPER TEXTURE
@@ -2392,7 +2407,6 @@
         });
       });
 
-      // Spine shelf quick jump & highlight
       let highlightTimer = null;
       document.querySelectorAll('.book-spine-btn[data-jump]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2411,7 +2425,6 @@
         });
       });
 
-      // Leisure status filter
       leisureFilters.querySelectorAll('.rd-filter-pill').forEach((pill) => {
         pill.addEventListener('click', () => {
           leisureFilters.querySelectorAll('.rd-filter-pill').forEach((p) => p.classList.remove('is-active'));
@@ -2425,7 +2438,6 @@
         });
       });
 
-      // Academic status filter
       academicFilters.querySelectorAll('.rd-filter-pill').forEach((pill) => {
         pill.addEventListener('click', () => {
           academicFilters.querySelectorAll('.rd-filter-pill').forEach((p) => p.classList.remove('is-active'));
@@ -2459,142 +2471,54 @@
       });
 
       /* -----------------------------------------------------------------------
-         6. OUTBOUND-ONLY SMOOTH HAL 9000 ASCII INTERMEDIARY PAGE
+         6. OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION
          ----------------------------------------------------------------------- */
       const pageStage = document.getElementById('page-stage');
       const transitionVeil = document.getElementById('physics-transition-veil');
-      const halAsciiStage = document.getElementById('hal-ascii-stage');
-      const halStatusCode = document.getElementById('hal-status-code');
       const loaderBar = document.getElementById('loader-bar');
       const loaderLabel = document.getElementById('loader-label');
       const loaderSub = document.getElementById('loader-sub');
+      const loaderPct = document.getElementById('loader-pct');
 
-      let glyphRafId = null;
-      let glyphRunning = false;
+      let loaderRafId = null;
+      let loaderRunning = false;
       let isNavigatingOut = false;
       let navTimer = null;
       let progressStartTime = 0;
-      let progressDuration = 1220;
+      let progressDuration = 620;
 
-      function renderHalAsciiFrame(t) {
-        const cols = 37;
-        const rows = 19;
-        const cx = (cols - 1) * 0.5;
-        const cy = (rows - 1) * 0.5;
-        const breath = 0.5 + 0.5 * Math.sin(t * 2.6);
-        const scanAng = t * 1.85;
-        const glintX = -0.34 + Math.cos(t * 0.75) * 0.035;
-        const glintY = -0.31 + Math.sin(t * 0.75) * 0.035;
-
-        const lines = new Array(rows);
-        for (let y = 0; y < rows; y++) {
-          let rowHtml = '';
-          let runCls = '';
-          let runBuf = '';
-
-          const flushRun = () => {
-            if (!runBuf) return;
-            rowHtml += runCls ? `<span class="${runCls}">${runBuf}</span>` : runBuf;
-            runBuf = '';
-          };
-
-          for (let x = 0; x < cols; x++) {
-            const nx = (x - cx) / (cx * 0.92);
-            const ny = (y - cy) / (cy * 0.94);
-            const r = Math.hypot(nx, ny);
-            const ang = Math.atan2(ny, nx);
-
-            let cls = '';
-            let ch = ' ';
-
-            if (r <= 1.02) {
-              if (r > 0.91) {
-                cls = 'hal-b';
-                const sheen = Math.sin(ang * 2 + 0.8);
-                ch = sheen > 0.45 ? '=' : (sheen > -0.35 ? '-' : '.');
-              } else if (r > 0.78) {
-                cls = 'hal-r';
-                const wave = Math.sin(ang * 6 - scanAng);
-                ch = wave > 0.42 ? '#' : (wave > -0.2 ? '+' : ':');
-              } else if (r > 0.55) {
-                const dGlint = Math.hypot(nx - glintX * 1.42, ny - glintY * 1.42);
-                if (dGlint < 0.19) {
-                  cls = 'hal-b';
-                  ch = dGlint < 0.09 ? '*' : '.';
-                } else {
-                  cls = 'hal-r';
-                  ch = ((x + y) % 3 === 0) ? '.' : ' ';
-                }
-              } else if (r > 0.30) {
-                const dGlint = Math.hypot(nx - glintX * 0.92, ny - glintY * 0.92);
-                if (dGlint < 0.14) {
-                  cls = 'hal-h';
-                  ch = '+';
-                } else {
-                  cls = 'hal-c';
-                  const radial = Math.sin(r * 13.5 - t * 4.2);
-                  ch = (radial + breath * 0.55) > 0.38 ? '%' : '*';
-                }
-              } else if (r > 0.125) {
-                cls = 'hal-c';
-                ch = breath > 0.42 ? '@' : '#';
-              } else {
-                cls = 'hal-h';
-                ch = breath > 0.48 ? 'O' : '@';
-              }
-            }
-
-            if (cls !== runCls) {
-              flushRun();
-              runCls = cls;
-            }
-            runBuf += ch;
-          }
-          flushRun();
-          lines[y] = rowHtml;
-        }
-        return lines.join('\n');
-      }
-
-      function startPhysicsGlyph(durationMs) {
+      function startLoaderProgress(durationMs) {
         progressStartTime = performance.now();
-        progressDuration = durationMs || 1220;
+        progressDuration = durationMs || 620;
         if (loaderBar) loaderBar.style.width = '0%';
-        if (glyphRunning || !halAsciiStage) return;
+        if (loaderPct) loaderPct.textContent = '00%';
+        if (loaderRunning) return;
 
-        glyphRunning = true;
-        let lastAsciiUpdate = 0;
+        loaderRunning = true;
 
-        halAsciiStage.innerHTML = renderHalAsciiFrame(performance.now() * 0.001);
-
-        function drawFrame(now) {
-          if (!glyphRunning) return;
-
+        function tick(now) {
+          if (!loaderRunning) return;
           const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
           const easedP = 1 - Math.pow(1 - rawP, 2.8);
           if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+          if (loaderPct) loaderPct.textContent = `${String(Math.round(easedP * 100)).padStart(2, '0')}%`;
 
-          if (halStatusCode) {
-            const pct = String(Math.round(easedP * 100)).padStart(3, '0');
-            halStatusCode.textContent = `OPTIC // ${pct}%`;
+          if (rawP < 1) {
+            loaderRafId = requestAnimationFrame(tick);
+          } else {
+            loaderRunning = false;
+            loaderRafId = null;
           }
-
-          if (!prefersReducedMotion() && now - lastAsciiUpdate >= 34) {
-            lastAsciiUpdate = now;
-            halAsciiStage.innerHTML = renderHalAsciiFrame(now * 0.001);
-          }
-
-          glyphRafId = requestAnimationFrame(drawFrame);
         }
 
-        glyphRafId = requestAnimationFrame(drawFrame);
+        loaderRafId = requestAnimationFrame(tick);
       }
 
-      function stopPhysicsGlyph() {
-        glyphRunning = false;
-        if (glyphRafId) {
-          cancelAnimationFrame(glyphRafId);
-          glyphRafId = null;
+      function stopLoaderProgress() {
+        loaderRunning = false;
+        if (loaderRafId) {
+          cancelAnimationFrame(loaderRafId);
+          loaderRafId = null;
         }
       }
 
@@ -2602,27 +2526,30 @@
         if (explicitLabel) return explicitLabel.toUpperCase();
         try {
           const parsed = new URL(urlStr, window.location.origin);
+          if (parsed.hash.toLowerCase() === '#publications') {
+            return 'PUBLICATIONS';
+          }
           const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
-          if (!clean) return 'ENTERING LANDING PAGE';
+          if (!clean) return 'LANDING PAGE';
           const map = {
-            home: 'OPENING HOME',
-            cv: 'OPENING CURRICULUM VITAE',
-            research: 'OPENING RESEARCH',
-            publications: 'OPENING PUBLICATIONS',
-            open_board: 'OPENING OPEN_BOARD',
-            resources: 'OPENING PHYSICS LIBRARY',
-            courses: 'OPENING COURSEWORK',
-            blog: 'OPENING ESSAYS',
-            gallery: 'OPENING GALLERY',
-            reading: 'OPENING READING ROOM',
-            movies: 'OPENING CINEMA ROOM',
-            interests: 'OPENING INTERESTS',
-            contact: 'OPENING CORRESPONDENCE'
+            home: 'HOME',
+            cv: 'CURRICULUM VITAE',
+            research: 'RESEARCH',
+            publications: 'PUBLICATIONS',
+            open_board: 'OPEN_BOARD',
+            resources: 'RESOURCES',
+            courses: 'COURSEWORK',
+            blog: 'BLOG',
+            gallery: 'GALLERY',
+            reading: 'READING ROOM',
+            movies: 'CINEMA ROOM',
+            interests: 'INTERESTS',
+            contact: 'CONTACT'
           };
           const firstSeg = clean.split('/')[0].toLowerCase();
-          return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
+          return map[firstSeg] || firstSeg.replace(/[-_]/g, ' ').toUpperCase();
         } catch (e) {
-          return 'TRANSITIONING';
+          return 'LOADING';
         }
       }
 
@@ -2655,7 +2582,7 @@
         isNavigatingOut = true;
         if (mobileDrawer.classList.contains('open')) setDrawer(false);
 
-        const dwell = prefersReducedMotion() ? 300 : 1220;
+        const dwell = prefersReducedMotion() ? 220 : 620;
         const customLabel = link.getAttribute('data-transition-label') || '';
         const textHint = (link.textContent || '').replace(/[→←\s]+/g, ' ').trim();
 
@@ -2664,7 +2591,7 @@
 
         pageStage.classList.add('stage-hidden');
         transitionVeil.classList.add('visible');
-        startPhysicsGlyph(dwell);
+        startLoaderProgress(dwell);
 
         navTimer = setTimeout(() => {
           window.location.href = link.href;
@@ -2679,7 +2606,7 @@
         }
         transitionVeil.classList.remove('visible');
         pageStage.classList.remove('stage-hidden');
-        stopPhysicsGlyph();
+        stopLoaderProgress();
       });
 
       /* -----------------------------------------------------------------------
