@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="C_Im14mGfPaQwH1G1sTvueh9C_huqQwkSxNMBVBDMaA" />
@@ -12,105 +12,94 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
 
-  <!-- Instant pre-paint theme sync -->
+  <!-- Instant pre-paint theme sync (defaults to light mode unless dark is saved) -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        var saved = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', saved);
       } catch (e) {}
     })();
   </script>
 
-  <!-- Formal Physics Literature Typography (STIX Two Text + IBM Plex Mono) -->
+  <!-- Typography: Neue Montreal (display), Inter (body), IBM Plex Mono (metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/neue-montreal" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Site-wide Search, Keyboard Shortcuts & Radial Theme Controller -->
   <script src="/site-extras.js" defer></script>
 
   <style>
     /* =========================================================================
-       MOON HAZE PALETTE (--gradient-moon-haze)
-       Stops: #3A404E (0%), #A19D9B (25%), #E2D6C7 (50%), #747683 (75%), #232636 (100%)
-       Effect: Film Grain (5% lightness)
-       Dark Mode  = Midnight Slate (#232636) & Luminous Moonlit Ivory (#E2D6C7)
-       Light Mode = Moonlit Parchment (#E2D6C7) & Deep Slate Ink (#232636)
+       DARK MODE: OBSIDIAN / DEEP GRAPHITE / OXIDIZED TEAL / AGED BRASS
+       LIGHT MODE: MOON HAZE (UNCHANGED, DEFAULT)
        ========================================================================= */
     :root {
-      --serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+      --display: 'Neue Montreal', 'PP Neue Montreal', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-      --gradient-moon-haze: linear-gradient(180deg, #3a404e 0%, #a19d9b 25%, #e2d6c7 50%, #747683 75%, #232636 100%);
 
-      --bg: #232636;
-      --bg-intermediary: #1b1e2b;
-      --bg-intermediary-glow: rgba(116, 118, 131, 0.22);
-      --intermediary-ink: #e2d6c7;
-      --intermediary-sub: rgba(226, 214, 199, 0.72);
-      --intermediary-track: rgba(226, 214, 199, 0.14);
-      --intermediary-bar: #e2d6c7;
-      --intermediary-rule: rgba(226, 214, 199, 0.14);
+      --bg: #171B1A;
+      --bg-intermediary: #171B1A;
+      --bg-intermediary-glow: rgba(83, 103, 94, 0.22);
+      --intermediary-ink: #D8D0BF;
+      --intermediary-sub: #929D96;
+      --intermediary-track: rgba(155, 185, 169, 0.16);
+      --intermediary-bar: #9BB9A9;
 
-      --hal-bezel: #a19d9b;
-      --hal-ring: #747683;
-      --hal-core: #ff2b1f;
-      --hal-core-bright: #ffe1cc;
-      --hal-glow: rgba(255, 43, 31, 0.56);
-      --hal-panel-bg: rgba(27, 30, 43, 0.9);
-      --hal-panel-border: rgba(226, 214, 199, 0.22);
+      --bg-nav: rgba(32, 39, 37, 0.84);
+      --bg-panel: rgba(41, 51, 47, 0.92);
+      --bg-well: rgba(32, 39, 37, 0.86);
+      --bg-well-hover: rgba(52, 65, 59, 0.9);
+      --bg-well-active: rgba(83, 103, 94, 0.36);
+      --bg-row-hover: rgba(52, 65, 59, 0.34);
+      --bg-chip: rgba(41, 51, 47, 0.72);
 
-      --bg-nav: rgba(35, 38, 54, 0.82);
-      --bg-panel: rgba(29, 32, 46, 0.9);
-      --bg-panel-alt: rgba(38, 42, 58, 0.78);
-      --bg-well: rgba(26, 29, 42, 0.84);
-      --bg-well-hover: rgba(58, 64, 78, 0.82);
-      --bg-well-active: rgba(116, 118, 131, 0.36);
-      --bg-chip: rgba(58, 64, 78, 0.42);
+      --accent: #9BB9A9;
+      --accent-vivid: #C2A878;
+      --accent-ice: #D8D0BF;
+      --accent-rgb: 155, 185, 169;
+      --accent-ice-rgb: 216, 208, 191;
+      --accent2: #C2A878;
 
-      --accent: #e2d6c7;
-      --accent-vivid: #e2d6c7;
-      --accent-ice: #f3ebe0;
-      --accent-rgb: 226, 214, 199;
-      --accent-ice-rgb: 243, 235, 224;
-      --accent2: #a19d9b;
+      --text: #D8D0BF;
+      --text-muted: #929D96;
+      --text-dim: #B0AAA0;
 
-      --text: #f3ede5;
-      --text-muted: #c8c3bd;
-      --text-dim: #92939e;
-
-      --border: rgba(226, 214, 199, 0.2);
-      --border-hover: rgba(226, 214, 199, 0.64);
-      --border-subtle: rgba(226, 214, 199, 0.11);
+      --border: rgba(83, 103, 94, 0.5);
+      --border-hover: rgba(155, 185, 169, 0.72);
+      --border-subtle: rgba(119, 107, 84, 0.32);
+      --rule: rgba(83, 103, 94, 0.42);
 
       --well-shadow:
-        inset 0 2px 5px rgba(15, 17, 26, 0.88),
-        inset 0 1px 1px rgba(15, 17, 26, 0.94),
-        inset 0 -1px 0 rgba(226, 214, 199, 0.14),
-        0 1px 0 rgba(226, 214, 199, 0.06);
+        inset 0 2px 5px rgba(10, 12, 11, 0.86),
+        inset 0 1px 1px rgba(10, 12, 11, 0.92),
+        inset 0 -1px 0 rgba(155, 185, 169, 0.14),
+        0 1px 0 rgba(216, 208, 191, 0.05);
       --well-shadow-hover:
-        inset 0 2px 6px rgba(15, 17, 26, 0.82),
-        inset 0 -1px 0 rgba(226, 214, 199, 0.26),
-        0 0 0 1px rgba(226, 214, 199, 0.24),
-        0 6px 18px -8px rgba(35, 38, 54, 0.6);
+        inset 0 2px 6px rgba(10, 12, 11, 0.78),
+        inset 0 -1px 0 rgba(194, 168, 120, 0.28),
+        0 0 0 1px rgba(155, 185, 169, 0.28),
+        0 6px 18px -8px rgba(15, 18, 17, 0.65);
       --well-shadow-active:
-        inset 0 3px 8px rgba(15, 17, 26, 0.92),
-        inset 0 0 0 1px rgba(226, 214, 199, 0.38),
-        0 1px 0 rgba(226, 214, 199, 0.12);
+        inset 0 3px 8px rgba(10, 12, 11, 0.9),
+        inset 0 0 0 1px rgba(194, 168, 120, 0.42),
+        0 1px 0 rgba(155, 185, 169, 0.14);
       --panel-shadow:
-        0 24px 60px -18px rgba(12, 14, 22, 0.78),
-        inset 0 1px 0 rgba(226, 214, 199, 0.16),
-        0 0 0 1px rgba(116, 118, 131, 0.24);
-      --panel-top-rule: linear-gradient(90deg, transparent, #3a404e 18%, #747683 44%, #a19d9b 68%, #e2d6c7 88%, transparent);
-      --vignette-edge: rgba(20, 22, 34, 0.68);
-      --swatch-next: #e2d6c7;
+        0 24px 60px -18px rgba(8, 10, 9, 0.82),
+        inset 0 1px 0 rgba(216, 208, 191, 0.14),
+        0 0 0 1px rgba(83, 103, 94, 0.32);
+      --vignette-edge: rgba(12, 15, 14, 0.7);
+      --swatch-next: #E2D6C7;
 
-      --book-bg: linear-gradient(148deg, #3a404e 0%, #2a2e3f 58%, #1d202e 100%);
-      --book-spine: rgba(226, 214, 199, 0.24);
-      --book-ink: #e2d6c7;
-      --book-sub: rgba(226, 214, 199, 0.68);
+      --book-bg: linear-gradient(148deg, #29332F 0%, #202725 58%, #171B1A 100%);
+      --book-spine: rgba(194, 168, 120, 0.35);
+      --book-ink: #D8D0BF;
+      --book-sub: #929D96;
 
-      --max-w: 1120px;
+      --max-w: 1080px;
       --nav-h: 64px;
     }
 
@@ -122,22 +111,13 @@
       --intermediary-sub: rgba(58, 64, 78, 0.82);
       --intermediary-track: rgba(35, 38, 54, 0.15);
       --intermediary-bar: #3a404e;
-      --intermediary-rule: rgba(58, 64, 78, 0.18);
 
-      --hal-bezel: #3a404e;
-      --hal-ring: #747683;
-      --hal-core: #c81e14;
-      --hal-core-bright: #ff7e52;
-      --hal-glow: rgba(200, 30, 20, 0.36);
-      --hal-panel-bg: rgba(237, 229, 218, 0.88);
-      --hal-panel-border: rgba(58, 64, 78, 0.24);
-
-      --bg-nav: rgba(235, 226, 214, 0.88);
-      --bg-panel: rgba(242, 235, 226, 0.92);
-      --bg-panel-alt: rgba(232, 223, 211, 0.8);
+      --bg-nav: rgba(235, 226, 214, 0.86);
+      --bg-panel: rgba(242, 235, 226, 0.94);
       --bg-well: rgba(221, 211, 199, 0.84);
       --bg-well-hover: rgba(204, 195, 185, 0.92);
       --bg-well-active: rgba(116, 118, 131, 0.22);
+      --bg-row-hover: rgba(58, 64, 78, 0.06);
       --bg-chip: rgba(116, 118, 131, 0.16);
 
       --accent: #3a404e;
@@ -153,7 +133,8 @@
 
       --border: rgba(35, 38, 54, 0.22);
       --border-hover: rgba(35, 38, 54, 0.58);
-      --border-subtle: rgba(35, 38, 54, 0.12);
+      --border-subtle: rgba(35, 38, 54, 0.14);
+      --rule: rgba(35, 38, 54, 0.18);
 
       --well-shadow:
         inset 0 2px 4px rgba(35, 38, 54, 0.16),
@@ -173,8 +154,7 @@
         0 24px 56px -18px rgba(35, 38, 54, 0.28),
         inset 0 1px 0 rgba(250, 246, 240, 0.9),
         0 0 0 1px rgba(58, 64, 78, 0.18);
-      --panel-top-rule: linear-gradient(90deg, transparent, #232636 16%, #3a404e 38%, #747683 62%, #a19d9b 84%, #e2d6c7 96%, transparent);
-      --vignette-edge: rgba(58, 64, 78, 0.26);
+      --vignette-edge: rgba(58, 64, 78, 0.24);
       --swatch-next: #3a404e;
 
       --book-bg: linear-gradient(148deg, #3a404e 0%, #2c3042 58%, #232636 100%);
@@ -200,10 +180,10 @@
       min-height: 100dvh;
       background-color: var(--bg);
       color: var(--text);
-      font-family: var(--serif);
+      font-family: var(--body);
       font-weight: 400;
-      font-size: 16px;
-      line-height: 1.65;
+      font-size: 15.5px;
+      line-height: 1.68;
       font-variant-numeric: lining-nums;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -248,12 +228,12 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 35%, transparent 52%, var(--vignette-edge) 100%);
+      background: radial-gradient(circle at 50% 35%, transparent 54%, var(--vignette-edge) 100%);
       transition: background 0.45s ease;
     }
 
     /* =========================================================================
-       OUTBOUND-ONLY HAL 9000 ASCII INTERMEDIARY PAGE
+       OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION OVERLAY
        ========================================================================= */
     #page-stage {
       position: relative;
@@ -275,31 +255,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+      padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
       background-color: var(--bg-intermediary);
-      background-image:
-        radial-gradient(circle at 50% 44%, var(--bg-intermediary-glow) 0%, transparent 62%),
-        radial-gradient(circle at 50% 50%, rgba(255, 43, 31, 0.045) 0%, transparent 48%);
+      background-image: radial-gradient(circle at 50% 48%, var(--bg-intermediary-glow) 0%, transparent 60%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
     }
     #physics-transition-veil.visible {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-    }
-    #physics-transition-veil::before {
-      content: '';
-      position: absolute;
-      inset: 12px;
-      border: 1px solid var(--intermediary-rule);
-      border-radius: 6px;
-      pointer-events: none;
-    }
-    @media (min-width: 640px) {
-      #physics-transition-veil::before { inset: 28px; }
     }
 
     .loader-inner {
@@ -309,128 +276,35 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      padding: 14px 16px;
       width: 100%;
-      max-width: 396px;
-      transform: translateY(10px) scale(0.975);
+      max-width: 260px;
+      transform: translateY(6px);
       opacity: 0;
-      transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.42s ease;
+      transition: transform 0.46s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
     }
     #physics-transition-veil.visible .loader-inner {
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
       opacity: 1;
     }
 
-    .hal-console {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      max-width: 348px;
-      padding: 12px 14px 15px;
-      border-radius: 8px;
-      background: var(--hal-panel-bg);
-      border: 1px solid var(--hal-panel-border);
-      box-shadow:
-        0 22px 58px -18px rgba(10, 12, 20, 0.68),
-        0 0 42px -14px var(--hal-glow),
-        inset 0 1px 0 rgba(226, 214, 199, 0.15);
-      overflow: hidden;
-    }
-    .hal-console::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 56%, rgba(255, 43, 31, 0.12) 0%, transparent 56%);
-    }
-    .hal-console::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent 0px,
-        transparent 2px,
-        rgba(18, 20, 30, 0.09) 2px,
-        rgba(18, 20, 30, 0.09) 3px
-      );
-    }
-
-    .hal-header {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--intermediary-rule);
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--intermediary-ink);
-    }
-    .hal-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .loader-name {
+      font-family: var(--display);
+      font-size: 18px;
       font-weight: 500;
-    }
-    .hal-badge-led {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--hal-core);
-      box-shadow: 0 0 9px var(--hal-glow);
-      animation: halLedPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes halLedPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.42; transform: scale(0.84); }
-    }
-
-    #hal-ascii-stage {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      font-family: var(--mono);
-      font-size: clamp(6px, 2.15vw, 10px);
-      line-height: 1.04;
-      letter-spacing: 0.05em;
-      white-space: pre;
+      letter-spacing: -0.01em;
+      color: var(--intermediary-ink);
       text-align: center;
-      color: var(--hal-bezel);
-      user-select: none;
-      will-change: contents;
-    }
-    #hal-ascii-stage .hal-r { color: var(--hal-ring); opacity: 0.85; }
-    #hal-ascii-stage .hal-b { color: var(--hal-bezel); }
-    #hal-ascii-stage .hal-c {
-      color: var(--hal-core);
-      text-shadow: 0 0 10px var(--hal-glow);
-    }
-    #hal-ascii-stage .hal-h {
-      color: var(--hal-core-bright);
-      text-shadow: 0 0 14px var(--hal-glow);
     }
 
     .loader-track {
-      width: 172px;
-      height: 2px;
+      width: 100%;
+      height: 1.5px;
       border-radius: 2px;
       overflow: hidden;
       background: var(--intermediary-track);
       position: relative;
     }
-    @media (min-width: 640px) {
-      .loader-track { width: 212px; }
-    }
+
     .loader-bar {
       position: absolute;
       left: 0;
@@ -438,31 +312,27 @@
       bottom: 0;
       width: 0%;
       border-radius: 2px;
-      background: linear-gradient(90deg, var(--hal-ring), var(--hal-core) 58%, var(--intermediary-bar));
+      background: var(--intermediary-bar);
       will-change: width;
     }
-    .loader-label {
+
+    .loader-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       font-family: var(--mono);
       font-size: 9px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--intermediary-ink);
-      text-align: center;
-    }
-    @media (min-width: 640px) {
-      .loader-label {
-        font-size: 9.5px;
-        letter-spacing: 0.24em;
-      }
-    }
-    .loader-sub {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 14.5px;
       color: var(--intermediary-sub);
-      letter-spacing: 0.02em;
-      margin-top: -6px;
-      text-align: center;
+    }
+
+    .loader-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* =========================================================================
@@ -481,7 +351,7 @@
     }
 
     /* =========================================================================
-       INDENTED MAGNETIC BUTTONS & ARCHITECTURAL SURFACES
+       INDENTED MAGNETIC BUTTONS (PHYSICAL DEPTH PRESERVED)
        ========================================================================= */
     .ui-btn,
     .ui-pill {
@@ -524,7 +394,7 @@
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.26), transparent 72%);
+      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.22), transparent 72%);
       transition: opacity 0.25s ease;
     }
     .ui-btn:hover::after,
@@ -580,71 +450,8 @@
       transition: background-color 0.35s ease;
     }
 
-    .glass-sheet {
-      position: relative;
-      background: var(--bg-panel);
-      backdrop-filter: blur(22px) saturate(124%);
-      -webkit-backdrop-filter: blur(22px) saturate(124%);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      box-shadow: var(--panel-shadow);
-      overflow: hidden;
-      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    .glass-sheet::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1.5px;
-      background: var(--panel-top-rule);
-      opacity: 0.92;
-      pointer-events: none;
-    }
-
-    .card-link {
-      --mag-x: 0px;
-      --mag-y: 0px;
-      --mx: 50%;
-      --my: 50%;
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      overflow: hidden;
-      text-decoration: none;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      box-shadow: var(--well-shadow);
-      padding: 1rem 1.2rem;
-      will-change: transform;
-      transform: translate3d(var(--mag-x), var(--mag-y), 0);
-      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
-    }
-    .card-link::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(120px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.16), transparent 72%);
-      transition: opacity 0.25s ease;
-    }
-    .card-link:hover::after { opacity: 1; }
-    .card-link:hover {
-      border-color: var(--border-hover);
-      background: var(--bg-well-hover);
-      box-shadow: var(--well-shadow-hover);
-    }
-    .card-link:active {
-      box-shadow: var(--well-shadow-active);
-      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.99);
-    }
-
     /* =========================================================================
-       NAVIGATION HEADER & MOBILE DRAWER
+       GLASSY NAVIGATION HEADER & MOBILE DRAWER
        ========================================================================= */
     .site-nav {
       position: sticky;
@@ -661,17 +468,17 @@
       max-width: var(--max-w);
       height: 100%;
       margin: 0 auto;
-      padding: 0 clamp(1rem, 3vw, 2rem);
+      padding: 0 clamp(1.25rem, 3.5vw, 2.25rem);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
     }
     .nav-logo {
-      font-family: var(--serif);
-      font-size: 1.28rem;
+      font-family: var(--display);
+      font-size: 1.24rem;
       font-weight: 500;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       color: var(--text);
       text-decoration: none;
       white-space: nowrap;
@@ -680,7 +487,6 @@
     }
     .nav-logo span {
       color: var(--accent);
-      font-style: italic;
     }
     .nav-logo:hover { color: var(--accent); }
 
@@ -783,7 +589,7 @@
       position: fixed;
       inset: 0;
       z-index: 70;
-      background: rgba(18, 20, 30, 0.56);
+      background: rgba(12, 15, 14, 0.56);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       opacity: 0;
@@ -844,19 +650,22 @@
     }
 
     /* =========================================================================
-       PAGE SHELL & TYPOGRAPHIC HEADERS
+       OPEN EDITORIAL PAGE SHELL & TYPOGRAPHIC RHYTHM
        ========================================================================= */
     .page-shell {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: clamp(1.35rem, 3.2vw, 2.75rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 4.5rem);
-      display: flex;
-      flex-direction: column;
-      gap: clamp(1.4rem, 2.8vw, 2.25rem);
+      padding: 0 clamp(1.25rem, 3.5vw, 2.25rem);
     }
 
-    .sheet-pad {
-      padding: clamp(1.4rem, 3.4vw, 2.75rem);
+    .editorial-section {
+      padding: clamp(2.8rem, 5.5vw, 4.5rem) 0;
+      border-top: 1px solid var(--rule);
+    }
+    .editorial-section.hero-section {
+      border-top: none;
+      padding-top: clamp(2.5rem, 5.5vw, 4.75rem);
+      padding-bottom: clamp(2.8rem, 5.5vw, 4.5rem);
     }
 
     .eyebrow {
@@ -868,7 +677,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.7rem;
     }
     .eyebrow::before {
       content: '';
@@ -881,47 +690,45 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
-      margin-bottom: clamp(1.25rem, 2.5vw, 1.85rem);
+      margin-bottom: clamp(1.75rem, 3.2vw, 2.6rem);
     }
 
     .section-title {
       margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
-      font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: -0.012em;
+      font-family: var(--display);
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.022em;
       color: var(--text);
     }
-    .section-title em {
-      font-style: italic;
+    .section-title .accent-word {
       color: var(--accent);
       font-weight: 400;
     }
 
     /* =========================================================================
-       HERO SHEET
+       HERO (OPEN ON CANVAS, SUBTLE FRAME ON PORTRAIT ONLY)
        ========================================================================= */
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 292px;
-      gap: clamp(1.75rem, 4.5vw, 4rem);
+      grid-template-columns: minmax(0, 1fr) 276px;
+      gap: clamp(2rem, 5vw, 4.5rem);
       align-items: center;
     }
 
     .hero-name {
-      margin: 0 0 0.7rem;
-      font-family: var(--serif);
-      font-size: clamp(2.45rem, 5.4vw, 4.35rem);
-      font-weight: 400;
-      line-height: 1.03;
-      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+      font-family: var(--display);
+      font-size: clamp(2.6rem, 5.6vw, 4.45rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
       color: var(--text);
     }
-    .hero-name em {
-      font-style: italic;
+    .hero-name .accent-word {
       color: var(--accent);
       font-weight: 400;
     }
@@ -929,13 +736,13 @@
     .hero-meta-strip {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem 0.85rem;
-      margin-bottom: 1.35rem;
+      align-items: baseline;
+      gap: 0.45rem 1rem;
+      margin-bottom: 1.45rem;
     }
     .hero-degree {
-      font-family: var(--serif);
-      font-size: clamp(1.08rem, 1.8vw, 1.25rem);
+      font-family: var(--display);
+      font-size: clamp(1.06rem, 1.7vw, 1.2rem);
       font-weight: 500;
       color: var(--text);
       margin: 0;
@@ -949,8 +756,8 @@
     }
 
     .hero-bio {
-      margin: 0 0 1.75rem;
-      font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+      margin: 0 0 1.85rem;
+      font-size: clamp(0.96rem, 1.25vw, 1.04rem);
       line-height: 1.78;
       color: var(--text-muted);
       max-width: 60ch;
@@ -961,7 +768,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.75rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
     }
 
     .hero-socials {
@@ -971,16 +778,16 @@
       flex-wrap: wrap;
     }
 
-    /* Recessed Portrait Frame */
+    /* Subtle Frame for Portrait */
     .hero-portrait-col {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.7rem;
     }
     .portrait-well {
       position: relative;
-      padding: 7px;
-      border-radius: 7px;
+      padding: 6px;
+      border-radius: 6px;
       background: var(--bg-well);
       border: 1px solid var(--border);
       box-shadow: var(--well-shadow);
@@ -990,7 +797,7 @@
       aspect-ratio: 4 / 5;
       object-fit: cover;
       object-position: top center;
-      border-radius: 4px;
+      border-radius: 3px;
       display: block;
     }
     .hero-coords {
@@ -1004,7 +811,7 @@
     @media (max-width: 860px) {
       .hero-grid {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
+        gap: 1.75rem;
       }
       .hero-portrait-col {
         order: -1;
@@ -1027,32 +834,22 @@
     }
 
     /* =========================================================================
-       RESEARCH FOCUS 2x2 ARCHITECTURAL GRID
+       RESEARCH FOCUS: OPEN 2x2 EDITORIAL COLUMNS WITH HAIRLINE RULES
        ========================================================================= */
     .focus-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem;
+      gap: clamp(2rem, 4vw, 3.25rem) clamp(2rem, 4.5vw, 4rem);
     }
-    .focus-card {
-      position: relative;
-      padding: 1.5rem 1.55rem;
-      border-radius: 6px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
-      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .focus-card:hover {
-      border-color: var(--border-hover);
-      background: var(--bg-well-hover);
-      box-shadow: var(--well-shadow-hover);
+    .focus-item {
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border-subtle);
     }
     .fc-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
     .fc-num {
       font-family: var(--mono);
@@ -1061,54 +858,55 @@
       color: var(--accent);
     }
     .fc-glyph {
-      color: var(--accent);
+      color: var(--accent2);
       opacity: 0.85;
       display: inline-flex;
     }
     .fc-title {
-      margin: 0 0 0.55rem;
-      font-family: var(--serif);
-      font-size: 1.25rem;
+      margin: 0 0 0.6rem;
+      font-family: var(--display);
+      font-size: 1.24rem;
       font-weight: 500;
-      line-height: 1.28;
+      letter-spacing: -0.015em;
+      line-height: 1.26;
       color: var(--text);
     }
     .fc-desc {
       margin: 0;
-      font-size: 0.95rem;
-      line-height: 1.72;
+      font-size: 0.94rem;
+      line-height: 1.74;
       color: var(--text-muted);
     }
     @media (max-width: 760px) {
       .focus-grid {
         grid-template-columns: 1fr;
+        gap: 1.85rem;
       }
     }
 
     /* =========================================================================
-       NEWS & PORTFOLIO DIRECTORY (TWO-COLUMN SPLIT)
+       NEWS & PORTFOLIO DIRECTORY (OPEN TWO-COLUMN EDITORIAL SPLIT)
        ========================================================================= */
     .news-dir-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr);
-      gap: clamp(1.4rem, 2.8vw, 2.25rem);
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.88fr);
+      gap: clamp(2.5rem, 5vw, 4.5rem);
       align-items: start;
     }
 
     .news-list {
       display: flex;
       flex-direction: column;
+      border-top: 1px solid var(--border-subtle);
     }
     .news-item {
       display: grid;
       grid-template-columns: 78px minmax(0, 1fr);
       gap: 1.15rem;
-      padding: 1rem 0;
+      padding: 1.1rem 0;
       border-bottom: 1px solid var(--border-subtle);
       align-items: baseline;
     }
-    .news-item:first-child { padding-top: 0.2rem; }
-    .news-item:last-child { border-bottom: none; padding-bottom: 0; }
     .news-date {
       font-family: var(--mono);
       font-size: 10px;
@@ -1118,11 +916,14 @@
       white-space: nowrap;
     }
     .news-text {
-      font-size: 0.95rem;
-      line-height: 1.68;
+      font-size: 0.93rem;
+      line-height: 1.7;
       color: var(--text-muted);
     }
-    .news-text em { color: var(--text); }
+    .news-title-ref {
+      color: var(--text);
+      font-weight: 500;
+    }
     .news-text a {
       color: var(--accent);
       text-decoration: none;
@@ -1137,14 +938,28 @@
     .quick-links {
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .dir-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.05rem 0.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      text-decoration: none;
+      border-radius: 3px;
+      transition: background-color 0.2s ease, padding-left 0.2s ease;
+    }
+    .dir-link:hover {
+      background: var(--bg-row-hover);
+      padding-left: 0.85rem;
     }
     .ql-code {
       font-family: var(--mono);
       font-size: 10px;
       letter-spacing: 0.12em;
       color: var(--accent);
-      width: 26px;
+      width: 24px;
       flex-shrink: 0;
     }
     .ql-info {
@@ -1156,11 +971,12 @@
       font-size: 9.5px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent2);
     }
     .ql-title {
-      font-family: var(--serif);
+      font-family: var(--display);
       font-size: 1.04rem;
+      font-weight: 500;
       line-height: 1.35;
       color: var(--text);
       margin-top: 0.12rem;
@@ -1171,7 +987,7 @@
       color: var(--text-dim);
       transition: transform 0.2s ease, color 0.2s ease;
     }
-    .card-link:hover .ql-arrow {
+    .dir-link:hover .ql-arrow {
       color: var(--accent);
       transform: translateX(3px);
     }
@@ -1179,6 +995,7 @@
     @media (max-width: 920px) {
       .news-dir-grid {
         grid-template-columns: 1fr;
+        gap: 3rem;
       }
     }
     @media (max-width: 520px) {
@@ -1189,42 +1006,35 @@
     }
 
     /* =========================================================================
-       SELECTED PUBLICATIONS
+       SELECTED PUBLICATIONS (OPEN BIBLIOGRAPHY ENTRIES)
        ========================================================================= */
     .pub-list {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
     }
-    .pub-card {
+    .pub-entry {
       display: grid;
-      grid-template-columns: 64px minmax(0, 1fr);
+      grid-template-columns: 72px minmax(0, 1fr);
       gap: 1.25rem;
-      padding: 1.3rem 1.45rem;
-      border-radius: 6px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
-      transition: border-color 0.22s ease, background-color 0.22s ease;
-    }
-    .pub-card:hover {
-      border-color: var(--border-hover);
-      background: var(--bg-well-hover);
+      padding: 1.55rem 0;
+      border-bottom: 1px solid var(--border-subtle);
     }
     .pub-yr {
       font-family: var(--mono);
       font-size: 11px;
       letter-spacing: 0.12em;
       color: var(--accent);
-      padding-top: 3px;
+      padding-top: 4px;
     }
     .pub-ti {
-      font-family: var(--serif);
-      font-size: 1.18rem;
+      font-family: var(--display);
+      font-size: 1.22rem;
       font-weight: 500;
-      line-height: 1.35;
+      letter-spacing: -0.015em;
+      line-height: 1.32;
       color: var(--text);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
     }
     .pub-au {
       font-size: 0.92rem;
@@ -1239,90 +1049,86 @@
       font-family: var(--mono);
       font-size: 10.5px;
       color: var(--accent2);
-      line-height: 1.5;
+      line-height: 1.55;
     }
     .pub-badges-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.8rem;
+      gap: 0.65rem;
+      margin-top: 0.9rem;
     }
-    .pub-chip {
+    .pub-tag {
       font-family: var(--mono);
       font-size: 9.5px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 0.24rem 0.6rem;
-      border-radius: 4px;
-      background: var(--bg-chip);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
+      color: var(--text-dim);
+    }
+    .pub-tag::before {
+      content: '/';
+      margin-right: 0.45rem;
+      color: var(--border-hover);
     }
     .pub-doi-btn {
-      padding: 0.28rem 0.72rem;
+      padding: 0.32rem 0.78rem;
       font-size: 9.5px;
     }
     @media (max-width: 580px) {
-      .pub-card {
+      .pub-entry {
         grid-template-columns: 1fr;
         gap: 0.4rem;
-        padding: 1.1rem 1.15rem;
+        padding: 1.35rem 0;
       }
     }
 
     /* =========================================================================
-       READING (ON THE SHELF & ON THE DESK)
+       READING (ON THE SHELF & ON THE DESK — OPEN EDITORIAL SPLIT)
        ========================================================================= */
     .reading-grid {
       display: grid;
       grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-      gap: clamp(1.4rem, 2.8vw, 2.25rem);
-      align-items: stretch;
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: start;
     }
     .reading-col {
       display: flex;
       flex-direction: column;
     }
     .reading-col-body {
-      flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
     }
 
-    .book-well {
+    .book-feature {
       display: flex;
-      gap: 1.35rem;
+      gap: 1.45rem;
       align-items: flex-start;
-      padding: 1.35rem;
-      border-radius: 6px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
     }
     .book-plaque {
-      width: 78px;
-      height: 106px;
+      width: 80px;
+      height: 110px;
       flex-shrink: 0;
       border-radius: 2px 5px 5px 2px;
       background: var(--book-bg);
       border: 1px solid var(--border);
       box-shadow:
         inset 4px 0 0 var(--book-spine),
-        0 10px 22px -10px rgba(0, 0, 0, 0.5);
-      padding: 0.65rem 0.5rem 0.65rem 0.7rem;
+        0 12px 24px -12px rgba(0, 0, 0, 0.52);
+      padding: 0.7rem 0.55rem 0.7rem 0.75rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .book-well:hover .book-plaque {
+    .book-feature:hover .book-plaque {
       transform: translateY(-2px);
     }
     .book-plaque-title {
-      font-family: var(--serif);
+      font-family: var(--display);
       font-size: 9.5px;
       line-height: 1.28;
       color: var(--book-ink);
@@ -1346,11 +1152,12 @@
       min-width: 0;
     }
     .book-name {
-      font-family: var(--serif);
-      font-size: 1.18rem;
+      font-family: var(--display);
+      font-size: 1.2rem;
       font-weight: 500;
+      letter-spacing: -0.015em;
       color: var(--text);
-      line-height: 1.3;
+      line-height: 1.28;
     }
     .book-author {
       font-family: var(--mono);
@@ -1359,11 +1166,10 @@
       margin-top: 0.2rem;
     }
     .book-quote {
-      font-style: italic;
       font-size: 0.93rem;
       color: var(--text-muted);
-      margin: 0.75rem 0 1rem;
-      line-height: 1.6;
+      margin: 0.75rem 0 1.1rem;
+      line-height: 1.65;
     }
 
     .meter-row {
@@ -1373,7 +1179,7 @@
     }
     .meter-track {
       flex: 1;
-      height: 3px;
+      height: 2.5px;
       border-radius: 2px;
       background: var(--border-subtle);
       overflow: hidden;
@@ -1399,11 +1205,10 @@
       grid-template-columns: 8px minmax(0, 1fr) auto;
       gap: 0.9rem;
       align-items: center;
-      padding: 0.85rem 0;
+      padding: 0.9rem 0;
       border-bottom: 1px solid var(--border-subtle);
     }
-    .paper-row:first-child { padding-top: 0.15rem; }
-    .paper-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .paper-row:first-child { padding-top: 0; }
     .paper-dot {
       width: 6px;
       height: 6px;
@@ -1418,8 +1223,8 @@
       opacity: 0.55;
     }
     .paper-title {
-      font-family: var(--serif);
-      font-size: 1.02rem;
+      font-family: var(--display);
+      font-size: 1.04rem;
       font-weight: 500;
       color: var(--text);
       line-height: 1.32;
@@ -1428,41 +1233,36 @@
       font-family: var(--mono);
       font-size: 10px;
       color: var(--text-dim);
-      margin-top: 0.15rem;
+      margin-top: 0.18rem;
       line-height: 1.45;
     }
     .paper-status {
       font-family: var(--mono);
-      font-size: 9px;
+      font-size: 9.5px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 0.22rem 0.55rem;
-      border-radius: 4px;
-      border: 1px solid var(--border-subtle);
       white-space: nowrap;
     }
     .paper-status.reading {
       color: var(--accent);
-      border-color: var(--border-hover);
-      background: var(--bg-chip);
     }
     .paper-status.queue {
       color: var(--text-dim);
-      background: var(--bg-well);
     }
 
     @media (max-width: 900px) {
       .reading-grid {
         grid-template-columns: 1fr;
+        gap: 3rem;
       }
     }
     @media (max-width: 480px) {
-      .book-well {
+      .book-feature {
         flex-direction: column;
       }
       .paper-row {
         grid-template-columns: 8px minmax(0, 1fr);
-        row-gap: 0.45rem;
+        row-gap: 0.35rem;
       }
       .paper-status {
         grid-column: 2;
@@ -1471,7 +1271,7 @@
     }
 
     /* =========================================================================
-       CURRENT COURSEWORK LEDGER
+       CURRENT COURSEWORK LEDGER (OPEN TABLE, NO OUTER BOX)
        ========================================================================= */
     .cw-header {
       display: flex;
@@ -1479,7 +1279,7 @@
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
-      padding-bottom: 1.15rem;
+      padding-bottom: 1.1rem;
       border-bottom: 1px solid var(--border-subtle);
     }
     .cw-status-line {
@@ -1491,7 +1291,7 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.35rem;
     }
     .cw-status-dot {
       width: 6px;
@@ -1501,14 +1301,14 @@
       box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.75);
     }
     .cw-sem {
-      font-family: var(--serif);
+      font-family: var(--display);
       font-size: 1.32rem;
       font-weight: 500;
+      letter-spacing: -0.015em;
       color: var(--text);
     }
-    .cw-sem em {
+    .cw-sem .accent-word {
       color: var(--accent);
-      font-style: italic;
       font-weight: 400;
     }
 
@@ -1518,16 +1318,15 @@
     }
     .cw-row {
       display: grid;
-      grid-template-columns: 90px minmax(0, 1fr) auto;
+      grid-template-columns: 94px minmax(0, 1fr) auto;
       gap: 1rem;
       align-items: center;
-      padding: 0.9rem 0.75rem;
+      padding: 0.95rem 0.5rem;
       border-bottom: 1px solid var(--border-subtle);
-      border-radius: 4px;
+      border-radius: 3px;
       transition: background-color 0.2s ease;
     }
-    .cw-row:last-child { border-bottom: none; }
-    .cw-row:hover { background: var(--bg-well); }
+    .cw-row:hover { background: var(--bg-row-hover); }
     .cw-code {
       font-family: var(--mono);
       font-size: 11px;
@@ -1535,8 +1334,9 @@
       color: var(--accent);
     }
     .cw-name {
-      font-family: var(--serif);
-      font-size: 1.04rem;
+      font-family: var(--display);
+      font-size: 1.05rem;
+      font-weight: 500;
       color: var(--text);
     }
     .cw-credits {
@@ -1547,9 +1347,7 @@
     }
 
     .cw-footer {
-      margin-top: 1.15rem;
-      padding-top: 1.15rem;
-      border-top: 1px solid var(--border-subtle);
+      margin-top: 1.4rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1561,7 +1359,7 @@
       min-width: 210px;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
     .cw-prog-meta {
       display: flex;
@@ -1575,23 +1373,23 @@
 
     @media (max-width: 520px) {
       .cw-row {
-        grid-template-columns: 74px minmax(0, 1fr) auto;
+        grid-template-columns: 76px minmax(0, 1fr) auto;
         gap: 0.6rem;
-        padding: 0.8rem 0.35rem;
+        padding: 0.85rem 0.25rem;
       }
       .cw-name { font-size: 0.96rem; }
     }
 
     /* =========================================================================
-       FOOTER
+       OPEN FOOTER
        ========================================================================= */
     .site-footer {
-      margin-top: 0.35rem;
-      padding: 1.35rem 1.75rem;
+      border-top: 1px solid var(--rule);
+      padding: 2rem 0 3.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
     }
     .footer-links {
@@ -1633,8 +1431,7 @@
       ::view-transition-new(root),
       .reveal,
       #physics-transition-veil,
-      #page-stage,
-      .hal-badge-led {
+      #page-stage {
         animation: none !important;
         transition: opacity 0.2s ease !important;
       }
@@ -1646,26 +1443,22 @@
   </style>
 </head>
 <body>
-  <!-- Fixed Procedural Moon Haze Film Grain Backdrop (Dark & Light) -->
+  <!-- Fixed Procedural Film Grain Backdrop (Dark & Light) -->
   <canvas id="texture-backdrop" aria-hidden="true"></canvas>
   <div class="atmosphere-vignette" aria-hidden="true"></div>
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Outbound-Only HAL 9000 ASCII Intermediary Page (activates only when navigating to another page) -->
+  <!-- Outbound-Only Minimalist Route Transition Overlay -->
   <div id="physics-transition-veil" role="status" aria-live="polite">
     <div class="loader-inner">
-      <div class="hal-console">
-        <div class="hal-header">
-          <span class="hal-badge"><span class="hal-badge-led" aria-hidden="true"></span>HAL 9000</span>
-          <span id="hal-status-code">OPTIC // ONLINE</span>
-        </div>
-        <pre id="hal-ascii-stage" aria-hidden="true"></pre>
-      </div>
+      <div class="loader-name" id="loader-sub">Samriddha Ganguly</div>
       <div class="loader-track" aria-hidden="true">
         <div class="loader-bar" id="loader-bar"></div>
       </div>
-      <div class="loader-label" id="loader-label">TRANSITIONING</div>
-      <div class="loader-sub" id="loader-sub">Samriddha Ganguly</div>
+      <div class="loader-meta">
+        <span class="loader-label" id="loader-label">LOADING</span>
+        <span id="loader-pct">00%</span>
+      </div>
     </div>
   </div>
 
@@ -1687,16 +1480,16 @@
       <a href="/gallery/" class="ui-btn"><span>Gallery</span><span>&rarr;</span></a>
       <a href="/interests/" class="ui-btn"><span>Interests</span><span>&rarr;</span></a>
       <a href="/contact/" class="ui-btn"><span>Contact</span><span>&rarr;</span></a>
-      <a href="/" class="ui-btn" data-transition-label="ENTERING LANDING PAGE"><span>Start Here</span><span>&rarr;</span></a>
+      <a href="/" class="ui-btn" data-transition-label="LANDING PAGE"><span>Start Here</span><span>&rarr;</span></a>
     </nav>
   </aside>
 
   <!-- Main Page Stage -->
   <div id="page-stage">
-    <!-- TOP NAVIGATION -->
+    <!-- TOP NAVIGATION (GLASSY) -->
     <header class="site-nav">
       <div class="nav-inner">
-        <a href="/" class="nav-logo" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
+        <a href="/" class="nav-logo" data-transition-label="LANDING PAGE">S<span>.</span>Ganguly</a>
 
         <ul class="nav-links" aria-label="Primary Navigation">
           <li><a href="/home/" class="active mag-target" data-mag="3">Home</a></li>
@@ -1714,7 +1507,7 @@
         <div class="nav-actions">
           <button id="theme-btn" type="button" class="ui-pill nav-theme-btn mag-target" data-mag="4.5" aria-label="Switch Light or Dark Theme">
             <span class="theme-swatch" aria-hidden="true"></span>
-            <span id="theme-label">LIGHT</span>
+            <span id="theme-label">DARK</span>
           </button>
           <button id="menu-btn" type="button" class="ui-pill nav-menu-btn mag-target" data-mag="4" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
             <span></span><span></span><span></span>
@@ -1725,11 +1518,11 @@
 
     <main class="page-shell">
       <!-- HERO SECTION -->
-      <section id="hero" class="glass-sheet sheet-pad">
+      <section id="hero" class="editorial-section hero-section">
         <div class="hero-grid">
           <div class="hero-text">
             <div class="eyebrow">Quantum Condensed Matter Physics</div>
-            <h1 class="hero-name">Samriddha <em>Ganguly</em></h1>
+            <h1 class="hero-name">Samriddha <span class="accent-word">Ganguly</span></h1>
             <div class="hero-meta-strip">
               <p class="hero-degree">BS-MS Physics Student</p>
               <p class="hero-inst">IISER Bhopal &middot; 2022-2027 (Expected) &middot; CPI 9.48/10.00</p>
@@ -1768,17 +1561,17 @@
       </section>
 
       <!-- RESEARCH AREAS -->
-      <section id="research-focus" class="glass-sheet sheet-pad reveal">
+      <section id="research-focus" class="editorial-section reveal">
         <div class="section-head-row">
           <div>
             <div class="eyebrow">Research Areas</div>
-            <h2 class="section-title">What I Work <em>On</em></h2>
+            <h2 class="section-title">What I Work <span class="accent-word">On</span></h2>
           </div>
           <a href="/research/" class="ui-btn mag-target" data-mag="4">Full Research Overview &rarr;</a>
         </div>
 
         <div class="focus-grid">
-          <article class="focus-card">
+          <article class="focus-item">
             <div class="fc-top">
               <span class="fc-num">01 / TOPOLOGY</span>
               <span class="fc-glyph" aria-hidden="true">
@@ -1789,7 +1582,7 @@
             <p class="fc-desc">I study topological band structures in magnetic systems, including symmetry-protected Dirac nodal-line magnons in layered antiferromagnets and chiral edge modes in bosonic Chern insulators. I also investigate how periodic driving induces Floquet topological phase transitions.</p>
           </article>
 
-          <article class="focus-card">
+          <article class="focus-item">
             <div class="fc-top">
               <span class="fc-num">02 / SUPERCONDUCTIVITY</span>
               <span class="fc-glyph" aria-hidden="true">
@@ -1800,7 +1593,7 @@
             <p class="fc-desc">I work on quasi-2D Ising superconductivity, finite-momentum pairing, and proximity effects in naturally layered misfit compounds like (PbS)<sub>1.13</sub>TaS<sub>2</sub> and superconductor-ferromagnetic insulator bilayers. This combines crystal growth and low-temperature characterization with Lawrence-Doniach and quasiclassical Keldysh modeling of spin-driven non-equilibrium phenomena.</p>
           </article>
 
-          <article class="focus-card">
+          <article class="focus-item">
             <div class="fc-top">
               <span class="fc-num">03 / OPEN SYSTEMS</span>
               <span class="fc-glyph" aria-hidden="true">
@@ -1811,7 +1604,7 @@
             <p class="fc-desc">I investigate how coupling to thermal environments degrades coherence and entanglement in topological many-body systems. Using Born-Markov and Lindblad master equations, I distinguish channels constrained by band topology, such as the suppression of elastic backscattering, from unavoidable dynamical relaxation and pure dephasing.</p>
           </article>
 
-          <article class="focus-card">
+          <article class="focus-item">
             <div class="fc-top">
               <span class="fc-num">04 / COMPUTATIONAL</span>
               <span class="fc-glyph" aria-hidden="true">
@@ -1825,14 +1618,14 @@
       </section>
 
       <!-- RECENT NEWS + EXPLORE PORTFOLIO -->
-      <section id="news-section" class="news-dir-grid">
-        <div class="glass-sheet sheet-pad reveal">
+      <section id="news-section" class="editorial-section news-dir-grid">
+        <div class="reveal">
           <div class="eyebrow">Updates</div>
-          <h2 class="section-title" style="margin-bottom: 1.35rem;">Recent <em>News</em></h2>
+          <h2 class="section-title" style="margin-bottom: 1.5rem;">Recent <span class="accent-word">News</span></h2>
           <div class="news-list">
             <div class="news-item">
               <span class="news-date">Dec 2026</span>
-              <span class="news-text">Presenting a poster on <em>Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</em> at the <a href="https://gdr-meso-ple-26.sciencesconf.org/program?lang=en" target="_blank" rel="noopener noreferrer">GDR 2426 Physique Quantique Mésoscopique</a> plenary meeting in Aussois, France.</span>
+              <span class="news-text">Presenting a poster on <span class="news-title-ref">Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</span> at the <a href="https://gdr-meso-ple-26.sciencesconf.org/program?lang=en" target="_blank" rel="noopener noreferrer">GDR 2426 Physique Quantique Mésoscopique</a> plenary meeting in Aussois, France.</span>
             </div>
             <div class="news-item">
               <span class="news-date">Aug 2026</span>
@@ -1848,7 +1641,7 @@
             </div>
             <div class="news-item">
               <span class="news-date">Feb 2026</span>
-              <span class="news-text">Paper published in <em>Journal of Physics: Condensed Matter</em>: <a href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</a>.</span>
+              <span class="news-text">Paper published in <span class="news-title-ref">Journal of Physics: Condensed Matter</span>: <a href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</a>.</span>
             </div>
             <div class="news-item">
               <span class="news-date">Dec 2025</span>
@@ -1857,11 +1650,11 @@
           </div>
         </div>
 
-        <div class="glass-sheet sheet-pad reveal">
+        <div class="reveal">
           <div class="eyebrow">Quick Access</div>
-          <h2 class="section-title" style="margin-bottom: 1.35rem;">Explore <em>Portfolio</em></h2>
+          <h2 class="section-title" style="margin-bottom: 1.5rem;">Explore <span class="accent-word">Portfolio</span></h2>
           <div class="quick-links">
-            <a href="/research/#publications" class="card-link mag-target" data-mag="3">
+            <a href="/research/#publications" class="dir-link">
               <span class="ql-code">01</span>
               <div class="ql-info">
                 <div class="ql-label">Publications</div>
@@ -1869,7 +1662,7 @@
               </div>
               <span class="ql-arrow">&rarr;</span>
             </a>
-            <a href="/resources/" class="card-link mag-target" data-mag="3">
+            <a href="/resources/" class="dir-link">
               <span class="ql-code">02</span>
               <div class="ql-info">
                 <div class="ql-label">Library</div>
@@ -1877,7 +1670,7 @@
               </div>
               <span class="ql-arrow">&rarr;</span>
             </a>
-            <a href="/blog/" class="card-link mag-target" data-mag="3">
+            <a href="/blog/" class="dir-link">
               <span class="ql-code">03</span>
               <div class="ql-info">
                 <div class="ql-label">Blog</div>
@@ -1885,7 +1678,7 @@
               </div>
               <span class="ql-arrow">&rarr;</span>
             </a>
-            <a href="/gallery/" class="card-link mag-target" data-mag="3">
+            <a href="/gallery/" class="dir-link">
               <span class="ql-code">04</span>
               <div class="ql-info">
                 <div class="ql-label">Gallery</div>
@@ -1893,7 +1686,7 @@
               </div>
               <span class="ql-arrow">&rarr;</span>
             </a>
-            <a href="/cv/" class="card-link mag-target" data-mag="3">
+            <a href="/cv/" class="dir-link">
               <span class="ql-code">05</span>
               <div class="ql-info">
                 <div class="ql-label">Curriculum Vitae</div>
@@ -1906,17 +1699,17 @@
       </section>
 
       <!-- SELECTED PUBLICATIONS -->
-      <section id="pub-snippet" class="glass-sheet sheet-pad reveal">
+      <section id="pub-snippet" class="editorial-section reveal">
         <div class="section-head-row">
           <div>
             <div class="eyebrow">Selected Publications</div>
-            <h2 class="section-title">Recent <em>Work</em></h2>
+            <h2 class="section-title">Recent <span class="accent-word">Work</span></h2>
           </div>
           <a href="/research/#publications" class="ui-btn mag-target" data-mag="4">All Publications &rarr;</a>
         </div>
 
         <div class="pub-list">
-          <article class="pub-card">
+          <article class="pub-entry">
             <div class="pub-yr">2026</div>
             <div>
               <div class="pub-ti">Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator</div>
@@ -1924,13 +1717,13 @@
               <div class="pub-ve">Journal of Physics: Condensed Matter, 38, 075801 (2026) &middot; Focus Issue on Topological Physics</div>
               <div class="pub-badges-row">
                 <a class="ui-btn is-primary pub-doi-btn mag-target" data-mag="3.5" href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer">DOI &rarr;</a>
-                <span class="pub-chip">Focus Issue</span>
-                <span class="pub-chip">Condensed Matter</span>
+                <span class="pub-tag">Focus Issue</span>
+                <span class="pub-tag">Condensed Matter</span>
               </div>
             </div>
           </article>
 
-          <article class="pub-card">
+          <article class="pub-entry">
             <div class="pub-yr">2025</div>
             <div>
               <div class="pub-ti">A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning</div>
@@ -1938,21 +1731,21 @@
               <div class="pub-ve">IEEE Sensors Letters, 10(1) (2025)</div>
               <div class="pub-badges-row">
                 <a class="ui-btn is-primary pub-doi-btn mag-target" data-mag="3.5" href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank" rel="noopener noreferrer">DOI &rarr;</a>
-                <span class="pub-chip">IEEE</span>
+                <span class="pub-tag">IEEE</span>
               </div>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- READING WIDGET (ON THE SHELF + ON THE DESK) -->
-      <section id="reading-widget" class="reading-grid">
-        <div class="glass-sheet sheet-pad reading-col reveal">
+      <!-- READING (ON THE SHELF + ON THE DESK) -->
+      <section id="reading-widget" class="editorial-section reading-grid">
+        <div class="reading-col reveal">
           <div class="eyebrow">Currently Reading</div>
-          <h2 class="section-title" style="margin-bottom: 1.35rem;">On the <em>Shelf</em></h2>
+          <h2 class="section-title" style="margin-bottom: 1.5rem;">On the <span class="accent-word">Shelf</span></h2>
 
           <div class="reading-col-body">
-            <div class="book-well">
+            <div class="book-feature">
               <div class="book-plaque" aria-hidden="true">
                 <div class="book-plaque-title">The Master<br>&amp; Margarita</div>
                 <div class="book-plaque-rule"></div>
@@ -1975,9 +1768,9 @@
           </div>
         </div>
 
-        <div class="glass-sheet sheet-pad reading-col reveal">
+        <div class="reading-col reveal">
           <div class="eyebrow">Academic Stack</div>
-          <h2 class="section-title" style="margin-bottom: 1.35rem;">On the <em>Desk</em></h2>
+          <h2 class="section-title" style="margin-bottom: 1.5rem;">On the <span class="accent-word">Desk</span></h2>
 
           <div class="reading-col-body">
             <div class="paper-list">
@@ -2026,9 +1819,9 @@
       </section>
 
       <!-- CURRENT COURSEWORK -->
-      <section id="courses-widget" class="glass-sheet sheet-pad reveal">
+      <section id="courses-widget" class="editorial-section reveal">
         <div class="eyebrow">Academic Record</div>
-        <h2 class="section-title" style="margin-bottom: 1.35rem;">Current <em>Coursework</em></h2>
+        <h2 class="section-title" style="margin-bottom: 1.5rem;">Current <span class="accent-word">Coursework</span></h2>
 
         <div class="cw-header">
           <div>
@@ -2036,7 +1829,7 @@
               <span class="cw-status-dot" aria-hidden="true"></span>
               Upcoming &middot; 2026-2027 Semester II
             </div>
-            <div class="cw-sem">Semester <em>X</em> &middot; BS-MS Physics</div>
+            <div class="cw-sem">Semester <span class="accent-word">X</span> &middot; BS-MS Physics</div>
           </div>
         </div>
 
@@ -2073,8 +1866,8 @@
       </section>
 
       <!-- FOOTER -->
-      <footer class="glass-sheet site-footer">
-        <a href="/" class="nav-logo" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
+      <footer class="site-footer">
+        <a href="/" class="nav-logo" data-transition-label="LANDING PAGE">S<span>.</span>Ganguly</a>
         <ul class="footer-links">
           <li><a href="/research/" class="ui-btn mag-target" data-mag="3">Research</a></li>
           <li><a href="/research/#publications" class="ui-btn mag-target" data-mag="3">Publications</a></li>
@@ -2086,7 +1879,7 @@
   </div>
 
   <!-- =========================================================================
-       MOON HAZE FILM GRAIN, MAGNETIC PHYSICS, HAL 9000 INTERMEDIARY & UI LOGIC
+       FILM GRAIN BACKDROP, MAGNETIC PHYSICS, MINIMALIST TRANSITION & UI LOGIC
        ========================================================================= -->
   <script>
     (function () {
@@ -2095,13 +1888,12 @@
       const prefersReducedMotion = () =>
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      let currentThemeKey = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      let currentThemeKey = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', currentThemeKey);
       document.body.classList.toggle('light', currentThemeKey === 'light');
 
       /* -----------------------------------------------------------------------
-         1. PROCEDURAL MOON HAZE FILM GRAIN BACKDROP (5% LIGHTNESS FILM GRAIN)
-            Palette: #3A404E (0%) -> #A19D9B (25%) -> #E2D6C7 (50%) -> #747683 (75%) -> #232636 (100%)
+         1. PROCEDURAL FILM GRAIN BACKDROP (DARK: OBSIDIAN/GRAPHITE, LIGHT: MOON HAZE)
          ----------------------------------------------------------------------- */
       const textureCanvas = document.getElementById('texture-backdrop');
 
@@ -2127,14 +1919,14 @@
             const delta = (g - 0.5) * 2;
 
             if (delta >= 0) {
-              data[idx] = isLight ? 248 : 232;
-              data[idx + 1] = isLight ? 242 : 222;
-              data[idx + 2] = isLight ? 234 : 210;
-              data[idx + 3] = Math.round(delta * (isLight ? 22 : 26));
+              data[idx] = isLight ? 248 : 216;
+              data[idx + 1] = isLight ? 242 : 208;
+              data[idx + 2] = isLight ? 234 : 191;
+              data[idx + 3] = Math.round(delta * (isLight ? 22 : 24));
             } else {
-              data[idx] = 35;
-              data[idx + 1] = 38;
-              data[idx + 2] = 54;
+              data[idx] = isLight ? 35 : 23;
+              data[idx + 1] = isLight ? 38 : 27;
+              data[idx + 2] = isLight ? 54 : 26;
               data[idx + 3] = Math.round(-delta * (isLight ? 24 : 30));
             }
           }
@@ -2162,23 +1954,23 @@
 
         if (themeKey === 'dark') {
           const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
-          baseGrad.addColorStop(0.0,  '#2d3242');
-          baseGrad.addColorStop(0.28, '#3a404e');
-          baseGrad.addColorStop(0.54, '#4e5261');
-          baseGrad.addColorStop(0.80, '#2f3344');
-          baseGrad.addColorStop(1.0,  '#232636');
+          baseGrad.addColorStop(0.0,  '#202725');
+          baseGrad.addColorStop(0.28, '#29332F');
+          baseGrad.addColorStop(0.56, '#1E2422');
+          baseGrad.addColorStop(0.82, '#1A1F1E');
+          baseGrad.addColorStop(1.0,  '#171B1A');
           ctx.fillStyle = baseGrad;
           ctx.fillRect(0, 0, w, h);
 
-          const moonSheen = ctx.createRadialGradient(
+          const ambientSheen = ctx.createRadialGradient(
             w * 0.68, h * 0.46, 10,
             w * 0.62, h * 0.48, Math.max(w, h) * 0.72
           );
-          moonSheen.addColorStop(0.0,  'rgba(226, 214, 199, 0.24)');
-          moonSheen.addColorStop(0.32, 'rgba(161, 157, 155, 0.16)');
-          moonSheen.addColorStop(0.65, 'rgba(116, 118, 131, 0.08)');
-          moonSheen.addColorStop(1.0,  'rgba(35, 38, 54, 0)');
-          ctx.fillStyle = moonSheen;
+          ambientSheen.addColorStop(0.0,  'rgba(155, 185, 169, 0.14)');
+          ambientSheen.addColorStop(0.36, 'rgba(83, 103, 94, 0.1)');
+          ambientSheen.addColorStop(0.68, 'rgba(119, 107, 84, 0.06)');
+          ambientSheen.addColorStop(1.0,  'rgba(23, 27, 26, 0)');
+          ctx.fillStyle = ambientSheen;
           ctx.fillRect(0, 0, w, h);
         } else {
           const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
@@ -2225,7 +2017,7 @@
       const themeLabel = document.getElementById('theme-label');
 
       function applyTheme(key) {
-        currentThemeKey = key === 'light' ? 'light' : 'dark';
+        currentThemeKey = key === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', currentThemeKey);
         document.body.classList.toggle('light', currentThemeKey === 'light');
         localStorage.setItem('theme', currentThemeKey);
@@ -2251,7 +2043,7 @@
       });
 
       window.addEventListener('site-theme-changed', (e) => {
-        const nextKey = e.detail && e.detail.theme === 'light' ? 'light' : 'dark';
+        const nextKey = e.detail && e.detail.theme === 'dark' ? 'dark' : 'light';
         if (nextKey !== currentThemeKey) {
           applyTheme(nextKey);
         }
@@ -2373,142 +2165,54 @@
       });
 
       /* -----------------------------------------------------------------------
-         5. OUTBOUND-ONLY SMOOTH HAL 9000 ASCII INTERMEDIARY PAGE
+         5. OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION
          ----------------------------------------------------------------------- */
       const pageStage = document.getElementById('page-stage');
       const transitionVeil = document.getElementById('physics-transition-veil');
-      const halAsciiStage = document.getElementById('hal-ascii-stage');
-      const halStatusCode = document.getElementById('hal-status-code');
       const loaderBar = document.getElementById('loader-bar');
       const loaderLabel = document.getElementById('loader-label');
       const loaderSub = document.getElementById('loader-sub');
+      const loaderPct = document.getElementById('loader-pct');
 
-      let glyphRafId = null;
-      let glyphRunning = false;
+      let loaderRafId = null;
+      let loaderRunning = false;
       let isNavigatingOut = false;
       let navTimer = null;
       let progressStartTime = 0;
-      let progressDuration = 1220;
+      let progressDuration = 620;
 
-      function renderHalAsciiFrame(t) {
-        const cols = 37;
-        const rows = 19;
-        const cx = (cols - 1) * 0.5;
-        const cy = (rows - 1) * 0.5;
-        const breath = 0.5 + 0.5 * Math.sin(t * 2.6);
-        const scanAng = t * 1.85;
-        const glintX = -0.34 + Math.cos(t * 0.75) * 0.035;
-        const glintY = -0.31 + Math.sin(t * 0.75) * 0.035;
-
-        const lines = new Array(rows);
-        for (let y = 0; y < rows; y++) {
-          let rowHtml = '';
-          let runCls = '';
-          let runBuf = '';
-
-          const flushRun = () => {
-            if (!runBuf) return;
-            rowHtml += runCls ? `<span class="${runCls}">${runBuf}</span>` : runBuf;
-            runBuf = '';
-          };
-
-          for (let x = 0; x < cols; x++) {
-            const nx = (x - cx) / (cx * 0.92);
-            const ny = (y - cy) / (cy * 0.94);
-            const r = Math.hypot(nx, ny);
-            const ang = Math.atan2(ny, nx);
-
-            let cls = '';
-            let ch = ' ';
-
-            if (r <= 1.02) {
-              if (r > 0.91) {
-                cls = 'hal-b';
-                const sheen = Math.sin(ang * 2 + 0.8);
-                ch = sheen > 0.45 ? '=' : (sheen > -0.35 ? '-' : '.');
-              } else if (r > 0.78) {
-                cls = 'hal-r';
-                const wave = Math.sin(ang * 6 - scanAng);
-                ch = wave > 0.42 ? '#' : (wave > -0.2 ? '+' : ':');
-              } else if (r > 0.55) {
-                const dGlint = Math.hypot(nx - glintX * 1.42, ny - glintY * 1.42);
-                if (dGlint < 0.19) {
-                  cls = 'hal-b';
-                  ch = dGlint < 0.09 ? '*' : '.';
-                } else {
-                  cls = 'hal-r';
-                  ch = ((x + y) % 3 === 0) ? '.' : ' ';
-                }
-              } else if (r > 0.30) {
-                const dGlint = Math.hypot(nx - glintX * 0.92, ny - glintY * 0.92);
-                if (dGlint < 0.14) {
-                  cls = 'hal-h';
-                  ch = '+';
-                } else {
-                  cls = 'hal-c';
-                  const radial = Math.sin(r * 13.5 - t * 4.2);
-                  ch = (radial + breath * 0.55) > 0.38 ? '%' : '*';
-                }
-              } else if (r > 0.125) {
-                cls = 'hal-c';
-                ch = breath > 0.42 ? '@' : '#';
-              } else {
-                cls = 'hal-h';
-                ch = breath > 0.48 ? 'O' : '@';
-              }
-            }
-
-            if (cls !== runCls) {
-              flushRun();
-              runCls = cls;
-            }
-            runBuf += ch;
-          }
-          flushRun();
-          lines[y] = rowHtml;
-        }
-        return lines.join('\n');
-      }
-
-      function startPhysicsGlyph(durationMs) {
+      function startLoaderProgress(durationMs) {
         progressStartTime = performance.now();
-        progressDuration = durationMs || 1220;
+        progressDuration = durationMs || 620;
         if (loaderBar) loaderBar.style.width = '0%';
-        if (glyphRunning || !halAsciiStage) return;
+        if (loaderPct) loaderPct.textContent = '00%';
+        if (loaderRunning) return;
 
-        glyphRunning = true;
-        let lastAsciiUpdate = 0;
+        loaderRunning = true;
 
-        halAsciiStage.innerHTML = renderHalAsciiFrame(performance.now() * 0.001);
-
-        function drawFrame(now) {
-          if (!glyphRunning) return;
-
+        function tick(now) {
+          if (!loaderRunning) return;
           const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
           const easedP = 1 - Math.pow(1 - rawP, 2.8);
           if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+          if (loaderPct) loaderPct.textContent = `${String(Math.round(easedP * 100)).padStart(2, '0')}%`;
 
-          if (halStatusCode) {
-            const pct = String(Math.round(easedP * 100)).padStart(3, '0');
-            halStatusCode.textContent = `OPTIC // ${pct}%`;
+          if (rawP < 1) {
+            loaderRafId = requestAnimationFrame(tick);
+          } else {
+            loaderRunning = false;
+            loaderRafId = null;
           }
-
-          if (!prefersReducedMotion() && now - lastAsciiUpdate >= 34) {
-            lastAsciiUpdate = now;
-            halAsciiStage.innerHTML = renderHalAsciiFrame(now * 0.001);
-          }
-
-          glyphRafId = requestAnimationFrame(drawFrame);
         }
 
-        glyphRafId = requestAnimationFrame(drawFrame);
+        loaderRafId = requestAnimationFrame(tick);
       }
 
-      function stopPhysicsGlyph() {
-        glyphRunning = false;
-        if (glyphRafId) {
-          cancelAnimationFrame(glyphRafId);
-          glyphRafId = null;
+      function stopLoaderProgress() {
+        loaderRunning = false;
+        if (loaderRafId) {
+          cancelAnimationFrame(loaderRafId);
+          loaderRafId = null;
         }
       }
 
@@ -2516,26 +2220,29 @@
         if (explicitLabel) return explicitLabel.toUpperCase();
         try {
           const parsed = new URL(urlStr, window.location.origin);
+          if (parsed.hash.toLowerCase() === '#publications') {
+            return 'PUBLICATIONS';
+          }
           const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
-          if (!clean) return 'ENTERING LANDING PAGE';
+          if (!clean) return 'LANDING PAGE';
           const map = {
-            home: 'OPENING HOME',
-            cv: 'OPENING CURRICULUM VITAE',
-            research: 'OPENING RESEARCH',
-            publications: 'OPENING PUBLICATIONS',
-            open_board: 'OPENING OPEN_BOARD',
-            resources: 'OPENING PHYSICS LIBRARY',
-            courses: 'OPENING COURSEWORK',
-            blog: 'OPENING ESSAYS',
-            gallery: 'OPENING GALLERY',
-            reading: 'OPENING READING SHELF',
-            interests: 'OPENING INTERESTS',
-            contact: 'OPENING CORRESPONDENCE'
+            home: 'HOME',
+            cv: 'CURRICULUM VITAE',
+            research: 'RESEARCH',
+            publications: 'PUBLICATIONS',
+            open_board: 'OPEN_BOARD',
+            resources: 'RESOURCES',
+            courses: 'COURSEWORK',
+            blog: 'BLOG',
+            gallery: 'GALLERY',
+            reading: 'READING',
+            interests: 'INTERESTS',
+            contact: 'CONTACT'
           };
           const firstSeg = clean.split('/')[0].toLowerCase();
-          return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
+          return map[firstSeg] || firstSeg.replace(/[-_]/g, ' ').toUpperCase();
         } catch (e) {
-          return 'TRANSITIONING';
+          return 'LOADING';
         }
       }
 
@@ -2555,7 +2262,6 @@
           return;
         }
 
-        // Only trigger intermediary page when navigating to a DIFFERENT page
         try {
           const dest = new URL(link.href, window.location.origin);
           if (dest.origin === window.location.origin && normalizePath(dest.pathname) === normalizePath(window.location.pathname)) {
@@ -2569,7 +2275,7 @@
         isNavigatingOut = true;
         if (mobileDrawer.classList.contains('open')) setDrawer(false);
 
-        const dwell = prefersReducedMotion() ? 300 : 1220;
+        const dwell = prefersReducedMotion() ? 220 : 620;
         const customLabel = link.getAttribute('data-transition-label') || '';
         const textHint = (link.textContent || '').replace(/[→\s]+/g, ' ').trim();
 
@@ -2578,14 +2284,13 @@
 
         pageStage.classList.add('stage-hidden');
         transitionVeil.classList.add('visible');
-        startPhysicsGlyph(dwell);
+        startLoaderProgress(dwell);
 
         navTimer = setTimeout(() => {
           window.location.href = link.href;
         }, dwell);
       });
 
-      // Clean recovery on browser Back/Forward cache (no loader when returning to /home/)
       window.addEventListener('pageshow', () => {
         isNavigatingOut = false;
         if (navTimer) {
@@ -2594,7 +2299,7 @@
         }
         transitionVeil.classList.remove('visible');
         pageStage.classList.remove('stage-hidden');
-        stopPhysicsGlyph();
+        stopLoaderProgress();
       });
 
       /* -----------------------------------------------------------------------
