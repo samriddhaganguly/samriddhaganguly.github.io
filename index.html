@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="C_Im14mGfPaQwH1G1sTvueh9C_huqQwkSxNMBVBDMaA" />
@@ -12,20 +12,21 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
 
-  <!-- Pre-paint theme sync so intermediary page matches saved theme on frame 0 -->
+  <!-- Pre-paint theme sync (defaults to light mode unless dark is saved) -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        var saved = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', saved);
       } catch (e) {}
     })();
   </script>
 
-  <!-- Formal Physics Literature Typography (STIX Two Text + IBM Plex Mono) -->
+  <!-- Typography: Neue Montreal (display), Inter (body), IBM Plex Mono (metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/neue-montreal" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -38,80 +39,68 @@
 
   <style>
     /* =========================================================================
-       MOON HAZE PALETTE (--gradient-moon-haze)
-       Stops: #3A404E (0%), #A19D9B (25%), #E2D6C7 (50%), #747683 (75%), #232636 (100%)
-       Effect: Film Grain (5% lightness)
-       Dark Mode  = Midnight Slate (#232636) & Luminous Moonlit Ivory (#E2D6C7)
-       Light Mode = Moonlit Parchment (#E2D6C7) & Deep Slate Ink (#232636)
+       DARK MODE: OBSIDIAN / DEEP GRAPHITE / OXIDIZED TEAL / AGED BRASS
+       LIGHT MODE: MOON HAZE (UNCHANGED, DEFAULT)
        ========================================================================= */
     :root {
-      --gradient-moon-haze: linear-gradient(180deg, #3a404e 0%, #a19d9b 25%, #e2d6c7 50%, #747683 75%, #232636 100%);
-      --bg: #232636;
-      --bg-intermediary: #1b1e2b;
-      --bg-intermediary-glow: rgba(116, 118, 131, 0.22);
-      --intermediary-ink: #e2d6c7;
-      --intermediary-sub: rgba(226, 214, 199, 0.72);
-      --intermediary-track: rgba(226, 214, 199, 0.14);
-      --intermediary-bar: #e2d6c7;
-      --intermediary-rule: rgba(226, 214, 199, 0.14);
+      --bg: #171B1A;
+      --bg-intermediary: #171B1A;
+      --bg-intermediary-glow: rgba(83, 103, 94, 0.22);
+      --intermediary-ink: #D8D0BF;
+      --intermediary-sub: #929D96;
+      --intermediary-track: rgba(155, 185, 169, 0.16);
+      --intermediary-bar: #9BB9A9;
+      --intermediary-rule: rgba(83, 103, 94, 0.34);
 
-      --hal-bezel: #a19d9b;
-      --hal-ring: #747683;
-      --hal-core: #ff2b1f;
-      --hal-core-bright: #ffe1cc;
-      --hal-glow: rgba(255, 43, 31, 0.56);
-      --hal-panel-bg: rgba(27, 30, 43, 0.9);
-      --hal-panel-border: rgba(226, 214, 199, 0.22);
+      --bg-surface: rgba(32, 39, 37, 0.84);
+      --bg-surface-strong: rgba(41, 51, 47, 0.92);
+      --bg-well: rgba(32, 39, 37, 0.86);
+      --bg-well-hover: rgba(52, 65, 59, 0.9);
+      --bg-well-active: rgba(83, 103, 94, 0.36);
+      --bg-card: rgba(41, 51, 47, 0.68);
+      --blur-tint: rgba(23, 27, 26, 0.68);
 
-      --bg-surface: rgba(35, 38, 54, 0.8);
-      --bg-surface-strong: rgba(29, 32, 46, 0.92);
-      --bg-well: rgba(26, 29, 42, 0.84);
-      --bg-well-hover: rgba(58, 64, 78, 0.82);
-      --bg-well-active: rgba(116, 118, 131, 0.36);
-      --bg-card: rgba(58, 64, 78, 0.42);
-      --blur-tint: rgba(27, 30, 43, 0.64);
+      --accent: #9BB9A9;
+      --accent-vivid: #C2A878;
+      --accent-ice: #D8D0BF;
+      --accent-rgb: 155, 185, 169;
+      --accent-ice-rgb: 216, 208, 191;
+      --accent2: #C2A878;
 
-      --accent: #e2d6c7;
-      --accent-vivid: #e2d6c7;
-      --accent-ice: #f3ebe0;
-      --accent-rgb: 226, 214, 199;
-      --accent-ice-rgb: 243, 235, 224;
-      --accent2: #a19d9b;
+      --text: #D8D0BF;
+      --text-muted: #929D96;
+      --text-dim: #B0AAA0;
 
-      --text: #f3ede5;
-      --text-muted: #c8c3bd;
-      --text-dim: #92939e;
-
-      --border: rgba(226, 214, 199, 0.2);
-      --border-hover: rgba(226, 214, 199, 0.64);
-      --border-subtle: rgba(226, 214, 199, 0.11);
+      --border: rgba(83, 103, 94, 0.48);
+      --border-hover: rgba(155, 185, 169, 0.72);
+      --border-subtle: rgba(119, 107, 84, 0.3);
 
       --well-shadow:
-        inset 0 2px 5px rgba(15, 17, 26, 0.88),
-        inset 0 1px 1px rgba(15, 17, 26, 0.94),
-        inset 0 -1px 0 rgba(226, 214, 199, 0.14),
-        0 1px 0 rgba(226, 214, 199, 0.06);
+        inset 0 2px 5px rgba(10, 12, 11, 0.86),
+        inset 0 1px 1px rgba(10, 12, 11, 0.92),
+        inset 0 -1px 0 rgba(155, 185, 169, 0.14),
+        0 1px 0 rgba(216, 208, 191, 0.05);
       --well-shadow-hover:
-        inset 0 2px 6px rgba(15, 17, 26, 0.82),
-        inset 0 -1px 0 rgba(226, 214, 199, 0.26),
-        0 0 0 1px rgba(226, 214, 199, 0.24),
-        0 6px 18px -8px rgba(35, 38, 54, 0.6);
+        inset 0 2px 6px rgba(10, 12, 11, 0.78),
+        inset 0 -1px 0 rgba(194, 168, 120, 0.28),
+        0 0 0 1px rgba(155, 185, 169, 0.28),
+        0 6px 18px -8px rgba(15, 18, 17, 0.65);
       --well-shadow-active:
-        inset 0 3px 8px rgba(15, 17, 26, 0.92),
-        inset 0 0 0 1px rgba(226, 214, 199, 0.38),
-        0 1px 0 rgba(226, 214, 199, 0.12);
+        inset 0 3px 8px rgba(10, 12, 11, 0.9),
+        inset 0 0 0 1px rgba(194, 168, 120, 0.42),
+        0 1px 0 rgba(155, 185, 169, 0.14);
       --dock-shadow:
-        inset 0 2px 6px rgba(15, 17, 26, 0.84),
-        inset 0 -1px 0 rgba(226, 214, 199, 0.13),
-        0 18px 44px -12px rgba(12, 14, 22, 0.78);
+        inset 0 2px 6px rgba(10, 12, 11, 0.82),
+        inset 0 -1px 0 rgba(155, 185, 169, 0.14),
+        0 18px 44px -12px rgba(8, 10, 9, 0.8);
       --shadow-panel:
-        0 26px 64px -16px rgba(12, 14, 22, 0.82),
-        inset 0 1px 0 rgba(226, 214, 199, 0.16),
-        0 0 0 1px rgba(116, 118, 131, 0.24);
-      --panel-top-rule: linear-gradient(90deg, transparent, #3a404e 18%, #747683 44%, #a19d9b 68%, #e2d6c7 88%, transparent);
-      --vignette-edge: rgba(20, 22, 34, 0.68);
-      --swatch-next: #e2d6c7;
-      --title-glow: 0 2px 18px rgba(23, 26, 38, 0.7);
+        0 26px 64px -16px rgba(8, 10, 9, 0.84),
+        inset 0 1px 0 rgba(216, 208, 191, 0.14),
+        0 0 0 1px rgba(83, 103, 94, 0.32);
+      --panel-top-rule: linear-gradient(90deg, transparent, #53675E 18%, #9BB9A9 46%, #C2A878 72%, #D8D0BF 88%, transparent);
+      --vignette-edge: rgba(12, 15, 14, 0.72);
+      --swatch-next: #E2D6C7;
+      --title-glow: 0 2px 18px rgba(14, 17, 16, 0.75);
     }
 
     [data-theme="light"] {
@@ -123,14 +112,6 @@
       --intermediary-track: rgba(35, 38, 54, 0.15);
       --intermediary-bar: #3a404e;
       --intermediary-rule: rgba(58, 64, 78, 0.18);
-
-      --hal-bezel: #3a404e;
-      --hal-ring: #747683;
-      --hal-core: #c81e14;
-      --hal-core-bright: #ff7e52;
-      --hal-glow: rgba(200, 30, 20, 0.36);
-      --hal-panel-bg: rgba(237, 229, 218, 0.88);
-      --hal-panel-border: rgba(58, 64, 78, 0.24);
 
       --bg-surface: rgba(235, 226, 214, 0.86);
       --bg-surface-strong: rgba(242, 235, 226, 0.93);
@@ -197,7 +178,7 @@
       overflow: hidden;
       background-color: var(--bg-intermediary);
       color: var(--text);
-      font-family: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-weight: 400;
       font-variant-numeric: lining-nums;
       -webkit-font-smoothing: antialiased;
@@ -205,8 +186,8 @@
       transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
     }
 
-    .font-serif-ed { font-family: 'STIX Two Text', 'Times New Roman', Georgia, serif; }
-    .font-sans-ed  { font-family: 'STIX Two Text', 'Times New Roman', Georgia, serif; }
+    .font-serif-ed { font-family: 'Neue Montreal', 'PP Neue Montreal', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .font-sans-ed  { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
     .font-mono-ed  { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
 
     /* =========================================================================
@@ -226,7 +207,7 @@
     }
 
     /* =========================================================================
-       MAIN PAGE STAGE WRAPPER (CONCEALED WHILE INTERMEDIARY PAGE IS ACTIVE)
+       MAIN PAGE STAGE WRAPPER
        ========================================================================= */
     #page-stage {
       position: fixed;
@@ -249,7 +230,7 @@
     }
 
     /* =========================================================================
-       HAL 9000 ASCII INTERMEDIARY LOADING PAGE (LOAD & ALL OUTBOUND ROUTES)
+       MINIMALIST LOADING & ROUTE TRANSITION OVERLAY
        ========================================================================= */
     #physics-transition-veil {
       position: fixed;
@@ -259,36 +240,20 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+      padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
       background-color: var(--bg-intermediary);
-      background-image:
-        radial-gradient(circle at 50% 44%, var(--bg-intermediary-glow) 0%, transparent 62%),
-        radial-gradient(circle at 50% 50%, rgba(255, 43, 31, 0.045) 0%, transparent 48%);
+      background-image: radial-gradient(circle at 50% 48%, var(--bg-intermediary-glow) 0%, transparent 60%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       transition:
-        opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0.48s ease;
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.42s ease;
     }
     #physics-transition-veil.visible {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-    }
-
-    #physics-transition-veil::before {
-      content: '';
-      position: absolute;
-      inset: 12px;
-      border: 1px solid var(--intermediary-rule);
-      border-radius: 6px;
-      pointer-events: none;
-    }
-    @media (min-width: 640px) {
-      #physics-transition-veil::before {
-        inset: 28px;
-      }
     }
 
     .loader-inner {
@@ -298,132 +263,37 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      padding: 14px 16px;
       width: 100%;
-      max-width: 396px;
-      transform: translateY(10px) scale(0.975);
+      max-width: 260px;
+      transform: translateY(6px);
       opacity: 0;
       transition:
-        transform 0.54s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.42s ease;
+        transform 0.46s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.38s ease;
     }
     #physics-transition-veil.visible .loader-inner {
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
       opacity: 1;
     }
 
-    .hal-console {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      max-width: 348px;
-      padding: 12px 14px 15px;
-      border-radius: 8px;
-      background: var(--hal-panel-bg);
-      border: 1px solid var(--hal-panel-border);
-      box-shadow:
-        0 22px 58px -18px rgba(10, 12, 20, 0.68),
-        0 0 42px -14px var(--hal-glow),
-        inset 0 1px 0 rgba(226, 214, 199, 0.15);
-      overflow: hidden;
-    }
-    .hal-console::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 56%, rgba(255, 43, 31, 0.12) 0%, transparent 56%);
-    }
-    .hal-console::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent 0px,
-        transparent 2px,
-        rgba(18, 20, 30, 0.09) 2px,
-        rgba(18, 20, 30, 0.09) 3px
-      );
-    }
-
-    .hal-header {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--intermediary-rule);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--intermediary-ink);
-    }
-    .hal-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .loader-name {
+      font-family: 'Neue Montreal', 'PP Neue Montreal', 'Inter', sans-serif;
+      font-size: 18px;
       font-weight: 500;
-    }
-    .hal-badge-led {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--hal-core);
-      box-shadow: 0 0 9px var(--hal-glow);
-      animation: halLedPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes halLedPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.42; transform: scale(0.84); }
-    }
-
-    #hal-ascii-stage {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-      font-size: clamp(6px, 2.15vw, 10px);
-      line-height: 1.04;
-      letter-spacing: 0.05em;
-      white-space: pre;
+      letter-spacing: -0.01em;
+      color: var(--intermediary-ink);
       text-align: center;
-      color: var(--hal-bezel);
-      user-select: none;
-      will-change: contents;
-    }
-    #hal-ascii-stage .hal-r { color: var(--hal-ring); opacity: 0.85; }
-    #hal-ascii-stage .hal-b { color: var(--hal-bezel); }
-    #hal-ascii-stage .hal-c {
-      color: var(--hal-core);
-      text-shadow: 0 0 10px var(--hal-glow);
-    }
-    #hal-ascii-stage .hal-h {
-      color: var(--hal-core-bright);
-      text-shadow: 0 0 14px var(--hal-glow);
     }
 
     .loader-track {
-      width: 172px;
-      height: 2px;
+      width: 100%;
+      height: 1.5px;
       border-radius: 2px;
       overflow: hidden;
       background: var(--intermediary-track);
       position: relative;
     }
-    @media (min-width: 640px) {
-      .loader-track {
-        width: 212px;
-      }
-    }
+
     .loader-bar {
       position: absolute;
       left: 0;
@@ -431,33 +301,27 @@
       bottom: 0;
       width: 0%;
       border-radius: 2px;
-      background: linear-gradient(90deg, var(--hal-ring), var(--hal-core) 58%, var(--intermediary-bar));
+      background: var(--intermediary-bar);
       will-change: width;
     }
 
-    .loader-label {
+    .loader-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       font-family: 'IBM Plex Mono', monospace;
       font-size: 9px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--intermediary-ink);
-      text-align: center;
-    }
-    @media (min-width: 640px) {
-      .loader-label {
-        font-size: 9.5px;
-        letter-spacing: 0.24em;
-      }
+      color: var(--intermediary-sub);
     }
 
-    .loader-sub {
-      font-family: 'STIX Two Text', Georgia, serif;
-      font-style: italic;
-      font-size: 14.5px;
-      color: var(--intermediary-sub);
-      letter-spacing: 0.02em;
-      margin-top: -6px;
-      text-align: center;
+    .loader-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* =========================================================================
@@ -612,7 +476,7 @@
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(72px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.26), transparent 72%);
+      background: radial-gradient(72px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.22), transparent 72%);
       transition: opacity 0.25s ease;
     }
     .ui-btn:hover::after,
@@ -696,7 +560,7 @@
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(120px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.18), transparent 72%);
+      background: radial-gradient(120px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.16), transparent 72%);
       transition: opacity 0.25s ease;
     }
     .card-link:hover::after {
@@ -893,8 +757,7 @@
       ::view-transition-new(root),
       #physics-transition-veil,
       #page-stage,
-      .core-pulse-dot,
-      .hal-badge-led {
+      .core-pulse-dot {
         animation: none !important;
         transition: opacity 0.22s ease !important;
       }
@@ -912,30 +775,26 @@
 </head>
 <body>
   <!-- =========================================================================
-       HAL 9000 ASCII INTERMEDIARY LOADING PAGE (INITIAL ENTRY & OUTBOUND ROUTES)
+       MINIMALIST LOADING & ROUTE TRANSITION PAGE
        ========================================================================= -->
   <div id="physics-transition-veil" class="visible" role="status" aria-live="polite">
     <div class="loader-inner">
-      <div class="hal-console">
-        <div class="hal-header">
-          <span class="hal-badge"><span class="hal-badge-led" aria-hidden="true"></span>HAL 9000</span>
-          <span id="hal-status-code">OPTIC // ONLINE</span>
-        </div>
-        <pre id="hal-ascii-stage" aria-hidden="true"></pre>
-      </div>
+      <div class="loader-name" id="loader-sub">Samriddha Ganguly</div>
       <div class="loader-track" aria-hidden="true">
         <div class="loader-bar" id="loader-bar"></div>
       </div>
-      <div class="loader-label" id="loader-label">INITIALIZING LANDING SEQUENCE</div>
-      <div class="loader-sub" id="loader-sub">Samriddha Ganguly</div>
+      <div class="loader-meta">
+        <span class="loader-label" id="loader-label">LOADING</span>
+        <span id="loader-pct">00%</span>
+      </div>
     </div>
   </div>
 
   <!-- =========================================================================
-       MAIN PAGE STAGE (CONCEALED UNTIL INTERMEDIARY PAGE COMPLETES)
+       MAIN PAGE STAGE (CONCEALED UNTIL LOADING COMPLETES)
        ========================================================================= -->
   <div id="page-stage" class="stage-hidden">
-    <!-- Layer 0: Procedural Moon Haze Film Grain Texture (Dark & Light) -->
+    <!-- Layer 0: Procedural Film Grain Texture (Dark & Light) -->
     <canvas id="texture-backdrop" aria-hidden="true"></canvas>
 
     <!-- Layer 1: Background 3D Stage (core & non-focused structures) -->
@@ -975,8 +834,8 @@
     <!-- Desktop Hover Summary Callout -->
     <div id="hover-callout" class="glass-panel px-4 py-3 max-w-[250px]">
       <div class="font-mono-ed text-[9.5px] tracking-[0.16em] text-accent" id="hc-code">01 / PROFILE</div>
-      <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5 leading-tight" id="hc-title">Samriddha Ganguly</div>
-      <div class="font-serif-ed text-[13px] text-muted mt-1 leading-snug" id="hc-desc">BS-MS Physics at IISER Bhopal and CEA Grenoble.</div>
+      <div class="font-serif-ed text-[18px] font-medium text-main mt-0.5 leading-tight" id="hc-title">Samriddha Ganguly</div>
+      <div class="font-sans-ed text-[12.5px] text-muted mt-1 leading-snug" id="hc-desc">BS-MS Physics at IISER Bhopal and CEA Grenoble.</div>
       <div class="font-mono-ed text-[9px] text-dim mt-2 uppercase tracking-widest" id="hc-cta">Click to inspect</div>
     </div>
 
@@ -987,9 +846,9 @@
           <span class="w-3.5 sm:w-4 h-px bg-[var(--accent)]"></span>
           Quantum Condensed Matter
         </div>
-        <a href="https://samriddhaganguly.github.io/" class="block no-underline text-main group" data-transition-label="LOADING LANDING PAGE">
-          <h1 class="font-serif-ed text-[24px] sm:text-[38px] font-normal tracking-[-0.015em] text-main group-hover:text-accent transition-colors leading-[1.08] mt-1">
-            Samriddha <em class="italic text-accent font-normal">Ganguly</em>
+        <a href="https://samriddhaganguly.github.io/" class="block no-underline text-main group" data-transition-label="LOADING">
+          <h1 class="font-serif-ed text-[24px] sm:text-[38px] font-medium tracking-[-0.02em] text-main group-hover:text-accent transition-colors leading-[1.08] mt-1">
+            Samriddha <span class="text-accent font-normal">Ganguly</span>
           </h1>
         </a>
         <p class="font-mono-ed text-[9.5px] sm:text-[10.5px] text-accent2 tracking-[0.11em] mt-1">
@@ -998,11 +857,11 @@
       </div>
     </div>
 
-    <!-- Floating Theme Control (Top-Right: LIGHT / DARK) -->
+    <!-- Floating Theme Control (Top-Right: DARK / LIGHT) -->
     <div class="fixed top-3.5 right-3.5 sm:top-7 sm:right-8 z-30 flex items-center" style="padding-top: env(safe-area-inset-top, 0px);">
       <button id="theme-btn" type="button" aria-label="Switch Light or Dark Theme" class="ui-pill mag-target px-3 py-1.5 sm:px-3.5 sm:py-1.5 font-mono-ed text-[9.5px] tracking-[0.16em] uppercase" data-mag="5">
         <span class="theme-swatch" aria-hidden="true"></span>
-        <span id="theme-label">LIGHT</span>
+        <span id="theme-label">DARK</span>
       </button>
     </div>
 
@@ -1036,7 +895,7 @@
         <div class="px-4 sm:px-5 py-2.5 sm:py-4 border-b border-soft flex items-center justify-between gap-2 shrink-0">
           <div class="min-w-0">
             <div class="font-mono-ed text-[9.5px] tracking-[0.18em] uppercase text-accent" id="dp-code">01 / PROFILE</div>
-            <h2 class="font-serif-ed text-[20px] sm:text-[25px] font-medium text-main truncate leading-tight mt-0.5" id="dp-title">Samriddha Ganguly</h2>
+            <h2 class="font-serif-ed text-[20px] sm:text-[24px] font-medium tracking-[-0.015em] text-main truncate leading-tight mt-0.5" id="dp-title">Samriddha Ganguly</h2>
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
@@ -1059,7 +918,7 @@
         </div>
 
         <!-- Scrollable Body -->
-        <div id="dp-body" class="ed-scroll p-4 sm:p-5 overflow-y-auto space-y-3 text-[14.5px] sm:text-[15px] leading-[1.6] flex-1 text-main">
+        <div id="dp-body" class="ed-scroll p-4 sm:p-5 overflow-y-auto space-y-3 text-[13.5px] sm:text-[14px] leading-[1.6] flex-1 text-main font-sans-ed">
           <!-- Populated dynamically -->
         </div>
 
@@ -1089,187 +948,106 @@
   </div>
 
   <!-- =========================================================================
-       DUAL-STAGE THREE.JS ENGINE, MOON HAZE FILM GRAIN & HAL 9000 ASCII LOADER
+       DUAL-STAGE THREE.JS ENGINE, FILM GRAIN BACKDROP & MINIMALIST LOADER
        ========================================================================= -->
   <script>
     (function () {
       'use strict';
 
       /* -----------------------------------------------------------------------
-         1. DUAL MOON HAZE PALETTES: DARK & LIGHT
-            Stops: #3A404E, #A19D9B, #E2D6C7, #747683, #232636
+         1. DUAL THEME PALETTES: DARK (OBSIDIAN / TEAL / BRASS) & LIGHT (MOON HAZE)
          ----------------------------------------------------------------------- */
       const THEMES = {
         dark: {
           label: 'LIGHT',
-          primaryHex: 0xe2d6c7,   // Luminous Moonlit Ivory
-          secondaryHex: 0x747683, // Cool Atmospheric Slate
-          accentHex: 0xf4ece2,    // Lunar Specular Highlight
-          bgHex: 0x232636
+          primaryHex: 0x9bb9a9,   // Oxidized teal
+          secondaryHex: 0xc2a878, // Aged brass
+          accentHex: 0xd8d0bf,    // Archival ivory
+          bgHex: 0x171b1a,        // Obsidian
+          hemiSky: 0xd8d0bf,
+          hemiGround: 0x171b1a,
+          hemiIntensity: 1.25,
+          keyColor: 0xe6dfd0,
+          keyIntensity: 1.32,
+          fillIntensity: 0.72,
+          rimIntensity: 1.05,
+          emissiveIntensity: 0.14
         },
         light: {
           label: 'DARK',
           primaryHex: 0x232636,   // Deep Midnight Slate
           secondaryHex: 0x3a404e, // Charcoal Slate
           accentHex: 0x747683,    // Cool Silver-Slate
-          bgHex: 0xe2d6c7
+          bgHex: 0xe2d6c7,
+          hemiSky: 0xf3ede5,
+          hemiGround: 0x232636,
+          hemiIntensity: 1.18,
+          keyColor: 0xf6f0e8,
+          keyIntensity: 1.08,
+          fillIntensity: 0.56,
+          rimIntensity: 0.92,
+          emissiveIntensity: 0.0
         }
       };
 
-      let currentThemeKey = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      let currentThemeKey = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', currentThemeKey);
+      document.body.classList.toggle('light', currentThemeKey === 'light');
 
       /* -----------------------------------------------------------------------
-         2. SMOOTH HAL 9000 ASCII INTERMEDIARY PAGE CONTROLLER
-            (Run-length batched spans for buttery 30fps mobile & desktop motion)
+         2. MINIMALIST LOADING & ROUTE TRANSITION CONTROLLER
          ----------------------------------------------------------------------- */
       const pageStage = document.getElementById('page-stage');
       const transitionVeil = document.getElementById('physics-transition-veil');
-      const halAsciiStage = document.getElementById('hal-ascii-stage');
-      const halStatusCode = document.getElementById('hal-status-code');
       const loaderBar = document.getElementById('loader-bar');
       const loaderLabel = document.getElementById('loader-label');
       const loaderSub = document.getElementById('loader-sub');
+      const loaderPct = document.getElementById('loader-pct');
 
       const prefersReducedMotion = () =>
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      let glyphRafId = null;
-      let glyphRunning = false;
+      let loaderRafId = null;
+      let loaderRunning = false;
       let isNavigatingOut = false;
       let navTimer = null;
       let dismissTimer = null;
 
       let progressStartTime = performance.now();
-      let progressDuration = prefersReducedMotion() ? 450 : 1650;
+      let progressDuration = prefersReducedMotion() ? 300 : 850;
 
-      function renderHalAsciiFrame(t) {
-        const cols = 37;
-        const rows = 19;
-        const cx = (cols - 1) * 0.5;
-        const cy = (rows - 1) * 0.5;
-        const breath = 0.5 + 0.5 * Math.sin(t * 2.6);
-        const scanAng = t * 1.85;
-        const glintX = -0.34 + Math.cos(t * 0.75) * 0.035;
-        const glintY = -0.31 + Math.sin(t * 0.75) * 0.035;
-
-        const lines = new Array(rows);
-        for (let y = 0; y < rows; y++) {
-          let rowHtml = '';
-          let runCls = '';
-          let runBuf = '';
-
-          const flushRun = () => {
-            if (!runBuf) return;
-            rowHtml += runCls ? `<span class="${runCls}">${runBuf}</span>` : runBuf;
-            runBuf = '';
-          };
-
-          for (let x = 0; x < cols; x++) {
-            const nx = (x - cx) / (cx * 0.92);
-            const ny = (y - cy) / (cy * 0.94);
-            const r = Math.hypot(nx, ny);
-            const ang = Math.atan2(ny, nx);
-
-            let cls = '';
-            let ch = ' ';
-
-            if (r <= 1.02) {
-              if (r > 0.91) {
-                // Outer machined bezel
-                cls = 'hal-b';
-                const sheen = Math.sin(ang * 2 + 0.8);
-                ch = sheen > 0.45 ? '=' : (sheen > -0.35 ? '-' : '.');
-              } else if (r > 0.78) {
-                // Recessed optical housing ring
-                cls = 'hal-r';
-                const wave = Math.sin(ang * 6 - scanAng);
-                ch = wave > 0.42 ? '#' : (wave > -0.2 ? '+' : ':');
-              } else if (r > 0.55) {
-                // Dark lens chamber + smooth glass specular crescent
-                const dGlint = Math.hypot(nx - glintX * 1.42, ny - glintY * 1.42);
-                if (dGlint < 0.19) {
-                  cls = 'hal-b';
-                  ch = dGlint < 0.09 ? '*' : '.';
-                } else {
-                  cls = 'hal-r';
-                  ch = ((x + y) % 3 === 0) ? '.' : ' ';
-                }
-              } else if (r > 0.30) {
-                // Outer crimson iris glow
-                const dGlint = Math.hypot(nx - glintX * 0.92, ny - glintY * 0.92);
-                if (dGlint < 0.14) {
-                  cls = 'hal-h';
-                  ch = '+';
-                } else {
-                  cls = 'hal-c';
-                  const radial = Math.sin(r * 13.5 - t * 4.2);
-                  ch = (radial + breath * 0.55) > 0.38 ? '%' : '*';
-                }
-              } else if (r > 0.125) {
-                // Deep red core lens
-                cls = 'hal-c';
-                ch = breath > 0.42 ? '@' : '#';
-              } else {
-                // Incandescent central pupil
-                cls = 'hal-h';
-                ch = breath > 0.48 ? 'O' : '@';
-              }
-            }
-
-            if (cls !== runCls) {
-              flushRun();
-              runCls = cls;
-            }
-            runBuf += ch;
-          }
-          flushRun();
-          lines[y] = rowHtml;
-        }
-        return lines.join('\n');
-      }
-
-      function startPhysicsGlyph(durationMs) {
+      function startLoaderProgress(durationMs) {
         progressStartTime = performance.now();
-        progressDuration = durationMs || 1500;
+        progressDuration = durationMs || 850;
         if (loaderBar) loaderBar.style.width = '0%';
+        if (loaderPct) loaderPct.textContent = '00%';
 
-        if (glyphRunning || !halAsciiStage) return;
-        glyphRunning = true;
-        let lastAsciiUpdate = 0;
+        if (loaderRunning) return;
+        loaderRunning = true;
 
-        // Paint frame 0 immediately so there is never an empty flash
-        halAsciiStage.innerHTML = renderHalAsciiFrame(performance.now() * 0.001);
-
-        function drawFrame(now) {
-          if (!glyphRunning) return;
-
+        function tick(now) {
+          if (!loaderRunning) return;
           const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
-          // Smooth quintic-out easing for progress bar
           const easedP = 1 - Math.pow(1 - rawP, 2.8);
           if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+          if (loaderPct) loaderPct.textContent = `${String(Math.round(easedP * 100)).padStart(2, '0')}%`;
 
-          if (halStatusCode) {
-            const pct = String(Math.round(easedP * 100)).padStart(3, '0');
-            halStatusCode.textContent = `OPTIC // ${pct}%`;
+          if (rawP < 1) {
+            loaderRafId = requestAnimationFrame(tick);
+          } else {
+            loaderRunning = false;
+            loaderRafId = null;
           }
-
-          if (!prefersReducedMotion() && now - lastAsciiUpdate >= 34) {
-            lastAsciiUpdate = now;
-            halAsciiStage.innerHTML = renderHalAsciiFrame(now * 0.001);
-          }
-
-          glyphRafId = requestAnimationFrame(drawFrame);
         }
 
-        glyphRafId = requestAnimationFrame(drawFrame);
+        loaderRafId = requestAnimationFrame(tick);
       }
 
-      function stopPhysicsGlyph() {
-        glyphRunning = false;
-        if (glyphRafId) {
-          cancelAnimationFrame(glyphRafId);
-          glyphRafId = null;
+      function stopLoaderProgress() {
+        loaderRunning = false;
+        if (loaderRafId) {
+          cancelAnimationFrame(loaderRafId);
+          loaderRafId = null;
         }
       }
 
@@ -1278,12 +1056,12 @@
           clearTimeout(dismissTimer);
           dismissTimer = null;
         }
-        if (loaderLabel) loaderLabel.textContent = labelText || 'TRANSITIONING';
+        if (loaderLabel) loaderLabel.textContent = labelText || 'LOADING';
         if (loaderSub) loaderSub.textContent = subText || 'Samriddha Ganguly';
 
         pageStage.classList.add('stage-hidden');
         transitionVeil.classList.add('visible');
-        startPhysicsGlyph(durationMs);
+        startLoaderProgress(durationMs);
       }
 
       function revealMainPage() {
@@ -1293,10 +1071,10 @@
           pageStage.classList.remove('stage-hidden');
           setTimeout(() => {
             if (!transitionVeil.classList.contains('visible')) {
-              stopPhysicsGlyph();
+              stopLoaderProgress();
             }
-          }, 480);
-        }, 120);
+          }, 420);
+        }, 100);
       }
 
       function inferRouteLabel(urlStr, explicitLabel) {
@@ -1304,43 +1082,43 @@
         try {
           const parsed = new URL(urlStr, window.location.origin);
           if (parsed.hash.toLowerCase() === '#publications') {
-            return 'OPENING PUBLICATIONS';
+            return 'PUBLICATIONS';
           }
           const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
-          if (!clean) return 'LOADING LANDING PAGE';
+          if (!clean) return 'LOADING';
           const map = {
-            home: 'ENTERING HOME',
-            cv: 'OPENING CURRICULUM VITAE',
-            research: 'OPENING RESEARCH',
-            publications: 'OPENING PUBLICATIONS',
-            open_board: 'OPENING OPEN_BOARD',
-            resources: 'OPENING PHYSICS RESOURCES',
-            courses: 'OPENING COURSEWORK',
-            blog: 'OPENING ESSAYS',
-            gallery: 'OPENING GALLERY',
-            reading: 'OPENING READING SHELF',
-            contact: 'OPENING CORRESPONDENCE'
+            home: 'HOME',
+            cv: 'CURRICULUM VITAE',
+            research: 'RESEARCH',
+            publications: 'PUBLICATIONS',
+            open_board: 'OPEN_BOARD',
+            resources: 'RESOURCES',
+            courses: 'COURSEWORK',
+            blog: 'BLOG',
+            gallery: 'GALLERY',
+            reading: 'READING',
+            contact: 'CONTACT'
           };
           const firstSeg = clean.split('/')[0].toLowerCase();
-          return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
+          return map[firstSeg] || firstSeg.replace(/[-_]/g, ' ').toUpperCase();
         } catch (e) {
-          return 'TRANSITIONING';
+          return 'LOADING';
         }
       }
 
       function navigateWithTransition(href, explicitLabel, subText) {
         if (isNavigatingOut || !href) return;
         isNavigatingOut = true;
-        const dwell = prefersReducedMotion() ? 320 : 1220;
-        showIntermediaryPage(inferRouteLabel(href, explicitLabel), subText || 'Quantum Condensed Matter', dwell);
+        const dwell = prefersReducedMotion() ? 220 : 620;
+        showIntermediaryPage(inferRouteLabel(href, explicitLabel), subText || 'Samriddha Ganguly', dwell);
         navTimer = setTimeout(() => {
           window.location.href = href;
         }, dwell);
       }
 
-      const initialDwell = prefersReducedMotion() ? 450 : 1650;
+      const initialDwell = prefersReducedMotion() ? 300 : 850;
       const initialStart = performance.now();
-      startPhysicsGlyph(initialDwell);
+      startLoaderProgress(initialDwell);
 
       document.addEventListener('click', (e) => {
         if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -1367,8 +1145,8 @@
         }
         if (ev.persisted) {
           isNavigatingOut = false;
-          const returnDwell = prefersReducedMotion() ? 220 : 720;
-          showIntermediaryPage('RETURNING TO LANDING', 'Samriddha Ganguly', returnDwell);
+          const returnDwell = prefersReducedMotion() ? 180 : 480;
+          showIntermediaryPage('RETURNING', 'Samriddha Ganguly', returnDwell);
           setTimeout(() => {
             if (!isNavigatingOut) revealMainPage();
           }, returnDwell);
@@ -1376,8 +1154,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         3. PROCEDURAL MOON HAZE FILM GRAIN BACKDROP (5% LIGHTNESS FILM GRAIN)
-            Palette: #3A404E (0%) -> #A19D9B (25%) -> #E2D6C7 (50%) -> #747683 (75%) -> #232636 (100%)
+         3. PROCEDURAL FILM GRAIN BACKDROP (DARK: OBSIDIAN/GRAPHITE, LIGHT: MOON HAZE)
          ----------------------------------------------------------------------- */
       const textureCanvas = document.getElementById('texture-backdrop');
 
@@ -1396,25 +1173,21 @@
         const data = img.data;
 
         const isLight = themeKey === 'light';
-        // Fine photographic film grain (~5% lightness modulation)
         for (let y = 0; y < size; y++) {
           for (let x = 0; x < size; x++) {
             const idx = (y * size + x) * 4;
-            // Triangular-distributed grain (sum of two uniform hashes) for authentic analog film look
             const g = (hash2D(x * 1.17 + 13.4, y * 1.63 + 27.9) + hash2D(x * 2.41 + 71.2, y * 1.29 + 5.7)) * 0.5;
-            const delta = (g - 0.5) * 2; // -1 to +1
+            const delta = (g - 0.5) * 2;
 
             if (delta >= 0) {
-              // Subtle lunar highlight grain (#E2D6C7 / #F3EDE5)
-              data[idx] = isLight ? 248 : 232;
-              data[idx + 1] = isLight ? 242 : 222;
-              data[idx + 2] = isLight ? 234 : 210;
-              data[idx + 3] = Math.round(delta * (isLight ? 22 : 26));
+              data[idx] = isLight ? 248 : 216;
+              data[idx + 1] = isLight ? 242 : 208;
+              data[idx + 2] = isLight ? 234 : 191;
+              data[idx + 3] = Math.round(delta * (isLight ? 22 : 24));
             } else {
-              // Subtle shadow grain (#232636 / #3A404E)
-              data[idx] = 35;
-              data[idx + 1] = 38;
-              data[idx + 2] = 54;
+              data[idx] = isLight ? 35 : 23;
+              data[idx + 1] = isLight ? 38 : 27;
+              data[idx + 2] = isLight ? 54 : 26;
               data[idx + 3] = Math.round(-delta * (isLight ? 24 : 30));
             }
           }
@@ -1441,29 +1214,26 @@
         }
 
         if (themeKey === 'dark') {
-          // Dark Moon Haze: deep midnight slate (#232636 -> #3A404E -> #747683) with soft lunar haze bloom
           const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
-          baseGrad.addColorStop(0.0,  '#2d3242');
-          baseGrad.addColorStop(0.28, '#3a404e');
-          baseGrad.addColorStop(0.54, '#4e5261');
-          baseGrad.addColorStop(0.80, '#2f3344');
-          baseGrad.addColorStop(1.0,  '#232636');
+          baseGrad.addColorStop(0.0,  '#202725');
+          baseGrad.addColorStop(0.28, '#29332F');
+          baseGrad.addColorStop(0.56, '#1E2422');
+          baseGrad.addColorStop(0.82, '#1A1F1E');
+          baseGrad.addColorStop(1.0,  '#171B1A');
           ctx.fillStyle = baseGrad;
           ctx.fillRect(0, 0, w, h);
 
-          // Soft moonlit ivory atmospheric veil echoing the 50% #E2D6C7 band in Moon Haze
-          const moonSheen = ctx.createRadialGradient(
+          const ambientSheen = ctx.createRadialGradient(
             w * 0.68, h * 0.46, 10,
             w * 0.62, h * 0.48, Math.max(w, h) * 0.72
           );
-          moonSheen.addColorStop(0.0,  'rgba(226, 214, 199, 0.24)');
-          moonSheen.addColorStop(0.32, 'rgba(161, 157, 155, 0.16)');
-          moonSheen.addColorStop(0.65, 'rgba(116, 118, 131, 0.08)');
-          moonSheen.addColorStop(1.0,  'rgba(35, 38, 54, 0)');
-          ctx.fillStyle = moonSheen;
+          ambientSheen.addColorStop(0.0,  'rgba(155, 185, 169, 0.14)');
+          ambientSheen.addColorStop(0.36, 'rgba(83, 103, 94, 0.1)');
+          ambientSheen.addColorStop(0.68, 'rgba(119, 107, 84, 0.06)');
+          ambientSheen.addColorStop(1.0,  'rgba(23, 27, 26, 0)');
+          ctx.fillStyle = ambientSheen;
           ctx.fillRect(0, 0, w, h);
         } else {
-          // Light Moon Haze: moonlit ivory (#E2D6C7) framed by warm silver (#A19D9B) & cool slate haze (#747683)
           const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
           baseGrad.addColorStop(0.0,  '#b5b2b0');
           baseGrad.addColorStop(0.24, '#cfc6ba');
@@ -1473,7 +1243,6 @@
           ctx.fillStyle = baseGrad;
           ctx.fillRect(0, 0, w, h);
 
-          // Luminous lunar mist highlight across the center-right
           const moonGlow = ctx.createRadialGradient(
             w * 0.62, h * 0.46, 16,
             w * 0.56, h * 0.48, Math.max(w, h) * 0.76
@@ -1485,7 +1254,6 @@
           ctx.fillRect(0, 0, w, h);
         }
 
-        // Composite subtle 5%-lightness photographic film grain evenly across the canvas
         const pat = ctx.createPattern(grainTileCache[themeKey], 'repeat');
         if (pat) {
           ctx.save();
@@ -1614,10 +1382,10 @@
             {
               label: 'News',
               html: `
-                <div class="space-y-2 text-[14px]">
+                <div class="space-y-2 text-[13.5px]">
                   <div class="p-3 rounded-[5px] bg-card border border-soft">
                     <div class="font-mono-ed text-[9.5px] text-accent">DEC 2026</div>
-                    <p class="text-muted mt-1">Presenting a poster on <em class="text-main">Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</em> at GDR 2426 Physique Quantique Mésoscopique in Aussois, France.</p>
+                    <p class="text-muted mt-1">Presenting a poster on <span class="text-main font-medium">Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</span> at GDR 2426 Physique Quantique Mésoscopique in Aussois, France.</p>
                   </div>
                   <div class="p-3 rounded-[5px] bg-card border border-soft">
                     <div class="font-mono-ed text-[9.5px] text-accent">MAY 2026</div>
@@ -1637,13 +1405,13 @@
                   <div>
                     <div class="font-mono-ed text-[9.5px] text-accent uppercase tracking-widest mb-1.5">Experimental</div>
                     <div class="flex flex-wrap gap-1.5">
-                      ${['CVT Growth', 'SQUID / MPMS3', 'PPMS', 'AFM', 'XRD Rietveld', 'Raman'].map(s => `<span class="px-2.5 py-1 rounded-[4px] bg-card border border-soft text-[12.5px] text-main">${s}</span>`).join('')}
+                      ${['CVT Growth', 'SQUID / MPMS3', 'PPMS', 'AFM', 'XRD Rietveld', 'Raman'].map(s => `<span class="px-2.5 py-1 rounded-[4px] bg-card border border-soft text-[12px] text-main">${s}</span>`).join('')}
                     </div>
                   </div>
                   <div>
                     <div class="font-mono-ed text-[9.5px] text-accent uppercase tracking-widest mb-1.5">Theory &amp; Compute</div>
                     <div class="flex flex-wrap gap-1.5">
-                      ${['Eilenberger-Usadel', 'Lawrence-Doniach', 'Exact Diag.', 'Monte Carlo', 'Python / QuTiP', 'Mathematica', 'SystemVerilog'].map(s => `<span class="px-2.5 py-1 rounded-[4px] bg-card border border-soft text-[12.5px] text-main">${s}</span>`).join('')}
+                      ${['Eilenberger-Usadel', 'Lawrence-Doniach', 'Exact Diag.', 'Monte Carlo', 'Python / QuTiP', 'Mathematica', 'SystemVerilog'].map(s => `<span class="px-2.5 py-1 rounded-[4px] bg-card border border-soft text-[12px] text-main">${s}</span>`).join('')}
                     </div>
                   </div>
                 </div>
@@ -1667,13 +1435,13 @@
                 <div class="space-y-2.5">
                   <div class="p-3 rounded-[5px] bg-card border border-soft">
                     <div class="font-mono-ed text-[9.5px] text-accent">MISFIT HETEROSTRUCTURE</div>
-                    <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">(PbS)<sub>1.13</sub>TaS<sub>2</sub></div>
-                    <p class="text-[13.5px] text-muted mt-1">Charge transfer, anisotropic upper critical fields, and weak interlayer Josephson coupling between PbS and TaS<sub>2</sub> sheets.</p>
+                    <div class="font-serif-ed text-[18px] font-medium text-main mt-0.5">(PbS)<sub>1.13</sub>TaS<sub>2</sub></div>
+                    <p class="text-[13px] text-muted mt-1">Charge transfer, anisotropic upper critical fields, and weak interlayer Josephson coupling between PbS and TaS<sub>2</sub> sheets.</p>
                   </div>
                   <div class="p-3 rounded-[5px] bg-card border border-soft">
                     <div class="font-mono-ed text-[9.5px] text-accent">CHIRAL MULTILAYER TMD</div>
-                    <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">4Hb-TaS<sub>2</sub> &amp; Multilayer Models</div>
-                    <p class="text-[13.5px] text-muted mt-1">Intertwined charge density waves, triplet correlations, Lawrence-Doniach modeling, and nonequilibrium stimulated superconductivity.</p>
+                    <div class="font-serif-ed text-[18px] font-medium text-main mt-0.5">4Hb-TaS<sub>2</sub> &amp; Multilayer Models</div>
+                    <p class="text-[13px] text-muted mt-1">Intertwined charge density waves, triplet correlations, Lawrence-Doniach modeling, and nonequilibrium stimulated superconductivity.</p>
                   </div>
                 </div>
               `
@@ -1684,13 +1452,13 @@
                 <div class="space-y-2.5">
                   <div class="p-3 rounded-[5px] bg-card border border-soft">
                     <div class="font-mono-ed text-[9.5px] text-accent">QUANTUM GEOMETRY</div>
-                    <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">Dirac Nodal-Line Magnons</div>
-                    <p class="text-[13.5px] text-muted mt-1">Symmetry-protected nodal-line magnon crossings and nontrivial topological band structures in layered quantum magnets.</p>
+                    <div class="font-serif-ed text-[18px] font-medium text-main mt-0.5">Dirac Nodal-Line Magnons</div>
+                    <p class="text-[13px] text-muted mt-1">Symmetry-protected nodal-line magnon crossings and nontrivial topological band structures in layered quantum magnets.</p>
                   </div>
                   <div class="p-3 rounded-[5px] bg-card border border-soft">
                     <div class="font-mono-ed text-[9.5px] text-accent">OPEN QUANTUM SYSTEMS</div>
-                    <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">Floquet &amp; Dissipative Regimes</div>
-                    <p class="text-[13.5px] text-muted mt-1">Environmental bath coupling, decoherence of chiral edge modes, and Floquet-induced topological phase transitions.</p>
+                    <div class="font-serif-ed text-[18px] font-medium text-main mt-0.5">Floquet &amp; Dissipative Regimes</div>
+                    <p class="text-[13px] text-muted mt-1">Environmental bath coupling, decoherence of chiral edge modes, and Floquet-induced topological phase transitions.</p>
                   </div>
                 </div>
               `
@@ -1700,8 +1468,8 @@
               html: `
                 <div class="p-3.5 rounded-[5px] bg-card border border-soft">
                   <div class="font-mono-ed text-[9.5px] text-accent">COMPUTATIONAL PHYSICS</div>
-                  <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">Data-Driven &amp; Many-Body Methods</div>
-                  <p class="text-[13.5px] text-muted mt-1.5">Exact diagonalization, Monte Carlo sampling, quasiclassical Green's function solvers, and machine learning for phase identification.</p>
+                  <div class="font-serif-ed text-[18px] font-medium text-main mt-0.5">Data-Driven &amp; Many-Body Methods</div>
+                  <p class="text-[13px] text-muted mt-1.5">Exact diagonalization, Monte Carlo sampling, quasiclassical Green's function solvers, and machine learning for phase identification.</p>
                 </div>
               `
             }
@@ -1725,11 +1493,11 @@
                     <span>J. PHYS.: CONDENS. MATTER 38, 075801</span>
                     <span>2026</span>
                   </div>
-                  <h3 class="font-serif-ed text-[19px] sm:text-[20px] font-medium text-main leading-snug">
+                  <h3 class="font-serif-ed text-[18px] sm:text-[19px] font-medium text-main leading-snug">
                     Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator
                   </h3>
-                  <div class="text-[13.5px] text-muted"><strong class="text-main font-semibold">Samriddha Ganguly</strong></div>
-                  <p class="text-[13.5px] text-muted">Focus Issue on Topological Physics. Studies environmental decoherence and robustness of chiral magnon edge transport.</p>
+                  <div class="text-[13px] text-muted"><strong class="text-main font-semibold">Samriddha Ganguly</strong></div>
+                  <p class="text-[13px] text-muted">Focus Issue on Topological Physics. Studies environmental decoherence and robustness of chiral magnon edge transport.</p>
                   <div class="pt-1">
                     <a href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer" class="ui-btn mag-target is-active px-3 py-1.5 font-mono-ed text-[9.5px] tracking-wider uppercase no-underline" data-mag="3.5">
                       DOI: 10.1088/1361-648X/ae44df &rarr;
@@ -1746,10 +1514,10 @@
                     <span>IEEE SENSORS LETTERS, 10(1)</span>
                     <span>2025</span>
                   </div>
-                  <h3 class="font-serif-ed text-[19px] sm:text-[20px] font-medium text-main leading-snug">
+                  <h3 class="font-serif-ed text-[18px] sm:text-[19px] font-medium text-main leading-snug">
                     A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning
                   </h3>
-                  <div class="text-[13.5px] text-muted">M. Biswas, A. Narayan, D. Ghosh, <strong class="text-main font-semibold">S. Ganguly</strong>, R. Rakshit, C. Bhaumik</div>
+                  <div class="text-[13px] text-muted">M. Biswas, A. Narayan, D. Ghosh, <strong class="text-main font-semibold">S. Ganguly</strong>, R. Rakshit, C. Bhaumik</div>
                   <div class="pt-1">
                     <a href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank" rel="noopener noreferrer" class="ui-btn mag-target is-active px-3 py-1.5 font-mono-ed text-[9.5px] tracking-wider uppercase no-underline" data-mag="3.5">
                       DOI: 10.1109/LSENS.2025.3638602 &rarr;
@@ -1776,24 +1544,24 @@
                 <div class="space-y-2">
                   <a href="/open_board/" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="flex items-center justify-between">
-                      <span class="font-serif-ed text-[17px] font-medium text-main">open_board</span>
+                      <span class="font-serif-ed text-[16px] font-medium text-main">open_board</span>
                       <span class="font-mono-ed text-[9.5px] text-accent">SEMINARS &rarr;</span>
                     </div>
-                    <p class="text-[13px] text-muted mt-0.5">Peer-to-peer student talk series and archive at IISER Bhopal.</p>
+                    <p class="text-[12.5px] text-muted mt-0.5">Peer-to-peer student talk series and archive at IISER Bhopal.</p>
                   </a>
                   <a href="/resources/" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="flex items-center justify-between">
-                      <span class="font-serif-ed text-[17px] font-medium text-main">Physics Resources</span>
+                      <span class="font-serif-ed text-[16px] font-medium text-main">Physics Resources</span>
                       <span class="font-mono-ed text-[9.5px] text-accent">LIBRARY &rarr;</span>
                     </div>
-                    <p class="text-[13px] text-muted mt-0.5">Curated notes, reference guides, and study material.</p>
+                    <p class="text-[12.5px] text-muted mt-0.5">Curated notes, reference guides, and study material.</p>
                   </a>
                   <a href="/courses/" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="flex items-center justify-between">
-                      <span class="font-serif-ed text-[17px] font-medium text-main">Coursework</span>
+                      <span class="font-serif-ed text-[16px] font-medium text-main">Coursework</span>
                       <span class="font-mono-ed text-[9.5px] text-accent">SYLLABI &rarr;</span>
                     </div>
-                    <p class="text-[13px] text-muted mt-0.5">Graduate and undergraduate physics and mathematics courses.</p>
+                    <p class="text-[12.5px] text-muted mt-0.5">Graduate and undergraduate physics and mathematics courses.</p>
                   </a>
                 </div>
               `
@@ -1804,17 +1572,17 @@
                 <div class="grid grid-cols-2 gap-2">
                   <a href="/blog/" class="card-link mag-target p-3 col-span-2" data-mag="2.5">
                     <div class="font-mono-ed text-[9px] text-accent">ESSAYS</div>
-                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Blog &rarr;</div>
+                    <div class="font-serif-ed text-[16px] font-medium text-main mt-0.5">Blog &rarr;</div>
                     <p class="text-[12.5px] text-muted mt-0.5">Condensed matter, Nambu formalism, and quantum systems.</p>
                   </a>
                   <a href="/gallery/" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="font-mono-ed text-[9px] text-accent">PHOTOS</div>
-                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Gallery &rarr;</div>
+                    <div class="font-serif-ed text-[16px] font-medium text-main mt-0.5">Gallery &rarr;</div>
                     <p class="text-[12.5px] text-muted mt-0.5">Visits, talks, and campus life.</p>
                   </a>
                   <a href="/reading/" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="font-mono-ed text-[9px] text-accent">SHELF</div>
-                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Reading &rarr;</div>
+                    <div class="font-serif-ed text-[16px] font-medium text-main mt-0.5">Reading &rarr;</div>
                     <p class="text-[12.5px] text-muted mt-0.5">Literature and interests.</p>
                   </a>
                 </div>
@@ -1835,7 +1603,7 @@
             {
               label: 'Channels',
               html: `
-                <p class="text-[13.5px] text-muted">Open to discussions on research in condensed matter physics, collaborations, and invited talks.</p>
+                <p class="text-[13px] text-muted">Open to discussions on research in condensed matter physics, collaborations, and invited talks.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <a href="mailto:samriddha22@iiserb.ac.in" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="font-mono-ed text-[9px] text-accent">EMAIL</div>
@@ -1843,7 +1611,7 @@
                   </a>
                   <a href="https://scholar.google.com/citations?user=A7Ec0RYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="font-mono-ed text-[9px] text-accent">GOOGLE SCHOLAR</div>
-                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Citations &rarr;</div>
+                    <div class="font-serif-ed text-[16px] font-medium text-main mt-0.5">Citations &rarr;</div>
                   </a>
                   <a href="https://github.com/samriddhaganguly" target="_blank" rel="noopener noreferrer" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="font-mono-ed text-[9px] text-accent">GITHUB</div>
@@ -1851,7 +1619,7 @@
                   </a>
                   <a href="https://www.linkedin.com/in/samriddha-ganguly-3360bb16a/" target="_blank" rel="noopener noreferrer" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="font-mono-ed text-[9px] text-accent">LINKEDIN</div>
-                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Profile &rarr;</div>
+                    <div class="font-serif-ed text-[16px] font-medium text-main mt-0.5">Profile &rarr;</div>
                   </a>
                 </div>
               `
@@ -1883,7 +1651,7 @@
       ];
 
       /* -----------------------------------------------------------------------
-         6. DUAL THREE.JS SCENES (CLEAN STAGE: NO FLOOR GRID, ORBITS OR SPECKS)
+         6. DUAL THREE.JS SCENES (REFINED LIGHTING, VISIBILITY & THEME SYNC)
          ----------------------------------------------------------------------- */
       const bgContainer = document.getElementById('webgl-bg');
       const fgContainer = document.getElementById('webgl-fg');
@@ -1902,26 +1670,31 @@
       bgRenderer.setPixelRatio(dpr);
       bgRenderer.setSize(window.innerWidth, window.innerHeight);
       bgRenderer.setClearColor(0x000000, 0);
+      bgRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      bgRenderer.toneMappingExposure = 1.08;
       bgContainer.appendChild(bgRenderer.domElement);
 
       const fgRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
       fgRenderer.setPixelRatio(dpr);
       fgRenderer.setSize(window.innerWidth, window.innerHeight);
       fgRenderer.setClearColor(0x000000, 0);
+      fgRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      fgRenderer.toneMappingExposure = 1.08;
       fgRenderer.clear();
       fgContainer.style.visibility = 'hidden';
       fgContainer.appendChild(fgRenderer.domElement);
 
       function addStudioLights(targetScene) {
-        const hemi = new THREE.HemisphereLight(0xf3ede5, 0x232636, 1.18);
-        const key = new THREE.DirectionalLight(0xf6f0e8, 1.08);
+        const t = THEMES[currentThemeKey];
+        const hemi = new THREE.HemisphereLight(t.hemiSky, t.hemiGround, t.hemiIntensity);
+        const key = new THREE.DirectionalLight(t.keyColor, t.keyIntensity);
         key.position.set(11, 18, 15);
-        const fill = new THREE.DirectionalLight(THEMES[currentThemeKey].accentHex, 0.56);
+        const fill = new THREE.DirectionalLight(t.accentHex, t.fillIntensity);
         fill.position.set(-12, -8, 10);
-        const rim = new THREE.DirectionalLight(THEMES[currentThemeKey].primaryHex, 0.92);
+        const rim = new THREE.DirectionalLight(t.primaryHex, t.rimIntensity);
         rim.position.set(-13, 8, -14);
         targetScene.add(hemi, key, fill, rim);
-        return { fill, rim };
+        return { hemi, key, fill, rim };
       }
 
       const bgLights = addStudioLights(bgScene);
@@ -1935,22 +1708,26 @@
         return theme.accentHex;
       }
 
-      function makeLineMat(role = 'primary', opacity = 0.84) {
+      function makeLineMat(role = 'primary', opacity = 0.86) {
         const mat = new THREE.LineBasicMaterial({
           color: getRoleColor(role),
           transparent: true,
           opacity,
           depthWrite: false
         });
-        materialRegistry.push({ mat, role, kind: 'line' });
+        materialRegistry.push({ mat, role, kind: 'line', baseOpacity: opacity });
         return mat;
       }
 
       function makeGlassMat(role = 'primary', opacity = 0.28) {
+        const t = THEMES[currentThemeKey];
+        const col = getRoleColor(role, t);
         const mat = new THREE.MeshPhysicalMaterial({
-          color: getRoleColor(role),
+          color: col,
+          emissive: col,
+          emissiveIntensity: t.emissiveIntensity * 0.65,
           roughness: 0.16,
-          metalness: 0.18,
+          metalness: 0.22,
           clearcoat: 0.92,
           clearcoatRoughness: 0.12,
           transparent: true,
@@ -1958,25 +1735,29 @@
           side: THREE.DoubleSide,
           depthWrite: false
         });
-        materialRegistry.push({ mat, role, kind: 'glass' });
+        materialRegistry.push({ mat, role, kind: 'glass', baseOpacity: opacity });
         return mat;
       }
 
       function makeSolidMat(role = 'primary', opacity = 0.96) {
+        const t = THEMES[currentThemeKey];
+        const col = getRoleColor(role, t);
         const mat = new THREE.MeshPhysicalMaterial({
-          color: getRoleColor(role),
-          roughness: 0.22,
-          metalness: 0.48,
-          clearcoat: 0.8,
-          clearcoatRoughness: 0.15,
+          color: col,
+          emissive: col,
+          emissiveIntensity: t.emissiveIntensity,
+          roughness: 0.24,
+          metalness: 0.44,
+          clearcoat: 0.82,
+          clearcoatRoughness: 0.14,
           transparent: opacity < 1,
           opacity
         });
-        materialRegistry.push({ mat, role, kind: 'solid' });
+        materialRegistry.push({ mat, role, kind: 'solid', baseOpacity: opacity });
         return mat;
       }
 
-      function makeCircleLoop(radius, segments = 96, role = 'primary', opacity = 0.82) {
+      function makeCircleLoop(radius, segments = 96, role = 'primary', opacity = 0.84) {
         const pts = [];
         for (let i = 0; i <= segments; i++) {
           const a = (i / segments) * Math.PI * 2;
@@ -1985,13 +1766,13 @@
         return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), makeLineMat(role, opacity));
       }
 
-      function makeTubeRing(radius, tubeRadius = 0.014, radialSegs = 12, tubularSegs = 96, role = 'primary', opacity = 0.9) {
+      function makeTubeRing(radius, tubeRadius = 0.015, radialSegs = 12, tubularSegs = 96, role = 'primary', opacity = 0.92) {
         const geo = new THREE.TorusGeometry(radius, tubeRadius, radialSegs, tubularSegs);
         geo.rotateX(Math.PI / 2);
         return new THREE.Mesh(geo, makeSolidMat(role, opacity));
       }
 
-      function makeStrut(pA, pB, radius = 0.013, role = 'secondary', opacity = 0.74) {
+      function makeStrut(pA, pB, radius = 0.014, role = 'secondary', opacity = 0.78) {
         const dir = new THREE.Vector3().subVectors(pB, pA);
         const len = dir.length();
         const geo = new THREE.CylinderGeometry(radius, radius, len, 10, 1);
@@ -2012,18 +1793,18 @@
 
       const corePearl = new THREE.Mesh(new THREE.SphereGeometry(0.36, 32, 32), makeSolidMat('accent', 0.98));
       const coreOctGeo = new THREE.OctahedronGeometry(0.76, 0);
-      const coreOctFill = new THREE.Mesh(coreOctGeo, makeGlassMat('primary', 0.3));
-      const coreOctEdges = new THREE.LineSegments(new THREE.EdgesGeometry(coreOctGeo), makeLineMat('accent', 0.92));
+      const coreOctFill = new THREE.Mesh(coreOctGeo, makeGlassMat('primary', 0.32));
+      const coreOctEdges = new THREE.LineSegments(new THREE.EdgesGeometry(coreOctGeo), makeLineMat('accent', 0.94));
       coreGroup.add(corePearl, coreOctFill, coreOctEdges);
 
-      const gRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.021, 14, 112), makeSolidMat('primary', 0.92));
+      const gRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.022, 14, 112), makeSolidMat('primary', 0.94));
       gRing1.rotation.x = Math.PI / 2.4;
 
-      const gRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.017, 14, 112), makeSolidMat('secondary', 0.86));
+      const gRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.018, 14, 112), makeSolidMat('secondary', 0.9));
       gRing2.rotation.y = Math.PI / 3;
       gRing2.rotation.x = -Math.PI / 4;
 
-      const gRing3 = new THREE.Mesh(new THREE.TorusGeometry(2.04, 0.013, 12, 112), makeSolidMat('accent', 0.66));
+      const gRing3 = new THREE.Mesh(new THREE.TorusGeometry(2.04, 0.014, 12, 112), makeSolidMat('accent', 0.72));
       gRing3.rotation.z = Math.PI / 6;
 
       const coreHitMesh = new THREE.Mesh(
@@ -2035,7 +1816,7 @@
       raycastTargets.push(coreHitMesh);
 
       /* -----------------------------------------------------------------------
-         8. FIVE ARCHITECTURAL 3D SCULPTURES (CLEAN FLOATING OBJECTS)
+         8. FIVE ARCHITECTURAL 3D SCULPTURES
          ----------------------------------------------------------------------- */
       const ORBIT_RADIUS = 5.65;
       const moduleObjects = [];
@@ -2055,7 +1836,7 @@
         const parts = [];
 
         if (index === 0) {
-          // 01 PROFILE: Sculpted Torus-Knot + Solid Tubular Spine + Machined Gyro Hoops
+          // 01 PROFILE: Torus-Knot + Tubular Spine + Gyro Hoops
           const knotGeo = new THREE.TorusKnotGeometry(0.62, 0.145, 220, 32, 2, 3);
           const knotMesh = new THREE.Mesh(knotGeo, makeGlassMat('primary', 0.38));
           parts.push(registerPart(container, knotMesh, { hover: [0, 0.08, 0] }));
@@ -2068,14 +1849,14 @@
             }
           }
           const spineTube = new THREE.Mesh(
-            new THREE.TubeGeometry(new KnotCurve(), 180, 0.022, 12, true),
+            new THREE.TubeGeometry(new KnotCurve(), 180, 0.023, 12, true),
             makeSolidMat('accent', 0.96)
           );
           parts.push(registerPart(container, spineTube, { hover: [0, 0.08, 0], explode: [0, 0, 0.32] }));
 
           const hoop1Group = new THREE.Group();
           hoop1Group.rotation.x = Math.PI / 2.25;
-          hoop1Group.add(new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.02, 14, 112), makeSolidMat('secondary', 0.9)));
+          hoop1Group.add(new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.021, 14, 112), makeSolidMat('secondary', 0.92)));
           const satGeo = new THREE.SphereGeometry(0.068, 20, 20);
           const satA = new THREE.Mesh(satGeo, makeSolidMat('primary', 0.98));
           satA.position.set(1.16, 0, 0);
@@ -2084,12 +1865,12 @@
           hoop1Group.add(satA, satB);
           parts.push(registerPart(container, hoop1Group, { hover: [0, 0.18, 0], focus: [0, 0.12, 0], explode: [0, 0.66, 0.14] }));
 
-          const hoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.014, 12, 112), makeSolidMat('primary', 0.76));
+          const hoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.015, 12, 112), makeSolidMat('primary', 0.82));
           hoop2.rotation.set(-Math.PI / 3, Math.PI / 4, 0);
           parts.push(registerPart(container, hoop2, { hover: [0, -0.16, 0], focus: [0, -0.12, 0], explode: [0, -0.66, -0.14] }));
 
         } else if (index === 1) {
-          // 02 RESEARCH: Precision van der Waals Layered Hexagonal Crystal Heterostructure
+          // 02 RESEARCH: Layered Hexagonal Crystal Heterostructure
           const layerYs = [-0.62, 0, 0.62];
           layerYs.forEach((ly, li) => {
             const layerGroup = new THREE.Group();
@@ -2097,10 +1878,10 @@
             const role = li === 1 ? 'secondary' : 'primary';
 
             const hexGeo = new THREE.CylinderGeometry(0.98, 0.98, 0.048, 6, 1);
-            layerGroup.add(new THREE.Mesh(hexGeo, makeGlassMat(role, 0.28)));
-            layerGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(hexGeo), makeLineMat(role, 0.92)));
+            layerGroup.add(new THREE.Mesh(hexGeo, makeGlassMat(role, 0.3)));
+            layerGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(hexGeo), makeLineMat(role, 0.94)));
 
-            const innerHex = makeCircleLoop(0.48, 6, role, 0.6);
+            const innerHex = makeCircleLoop(0.48, 6, role, 0.68);
             innerHex.rotation.y = Math.PI / 6;
             layerGroup.add(innerHex);
 
@@ -2115,7 +1896,7 @@
               const atom = new THREE.Mesh(atomGeo, atomMat);
               atom.position.set(vx, 0, vz);
               layerGroup.add(atom);
-              layerGroup.add(makeStrut(new THREE.Vector3(0, 0, 0), new THREE.Vector3(vx, 0, vz), 0.011, role, 0.6));
+              layerGroup.add(makeStrut(new THREE.Vector3(0, 0, 0), new THREE.Vector3(vx, 0, vz), 0.012, role, 0.68));
             }
 
             const dir = li - 1;
@@ -2133,27 +1914,27 @@
             parts.push(registerPart(container, makeStrut(
               new THREE.Vector3(vx, -0.62, vz),
               new THREE.Vector3(vx, 0.62, vz),
-              0.012,
+              0.013,
               'secondary',
-              0.56
+              0.64
             )));
           }
 
         } else if (index === 2) {
-          // 03 PUBLICATIONS: Precision Topological Dirac Dispersion Cones
+          // 03 PUBLICATIONS: Topological Dirac Dispersion Cones
           const buildDiracHalf = (sign, role) => {
             const halfGroup = new THREE.Group();
             const maxH = 0.96;
             const maxR = 0.84;
 
-            const veil = new THREE.Mesh(new THREE.ConeGeometry(maxR, maxH, 72, 1, true), makeGlassMat(role, 0.22));
+            const veil = new THREE.Mesh(new THREE.ConeGeometry(maxR, maxH, 72, 1, true), makeGlassMat(role, 0.25));
             if (sign > 0) veil.rotation.x = Math.PI;
             veil.position.y = sign * (maxH * 0.5);
             halfGroup.add(veil);
 
             [0.28, 0.52, 0.76, 1.0].forEach((f, fi) => {
-              const tubeR = fi === 3 ? 0.018 : 0.011;
-              const ring = makeTubeRing(maxR * f, tubeR, 12, 96, role, fi === 3 ? 0.94 : 0.72);
+              const tubeR = fi === 3 ? 0.019 : 0.012;
+              const ring = makeTubeRing(maxR * f, tubeR, 12, 96, role, fi === 3 ? 0.96 : 0.78);
               ring.position.y = sign * (maxH * f);
               halfGroup.add(ring);
             });
@@ -2163,9 +1944,9 @@
               halfGroup.add(makeStrut(
                 new THREE.Vector3(0, 0, 0),
                 new THREE.Vector3(Math.cos(a) * maxR, sign * maxH, Math.sin(a) * maxR),
-                0.01,
+                0.011,
                 role,
-                0.62
+                0.68
               ));
             }
             return halfGroup;
@@ -2176,7 +1957,7 @@
 
           parts.push(registerPart(container, new THREE.Mesh(new THREE.SphereGeometry(0.115, 28, 28), makeSolidMat('accent', 0.98))));
 
-          const fermiRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.017, 14, 112), makeSolidMat('primary', 0.9));
+          const fermiRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.018, 14, 112), makeSolidMat('primary', 0.92));
           fermiRing.rotation.x = Math.PI / 2;
           parts.push(registerPart(container, fermiRing, { explode: [0, 0, 0.45] }));
 
@@ -2184,9 +1965,9 @@
           // 04 ARCHIVE: Faceted Brillouin-Zone Polyhedron + Orbital Nodes
           const dodecaGeo = new THREE.DodecahedronGeometry(0.84, 0);
           const hullGroup = new THREE.Group();
-          hullGroup.add(new THREE.Mesh(dodecaGeo, makeGlassMat('primary', 0.26)));
-          hullGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(dodecaGeo), makeLineMat('primary', 0.92)));
-          hullGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), makeSolidMat('secondary', 0.8)));
+          hullGroup.add(new THREE.Mesh(dodecaGeo, makeGlassMat('primary', 0.28)));
+          hullGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(dodecaGeo), makeLineMat('primary', 0.94)));
+          hullGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), makeSolidMat('secondary', 0.86)));
           parts.push(registerPart(container, hullGroup));
 
           const coords = [
@@ -2194,14 +1975,14 @@
             [-0.44, -0.7, -0.74], [0.68, 0.4, -0.78], [-0.72, 0.72, -0.36]
           ];
           const nodeGeo = new THREE.SphereGeometry(0.105, 24, 24);
-          const ringGeo = new THREE.TorusGeometry(0.155, 0.011, 10, 48);
+          const ringGeo = new THREE.TorusGeometry(0.155, 0.012, 10, 48);
 
           coords.forEach((c, ni) => {
             const nodeGroup = new THREE.Group();
             nodeGroup.position.set(...c);
             const role = ni % 2 === 0 ? 'primary' : 'secondary';
             nodeGroup.add(new THREE.Mesh(nodeGeo, makeSolidMat(role, 0.98)));
-            const collar = new THREE.Mesh(ringGeo, makeSolidMat('accent', 0.84));
+            const collar = new THREE.Mesh(ringGeo, makeSolidMat('accent', 0.88));
             collar.lookAt(0, 0, 0);
             nodeGroup.add(collar);
 
@@ -2215,9 +1996,9 @@
             parts.push(registerPart(container, makeStrut(
               new THREE.Vector3(0, 0, 0),
               new THREE.Vector3(...c),
-              0.012,
+              0.013,
               'secondary',
-              0.58
+              0.66
             )));
           });
 
@@ -2225,24 +2006,24 @@
           // 05 CONTACT: Geodesic Armillary Globe + Bhopal-to-Grenoble Signal Arc
           const globeGroup = new THREE.Group();
           const R = 0.88;
-          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.96, 48, 36), makeGlassMat('primary', 0.22)));
+          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.96, 48, 36), makeGlassMat('primary', 0.24)));
 
           [-0.58, -0.29, 0, 0.29, 0.58].forEach((latY, li) => {
             const rLat = Math.sqrt(Math.max(0.01, R * R - latY * latY));
             const isEq = li === 2;
-            const latTube = makeTubeRing(rLat, isEq ? 0.015 : 0.009, 10, 96, isEq ? 'primary' : 'secondary', isEq ? 0.9 : 0.56);
+            const latTube = makeTubeRing(rLat, isEq ? 0.016 : 0.01, 10, 96, isEq ? 'primary' : 'secondary', isEq ? 0.92 : 0.64);
             latTube.position.y = latY;
             globeGroup.add(latTube);
           });
 
           for (let m = 0; m < 6; m++) {
-            const mer = new THREE.Mesh(new THREE.TorusGeometry(R, 0.009, 10, 96), makeSolidMat('primary', 0.56));
+            const mer = new THREE.Mesh(new THREE.TorusGeometry(R, 0.01, 10, 96), makeSolidMat('primary', 0.64));
             mer.rotation.y = (m / 6) * Math.PI;
             globeGroup.add(mer);
           }
           parts.push(registerPart(container, globeGroup));
 
-          const eqOrbit = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.015, 12, 112), makeSolidMat('secondary', 0.8));
+          const eqOrbit = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.016, 12, 112), makeSolidMat('secondary', 0.86));
           eqOrbit.rotation.x = Math.PI / 2.25;
           parts.push(registerPart(container, eqOrbit, { hover: [0, 0.15, 0], explode: [0, 0.62, 0] }));
 
@@ -2251,7 +2032,7 @@
           const midArc = new THREE.Vector3(0.06, 1.24, 0.96);
           signalCurveRef = new THREE.QuadraticBezierCurve3(pBhopal, midArc, pGrenoble);
           const arcTube = new THREE.Mesh(
-            new THREE.TubeGeometry(signalCurveRef, 64, 0.016, 12, false),
+            new THREE.TubeGeometry(signalCurveRef, 64, 0.017, 12, false),
             makeSolidMat('accent', 0.96)
           );
           parts.push(registerPart(container, arcTube, { hover: [0, 0.12, 0.1], explode: [0, 0.42, 0.36] }));
@@ -2260,7 +2041,7 @@
             const bGroup = new THREE.Group();
             bGroup.position.copy(pos);
             bGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.088, 24, 24), makeSolidMat(role, 0.98)));
-            const halo = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.01, 10, 48), makeSolidMat('accent', 0.88));
+            const halo = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.011, 10, 48), makeSolidMat('accent', 0.9));
             halo.lookAt(pos.clone().multiplyScalar(2));
             bGroup.add(halo);
             parts.push(registerPart(container, bGroup, { explode: explodeVec }));
@@ -2327,7 +2108,7 @@
         tag.type = 'button';
         tag.className = 'projected-tag mag-target text-left';
         tag.dataset.mag = '4';
-        tag.innerHTML = `<span class="font-mono-ed text-[9px] sm:text-[9.5px] text-accent mr-1 sm:mr-1.5">${mod.code}</span><span class="font-serif-ed text-[13px] sm:text-[14px] font-medium tracking-wide text-main">${mod.name}</span>`;
+        tag.innerHTML = `<span class="font-mono-ed text-[9px] sm:text-[9.5px] text-accent mr-1 sm:mr-1.5">${mod.code}</span><span class="font-serif-ed text-[13px] sm:text-[13.5px] font-medium tracking-wide text-main">${mod.name}</span>`;
         tag.addEventListener('mouseenter', () => setHovered(idx));
         tag.addEventListener('mouseleave', () => setHovered(-1));
         tag.addEventListener('click', () => focusModule(idx));
@@ -2433,7 +2214,7 @@
         if (isNavigatingOut) return;
         setHovered(-1);
         setCoreHovered(false);
-        navigateWithTransition('/home/', 'ENTERING HOME', 'Portfolio');
+        navigateWithTransition('/home/', 'HOME', 'Samriddha Ganguly');
       }
 
       function isolateInForeground(idx) {
@@ -2703,6 +2484,18 @@
       const themeBtn = document.getElementById('theme-btn');
       const themeLabel = document.getElementById('theme-label');
 
+      function updateLightRig(rig, t) {
+        rig.hemi.color.setHex(t.hemiSky);
+        rig.hemi.groundColor.setHex(t.hemiGround);
+        rig.hemi.intensity = t.hemiIntensity;
+        rig.key.color.setHex(t.keyColor);
+        rig.key.intensity = t.keyIntensity;
+        rig.fill.color.setHex(t.accentHex);
+        rig.fill.intensity = t.fillIntensity;
+        rig.rim.color.setHex(t.primaryHex);
+        rig.rim.intensity = t.rimIntensity;
+      }
+
       function applyTheme(key) {
         currentThemeKey = key;
         const t = THEMES[key];
@@ -2712,14 +2505,18 @@
         themeLabel.textContent = t.label;
 
         renderBackdropTexture(key);
-
-        bgLights.rim.color.setHex(t.primaryHex);
-        fgLights.rim.color.setHex(t.primaryHex);
-        bgLights.fill.color.setHex(t.accentHex);
-        fgLights.fill.color.setHex(t.accentHex);
+        updateLightRig(bgLights, t);
+        updateLightRig(fgLights, t);
 
         materialRegistry.forEach(entry => {
-          entry.mat.color.setHex(getRoleColor(entry.role, t));
+          const col = getRoleColor(entry.role, t);
+          entry.mat.color.setHex(col);
+          if (entry.kind === 'solid' || entry.kind === 'glass') {
+            entry.mat.emissive.setHex(col);
+            entry.mat.emissiveIntensity = entry.kind === 'glass'
+              ? t.emissiveIntensity * 0.65
+              : t.emissiveIntensity;
+          }
           entry.mat.needsUpdate = true;
         });
 
@@ -2747,7 +2544,7 @@
       });
 
       window.addEventListener('site-theme-changed', (e) => {
-        const nextKey = e.detail && e.detail.theme === 'light' ? 'light' : 'dark';
+        const nextKey = e.detail && e.detail.theme === 'dark' ? 'dark' : 'light';
         if (nextKey !== currentThemeKey) {
           applyTheme(nextKey);
         }
@@ -2837,7 +2634,7 @@
             anchor = projectToScreen(coreGroup.getWorldPosition(new THREE.Vector3()));
             codeStr = 'PORTAL / HOME';
             titleStr = 'Main Portfolio';
-            descStr = 'Enter the full editorial home page with bio, news, reading shelf, and coursework.';
+            descStr = 'Enter the main home page with bio, news, reading shelf, and coursework.';
             ctaStr = 'Click to enter home';
           } else {
             const modObj = moduleObjects[hoveredIndex];
