@@ -39,19 +39,21 @@
 
   <style>
     /* =========================================================================
-       ATMOSPHERIC DESIGN SYSTEM TOKENS (DARK & LIGHT MODES)
+       DUAL ATMOSPHERIC DESIGN TOKENS
+       Dark Mode  : Deep Charcoal & Warm Amber
+       Light Mode : Warm Autumn Worn Book Page (Aged Parchment, Burnt Sienna, Espresso Ink)
        ========================================================================= */
     :root {
       --bg: #101114;
       --surface: #191B20;
       --surface-elevated: #23252B;
       --border: #34363C;
-      --border-subtle: rgba(233, 227, 216, 0.08);
-      --border-hover: rgba(255, 158, 69, 0.56);
+      --border-subtle: rgba(233, 227, 216, 0.09);
+      --border-hover: rgba(255, 158, 69, 0.58);
 
       --text: #E9E3D8;
       --text-muted: #A49B8E;
-      --text-dim: #756E64;
+      --text-dim: #777066;
 
       --accent: #FF9E45;
       --accent-secondary: #D96B36;
@@ -63,13 +65,13 @@
       --accent-blue-rgb: 100, 134, 185;
 
       /* Smoked Glass & Oxidized Brushed Metal Surfaces */
-      --bg-surface: rgba(25, 27, 32, 0.74);
-      --bg-surface-strong: rgba(25, 27, 32, 0.88);
-      --bg-well: rgba(16, 17, 20, 0.78);
-      --bg-well-hover: rgba(35, 37, 43, 0.9);
-      --bg-well-active: rgba(255, 158, 69, 0.14);
-      --bg-card: rgba(35, 37, 43, 0.54);
-      --blur-tint: rgba(16, 17, 20, 0.58);
+      --bg-surface: rgba(25, 27, 32, 0.76);
+      --bg-surface-strong: rgba(25, 27, 32, 0.9);
+      --bg-well: rgba(16, 17, 20, 0.8);
+      --bg-well-hover: rgba(35, 37, 43, 0.92);
+      --bg-well-active: rgba(255, 158, 69, 0.15);
+      --bg-card: rgba(35, 37, 43, 0.56);
+      --blur-tint: rgba(14, 15, 19, 0.62);
 
       --metal-brush: repeating-linear-gradient(
         0deg,
@@ -87,7 +89,7 @@
 
       /* Intermediary Terminal Surfaces */
       --bg-intermediary: #101114;
-      --intermediary-panel: rgba(25, 27, 32, 0.84);
+      --intermediary-panel: rgba(25, 27, 32, 0.86);
       --intermediary-ink: #E9E3D8;
       --intermediary-sub: #A49B8E;
 
@@ -98,12 +100,12 @@
         0 1px 0 rgba(233, 227, 216, 0.04);
       --well-shadow-hover:
         inset 0 1px 1px rgba(233, 227, 216, 0.12),
-        0 0 0 1px rgba(255, 158, 69, 0.28),
+        0 0 0 1px rgba(255, 158, 69, 0.3),
         0 10px 24px -10px rgba(0, 0, 0, 0.78),
         0 0 18px -6px rgba(255, 158, 69, 0.26);
       --well-shadow-active:
         inset 0 2px 6px rgba(0, 0, 0, 0.78),
-        inset 0 0 0 1px rgba(255, 158, 69, 0.42),
+        inset 0 0 0 1px rgba(255, 158, 69, 0.44),
         0 1px 0 rgba(233, 227, 216, 0.08);
       --dock-shadow:
         inset 0 1px 0 rgba(233, 227, 216, 0.09),
@@ -114,82 +116,91 @@
         inset 0 1px 0 rgba(233, 227, 216, 0.1),
         0 0 0 1px rgba(52, 54, 60, 0.75);
       --panel-top-rule: linear-gradient(90deg, transparent, rgba(217, 107, 54, 0.55) 22%, rgba(255, 158, 69, 0.9) 50%, rgba(99, 201, 208, 0.45) 78%, transparent);
-      --swatch-next: #F4EFE5;
+      --swatch-next: #D8C5A8;
       --title-glow: 0 2px 20px rgba(16, 17, 20, 0.75);
+      --glass-blur: 22px;
     }
 
     [data-theme="light"] {
-      --bg: #F4EFE5;
-      --surface: #EAE2D4;
-      --surface-elevated: #FFF9EF;
-      --border: #D7CBB9;
-      --border-subtle: rgba(40, 37, 31, 0.1);
-      --border-hover: rgba(200, 121, 41, 0.56);
+      /* Warm Autumn Worn Book Page Palette (Low Glare, Rich Contrast) */
+      --bg: #D9C8AE;
+      --surface: #CDB89A;
+      --surface-elevated: #E3D4BC;
+      --border: rgba(68, 48, 30, 0.28);
+      --border-subtle: rgba(68, 48, 30, 0.14);
+      --border-hover: rgba(166, 72, 28, 0.64);
 
-      --text: #28251F;
-      --text-muted: #70685C;
-      --text-dim: #8D8477;
+      --text: #241911;
+      --text-muted: #523E2D;
+      --text-dim: #735B46;
 
-      --accent: #C87929;
-      --accent-secondary: #B95C30;
-      --accent-cyan: #278C96;
-      --accent-blue: #4C6F9E;
-      --accent-rgb: 200, 121, 41;
-      --accent-sec-rgb: 185, 92, 48;
-      --accent-cyan-rgb: 39, 140, 150;
-      --accent-blue-rgb: 76, 111, 158;
+      --accent: #A6481C;            /* Autumn Burnt Sienna */
+      --accent-secondary: #873414;  /* Deep Russet Copper */
+      --accent-cyan: #215D63;       /* Oxidized Patina Teal */
+      --accent-blue: #384E6B;       /* Faded Indigo Ink */
+      --accent-rgb: 166, 72, 28;
+      --accent-sec-rgb: 135, 52, 20;
+      --accent-cyan-rgb: 33, 93, 99;
+      --accent-blue-rgb: 56, 78, 107;
 
-      --bg-surface: rgba(234, 226, 212, 0.76);
-      --bg-surface-strong: rgba(255, 249, 239, 0.88);
-      --bg-well: rgba(234, 226, 212, 0.82);
-      --bg-well-hover: rgba(255, 249, 239, 0.95);
-      --bg-well-active: rgba(200, 121, 41, 0.13);
-      --bg-card: rgba(234, 226, 212, 0.56);
-      --blur-tint: rgba(244, 239, 229, 0.5);
+      /* Warm Tinted Parchment Glass & Aged Brass-Paper Surfaces */
+      --bg-surface: rgba(206, 185, 155, 0.78);
+      --bg-surface-strong: rgba(218, 200, 173, 0.92);
+      --bg-well: rgba(195, 173, 142, 0.76);
+      --bg-well-hover: rgba(224, 208, 184, 0.94);
+      --bg-well-active: rgba(166, 72, 28, 0.16);
+      --bg-card: rgba(193, 171, 141, 0.52);
+      --blur-tint: rgba(168, 144, 114, 0.44);
 
       --metal-brush: repeating-linear-gradient(
         0deg,
-        rgba(40, 37, 31, 0.016) 0px,
-        rgba(40, 37, 31, 0.016) 1px,
+        rgba(46, 31, 19, 0.022) 0px,
+        rgba(46, 31, 19, 0.022) 1px,
         transparent 1px,
         transparent 3px
       );
       --metal-sheen: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.45) 0%,
-        rgba(200, 121, 41, 0.04) 48%,
-        transparent 100%
+        rgba(242, 230, 210, 0.34) 0%,
+        rgba(166, 72, 28, 0.05) 50%,
+        rgba(46, 31, 19, 0.04) 100%
       );
 
-      --bg-intermediary: #F4EFE5;
-      --intermediary-panel: rgba(255, 249, 239, 0.88);
-      --intermediary-ink: #28251F;
-      --intermediary-sub: #70685C;
+      --bg-intermediary: #D4C1A5;
+      --intermediary-panel: rgba(220, 202, 176, 0.9);
+      --intermediary-ink: #241911;
+      --intermediary-sub: #523E2D;
 
       --well-shadow:
-        inset 0 1px 3px rgba(40, 37, 31, 0.14),
-        inset 0 -1px 0 rgba(255, 252, 246, 0.85),
-        0 1px 0 rgba(255, 252, 246, 0.55);
+        inset 0 1px 3px rgba(46, 31, 19, 0.22),
+        inset 0 -1px 0 rgba(244, 234, 218, 0.55),
+        0 1px 0 rgba(244, 234, 218, 0.36);
       --well-shadow-hover:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 0 0 1px rgba(200, 121, 41, 0.3),
-        0 10px 22px -10px rgba(40, 37, 31, 0.2),
-        0 0 16px -6px rgba(200, 121, 41, 0.22);
+        inset 0 1px 0 rgba(246, 237, 222, 0.72),
+        0 0 0 1px rgba(166, 72, 28, 0.36),
+        0 10px 22px -10px rgba(46, 31, 19, 0.3),
+        0 0 16px -6px rgba(166, 72, 28, 0.22);
       --well-shadow-active:
-        inset 0 2px 5px rgba(40, 37, 31, 0.2),
-        inset 0 0 0 1px rgba(200, 121, 41, 0.42),
-        0 1px 0 rgba(255, 252, 246, 0.78);
+        inset 0 2px 5px rgba(46, 31, 19, 0.26),
+        inset 0 0 0 1px rgba(166, 72, 28, 0.48),
+        0 1px 0 rgba(244, 234, 218, 0.5);
       --dock-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.82),
-        inset 0 -1px 0 rgba(40, 37, 31, 0.08),
-        0 18px 40px -14px rgba(40, 37, 31, 0.2);
+        inset 0 1px 0 rgba(245, 236, 220, 0.56),
+        inset 0 -1px 0 rgba(46, 31, 19, 0.16),
+        0 18px 40px -14px rgba(46, 31, 19, 0.32);
       --shadow-panel:
-        0 26px 58px -16px rgba(40, 37, 31, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 0 0 1px rgba(215, 203, 185, 0.9);
-      --panel-top-rule: linear-gradient(90deg, transparent, rgba(185, 92, 48, 0.5) 22%, rgba(200, 121, 41, 0.85) 50%, rgba(39, 140, 150, 0.4) 78%, transparent);
+        0 26px 58px -16px rgba(46, 31, 19, 0.32),
+        inset 0 1px 0 rgba(245, 236, 220, 0.62),
+        0 0 0 1px rgba(102, 74, 48, 0.28);
+      --panel-top-rule: linear-gradient(90deg, transparent, rgba(135, 52, 20, 0.6) 22%, rgba(166, 72, 28, 0.9) 50%, rgba(33, 93, 99, 0.5) 78%, transparent);
       --swatch-next: #101114;
-      --title-glow: 0 1px 14px rgba(244, 239, 229, 0.92);
+      --title-glow: 0 1px 12px rgba(217, 200, 174, 0.82);
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --glass-blur: 14px;
+      }
     }
 
     *, *::before, *::after {
@@ -298,8 +309,8 @@
       border-radius: 10px;
       background-color: var(--intermediary-panel);
       background-image: var(--metal-brush), var(--metal-sheen);
-      backdrop-filter: blur(22px) saturate(118%);
-      -webkit-backdrop-filter: blur(22px) saturate(118%);
+      backdrop-filter: blur(var(--glass-blur)) saturate(118%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(118%);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-panel);
       transform: translateY(10px) scale(0.98);
@@ -340,7 +351,7 @@
       max-width: 248px;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
-      opacity: 0.62;
+      opacity: 0.65;
     }
 
     .terminal-phase {
@@ -432,8 +443,8 @@
       z-index: 4;
       pointer-events: none;
       background: var(--blur-tint);
-      backdrop-filter: blur(18px) saturate(112%);
-      -webkit-backdrop-filter: blur(18px) saturate(112%);
+      backdrop-filter: blur(var(--glass-blur)) saturate(110%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(110%);
       opacity: 0;
       transition: opacity 0.44s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.42s ease;
     }
@@ -478,12 +489,12 @@
       height: 100%;
       z-index: 140;
       pointer-events: none;
-      opacity: 0.26;
+      opacity: 0.24;
       mix-blend-mode: soft-light;
     }
     @media (max-width: 767px) {
       #film-grain-overlay {
-        opacity: 0.18;
+        opacity: 0.16;
       }
     }
 
@@ -494,8 +505,8 @@
       position: relative;
       background-color: var(--bg-surface);
       background-image: var(--metal-brush), var(--metal-sheen);
-      backdrop-filter: blur(22px) saturate(122%);
-      -webkit-backdrop-filter: blur(22px) saturate(122%);
+      backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
       border: 1px solid var(--border);
       border-radius: 10px;
       box-shadow: var(--dock-shadow);
@@ -506,8 +517,8 @@
       position: relative;
       background-color: var(--bg-surface-strong);
       background-image: var(--metal-brush), var(--metal-sheen);
-      backdrop-filter: blur(24px) saturate(126%);
-      -webkit-backdrop-filter: blur(24px) saturate(126%);
+      backdrop-filter: blur(var(--glass-blur)) saturate(124%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(124%);
       border: 1px solid var(--border);
       border-radius: 10px;
       box-shadow: var(--shadow-panel);
@@ -556,8 +567,8 @@
     }
 
     .ui-pill {
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-color: var(--border);
     }
 
@@ -572,24 +583,39 @@
       background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-rgb), 0.22), transparent 72%);
       transition: opacity 0.24s ease;
     }
-    .ui-btn:hover::after,
-    .ui-pill:hover::after {
-      opacity: 1;
-    }
 
-    .ui-btn:hover,
-    .ui-pill:hover {
-      color: var(--text);
-      background-color: var(--bg-well-hover);
-      border-color: var(--border-hover);
-      box-shadow: var(--well-shadow-hover);
-      transform: translate3d(var(--mag-x), calc(var(--mag-y) - 1px), 0);
+    @media (hover: hover) and (pointer: fine) {
+      .ui-btn:hover::after,
+      .ui-pill:hover::after {
+        opacity: 1;
+      }
+      .ui-btn:hover,
+      .ui-pill:hover {
+        color: var(--text);
+        background-color: var(--bg-well-hover);
+        border-color: var(--border-hover);
+        box-shadow: var(--well-shadow-hover);
+        transform: translate3d(var(--mag-x), calc(var(--mag-y) - 1px), 0);
+      }
+      .nav-arrow-btn:hover {
+        transform: translate3d(var(--mag-x), calc(-50% + var(--mag-y) - 1px), 0);
+      }
+      .card-link:hover::after {
+        opacity: 1;
+      }
+      .card-link:hover {
+        border-color: var(--border-hover);
+        background-color: var(--bg-well-hover);
+        box-shadow: var(--well-shadow-hover);
+        transform: translate3d(var(--mag-x), calc(var(--mag-y) - 1.5px), 0);
+      }
     }
 
     .ui-btn:active,
     .ui-pill:active {
+      color: var(--text);
       box-shadow: var(--well-shadow-active);
-      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.975);
+      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.97);
     }
 
     .ui-btn.is-active,
@@ -614,9 +640,6 @@
     .nav-arrow-btn {
       top: 50%;
       transform: translate3d(var(--mag-x), calc(-50% + var(--mag-y)), 0);
-    }
-    .nav-arrow-btn:hover {
-      transform: translate3d(var(--mag-x), calc(-50% + var(--mag-y) - 1px), 0);
     }
     .nav-arrow-btn:active {
       transform: translate3d(var(--mag-x), calc(-50% + var(--mag-y) + 1px), 0) scale(0.96);
@@ -662,18 +685,9 @@
       background: radial-gradient(130px circle at var(--mx) var(--my), rgba(var(--accent-rgb), 0.16), transparent 72%);
       transition: opacity 0.26s ease;
     }
-    .card-link:hover::after {
-      opacity: 1;
-    }
-    .card-link:hover {
-      border-color: var(--border-hover);
-      background-color: var(--bg-well-hover);
-      box-shadow: var(--well-shadow-hover);
-      transform: translate3d(var(--mag-x), calc(var(--mag-y) - 1.5px), 0);
-    }
     .card-link:active {
       box-shadow: var(--well-shadow-active);
-      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.99);
+      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.985);
     }
 
     /* =========================================================================
@@ -693,8 +707,8 @@
       border-radius: 6px;
       background-color: var(--bg-surface);
       background-image: var(--metal-brush);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       box-shadow: var(--well-shadow);
       transition:
@@ -707,7 +721,7 @@
     }
     @media (max-width: 639px) {
       .projected-tag {
-        padding: 4px 9px;
+        padding: 4px 8px;
       }
     }
     .projected-tag.is-hovered {
@@ -723,6 +737,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
+    }
+    @media (max-width: 639px) {
+      .core-home-tag {
+        padding: 5px 10px;
+      }
     }
     .core-home-tag.is-hovered {
       border-color: var(--accent);
@@ -902,7 +921,7 @@
        MAIN PAGE STAGE (CONCEALED UNTIL TERMINAL LOADER COMPLETES)
        ========================================================================= -->
   <div id="page-stage" class="stage-hidden">
-    <!-- Layer 1: Background 3D Stage (includes float32 dithered dusty shader backdrop + 3D models) -->
+    <!-- Layer 1: Background 3D Stage (includes float32 procedural texture shader + 3D models) -->
     <div id="webgl-bg" aria-hidden="true"></div>
 
     <!-- Layer 2: Optical Background Blur Veil (activates when inspecting a structure) -->
@@ -928,8 +947,8 @@
       <!-- Central Core Home Portal Tag -->
       <button id="core-home-tag" type="button" class="projected-tag core-home-tag mag-target" data-mag="4" aria-label="Enter Classic Home Page">
         <span class="core-indicator" aria-hidden="true"></span>
-        <span class="font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.16em] uppercase text-accent">Home</span>
-        <span class="font-mono-ed text-[9.5px] sm:text-[10px] text-main">&rarr;</span>
+        <span class="font-mono-ed text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-accent">Home</span>
+        <span class="font-mono-ed text-[9px] sm:text-[10px] text-main">&rarr;</span>
       </button>
     </div>
 
@@ -942,33 +961,33 @@
     </div>
 
     <!-- Floating Title (Top-Left) -->
-    <div id="title-block" class="fixed top-4 left-4 sm:top-7 sm:left-8 z-30 pointer-events-none max-w-[66vw] sm:max-w-none" style="padding-top: env(safe-area-inset-top, 0px);">
+    <div id="title-block" class="fixed top-3.5 left-3.5 sm:top-7 sm:left-8 z-30 pointer-events-none max-w-[66vw] sm:max-w-none" style="padding-top: env(safe-area-inset-top, 0px);">
       <div class="pointer-events-auto">
         <div class="font-mono-ed text-[8.5px] sm:text-[9.5px] tracking-[0.2em] uppercase text-accent flex items-center gap-2">
           <span class="w-3.5 sm:w-4 h-px bg-[var(--accent)]"></span>
           Quantum Condensed Matter
         </div>
         <a href="https://samriddhaganguly.github.io/" class="block no-underline text-main group" data-transition-label="LANDING">
-          <h1 class="font-display text-[24px] sm:text-[38px] font-normal tracking-[-0.02em] text-main group-hover:text-accent transition-colors leading-[1.08] mt-1.5">
+          <h1 class="font-display text-[23px] sm:text-[38px] font-normal tracking-[-0.02em] text-main group-hover:text-accent transition-colors leading-[1.08] mt-1">
             Samriddha <span class="text-accent font-normal">Ganguly</span>
           </h1>
         </a>
-        <p class="font-mono-ed text-[9.5px] sm:text-[10.5px] text-muted tracking-[0.12em] mt-1">
+        <p class="font-mono-ed text-[9px] sm:text-[10.5px] text-muted tracking-[0.12em] mt-1">
           IISER Bhopal &middot; CEA Grenoble
         </p>
       </div>
     </div>
 
     <!-- Floating Theme Control (Top-Right: LIGHT / DARK) -->
-    <div class="fixed top-4 right-4 sm:top-7 sm:right-8 z-30 flex items-center" style="padding-top: env(safe-area-inset-top, 0px);">
-      <button id="theme-btn" type="button" aria-label="Switch Light or Dark Theme" class="ui-pill mag-target px-3 py-1.5 sm:px-3.5 sm:py-1.5 font-mono-ed text-[9.5px] tracking-[0.16em] uppercase" data-mag="4">
+    <div class="fixed top-3.5 right-3.5 sm:top-7 sm:right-8 z-30 flex items-center" style="padding-top: env(safe-area-inset-top, 0px);">
+      <button id="theme-btn" type="button" aria-label="Switch Light or Dark Theme" class="ui-pill mag-target min-h-[36px] sm:min-h-0 px-3 py-1.5 sm:px-3.5 sm:py-1.5 font-mono-ed text-[9.5px] tracking-[0.16em] uppercase" data-mag="4">
         <span class="theme-swatch" aria-hidden="true"></span>
         <span id="theme-label">LIGHT</span>
       </button>
     </div>
 
     <!-- Mobile Top-Left Back Pill (Appears only on mobile when inspecting a structure) -->
-    <button id="mobile-back-btn" type="button" class="lg:hidden fixed top-4 left-4 z-30 hidden ui-pill mag-target px-3 py-1.5 font-mono-ed text-[9.5px] tracking-[0.14em] uppercase" data-mag="3" style="margin-top: env(safe-area-inset-top, 0px);">
+    <button id="mobile-back-btn" type="button" class="lg:hidden fixed top-3.5 left-3.5 z-30 hidden ui-pill mag-target min-h-[36px] px-3 py-1.5 font-mono-ed text-[9.5px] tracking-[0.14em] uppercase" data-mag="3" style="margin-top: env(safe-area-inset-top, 0px);">
       &larr; Overview
     </button>
 
@@ -1002,10 +1021,10 @@
 
           <div class="flex items-center gap-1.5 shrink-0">
             <!-- Mobile Inline Prev/Next Steppers -->
-            <button id="m-prev-btn" type="button" aria-label="Previous Section" class="lg:hidden ui-btn mag-target w-8 h-8 font-mono-ed text-xs" data-mag="3">&larr;</button>
-            <button id="m-next-btn" type="button" aria-label="Next Section" class="lg:hidden ui-btn mag-target w-8 h-8 font-mono-ed text-xs" data-mag="3">&rarr;</button>
+            <button id="m-prev-btn" type="button" aria-label="Previous Section" class="lg:hidden ui-btn mag-target w-9 h-9 font-mono-ed text-xs" data-mag="3">&larr;</button>
+            <button id="m-next-btn" type="button" aria-label="Next Section" class="lg:hidden ui-btn mag-target w-9 h-9 font-mono-ed text-xs" data-mag="3">&rarr;</button>
 
-            <button id="explode-btn" type="button" class="ui-btn mag-target px-2.5 sm:px-3 py-1.5 font-mono-ed text-[9.5px] tracking-[0.14em] uppercase" data-mag="3.5">
+            <button id="explode-btn" type="button" class="ui-btn mag-target min-h-[36px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 font-mono-ed text-[9.5px] tracking-[0.14em] uppercase" data-mag="3.5">
               Explode
             </button>
             <button id="close-detail-btn" type="button" aria-label="Close panel" class="hidden lg:inline-flex ui-btn mag-target w-8 h-8 font-mono-ed text-sm" data-mag="3.5">
@@ -1025,7 +1044,7 @@
         </div>
 
         <!-- Footer with Direct Full-Page Link -->
-        <div class="px-4 sm:px-5 py-2.5 border-t border-soft flex items-center justify-between gap-2 font-mono-ed text-[9.5px] tracking-wider shrink-0">
+        <div class="px-4 sm:px-5 py-3 sm:py-2.5 border-t border-soft flex items-center justify-between gap-2 font-mono-ed text-[9.5px] tracking-wider shrink-0">
           <span class="text-dim truncate" id="dp-telemetry">DRAG MODEL TO ROTATE</span>
           <a id="dp-full-link" href="/cv/" class="text-accent hover:underline no-underline uppercase tracking-[0.14em] shrink-0">
             Full Page &rarr;
@@ -1035,9 +1054,9 @@
     </div>
 
     <!-- Minimalist Floating Smoked-Glass Bottom Dock -->
-    <nav id="bottom-dock-wrap" aria-label="Sections" class="fixed bottom-3.5 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 w-[calc(100vw-1.25rem)] sm:w-auto max-w-3xl" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+    <nav id="bottom-dock-wrap" aria-label="Sections" class="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 w-[calc(100vw-1rem)] sm:w-auto max-w-3xl" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
       <div class="glass-surface p-1.5 flex items-center justify-between sm:justify-center gap-1">
-        <button id="dock-overview" type="button" class="ui-btn mag-target is-active px-2.5 sm:px-4 py-2 font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.12em] uppercase shrink-0" data-mag="3.5">
+        <button id="dock-overview" type="button" class="ui-btn mag-target is-active min-h-[38px] sm:min-h-0 px-2.5 sm:px-4 py-2 font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.12em] uppercase shrink-0" data-mag="3.5">
           <span class="hidden sm:inline">Overview</span>
           <span class="sm:hidden">All</span>
         </button>
@@ -1053,54 +1072,72 @@
   <canvas id="film-grain-overlay" aria-hidden="true"></canvas>
 
   <!-- =========================================================================
-       DUAL-STAGE THREE.JS ENGINE, BANDING-FREE DUSTY SHADER & TERMINAL LOADER
+       DUAL-STAGE THREE.JS ENGINE, WORN-PAPER & DUSTY SHADERS, GLASSY 3D RIG
        ========================================================================= -->
   <script>
     (function () {
       'use strict';
 
       /* -----------------------------------------------------------------------
-         1. DUAL COLOUR PALETTES & WARM AMBER MATERIAL SPECIFICATIONS
+         1. DUAL THEME SPECIFICATIONS (DARK CHARCOAL AMBER & AUTUMN WORN BOOK PAGE)
          ----------------------------------------------------------------------- */
       const THEMES = {
         dark: {
           label: 'LIGHT',
-          primaryHex: 0xE6DDD0,      // Warm Satin Champagne-Ivory
-          secondaryHex: 0x58BCC4,    // Anodized Muted Cyan-Steel
+          primaryHex: 0xDFD5C6,      // Satin Champagne-Titanium
+          secondaryHex: 0x5CC4CC,    // Anodized Muted Cyan-Steel
           accentHex: 0xFF9E45,       // Burnished Warm Amber
-          accentEmissive: 0x5A2606,
-          accentEmissiveInt: 0.34,
-          glassTint: 0xD8C7B2,
+          accentEmissive: 0x622905,
+          accentEmissiveInt: 0.36,
+          glassPrimaryHex: 0x3D3026, // Deep Smoked Amber-Obsidian Glass
+          glassSecondaryHex: 0x1E424A,
+          glassOpacityScale: 1.45,
+          glassRoughness: 0.08,
+          glassMetalness: 0.16,
+          solidMetalness: 0.74,
+          solidRoughness: 0.24,
+          linePrimaryHex: 0xEAE0D2,
+          lineSecondaryHex: 0x63C9D0,
+          lineAccentHex: 0xFF9E45,
           bgColor: new THREE.Color('#101114'),
           hazeWarm: new THREE.Color('#D96B36'),
           hazeAmber: new THREE.Color('#FF9E45'),
-          hazeCool: new THREE.Color('#42577A'),
-          keyLight: 0xFFE3C2,
+          hazeCool: new THREE.Color('#3F5375'),
+          keyLight: 0xFFE2BE,
           fillLight: 0xFF9E45,
           rimLight: 0x63C9D0,
           hemiSky: 0xF5DEC4,
-          hemiGround: 0x161419,
-          exposure: 1.14,
+          hemiGround: 0x15141A,
+          exposure: 1.12,
           isLight: 0.0
         },
         light: {
           label: 'DARK',
-          primaryHex: 0x2B2722,      // Oxidized Dark Bronze-Charcoal
-          secondaryHex: 0x3D628C,    // Slate Steel Blue
-          accentHex: 0xC87929,       // Burnished Ochre Copper
-          accentEmissive: 0x3B1A04,
-          accentEmissiveInt: 0.16,
-          glassTint: 0x8F7F6C,
-          bgColor: new THREE.Color('#F4EFE5'),
-          hazeWarm: new THREE.Color('#D9B690'),
-          hazeAmber: new THREE.Color('#C87929'),
-          hazeCool: new THREE.Color('#C9D2DC'),
-          keyLight: 0xFFF5E6,
-          fillLight: 0xD68A3E,
-          rimLight: 0x4C6F9E,
-          hemiSky: 0xFFF8EE,
-          hemiGround: 0xB8A994,
-          exposure: 1.06,
+          primaryHex: 0x2B1E14,      // Deep Espresso-Bronze (High Contrast, Never White)
+          secondaryHex: 0x1D545B,    // Oxidized Patina Teal
+          accentHex: 0xB34B1B,       // Autumn Burnt Sienna Copper
+          accentEmissive: 0x4A1804,
+          accentEmissiveInt: 0.24,
+          glassPrimaryHex: 0x5E3E26, // Rich Smoked Amber-Umber Crystal Glass
+          glassSecondaryHex: 0x1B4B52,
+          glassOpacityScale: 1.65,
+          glassRoughness: 0.06,
+          glassMetalness: 0.12,
+          solidMetalness: 0.44,      // Balanced so diffuse espresso/copper stays rich & dark
+          solidRoughness: 0.28,
+          linePrimaryHex: 0x241911,  // Iron-Gall Ink Edges
+          lineSecondaryHex: 0x1C4D54,
+          lineAccentHex: 0xA6481C,
+          bgColor: new THREE.Color('#D9C8AE'),    // Warm Worn Book Page Base
+          hazeWarm: new THREE.Color('#B98E62'),   // Autumn Ochre / Tea-Stain Foxing
+          hazeAmber: new THREE.Color('#C46A34'),  // Warm Autumn Leaf Diffusion
+          hazeCool: new THREE.Color('#9A8873'),   // Aged Sepia Paper Shadow
+          keyLight: 0xFFE7C7,
+          fillLight: 0xD47632,
+          rimLight: 0x2F6B73,
+          hemiSky: 0xE6D3B8,
+          hemiGround: 0x3D2A1C,
+          exposure: 1.0,
           isLight: 1.0
         }
       };
@@ -1479,7 +1516,6 @@
         const img = tctx.createImageData(size, size);
         const data = img.data;
 
-        // Deterministic xorshift32 for crisp, non-repeating photographic micro-grain
         let seed = 2463534242;
         const rand = () => {
           seed ^= seed << 13;
@@ -1489,7 +1525,6 @@
         };
 
         for (let i = 0; i < data.length; i += 4) {
-          // Triangular distribution centered at neutral 128 for soft-light blend
           const n = (rand() + rand() - 1.0) * 26.0;
           const v = Math.max(0, Math.min(255, Math.round(128 + n)));
           data[i] = v;
@@ -1917,7 +1952,7 @@
       ];
 
       /* -----------------------------------------------------------------------
-         6. DUAL THREE.JS SCENES, ACES FILMIC TONE MAPPING & WARM AMBER STUDIO ENV
+         6. DUAL THREE.JS SCENES, MOBILE-ADAPTIVE DPR & ACES FILMIC TONE MAPPING
          ----------------------------------------------------------------------- */
       const bgContainer = document.getElementById('webgl-bg');
       const fgContainer = document.getElementById('webgl-fg');
@@ -1930,10 +1965,13 @@
       const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 140);
       camera.position.set(0, 8.8, 17.0);
 
-      const dpr = Math.min(window.devicePixelRatio, 2);
+      function getTargetDpr() {
+        const cap = window.innerWidth < 768 ? 1.5 : 2.0;
+        return Math.min(window.devicePixelRatio || 1, cap);
+      }
 
       function configureRenderer(renderer) {
-        renderer.setPixelRatio(dpr);
+        renderer.setPixelRatio(getTargetDpr());
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setClearColor(0x000000, 0);
         renderer.outputEncoding = THREE.sRGBEncoding;
@@ -1952,9 +1990,10 @@
       fgContainer.appendChild(fgRenderer.domElement);
 
       /* -----------------------------------------------------------------------
-         6A. BANDING-FREE PROCEDURAL DUSTY GRAIN SHADER BACKDROP (GPU FLOAT32)
-             Smooth multi-octave fBM atmospheric dust + warm amber diffusion +
-             triangular-dithered micro-grain. Zero dots, zero circular rings.
+         6A. BANDING-FREE PROCEDURAL BACKDROP SHADER (GPU FLOAT32)
+             Dark Mode  : Smooth dusty charcoal with warm amber atmospheric haze
+             Light Mode : Warm autumn worn book page (paper fibers, aged foxing,
+                          tea-stained edge warmth, fine tactile paper grain)
          ----------------------------------------------------------------------- */
       const backdropUniforms = {
         uTime:       { value: 0 },
@@ -1964,7 +2003,8 @@
         uHazeWarm:   { value: THEMES[currentThemeKey].hazeWarm.clone() },
         uHazeAmber:  { value: THEMES[currentThemeKey].hazeAmber.clone() },
         uHazeCool:   { value: THEMES[currentThemeKey].hazeCool.clone() },
-        uIsLight:    { value: THEMES[currentThemeKey].isLight }
+        uIsLight:    { value: THEMES[currentThemeKey].isLight },
+        uIsMobile:   { value: window.innerWidth < 768 ? 1.0 : 0.0 }
       };
 
       const backdropMat = new THREE.ShaderMaterial({
@@ -1990,6 +2030,7 @@
           uniform vec3 uHazeAmber;
           uniform vec3 uHazeCool;
           uniform float uIsLight;
+          uniform float uIsMobile;
 
           float hash21(vec2 p) {
             p = fract(p * vec2(234.34, 435.345));
@@ -2013,6 +2054,7 @@
             float a = 0.5;
             mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
             for (int i = 0; i < 4; i++) {
+              if (uIsMobile > 0.5 && i == 3) break;
               v += a * vnoise(p);
               p = rot * p * 2.03 + vec2(13.7, 9.2);
               a *= 0.5;
@@ -2025,49 +2067,64 @@
             float aspect = uResolution.x / max(uResolution.y, 1.0);
             vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
 
-            float t = uTime * 0.028;
+            float t = uTime * 0.025;
             vec2 drift = vec2(sin(t * 0.7) * 0.14, cos(t * 0.55) * 0.11);
-            vec2 par = uParallax * 0.055;
-
-            // Layered smooth atmospheric dust texture (no sharp edges or geometric rings)
-            vec2 np1 = p * 1.45 + drift + par;
-            float dustBase = fbm(np1);
-            float dustFine = fbm(p * 3.1 - drift * 1.3 + vec2(dustBase * 0.65));
-            float dustField = mix(dustBase, dustFine, 0.42);
-
-            // Soft diagonal warm amber atmospheric wash modulated by dust
-            float diagWarm = smoothstep(-1.15, 1.15, p.x * 0.68 - p.y * 0.42 + (dustField - 0.5) * 0.65);
-            float softGlow = exp(-dot(p - vec2(0.18, 0.06) - par * 0.8, p - vec2(0.18, 0.06) - par * 0.8) * 1.15);
-            float coolWash = exp(-dot(p + vec2(0.42, 0.28) + par * 0.5, p + vec2(0.42, 0.28) + par * 0.5) * 1.35);
+            vec2 par = uParallax * 0.05;
 
             vec3 col = uBgColor;
+
             if (uIsLight < 0.5) {
-              // Dark mode: deep charcoal with warm dusty amber diffusion and subtle cool slate depth
-              col = mix(col, uHazeWarm, (0.045 + 0.075 * dustField) * diagWarm);
+              // DARK MODE: Smooth dusty atmospheric charcoal + warm amber haze
+              float dustBase = fbm(p * 1.45 + drift + par);
+              float dustFine = fbm(p * 3.1 - drift * 1.3 + vec2(dustBase * 0.65));
+              float dustField = mix(dustBase, dustFine, 0.42);
+
+              float diagWarm = smoothstep(-1.15, 1.15, p.x * 0.68 - p.y * 0.42 + (dustField - 0.5) * 0.65);
+              float softGlow = exp(-dot(p - vec2(0.18, 0.06) - par * 0.8, p - vec2(0.18, 0.06) - par * 0.8) * 1.15);
+              float coolWash = exp(-dot(p + vec2(0.42, 0.28) + par * 0.5, p + vec2(0.42, 0.28) + par * 0.5) * 1.35);
+
+              col = mix(col, uHazeWarm, (0.048 + 0.078 * dustField) * diagWarm);
               col += uHazeAmber * (softGlow * (0.065 + 0.055 * dustField));
-              col += uHazeCool * (coolWash * (0.042 + 0.03 * dustBase));
-              // Subtle organic dusty texture modulation
-              col += (dustField - 0.48) * vec3(0.036, 0.028, 0.022);
+              col += uHazeCool * (coolWash * (0.044 + 0.03 * dustBase));
+              col += (dustField - 0.48) * vec3(0.038, 0.029, 0.022);
+
+              float edge = dot(p * vec2(0.68, 0.92), p * vec2(0.68, 0.92));
+              float vig = 1.0 - smoothstep(0.18, 1.55, edge) * 0.4;
+              col *= vig;
             } else {
-              // Light mode: warm desert parchment with soft ochre mist and mineral dust texture
-              col = mix(col, uHazeWarm, (0.08 + 0.12 * dustField) * diagWarm);
-              col = mix(col, uHazeAmber, softGlow * (0.055 + 0.045 * dustField));
-              col = mix(col, uHazeCool, coolWash * (0.065 + 0.035 * dustBase));
-              col += (dustField - 0.5) * vec3(0.032, 0.027, 0.021);
+              // LIGHT MODE: Warm Autumn Worn Book Page (Aged Parchment, Paper Fibers, Foxing)
+              vec2 paperUv = p * 2.2 + par * 0.12;
+              float mottling = fbm(paperUv * 0.85 + vec2(3.1, 7.4));
+              float agePatch = fbm(paperUv * 1.9 + vec2(mottling * 0.8) + drift * 0.15);
+
+              // Subtle woven cotton-rag book paper fiber grain
+              float fiberH = vnoise(vec2(gl_FragCoord.x * 0.045, gl_FragCoord.y * 0.48));
+              float fiberV = vnoise(vec2(gl_FragCoord.x * 0.48, gl_FragCoord.y * 0.045));
+              float paperWeave = (fiberH * 0.55 + fiberV * 0.45) - 0.5;
+
+              // Warm autumn leaf tinting & aged page foxing without glaring white hotspots
+              float autumnWash = smoothstep(-1.1, 1.1, p.x * 0.55 - p.y * 0.35 + (mottling - 0.5) * 0.55);
+              col = mix(col, uHazeWarm, (0.14 + 0.16 * agePatch) * autumnWash);
+              col = mix(col, uHazeAmber, smoothstep(0.45, 0.9, mottling * agePatch) * 0.12);
+              col = mix(col, uHazeCool, (1.0 - autumnWash) * (0.08 + 0.1 * mottling));
+
+              // Tactile paper tooth & mottled patina
+              col += (agePatch - 0.5) * vec3(0.052, 0.042, 0.030);
+              col += paperWeave * vec3(0.026, 0.021, 0.015);
+
+              // Warm tea-stained worn book-edge darkening around perimeter
+              float edge = dot(p * vec2(0.62, 0.86), p * vec2(0.62, 0.86));
+              float pageWear = smoothstep(0.16, 1.38, edge);
+              col = mix(col, vec3(0.66, 0.54, 0.41), pageWear * 0.36);
             }
 
-            // Ultra-smooth edge falloff computed in float32 (zero banding)
-            float edge = dot(p * vec2(0.68, 0.92), p * vec2(0.68, 0.92));
-            float vig = 1.0 - smoothstep(0.18, 1.55, edge) * (uIsLight < 0.5 ? 0.38 : 0.14);
-            col *= vig;
-
-            // Fine continuous 35mm film grain + triangular dithering to eliminate 8-bit banding completely
+            // Continuous micro-grain + triangular dithering to eliminate 8-bit banding
             vec2 px = gl_FragCoord.xy;
-            float n1 = hash21(px + fract(uTime * 0.0013) * 0.0);
+            float n1 = hash21(px);
             float n2 = hash21(px * 1.37 + vec2(47.1, 19.3));
             float triGrain = (n1 + n2 - 1.0);
 
-            float grainStrength = (uIsLight < 0.5) ? 0.024 : 0.021;
+            float grainStrength = (uIsLight < 0.5) ? 0.024 : 0.028;
             col += triGrain * grainStrength;
 
             gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
@@ -2081,8 +2138,11 @@
       bgScene.add(backdropMesh);
 
       /* -----------------------------------------------------------------------
-         6B. PROCEDURAL WARM-AMBER STUDIO ENVIRONMENT MAPS (PMREM)
-             Gives metallic surfaces and smoked glass crisp specular reflections
+         6B. HIGH-CONTRAST GLASSY STUDIO ENVIRONMENT MAPS (PMREM)
+             Dark Mode  : Obsidian chamber with warm amber & cyan light strips
+             Light Mode : Dark walnut/espresso chamber with crisp autumn-amber
+                          & sunlit parchment specular ribbons so 3D glass & metal
+                          stay richly defined and NEVER wash out to white
          ----------------------------------------------------------------------- */
       function buildStudioEnvMap(renderer, themeKey) {
         const pmrem = new THREE.PMREMGenerator(renderer);
@@ -2090,7 +2150,8 @@
 
         const envScene = new THREE.Scene();
         const isLight = themeKey === 'light';
-        envScene.background = new THREE.Color(isLight ? 0xEFE7DA : 0x0B0C0F);
+        // Keep light-mode environment chamber dark espresso so metallic/glass edges stay crisp!
+        envScene.background = new THREE.Color(isLight ? 0x261B12 : 0x090A0D);
 
         const addPanel = (colorHex, w, h, pos, lookAt) => {
           const mat = new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide });
@@ -2101,21 +2162,21 @@
         };
 
         if (!isLight) {
-          // Dark mode studio: warm amber key softbox, burnt-orange side strip, cool cyan rim, overhead ivory fill
-          addPanel(0xFFAF63, 18, 10, [14, 12, 12], [0, 0, 0]);
-          addPanel(0xD96B36, 14, 8,  [12, -4, -10], [0, 0, 0]);
-          addPanel(0x63C9D0, 16, 9,  [-16, 8, -10], [0, 0, 0]);
-          addPanel(0xFFE7C8, 22, 6,  [0, 18, 2], [0, 0, 0]);
-          addPanel(0x2A3244, 20, 10, [-10, -14, 8], [0, 0, 0]);
+          addPanel(0xFFB366, 16, 8,  [14, 12, 12], [0, 0, 0]);
+          addPanel(0xD96B36, 14, 7,  [12, -5, -10], [0, 0, 0]);
+          addPanel(0x63C9D0, 15, 8,  [-16, 8, -10], [0, 0, 0]);
+          addPanel(0xFFE7C8, 20, 5,  [0, 18, 2], [0, 0, 0]);
+          addPanel(0x283042, 20, 10, [-10, -14, 8], [0, 0, 0]);
         } else {
-          // Light mode studio: warm sunlit sand dome with golden ochre key & slate-blue sky fill
-          addPanel(0xFFF6E6, 24, 14, [12, 16, 12], [0, 0, 0]);
-          addPanel(0xD8893A, 16, 9,  [14, 2, -10], [0, 0, 0]);
-          addPanel(0x6C8FB8, 18, 10, [-16, 10, -8], [0, 0, 0]);
-          addPanel(0xE8DCCA, 24, 14, [0, -16, 0], [0, 0, 0]);
+          // Targeted warm autumn specular ribbons against dark espresso void
+          addPanel(0xF5D9B3, 14, 6,  [14, 14, 12], [0, 0, 0]);   // Crisp parchment key specular
+          addPanel(0xD96D2E, 14, 7,  [13, -3, -10], [0, 0, 0]);  // Warm autumn copper rim
+          addPanel(0x3D828A, 14, 7,  [-16, 9, -9], [0, 0, 0]);   // Patina teal counter-rim
+          addPanel(0x705136, 18, 8,  [0, -16, 4], [0, 0, 0]);    // Warm walnut ground bounce
+          addPanel(0xE8C294, 16, 4,  [-4, 18, 6], [0, 0, 0]);    // Overhead thin amber highlight
         }
 
-        const rt = pmrem.fromScene(envScene, 0.045);
+        const rt = pmrem.fromScene(envScene, 0.04);
         pmrem.dispose();
         return rt.texture;
       }
@@ -2134,12 +2195,12 @@
 
       function addStudioLights(targetScene) {
         const t = THEMES[currentThemeKey];
-        const hemi = new THREE.HemisphereLight(t.hemiSky, t.hemiGround, 0.85);
-        const key = new THREE.DirectionalLight(t.keyLight, 1.35);
+        const hemi = new THREE.HemisphereLight(t.hemiSky, t.hemiGround, 0.78);
+        const key = new THREE.DirectionalLight(t.keyLight, 1.32);
         key.position.set(12, 16, 14);
-        const fill = new THREE.DirectionalLight(t.fillLight, 0.92);
+        const fill = new THREE.DirectionalLight(t.fillLight, 0.88);
         fill.position.set(10, -6, 10);
-        const rim = new THREE.DirectionalLight(t.rimLight, 0.96);
+        const rim = new THREE.DirectionalLight(t.rimLight, 0.94);
         rim.position.set(-14, 9, -12);
         targetScene.add(hemi, key, fill, rim);
         return { hemi, key, fill, rim };
@@ -2156,32 +2217,40 @@
         return theme.accentHex;
       }
 
-      function makeLineMat(role = 'primary', opacity = 0.86) {
+      function getLineColor(role, theme = THEMES[currentThemeKey]) {
+        if (role === 'primary') return theme.linePrimaryHex;
+        if (role === 'secondary') return theme.lineSecondaryHex;
+        return theme.lineAccentHex;
+      }
+
+      function makeLineMat(role = 'primary', opacity = 0.9) {
         const mat = new THREE.LineBasicMaterial({
-          color: getRoleColor(role),
+          color: getLineColor(role),
           transparent: true,
           opacity,
           depthWrite: false
         });
-        materialRegistry.push({ mat, role, kind: 'line' });
+        materialRegistry.push({ mat, role, kind: 'line', baseOpacity: opacity });
         return mat;
       }
 
       function makeGlassMat(role = 'primary', opacity = 0.28) {
         const t = THEMES[currentThemeKey];
+        const computedOpacity = Math.min(0.68, opacity * t.glassOpacityScale);
         const mat = new THREE.MeshPhysicalMaterial({
-          color: role === 'primary' ? t.glassTint : getRoleColor(role, t),
-          roughness: 0.12,
-          metalness: 0.16,
+          color: role === 'secondary' ? t.glassSecondaryHex : t.glassPrimaryHex,
+          roughness: t.glassRoughness,
+          metalness: t.glassMetalness,
           clearcoat: 1.0,
-          clearcoatRoughness: 0.08,
-          envMapIntensity: 1.45,
+          clearcoatRoughness: 0.05,
+          reflectivity: 1.0,
+          envMapIntensity: 1.55,
           transparent: true,
-          opacity,
+          opacity: computedOpacity,
           side: THREE.DoubleSide,
           depthWrite: false
         });
-        materialRegistry.push({ mat, role, kind: 'glass' });
+        materialRegistry.push({ mat, role, kind: 'glass', baseOpacity: opacity });
         return mat;
       }
 
@@ -2192,19 +2261,20 @@
           color: getRoleColor(role, t),
           emissive: isAccent ? new THREE.Color(t.accentEmissive) : new THREE.Color(0x000000),
           emissiveIntensity: isAccent ? t.accentEmissiveInt : 0.0,
-          roughness: isAccent ? 0.2 : 0.26,
-          metalness: isAccent ? 0.8 : 0.72,
-          clearcoat: isAccent ? 0.9 : 0.55,
-          clearcoatRoughness: 0.16,
-          envMapIntensity: isAccent ? 1.55 : 1.35,
+          roughness: isAccent ? 0.22 : t.solidRoughness,
+          metalness: isAccent ? Math.min(0.78, t.solidMetalness + 0.14) : t.solidMetalness,
+          clearcoat: 0.95,
+          clearcoatRoughness: 0.1,
+          reflectivity: 1.0,
+          envMapIntensity: isAccent ? 1.45 : 1.2,
           transparent: opacity < 1,
           opacity
         });
-        materialRegistry.push({ mat, role, kind: 'solid' });
+        materialRegistry.push({ mat, role, kind: 'solid', baseOpacity: opacity });
         return mat;
       }
 
-      function makeCircleLoop(radius, segments = 96, role = 'primary', opacity = 0.82) {
+      function makeCircleLoop(radius, segments = 96, role = 'primary', opacity = 0.88) {
         const pts = [];
         for (let i = 0; i <= segments; i++) {
           const a = (i / segments) * Math.PI * 2;
@@ -2213,13 +2283,13 @@
         return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), makeLineMat(role, opacity));
       }
 
-      function makeTubeRing(radius, tubeRadius = 0.014, radialSegs = 12, tubularSegs = 96, role = 'primary', opacity = 0.92) {
+      function makeTubeRing(radius, tubeRadius = 0.015, radialSegs = 12, tubularSegs = 96, role = 'primary', opacity = 0.94) {
         const geo = new THREE.TorusGeometry(radius, tubeRadius, radialSegs, tubularSegs);
         geo.rotateX(Math.PI / 2);
         return new THREE.Mesh(geo, makeSolidMat(role, opacity));
       }
 
-      function makeStrut(pA, pB, radius = 0.013, role = 'secondary', opacity = 0.78) {
+      function makeStrut(pA, pB, radius = 0.014, role = 'secondary', opacity = 0.84) {
         const dir = new THREE.Vector3().subVectors(pB, pA);
         const len = dir.length();
         const geo = new THREE.CylinderGeometry(radius, radius, len, 10, 1);
@@ -2240,18 +2310,18 @@
 
       const corePearl = new THREE.Mesh(new THREE.SphereGeometry(0.36, 32, 32), makeSolidMat('accent', 0.98));
       const coreOctGeo = new THREE.OctahedronGeometry(0.76, 0);
-      const coreOctFill = new THREE.Mesh(coreOctGeo, makeGlassMat('primary', 0.28));
-      const coreOctEdges = new THREE.LineSegments(new THREE.EdgesGeometry(coreOctGeo), makeLineMat('accent', 0.94));
+      const coreOctFill = new THREE.Mesh(coreOctGeo, makeGlassMat('primary', 0.34));
+      const coreOctEdges = new THREE.LineSegments(new THREE.EdgesGeometry(coreOctGeo), makeLineMat('accent', 0.96));
       coreGroup.add(corePearl, coreOctFill, coreOctEdges);
 
-      const gRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.022, 16, 112), makeSolidMat('primary', 0.96));
+      const gRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.024, 16, 112), makeSolidMat('primary', 0.98));
       gRing1.rotation.x = Math.PI / 2.4;
 
-      const gRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.018, 16, 112), makeSolidMat('secondary', 0.92));
+      const gRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.019, 16, 112), makeSolidMat('secondary', 0.95));
       gRing2.rotation.y = Math.PI / 3;
       gRing2.rotation.x = -Math.PI / 4;
 
-      const gRing3 = new THREE.Mesh(new THREE.TorusGeometry(2.04, 0.014, 14, 112), makeSolidMat('accent', 0.82));
+      const gRing3 = new THREE.Mesh(new THREE.TorusGeometry(2.04, 0.015, 14, 112), makeSolidMat('accent', 0.88));
       gRing3.rotation.z = Math.PI / 6;
 
       const coreHitMesh = new THREE.Mesh(
@@ -2263,7 +2333,7 @@
       raycastTargets.push(coreHitMesh);
 
       /* -----------------------------------------------------------------------
-         8. FIVE ARCHITECTURAL 3D SCULPTURES
+         8. FIVE ARCHITECTURAL GLASSY 3D SCULPTURES
          ----------------------------------------------------------------------- */
       const ORBIT_RADIUS = 5.65;
       const moduleObjects = [];
@@ -2283,9 +2353,9 @@
         const parts = [];
 
         if (index === 0) {
-          // 01 PROFILE: Sculpted Torus-Knot + Solid Tubular Spine + Machined Gyro Hoops
-          const knotGeo = new THREE.TorusKnotGeometry(0.62, 0.145, 220, 32, 2, 3);
-          const knotMesh = new THREE.Mesh(knotGeo, makeGlassMat('primary', 0.36));
+          // 01 PROFILE: Sculpted Glass Torus-Knot + Solid Tubular Spine + Machined Gyro Hoops
+          const knotGeo = new THREE.TorusKnotGeometry(0.62, 0.148, 220, 32, 2, 3);
+          const knotMesh = new THREE.Mesh(knotGeo, makeGlassMat('primary', 0.4));
           parts.push(registerPart(container, knotMesh, { hover: [0, 0.08, 0] }));
 
           class KnotCurve extends THREE.Curve {
@@ -2296,15 +2366,15 @@
             }
           }
           const spineTube = new THREE.Mesh(
-            new THREE.TubeGeometry(new KnotCurve(), 180, 0.023, 12, true),
+            new THREE.TubeGeometry(new KnotCurve(), 180, 0.025, 12, true),
             makeSolidMat('accent', 0.98)
           );
           parts.push(registerPart(container, spineTube, { hover: [0, 0.08, 0], explode: [0, 0, 0.32] }));
 
           const hoop1Group = new THREE.Group();
           hoop1Group.rotation.x = Math.PI / 2.25;
-          hoop1Group.add(new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.021, 14, 112), makeSolidMat('secondary', 0.94)));
-          const satGeo = new THREE.SphereGeometry(0.068, 20, 20);
+          hoop1Group.add(new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.023, 14, 112), makeSolidMat('secondary', 0.96)));
+          const satGeo = new THREE.SphereGeometry(0.072, 20, 20);
           const satA = new THREE.Mesh(satGeo, makeSolidMat('primary', 0.98));
           satA.position.set(1.16, 0, 0);
           const satB = new THREE.Mesh(satGeo, makeSolidMat('primary', 0.98));
@@ -2312,7 +2382,7 @@
           hoop1Group.add(satA, satB);
           parts.push(registerPart(container, hoop1Group, { hover: [0, 0.18, 0], focus: [0, 0.12, 0], explode: [0, 0.66, 0.14] }));
 
-          const hoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.015, 12, 112), makeSolidMat('primary', 0.84));
+          const hoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.017, 12, 112), makeSolidMat('primary', 0.9));
           hoop2.rotation.set(-Math.PI / 3, Math.PI / 4, 0);
           parts.push(registerPart(container, hoop2, { hover: [0, -0.16, 0], focus: [0, -0.12, 0], explode: [0, -0.66, -0.14] }));
 
@@ -2324,17 +2394,17 @@
             layerGroup.position.y = ly;
             const role = li === 1 ? 'secondary' : 'primary';
 
-            const hexGeo = new THREE.CylinderGeometry(0.98, 0.98, 0.048, 6, 1);
-            layerGroup.add(new THREE.Mesh(hexGeo, makeGlassMat(role, 0.28)));
-            layerGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(hexGeo), makeLineMat(role, 0.92)));
+            const hexGeo = new THREE.CylinderGeometry(0.98, 0.98, 0.052, 6, 1);
+            layerGroup.add(new THREE.Mesh(hexGeo, makeGlassMat(role, 0.34)));
+            layerGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(hexGeo), makeLineMat(role, 0.96)));
 
-            const innerHex = makeCircleLoop(0.48, 6, role, 0.62);
+            const innerHex = makeCircleLoop(0.48, 6, role, 0.72);
             innerHex.rotation.y = Math.PI / 6;
             layerGroup.add(innerHex);
 
-            const atomGeo = new THREE.SphereGeometry(0.082, 24, 24);
+            const atomGeo = new THREE.SphereGeometry(0.084, 24, 24);
             const atomMat = makeSolidMat(li === 1 ? 'accent' : 'primary', 0.98);
-            layerGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.095, 24, 24), atomMat));
+            layerGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.098, 24, 24), atomMat));
 
             for (let v = 0; v < 6; v++) {
               const a = (v / 6) * Math.PI * 2 + Math.PI / 6;
@@ -2343,7 +2413,7 @@
               const atom = new THREE.Mesh(atomGeo, atomMat);
               atom.position.set(vx, 0, vz);
               layerGroup.add(atom);
-              layerGroup.add(makeStrut(new THREE.Vector3(0, 0, 0), new THREE.Vector3(vx, 0, vz), 0.011, role, 0.66));
+              layerGroup.add(makeStrut(new THREE.Vector3(0, 0, 0), new THREE.Vector3(vx, 0, vz), 0.012, role, 0.76));
             }
 
             const dir = li - 1;
@@ -2361,9 +2431,9 @@
             parts.push(registerPart(container, makeStrut(
               new THREE.Vector3(vx, -0.62, vz),
               new THREE.Vector3(vx, 0.62, vz),
-              0.012,
+              0.013,
               'secondary',
-              0.62
+              0.72
             )));
           }
 
@@ -2374,14 +2444,14 @@
             const maxH = 0.96;
             const maxR = 0.84;
 
-            const veil = new THREE.Mesh(new THREE.ConeGeometry(maxR, maxH, 72, 1, true), makeGlassMat(role, 0.24));
+            const veil = new THREE.Mesh(new THREE.ConeGeometry(maxR, maxH, 72, 1, true), makeGlassMat(role, 0.3));
             if (sign > 0) veil.rotation.x = Math.PI;
             veil.position.y = sign * (maxH * 0.5);
             halfGroup.add(veil);
 
             [0.28, 0.52, 0.76, 1.0].forEach((f, fi) => {
-              const tubeR = fi === 3 ? 0.019 : 0.011;
-              const ring = makeTubeRing(maxR * f, tubeR, 12, 96, role, fi === 3 ? 0.96 : 0.78);
+              const tubeR = fi === 3 ? 0.021 : 0.012;
+              const ring = makeTubeRing(maxR * f, tubeR, 12, 96, role, fi === 3 ? 0.98 : 0.84);
               ring.position.y = sign * (maxH * f);
               halfGroup.add(ring);
             });
@@ -2391,9 +2461,9 @@
               halfGroup.add(makeStrut(
                 new THREE.Vector3(0, 0, 0),
                 new THREE.Vector3(Math.cos(a) * maxR, sign * maxH, Math.sin(a) * maxR),
-                0.01,
+                0.011,
                 role,
-                0.68
+                0.76
               ));
             }
             return halfGroup;
@@ -2402,9 +2472,9 @@
           parts.push(registerPart(container, buildDiracHalf(1, 'primary'), { hover: [0, 0.14, 0], focus: [0, 0.14, 0], explode: [0, 0.52, 0] }));
           parts.push(registerPart(container, buildDiracHalf(-1, 'secondary'), { hover: [0, -0.14, 0], focus: [0, -0.14, 0], explode: [0, -0.52, 0] }));
 
-          parts.push(registerPart(container, new THREE.Mesh(new THREE.SphereGeometry(0.118, 28, 28), makeSolidMat('accent', 0.98))));
+          parts.push(registerPart(container, new THREE.Mesh(new THREE.SphereGeometry(0.12, 28, 28), makeSolidMat('accent', 0.98))));
 
-          const fermiRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.018, 14, 112), makeSolidMat('primary', 0.94));
+          const fermiRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.02, 14, 112), makeSolidMat('primary', 0.96));
           fermiRing.rotation.x = Math.PI / 2;
           parts.push(registerPart(container, fermiRing, { explode: [0, 0, 0.45] }));
 
@@ -2412,24 +2482,24 @@
           // 04 ARCHIVE: Faceted Brillouin-Zone Polyhedron + Orbital Nodes
           const dodecaGeo = new THREE.DodecahedronGeometry(0.84, 0);
           const hullGroup = new THREE.Group();
-          hullGroup.add(new THREE.Mesh(dodecaGeo, makeGlassMat('primary', 0.28)));
-          hullGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(dodecaGeo), makeLineMat('primary', 0.92)));
-          hullGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), makeSolidMat('secondary', 0.88)));
+          hullGroup.add(new THREE.Mesh(dodecaGeo, makeGlassMat('primary', 0.34)));
+          hullGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(dodecaGeo), makeLineMat('primary', 0.96)));
+          hullGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), makeSolidMat('secondary', 0.94)));
           parts.push(registerPart(container, hullGroup));
 
           const coords = [
             [0.94, 0.56, 0.42], [-0.94, 0.5, 0.48], [0.36, -0.84, 0.66],
             [-0.44, -0.7, -0.74], [0.68, 0.4, -0.78], [-0.72, 0.72, -0.36]
           ];
-          const nodeGeo = new THREE.SphereGeometry(0.105, 24, 24);
-          const ringGeo = new THREE.TorusGeometry(0.155, 0.012, 10, 48);
+          const nodeGeo = new THREE.SphereGeometry(0.108, 24, 24);
+          const ringGeo = new THREE.TorusGeometry(0.158, 0.013, 10, 48);
 
           coords.forEach((c, ni) => {
             const nodeGroup = new THREE.Group();
             nodeGroup.position.set(...c);
             const role = ni % 2 === 0 ? 'primary' : 'secondary';
             nodeGroup.add(new THREE.Mesh(nodeGeo, makeSolidMat(role, 0.98)));
-            const collar = new THREE.Mesh(ringGeo, makeSolidMat('accent', 0.92));
+            const collar = new THREE.Mesh(ringGeo, makeSolidMat('accent', 0.94));
             collar.lookAt(0, 0, 0);
             nodeGroup.add(collar);
 
@@ -2443,9 +2513,9 @@
             parts.push(registerPart(container, makeStrut(
               new THREE.Vector3(0, 0, 0),
               new THREE.Vector3(...c),
-              0.012,
+              0.013,
               'secondary',
-              0.64
+              0.74
             )));
           });
 
@@ -2453,24 +2523,24 @@
           // 05 CONTACT: Geodesic Armillary Globe + Bhopal-to-Grenoble Signal Arc
           const globeGroup = new THREE.Group();
           const R = 0.88;
-          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.96, 48, 36), makeGlassMat('primary', 0.24)));
+          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.96, 48, 36), makeGlassMat('primary', 0.3)));
 
           [-0.58, -0.29, 0, 0.29, 0.58].forEach((latY, li) => {
             const rLat = Math.sqrt(Math.max(0.01, R * R - latY * latY));
             const isEq = li === 2;
-            const latTube = makeTubeRing(rLat, isEq ? 0.016 : 0.009, 10, 96, isEq ? 'primary' : 'secondary', isEq ? 0.94 : 0.64);
+            const latTube = makeTubeRing(rLat, isEq ? 0.018 : 0.01, 10, 96, isEq ? 'primary' : 'secondary', isEq ? 0.96 : 0.74);
             latTube.position.y = latY;
             globeGroup.add(latTube);
           });
 
           for (let m = 0; m < 6; m++) {
-            const mer = new THREE.Mesh(new THREE.TorusGeometry(R, 0.009, 10, 96), makeSolidMat('primary', 0.64));
+            const mer = new THREE.Mesh(new THREE.TorusGeometry(R, 0.01, 10, 96), makeSolidMat('primary', 0.74));
             mer.rotation.y = (m / 6) * Math.PI;
             globeGroup.add(mer);
           }
           parts.push(registerPart(container, globeGroup));
 
-          const eqOrbit = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.016, 12, 112), makeSolidMat('secondary', 0.86));
+          const eqOrbit = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.018, 12, 112), makeSolidMat('secondary', 0.92));
           eqOrbit.rotation.x = Math.PI / 2.25;
           parts.push(registerPart(container, eqOrbit, { hover: [0, 0.15, 0], explode: [0, 0.62, 0] }));
 
@@ -2479,7 +2549,7 @@
           const midArc = new THREE.Vector3(0.06, 1.24, 0.96);
           signalCurveRef = new THREE.QuadraticBezierCurve3(pBhopal, midArc, pGrenoble);
           const arcTube = new THREE.Mesh(
-            new THREE.TubeGeometry(signalCurveRef, 64, 0.017, 12, false),
+            new THREE.TubeGeometry(signalCurveRef, 64, 0.019, 12, false),
             makeSolidMat('accent', 0.98)
           );
           parts.push(registerPart(container, arcTube, { hover: [0, 0.12, 0.1], explode: [0, 0.42, 0.36] }));
@@ -2487,8 +2557,8 @@
           const makeBeacon = (pos, role, explodeVec) => {
             const bGroup = new THREE.Group();
             bGroup.position.copy(pos);
-            bGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.088, 24, 24), makeSolidMat(role, 0.98)));
-            const halo = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.011, 10, 48), makeSolidMat('accent', 0.92));
+            bGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.09, 24, 24), makeSolidMat(role, 0.98)));
+            const halo = new THREE.Mesh(new THREE.TorusGeometry(0.138, 0.012, 10, 48), makeSolidMat('accent', 0.94));
             halo.lookAt(pos.clone().multiplyScalar(2));
             bGroup.add(halo);
             parts.push(registerPart(container, bGroup, { explode: explodeVec }));
@@ -2497,7 +2567,7 @@
           makeBeacon(pBhopal, 'primary', [0.32, 0.22, 0.42]);
           makeBeacon(pGrenoble, 'secondary', [-0.32, 0.38, 0.32]);
 
-          signalPulseObj = new THREE.Mesh(new THREE.SphereGeometry(0.056, 18, 18), makeSolidMat('accent', 1.0));
+          signalPulseObj = new THREE.Mesh(new THREE.SphereGeometry(0.058, 18, 18), makeSolidMat('accent', 1.0));
           container.add(signalPulseObj);
         }
 
@@ -2520,7 +2590,7 @@
         const parts = createSculpture(idx, pivot);
 
         const hitMesh = new THREE.Mesh(
-          new THREE.SphereGeometry(1.55, 12, 12),
+          new THREE.SphereGeometry(1.65, 12, 12),
           new THREE.MeshBasicMaterial({ visible: false })
         );
         hitMesh.userData.moduleIndex = idx;
@@ -2555,7 +2625,7 @@
         tag.type = 'button';
         tag.className = 'projected-tag mag-target text-left';
         tag.dataset.mag = '3.5';
-        tag.innerHTML = `<span class="font-mono-ed text-[9px] sm:text-[9.5px] text-accent mr-1.5">${mod.code}</span><span class="font-display text-[13px] sm:text-[13.5px] font-medium tracking-wide text-main">${mod.name}</span>`;
+        tag.innerHTML = `<span class="font-mono-ed text-[8.5px] sm:text-[9.5px] text-accent mr-1 sm:mr-1.5">${mod.code}</span><span class="font-display text-[12px] sm:text-[13.5px] font-medium tracking-wide text-main">${mod.name}</span>`;
         tag.addEventListener('mouseenter', () => setHovered(idx));
         tag.addEventListener('mouseleave', () => setHovered(-1));
         tag.addEventListener('click', () => focusModule(idx));
@@ -2564,7 +2634,7 @@
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'ui-btn mag-target px-2 sm:px-3.5 py-2 font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.08em] uppercase shrink-0 flex-1 sm:flex-initial';
+        btn.className = 'ui-btn mag-target min-h-[38px] sm:min-h-0 px-2 sm:px-3.5 py-2 font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.08em] uppercase shrink-0 flex-1 sm:flex-initial';
         btn.dataset.mag = '3.5';
         btn.innerHTML = `<span class="text-accent sm:mr-1">${mod.code}</span><span class="hidden sm:inline">${mod.name}</span>`;
         btn.setAttribute('aria-label', `${mod.code} ${mod.name}`);
@@ -2580,7 +2650,7 @@
       coreHomeTag.addEventListener('click', () => enterHomePortal());
 
       /* -----------------------------------------------------------------------
-         10. FOREGROUND ISOLATION, CAMERA FRAMING & HOME PORTAL ENTRY
+         10. FOREGROUND ISOLATION, MOBILE-OPTIMIZED CAMERA FRAMING & PORTAL ENTRY
          ----------------------------------------------------------------------- */
       let hoveredIndex = -1;
       let isCoreHovered = false;
@@ -2695,8 +2765,8 @@
         const isDesktop = window.innerWidth >= 1024;
         const aspect = window.innerWidth / window.innerHeight;
 
-        const dist = isDesktop ? 7.3 : (aspect < 0.65 ? 9.4 : 8.1);
-        const camY = isDesktop ? 1.35 : 1.55;
+        const dist = isDesktop ? 7.3 : (aspect < 0.6 ? 9.6 : (aspect < 0.8 ? 8.6 : 7.8));
+        const camY = isDesktop ? 1.35 : 1.5;
         const camPos = pos.clone()
           .add(outward.clone().multiplyScalar(dist))
           .add(new THREE.Vector3(0, camY, 0));
@@ -2710,7 +2780,8 @@
           lookAt.y += 0.44;
           lookAt.add(camRight.multiplyScalar(rightShift));
         } else {
-          lookAt.y -= (aspect < 0.65 ? 1.35 : 1.0);
+          // Position model comfortably in upper half above the mobile bottom sheet
+          lookAt.y -= (aspect < 0.6 ? 1.48 : 1.12);
         }
 
         targetCamPos.copy(camPos);
@@ -2729,7 +2800,7 @@
         mod.tabs.forEach((t, ti) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `ui-btn mag-target px-3 py-1 font-mono-ed text-[9.5px] tracking-[0.12em] uppercase shrink-0 ${ti === tabIdx ? 'is-active' : ''}`;
+          btn.className = `ui-btn mag-target min-h-[32px] sm:min-h-0 px-3 py-1 font-mono-ed text-[9.5px] tracking-[0.12em] uppercase shrink-0 ${ti === tabIdx ? 'is-active' : ''}`;
           btn.dataset.mag = '3';
           btn.textContent = t.label;
           btn.addEventListener('click', () => {
@@ -2959,14 +3030,22 @@
         });
 
         materialRegistry.forEach(entry => {
-          if (entry.kind === 'glass') {
-            entry.mat.color.setHex(entry.role === 'primary' ? t.glassTint : getRoleColor(entry.role, t));
-          } else {
+          if (entry.kind === 'line') {
+            entry.mat.color.setHex(getLineColor(entry.role, t));
+          } else if (entry.kind === 'glass') {
+            entry.mat.color.setHex(entry.role === 'secondary' ? t.glassSecondaryHex : t.glassPrimaryHex);
+            entry.mat.opacity = Math.min(0.68, entry.baseOpacity * t.glassOpacityScale);
+            entry.mat.roughness = t.glassRoughness;
+            entry.mat.metalness = t.glassMetalness;
+          } else if (entry.kind === 'solid') {
+            const isAccent = entry.role === 'accent';
             entry.mat.color.setHex(getRoleColor(entry.role, t));
-          }
-          if (entry.kind === 'solid' && entry.role === 'accent') {
-            entry.mat.emissive.setHex(t.accentEmissive);
-            entry.mat.emissiveIntensity = t.accentEmissiveInt;
+            entry.mat.metalness = isAccent ? Math.min(0.78, t.solidMetalness + 0.14) : t.solidMetalness;
+            entry.mat.roughness = isAccent ? 0.22 : t.solidRoughness;
+            if (isAccent) {
+              entry.mat.emissive.setHex(t.accentEmissive);
+              entry.mat.emissiveIntensity = t.accentEmissiveInt;
+            }
           }
           entry.mat.needsUpdate = true;
         });
@@ -3030,9 +3109,9 @@
         const w = window.innerWidth;
         const h = window.innerHeight;
         const isMobile = w < 768;
-        const safeTop = isMobile ? 104 : 76;
-        const safeBottom = h - (isMobile ? 76 : 80);
-        const sidePad = isMobile ? 56 : 36;
+        const safeTop = isMobile ? 96 : 76;
+        const safeBottom = h - (isMobile ? 74 : 80);
+        const sidePad = isMobile ? 52 : 36;
 
         // 1. Central Home Portal Tag
         if (focusedIndex === -1 && !isNavigatingOut) {
@@ -3235,13 +3314,13 @@
 
           const aspect = window.innerWidth / window.innerHeight;
           const isSmall = window.innerWidth < 768;
-          const r = isSmall ? (aspect < 0.6 ? 25.0 : (aspect < 0.75 ? 22.8 : 20.4)) : 18.2;
+          const r = isSmall ? (aspect < 0.56 ? 26.2 : (aspect < 0.72 ? 23.4 : 20.6)) : 18.2;
           targetCamPos.set(
             Math.sin(orbitTheta) * Math.cos(orbitPhi) * r,
             Math.sin(orbitPhi) * r + 0.45,
             Math.cos(orbitTheta) * Math.cos(orbitPhi) * r
           );
-          targetLookAt.set(0, isSmall ? -0.45 : -0.35, 0);
+          targetLookAt.set(0, isSmall ? -0.4 : -0.35, 0);
         }
 
         const camLerp = 1 - Math.exp(-5.4 * dt);
@@ -3270,8 +3349,12 @@
         const h = window.innerHeight;
         renderFilmGrainOverlay();
         backdropUniforms.uResolution.value.set(w, h);
+        backdropUniforms.uIsMobile.value = w < 768 ? 1.0 : 0.0;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
+        const nextDpr = getTargetDpr();
+        bgRenderer.setPixelRatio(nextDpr);
+        fgRenderer.setPixelRatio(nextDpr);
         bgRenderer.setSize(w, h);
         fgRenderer.setSize(w, h);
         syncDesktopArrows();
