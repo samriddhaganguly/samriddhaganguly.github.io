@@ -39,22 +39,13 @@
       --serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
       --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
-      /* open_board HAL 9000 Intermediary Loader Tokens (Dark Terminal) */
+      /* open_board Minimalist Loader Tokens (Dark Terminal) */
       --bg-intermediary: #050a07;
       --bg-intermediary-glow: rgba(57, 255, 133, 0.14);
       --intermediary-ink: #ebf7ef;
       --intermediary-sub: rgba(158, 185, 168, 0.78);
       --intermediary-track: rgba(57, 255, 133, 0.16);
       --intermediary-bar: #39ff85;
-      --intermediary-rule: rgba(57, 255, 133, 0.18);
-
-      --hal-bezel: #39ff85;
-      --hal-ring: #5d7c6a;
-      --hal-core: #ff2b1f;
-      --hal-core-bright: #ffe1cc;
-      --hal-glow: rgba(255, 43, 31, 0.56);
-      --hal-panel-bg: rgba(4, 10, 7, 0.94);
-      --hal-panel-border: rgba(57, 255, 133, 0.28);
 
       /* open_board Dark Terminal Palette */
       --bg: #050a07;
@@ -113,22 +104,13 @@
     }
 
     [data-theme="light"] {
-      /* open_board HAL 9000 Intermediary Loader Tokens (Archival Emerald Light) */
+      /* open_board Minimalist Loader Tokens (Archival Emerald Light) */
       --bg-intermediary: #edf5f0;
       --bg-intermediary-glow: rgba(8, 105, 62, 0.16);
       --intermediary-ink: #0b2117;
       --intermediary-sub: rgba(41, 76, 60, 0.82);
       --intermediary-track: rgba(8, 105, 62, 0.16);
       --intermediary-bar: #08693e;
-      --intermediary-rule: rgba(8, 105, 62, 0.2);
-
-      --hal-bezel: #08693e;
-      --hal-ring: #4f7362;
-      --hal-core: #c81e14;
-      --hal-core-bright: #ff7e52;
-      --hal-glow: rgba(200, 30, 20, 0.36);
-      --hal-panel-bg: rgba(242, 249, 245, 0.92);
-      --hal-panel-border: rgba(8, 105, 62, 0.28);
 
       /* Refined High-Contrast Light Mode for open_board */
       --bg: #edf5f0;
@@ -265,7 +247,7 @@
     }
 
     /* =========================================================================
-       OUTBOUND-ONLY HAL 9000 ASCII INTERMEDIARY PAGE (OPEN_BOARD THEMED)
+       OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION OVERLAY
        ========================================================================= */
     #page-stage {
       position: relative;
@@ -287,31 +269,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+      padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
       background-color: var(--bg-intermediary);
-      background-image:
-        radial-gradient(circle at 50% 44%, var(--bg-intermediary-glow) 0%, transparent 62%),
-        radial-gradient(circle at 50% 50%, rgba(255, 43, 31, 0.045) 0%, transparent 48%);
+      background-image: radial-gradient(circle at 50% 48%, var(--bg-intermediary-glow) 0%, transparent 60%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
     }
     #physics-transition-veil.visible {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-    }
-    #physics-transition-veil::before {
-      content: '';
-      position: absolute;
-      inset: 12px;
-      border: 1px solid var(--intermediary-rule);
-      border-radius: 6px;
-      pointer-events: none;
-    }
-    @media (min-width: 640px) {
-      #physics-transition-veil::before { inset: 28px; }
     }
 
     .loader-inner {
@@ -321,128 +290,35 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      padding: 14px 16px;
       width: 100%;
-      max-width: 396px;
-      transform: translateY(10px) scale(0.975);
+      max-width: 260px;
+      transform: translateY(6px);
       opacity: 0;
-      transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.42s ease;
+      transition: transform 0.46s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
     }
     #physics-transition-veil.visible .loader-inner {
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
       opacity: 1;
     }
 
-    .hal-console {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      max-width: 348px;
-      padding: 12px 14px 15px;
-      border-radius: 8px;
-      background: var(--hal-panel-bg);
-      border: 1px solid var(--hal-panel-border);
-      box-shadow:
-        0 22px 58px -18px rgba(0, 8, 4, 0.65),
-        0 0 42px -14px var(--hal-glow),
-        inset 0 1px 0 rgba(var(--ob-green-rgb), 0.16);
-      overflow: hidden;
-    }
-    .hal-console::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 56%, rgba(255, 43, 31, 0.11) 0%, transparent 56%);
-    }
-    .hal-console::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent 0px,
-        transparent 2px,
-        rgba(3, 10, 6, 0.08) 2px,
-        rgba(3, 10, 6, 0.08) 3px
-      );
-    }
-
-    .hal-header {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--intermediary-rule);
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--intermediary-ink);
-    }
-    .hal-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .loader-name {
+      font-family: var(--serif);
+      font-size: 18px;
       font-weight: 500;
-    }
-    .hal-badge-led {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--hal-core);
-      box-shadow: 0 0 9px var(--hal-glow);
-      animation: halLedPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes halLedPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.42; transform: scale(0.84); }
-    }
-
-    #hal-ascii-stage {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      font-family: var(--mono);
-      font-size: clamp(6px, 2.15vw, 10px);
-      line-height: 1.04;
-      letter-spacing: 0.05em;
-      white-space: pre;
+      letter-spacing: -0.01em;
+      color: var(--intermediary-ink);
       text-align: center;
-      color: var(--hal-bezel);
-      user-select: none;
-      will-change: contents;
-    }
-    #hal-ascii-stage .hal-r { color: var(--hal-ring); opacity: 0.85; }
-    #hal-ascii-stage .hal-b { color: var(--hal-bezel); }
-    #hal-ascii-stage .hal-c {
-      color: var(--hal-core);
-      text-shadow: 0 0 10px var(--hal-glow);
-    }
-    #hal-ascii-stage .hal-h {
-      color: var(--hal-core-bright);
-      text-shadow: 0 0 14px var(--hal-glow);
     }
 
     .loader-track {
-      width: 172px;
-      height: 2px;
+      width: 100%;
+      height: 1.5px;
       border-radius: 2px;
       overflow: hidden;
       background: var(--intermediary-track);
       position: relative;
     }
-    @media (min-width: 640px) {
-      .loader-track { width: 212px; }
-    }
+
     .loader-bar {
       position: absolute;
       left: 0;
@@ -450,31 +326,64 @@
       bottom: 0;
       width: 0%;
       border-radius: 2px;
-      background: linear-gradient(90deg, var(--ob-pink), var(--hal-core) 52%, var(--intermediary-bar));
+      background: var(--intermediary-bar);
       will-change: width;
     }
-    .loader-label {
+
+    .loader-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       font-family: var(--mono);
       font-size: 9px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--intermediary-ink);
-      text-align: center;
-    }
-    @media (min-width: 640px) {
-      .loader-label {
-        font-size: 9.5px;
-        letter-spacing: 0.24em;
-      }
-    }
-    .loader-sub {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 14.5px;
       color: var(--intermediary-sub);
-      letter-spacing: 0.02em;
-      margin-top: -6px;
-      text-align: center;
+    }
+
+    .loader-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       WORD-BY-WORD MASKED REVEAL & STAGGERED TEXT ENTRANCE ANIMATIONS
+       ========================================================================= */
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+    .word-inner {
+      display: inline-block;
+      transform: translateY(108%);
+      opacity: 0;
+      transition:
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--wd, 0ms),
+        opacity 0.52s ease var(--wd, 0ms);
+      will-change: transform, opacity;
+    }
+    .in-view .word-inner {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .anim-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+      will-change: transform, opacity;
+    }
+    .in-view .anim-item {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* =========================================================================
@@ -856,6 +765,12 @@
       width: 20px;
       height: 1px;
       background: var(--ob-green);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+    }
+    .in-view .eyebrow::before {
+      transform: scaleX(1);
     }
 
     .section-title {
@@ -1573,19 +1488,6 @@
       color: var(--text-dim);
     }
 
-    /* =========================================================================
-       SMOOTH SCROLL REVEALS
-       ========================================================================= */
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1), transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     @media (max-width: 560px) {
       .ob-cta-row .ui-btn,
       .ob-talk-actions .ui-btn,
@@ -1598,18 +1500,21 @@
       html { scroll-behavior: auto; }
       ::view-transition-old(root),
       ::view-transition-new(root),
-      .reveal,
       .ob-cursor,
       .ob-scanline,
-      .hal-badge-led,
+      .eyebrow::before,
+      .word-inner,
+      .anim-item,
       #physics-transition-veil,
       #page-stage {
         animation: none !important;
-        transition: opacity 0.2s ease !important;
+        transition: none !important;
       }
-      .reveal {
-        opacity: 1;
-        transform: none;
+      .eyebrow::before { transform: scaleX(1) !important; }
+      .word-inner,
+      .anim-item {
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
@@ -1620,21 +1525,17 @@
   <div class="atmosphere-vignette" aria-hidden="true"></div>
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Outbound-Only HAL 9000 ASCII Intermediary Page (open_board themed) -->
+  <!-- Outbound-Only Minimalist Route Transition Overlay -->
   <div id="physics-transition-veil" role="status" aria-live="polite">
     <div class="loader-inner">
-      <div class="hal-console">
-        <div class="hal-header">
-          <span class="hal-badge"><span class="hal-badge-led" aria-hidden="true"></span>HAL 9000</span>
-          <span id="hal-status-code">OPTIC // ONLINE</span>
-        </div>
-        <pre id="hal-ascii-stage" aria-hidden="true"></pre>
-      </div>
+      <div class="loader-name" id="loader-sub">Samriddha Ganguly</div>
       <div class="loader-track" aria-hidden="true">
         <div class="loader-bar" id="loader-bar"></div>
       </div>
-      <div class="loader-label" id="loader-label">TRANSITIONING</div>
-      <div class="loader-sub" id="loader-sub">Samriddha Ganguly</div>
+      <div class="loader-meta">
+        <span class="loader-label" id="loader-label">LOADING</span>
+        <span id="loader-pct">00%</span>
+      </div>
     </div>
   </div>
 
@@ -1656,7 +1557,7 @@
       <a href="/gallery/" class="ui-btn"><span>Gallery</span><span>&rarr;</span></a>
       <a href="/interests/" class="ui-btn"><span>Interests</span><span>&rarr;</span></a>
       <a href="/contact/" class="ui-btn"><span>Contact</span><span>&rarr;</span></a>
-      <a href="/" class="ui-btn" data-transition-label="ENTERING LANDING PAGE"><span>Start Here</span><span>&rarr;</span></a>
+      <a href="/" class="ui-btn" data-transition-label="LANDING PAGE"><span>Start Here</span><span>&rarr;</span></a>
     </nav>
   </aside>
 
@@ -1665,7 +1566,7 @@
     <!-- TOP NAVIGATION -->
     <header class="site-nav">
       <div class="nav-inner">
-        <a href="/" class="nav-logo" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
+        <a href="/" class="nav-logo" data-transition-label="LANDING PAGE">S<span>.</span>Ganguly</a>
 
         <ul class="nav-links" aria-label="Primary Navigation">
           <li><a href="/home/" class="mag-target" data-mag="3">Home</a></li>
@@ -1696,25 +1597,25 @@
       <!-- ===================================================================
            HERO + MISSION.PY TERMINAL + STATS
            =================================================================== -->
-      <section class="glass-sheet sheet-pad" id="ob-hero">
+      <section class="glass-sheet sheet-pad anim-section" id="ob-hero">
         <div class="ob-hero-grid">
           <div>
-            <div class="ob-prompt-eyebrow">
+            <div class="ob-prompt-eyebrow anim-item" style="--d: 40ms;">
               <span>~/pedagogical_initiative</span>
               <span class="ob-cursor" aria-hidden="true"></span>
             </div>
-            <h1 class="ob-logo-heading">
+            <h1 class="ob-logo-heading word-reveal" data-word-delay="85" data-word-step="65">
               <span class="kw">open</span><span class="us">_</span><span class="nm">board</span>
               <span class="sub">Open Knowledge, Shared Insights</span>
             </h1>
-            <p class="ob-tagline">print("An interdisciplinary pedagogical initiative")</p>
-            <p class="ob-bio">
+            <p class="ob-tagline anim-item" style="--d: 280ms;">print("An interdisciplinary pedagogical initiative")</p>
+            <p class="ob-bio anim-item" style="--d: 350ms;">
               open_board is a peer-to-peer knowledge-sharing platform built to demolish academic silos.
               We bring together students from every field: physics, mathematics, history, literature, engineering, and biology,
               to share passion projects and research in a way that is accessible, honest, and genuinely exciting
               to a non-specialist audience.
             </p>
-            <div class="ob-cta-row">
+            <div class="ob-cta-row anim-item" style="--d: 430ms;">
               <a href="https://openboard-web.vercel.app/" target="_blank" rel="noopener noreferrer" class="ui-btn btn-ob-solid mag-target" data-mag="4.5">
                 Visit Website &nearr;
               </a>
@@ -1728,7 +1629,7 @@
           </div>
 
           <!-- Terminal Window -->
-          <div class="ob-terminal" aria-label="open_board mission specification">
+          <div class="ob-terminal anim-item" style="--d: 220ms;" aria-label="open_board mission specification">
             <div class="ob-scanline" aria-hidden="true"></div>
             <div class="ob-terminal-bar">
               <span class="ob-dot ob-dot-r" aria-hidden="true"></span>
@@ -1767,7 +1668,7 @@
         </div>
 
         <!-- Integrated Stats Strip -->
-        <div class="ob-stats-strip" aria-label="Initiative highlights">
+        <div class="ob-stats-strip anim-item" style="--d: 480ms;" aria-label="Initiative highlights">
           <div class="ob-stat-well">
             <span class="ob-stat-num">&infin;</span>
             <span class="ob-stat-label">Fields Welcome</span>
@@ -1790,12 +1691,12 @@
       <!-- ===================================================================
            MISSION & VISION
            =================================================================== -->
-      <section class="glass-sheet sheet-pad reveal" aria-label="Mission and Vision">
-        <div class="eyebrow">What We Are</div>
-        <h2 class="section-title">Mission &amp; <em>Vision</em></h2>
+      <section class="glass-sheet sheet-pad anim-section" aria-label="Mission and Vision">
+        <div class="eyebrow anim-item" style="--d: 40ms;">What We Are</div>
+        <h2 class="section-title word-reveal" data-word-delay="75" data-word-step="60">Mission &amp; <em>Vision</em></h2>
 
         <div class="fn-stack">
-          <article class="ob-fn-card">
+          <article class="ob-fn-card anim-item" style="--d: 140ms;">
             <div class="ob-fn-header">
               <span class="ob-fn-kw">def</span>
               <span class="ob-fn-name">our_mission<span class="ob-fn-punct">():</span></span>
@@ -1813,7 +1714,7 @@
             </div>
           </article>
 
-          <article class="ob-fn-card">
+          <article class="ob-fn-card anim-item" style="--d: 220ms;">
             <div class="ob-fn-header">
               <span class="ob-fn-kw">def</span>
               <span class="ob-fn-name">the_vision<span class="ob-fn-punct">():</span></span>
@@ -1831,7 +1732,7 @@
             </div>
           </article>
 
-          <article class="ob-fn-card">
+          <article class="ob-fn-card anim-item" style="--d: 300ms;">
             <div class="ob-fn-header">
               <span class="ob-fn-kw">def</span>
               <span class="ob-fn-name">why_it_matters<span class="ob-fn-punct">():</span></span>
@@ -1854,12 +1755,12 @@
       <!-- ===================================================================
            HOW IT WORKS & SUBMISSION GUIDELINES
            =================================================================== -->
-      <section class="glass-sheet sheet-pad reveal" aria-label="Format and Submission Criteria">
-        <div class="eyebrow">The Format</div>
-        <h2 class="section-title">How <em>It Works</em></h2>
+      <section class="glass-sheet sheet-pad anim-section" aria-label="Format and Submission Criteria">
+        <div class="eyebrow anim-item" style="--d: 40ms;">The Format</div>
+        <h2 class="section-title word-reveal" data-word-delay="75" data-word-step="60">How <em>It Works</em></h2>
 
         <div class="ob-steps-grid">
-          <article class="ob-step-card">
+          <article class="ob-step-card anim-item" style="--d: 140ms;">
             <div class="ob-step-head">
               <span class="ob-step-num">01 // propose</span>
               <span class="ob-step-icon" aria-hidden="true">
@@ -1874,7 +1775,7 @@
             </p>
           </article>
 
-          <article class="ob-step-card">
+          <article class="ob-step-card anim-item" style="--d: 210ms;">
             <div class="ob-step-head">
               <span class="ob-step-num">02 // present</span>
               <span class="ob-step-icon" aria-hidden="true">
@@ -1890,7 +1791,7 @@
             </p>
           </article>
 
-          <article class="ob-step-card">
+          <article class="ob-step-card anim-item" style="--d: 280ms;">
             <div class="ob-step-head">
               <span class="ob-step-num">03 // archive</span>
               <span class="ob-step-icon" aria-hidden="true">
@@ -1907,7 +1808,7 @@
           </article>
         </div>
 
-        <div class="ob-guidelines">
+        <div class="ob-guidelines anim-item" style="--d: 340ms;">
           <div class="ob-guide-head">
             <span class="eyebrow" style="margin-bottom: 0;">Submission Criteria</span>
             <span class="ob-guide-sig">submission_guidelines()</span>
@@ -1948,14 +1849,14 @@
       <!-- ===================================================================
            FEATURED TALK
            =================================================================== -->
-      <section class="glass-sheet sheet-pad anchor-target reveal" id="ob-talk" aria-label="Featured Talk">
-        <div class="eyebrow">Featured Talk</div>
-        <h2 class="section-title">My Contribution <em>to open_board</em></h2>
+      <section class="glass-sheet sheet-pad anchor-target anim-section" id="ob-talk" aria-label="Featured Talk">
+        <div class="eyebrow anim-item" style="--d: 40ms;">Featured Talk</div>
+        <h2 class="section-title word-reveal" data-word-delay="75" data-word-step="60">My Contribution <em>to open_board</em></h2>
 
-        <div class="ob-talk-well">
+        <div class="ob-talk-well anim-item" style="--d: 160ms;">
           <div>
             <div class="ob-talk-label">&rsaquo; open_board &middot; Oct 2, 2025 &middot; IISER Bhopal</div>
-            <h3 class="ob-talk-title">Everything, Entangled, <em>All At Once</em></h3>
+            <h3 class="ob-talk-title word-reveal" data-word-delay="180" data-word-step="55">Everything, Entangled, <em>All At Once</em></h3>
             <div class="ob-talk-sub">Making Sense of Non-Locality and the Jaynes-Cummings Model</div>
             <p class="ob-talk-desc">
               A 60+ slide talk spanning qubits and Dirac notation, Bell states, the EPR paradox,
@@ -2001,7 +1902,7 @@
         </div>
 
         <div class="ob-outline-grid">
-          <div class="ob-outline-card">
+          <div class="ob-outline-card anim-item" style="--d: 240ms;">
             <div class="ob-outline-kicker">Part 1 // Entanglement</div>
             <ul class="ob-outline-list">
               <li><span class="arr">&rarr;</span><span>Qubits, Dirac notation, superposition</span></li>
@@ -2015,7 +1916,7 @@
             </ul>
           </div>
 
-          <div class="ob-outline-card">
+          <div class="ob-outline-card anim-item" style="--d: 310ms;">
             <div class="ob-outline-kicker is-gold">Part 2 // Jaynes-Cummings Model</div>
             <ul class="ob-outline-list">
               <li><span class="arr is-gold">&rarr;</span><span>The two-level atom &amp; quantised field</span></li>
@@ -2033,16 +1934,16 @@
       <!-- ===================================================================
            JOIN / CALL TO ACTION
            =================================================================== -->
-      <section class="glass-sheet ob-join-sheet anchor-target reveal" id="ob-join" aria-label="Join open_board">
-        <div class="ob-join-eyebrow">Join the Initiative</div>
-        <h2 class="ob-join-title">Help Us <em>Carry It Forward</em></h2>
-        <p class="ob-join-sub">
+      <section class="glass-sheet ob-join-sheet anchor-target anim-section" id="ob-join" aria-label="Join open_board">
+        <div class="ob-join-eyebrow anim-item" style="--d: 40ms;">Join the Initiative</div>
+        <h2 class="ob-join-title word-reveal" data-word-delay="80" data-word-step="60">Help Us <em>Carry It Forward</em></h2>
+        <p class="ob-join-sub anim-item" style="--d: 200ms;">
           open_board is only as alive as the people who bring their ideas to it.
           Whether you are a physicist, historian, artist, biologist, economist, or computer scientist, if you have something worth sharing, we want to hear it.
           We are always looking for speakers, organisers, and curious minds.
         </p>
 
-        <div class="ob-role-grid">
+        <div class="ob-role-grid anim-item" style="--d: 280ms;">
           <span class="ob-role-chip">01 / Give a Talk</span>
           <span class="ob-role-chip">02 / Help Organise</span>
           <span class="ob-role-chip">03 / Spread the Word</span>
@@ -2051,7 +1952,7 @@
           <span class="ob-role-chip">06 / Document Events</span>
         </div>
 
-        <div class="ob-join-actions">
+        <div class="ob-join-actions anim-item" style="--d: 350ms;">
           <a href="https://openboard-web.vercel.app/" target="_blank" rel="noopener noreferrer" class="ui-btn btn-ob-solid mag-target" data-mag="4.5">
             Submit an Abstract &nearr;
           </a>
@@ -2060,24 +1961,24 @@
           </a>
         </div>
 
-        <p class="ob-join-quote">"One fascinating talk at a time."</p>
+        <p class="ob-join-quote anim-item" style="--d: 420ms;">"One fascinating talk at a time."</p>
       </section>
 
       <!-- FOOTER -->
-      <footer class="glass-sheet site-footer">
-        <a href="/" class="nav-logo" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
-        <ul class="footer-links">
+      <footer class="glass-sheet site-footer anim-section">
+        <a href="/" class="nav-logo anim-item" style="--d: 40ms;" data-transition-label="LANDING PAGE">S<span>.</span>Ganguly</a>
+        <ul class="footer-links anim-item" style="--d: 110ms;">
           <li><a href="/research/" class="ui-btn mag-target" data-mag="3">Research</a></li>
           <li><a href="/research/#publications" class="ui-btn mag-target" data-mag="3">Publications</a></li>
           <li><a href="/contact/" class="ui-btn mag-target" data-mag="3">Contact</a></li>
         </ul>
-        <span class="footer-copy">&copy; 2026 Samriddha Ganguly</span>
+        <span class="footer-copy anim-item" style="--d: 180ms;">&copy; 2026 Samriddha Ganguly</span>
       </footer>
     </main>
   </div>
 
   <!-- =========================================================================
-       LIVING ASCII MATRIX ENGINE, MAGNETICS & HAL 9000 INTERMEDIARY TRANSITIONS
+       LIVING ASCII MATRIX ENGINE, WORD REVEALS, MAGNETICS & MINIMALIST LOADER
        ========================================================================= -->
   <script>
     (function () {
@@ -2089,6 +1990,92 @@
       let currentThemeKey = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', currentThemeKey);
       document.body.classList.toggle('light', currentThemeKey === 'light');
+
+      /* -----------------------------------------------------------------------
+         0. WORD-BY-WORD MASKED HEADER SPLITTER & ENTRANCE CHOREOGRAPHY
+         ----------------------------------------------------------------------- */
+      function prepareWordReveals() {
+        const els = document.querySelectorAll('.word-reveal');
+        els.forEach((el) => {
+          const baseDelay = parseInt(el.dataset.wordDelay || '60', 10);
+          const stepDelay = parseInt(el.dataset.wordStep || '55', 10);
+          let wordIndex = 0;
+
+          function wrapNode(node) {
+            if (node.nodeType === Node.TEXT_NODE) {
+              const frag = document.createDocumentFragment();
+              const parts = node.textContent.split(/(\s+)/);
+              parts.forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  frag.appendChild(document.createTextNode(part));
+                } else {
+                  const mask = document.createElement('span');
+                  mask.className = 'word-mask';
+                  const inner = document.createElement('span');
+                  inner.className = 'word-inner';
+                  inner.style.setProperty('--wd', `${baseDelay + wordIndex * stepDelay}ms`);
+                  inner.textContent = part;
+                  mask.appendChild(inner);
+                  frag.appendChild(mask);
+                  wordIndex++;
+                }
+              });
+              return frag;
+            }
+            if (node.nodeType === Node.ELEMENT_NODE) {
+              const clone = node.cloneNode(false);
+              Array.from(node.childNodes).forEach((child) => {
+                clone.appendChild(wrapNode(child));
+              });
+              return clone;
+            }
+            return node.cloneNode(true);
+          }
+
+          const newChildren = Array.from(el.childNodes).map((child) => wrapNode(child));
+          el.textContent = '';
+          newChildren.forEach((c) => el.appendChild(c));
+        });
+      }
+
+      prepareWordReveals();
+
+      function initEntranceAnimations() {
+        const sections = document.querySelectorAll('.anim-section');
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+          sections.forEach((s) => s.classList.add('in-view'));
+          return;
+        }
+
+        const hero = document.getElementById('ob-hero');
+        if (hero) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              hero.classList.add('in-view');
+            });
+          });
+        }
+
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+        sections.forEach((s) => {
+          if (s !== hero) io.observe(s);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initEntranceAnimations, { once: true });
+      } else {
+        initEntranceAnimations();
+      }
 
       /* -----------------------------------------------------------------------
          1. LIVING MATRIX-LIKE ASCII BACKGROUND (DARK & LIGHT MODES)
@@ -2194,7 +2181,6 @@
         lastMatrixTime = now;
 
         const pal = getMatrixPalette();
-        // Smooth exponential trail fade
         matrixCtx.fillStyle = pal.fade;
         matrixCtx.fillRect(0, 0, mW, mH);
 
@@ -2213,14 +2199,12 @@
             const py = row * colSize + colSize * 0.5;
             const prevPy = (row - 1) * colSize + colSize * 0.5;
 
-            // Softly re-ink previous cell so trails have distinct character texture
             if (row - 1 >= 0) {
               const bodyGlyph = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
               matrixCtx.fillStyle = c.isPink ? pal.bodyPink : pal.bodyGreen;
               matrixCtx.fillText(bodyGlyph, c.x, prevPy);
             }
 
-            // Bright leading glyph at stream head
             const headGlyph = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
             const distToPointer = Math.hypot(c.x - pointerX, py - pointerY);
             if (distToPointer < 110) {
@@ -2425,142 +2409,54 @@
       });
 
       /* -----------------------------------------------------------------------
-         5. OUTBOUND-ONLY SMOOTH HAL 9000 ASCII INTERMEDIARY PAGE
+         5. OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION
          ----------------------------------------------------------------------- */
       const pageStage = document.getElementById('page-stage');
       const transitionVeil = document.getElementById('physics-transition-veil');
-      const halAsciiStage = document.getElementById('hal-ascii-stage');
-      const halStatusCode = document.getElementById('hal-status-code');
       const loaderBar = document.getElementById('loader-bar');
       const loaderLabel = document.getElementById('loader-label');
       const loaderSub = document.getElementById('loader-sub');
+      const loaderPct = document.getElementById('loader-pct');
 
-      let glyphRafId = null;
-      let glyphRunning = false;
+      let loaderRafId = null;
+      let loaderRunning = false;
       let isNavigatingOut = false;
       let navTimer = null;
       let progressStartTime = 0;
-      let progressDuration = 1220;
+      let progressDuration = 620;
 
-      function renderHalAsciiFrame(t) {
-        const cols = 37;
-        const rows = 19;
-        const cx = (cols - 1) * 0.5;
-        const cy = (rows - 1) * 0.5;
-        const breath = 0.5 + 0.5 * Math.sin(t * 2.6);
-        const scanAng = t * 1.85;
-        const glintX = -0.34 + Math.cos(t * 0.75) * 0.035;
-        const glintY = -0.31 + Math.sin(t * 0.75) * 0.035;
-
-        const lines = new Array(rows);
-        for (let y = 0; y < rows; y++) {
-          let rowHtml = '';
-          let runCls = '';
-          let runBuf = '';
-
-          const flushRun = () => {
-            if (!runBuf) return;
-            rowHtml += runCls ? `<span class="${runCls}">${runBuf}</span>` : runBuf;
-            runBuf = '';
-          };
-
-          for (let x = 0; x < cols; x++) {
-            const nx = (x - cx) / (cx * 0.92);
-            const ny = (y - cy) / (cy * 0.94);
-            const r = Math.hypot(nx, ny);
-            const ang = Math.atan2(ny, nx);
-
-            let cls = '';
-            let ch = ' ';
-
-            if (r <= 1.02) {
-              if (r > 0.91) {
-                cls = 'hal-b';
-                const sheen = Math.sin(ang * 2 + 0.8);
-                ch = sheen > 0.45 ? '=' : (sheen > -0.35 ? '-' : '.');
-              } else if (r > 0.78) {
-                cls = 'hal-r';
-                const wave = Math.sin(ang * 6 - scanAng);
-                ch = wave > 0.42 ? '#' : (wave > -0.2 ? '+' : ':');
-              } else if (r > 0.55) {
-                const dGlint = Math.hypot(nx - glintX * 1.42, ny - glintY * 1.42);
-                if (dGlint < 0.19) {
-                  cls = 'hal-b';
-                  ch = dGlint < 0.09 ? '*' : '.';
-                } else {
-                  cls = 'hal-r';
-                  ch = ((x + y) % 3 === 0) ? '.' : ' ';
-                }
-              } else if (r > 0.30) {
-                const dGlint = Math.hypot(nx - glintX * 0.92, ny - glintY * 0.92);
-                if (dGlint < 0.14) {
-                  cls = 'hal-h';
-                  ch = '+';
-                } else {
-                  cls = 'hal-c';
-                  const radial = Math.sin(r * 13.5 - t * 4.2);
-                  ch = (radial + breath * 0.55) > 0.38 ? '%' : '*';
-                }
-              } else if (r > 0.125) {
-                cls = 'hal-c';
-                ch = breath > 0.42 ? '@' : '#';
-              } else {
-                cls = 'hal-h';
-                ch = breath > 0.48 ? 'O' : '@';
-              }
-            }
-
-            if (cls !== runCls) {
-              flushRun();
-              runCls = cls;
-            }
-            runBuf += ch;
-          }
-          flushRun();
-          lines[y] = rowHtml;
-        }
-        return lines.join('\n');
-      }
-
-      function startPhysicsGlyph(durationMs) {
+      function startLoaderProgress(durationMs) {
         progressStartTime = performance.now();
-        progressDuration = durationMs || 1220;
+        progressDuration = durationMs || 620;
         if (loaderBar) loaderBar.style.width = '0%';
-        if (glyphRunning || !halAsciiStage) return;
+        if (loaderPct) loaderPct.textContent = '00%';
+        if (loaderRunning) return;
 
-        glyphRunning = true;
-        let lastAsciiUpdate = 0;
+        loaderRunning = true;
 
-        halAsciiStage.innerHTML = renderHalAsciiFrame(performance.now() * 0.001);
-
-        function drawFrame(now) {
-          if (!glyphRunning) return;
-
+        function tick(now) {
+          if (!loaderRunning) return;
           const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
           const easedP = 1 - Math.pow(1 - rawP, 2.8);
           if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+          if (loaderPct) loaderPct.textContent = `${String(Math.round(easedP * 100)).padStart(2, '0')}%`;
 
-          if (halStatusCode) {
-            const pct = String(Math.round(easedP * 100)).padStart(3, '0');
-            halStatusCode.textContent = `OPTIC // ${pct}%`;
+          if (rawP < 1) {
+            loaderRafId = requestAnimationFrame(tick);
+          } else {
+            loaderRunning = false;
+            loaderRafId = null;
           }
-
-          if (!prefersReducedMotion() && now - lastAsciiUpdate >= 34) {
-            lastAsciiUpdate = now;
-            halAsciiStage.innerHTML = renderHalAsciiFrame(now * 0.001);
-          }
-
-          glyphRafId = requestAnimationFrame(drawFrame);
         }
 
-        glyphRafId = requestAnimationFrame(drawFrame);
+        loaderRafId = requestAnimationFrame(tick);
       }
 
-      function stopPhysicsGlyph() {
-        glyphRunning = false;
-        if (glyphRafId) {
-          cancelAnimationFrame(glyphRafId);
-          glyphRafId = null;
+      function stopLoaderProgress() {
+        loaderRunning = false;
+        if (loaderRafId) {
+          cancelAnimationFrame(loaderRafId);
+          loaderRafId = null;
         }
       }
 
@@ -2568,27 +2464,30 @@
         if (explicitLabel) return explicitLabel.toUpperCase();
         try {
           const parsed = new URL(urlStr, window.location.origin);
+          if (parsed.hash.toLowerCase() === '#publications') {
+            return 'PUBLICATIONS';
+          }
           const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
-          if (!clean) return 'ENTERING LANDING PAGE';
+          if (!clean) return 'LANDING PAGE';
           const map = {
-            home: 'OPENING HOME',
-            cv: 'OPENING CURRICULUM VITAE',
-            research: 'OPENING RESEARCH',
-            publications: 'OPENING PUBLICATIONS',
-            open_board: 'OPENING OPEN_BOARD',
-            resources: 'OPENING PHYSICS LIBRARY',
-            courses: 'OPENING COURSEWORK',
-            blog: 'OPENING ESSAYS',
-            gallery: 'OPENING GALLERY',
-            reading: 'OPENING READING ROOM',
-            movies: 'OPENING CINEMA ROOM',
-            interests: 'OPENING INTERESTS',
-            contact: 'OPENING CORRESPONDENCE'
+            home: 'HOME',
+            cv: 'CURRICULUM VITAE',
+            research: 'RESEARCH',
+            publications: 'PUBLICATIONS',
+            open_board: 'OPEN_BOARD',
+            resources: 'RESOURCES',
+            courses: 'COURSEWORK',
+            blog: 'BLOG',
+            gallery: 'GALLERY',
+            reading: 'READING ROOM',
+            movies: 'CINEMA ROOM',
+            interests: 'INTERESTS',
+            contact: 'CONTACT'
           };
           const firstSeg = clean.split('/')[0].toLowerCase();
-          return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
+          return map[firstSeg] || firstSeg.replace(/[-_]/g, ' ').toUpperCase();
         } catch (e) {
-          return 'TRANSITIONING';
+          return 'LOADING';
         }
       }
 
@@ -2621,7 +2520,7 @@
         isNavigatingOut = true;
         if (mobileDrawer.classList.contains('open')) setDrawer(false);
 
-        const dwell = prefersReducedMotion() ? 300 : 1220;
+        const dwell = prefersReducedMotion() ? 220 : 620;
         const customLabel = link.getAttribute('data-transition-label') || '';
         const textHint = (link.textContent || '').replace(/[→←↗↓\s]+/g, ' ').trim();
 
@@ -2630,7 +2529,7 @@
 
         pageStage.classList.add('stage-hidden');
         transitionVeil.classList.add('visible');
-        startPhysicsGlyph(dwell);
+        startLoaderProgress(dwell);
 
         navTimer = setTimeout(() => {
           window.location.href = link.href;
@@ -2645,11 +2544,11 @@
         }
         transitionVeil.classList.remove('visible');
         pageStage.classList.remove('stage-hidden');
-        stopPhysicsGlyph();
+        stopLoaderProgress();
       });
 
       /* -----------------------------------------------------------------------
-         6. SMOOTH SCROLL PROGRESS & INTERSECTION REVEALS
+         6. SMOOTH SCROLL PROGRESS
          ----------------------------------------------------------------------- */
       const scrollProgress = document.getElementById('scroll-progress');
       let scrollTicking = false;
@@ -2669,21 +2568,6 @@
         }
       }, { passive: true });
       updateScrollProgress();
-
-      const reveals = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && !prefersReducedMotion()) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
-        reveals.forEach((el) => io.observe(el));
-      } else {
-        reveals.forEach((el) => el.classList.add('visible'));
-      }
     })();
   </script>
 </body>
