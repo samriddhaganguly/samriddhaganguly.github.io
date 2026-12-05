@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,20 +11,21 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
 
-  <!-- Instant pre-paint theme sync -->
+  <!-- Instant pre-paint theme sync (defaults to light mode unless dark is saved) -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        var saved = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', saved);
       } catch (e) {}
     })();
   </script>
 
-  <!-- Formal Physics Literature Typography (STIX Two Text + IBM Plex Mono) -->
+  <!-- Typography: Neue Montreal (display), Inter (body), IBM Plex Mono (metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/neue-montreal" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- PDF.js for Live Booklet Cover & Page Rendering -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -34,91 +35,81 @@
 
   <style>
     /* =========================================================================
-       MOON HAZE PALETTE (--gradient-moon-haze)
-       Stops: #3A404E (0%), #A19D9B (25%), #E2D6C7 (50%), #747683 (75%), #232636 (100%)
-       Effect: Film Grain (5% lightness)
-       Dark Mode  = Midnight Slate (#232636) & Luminous Moonlit Ivory (#E2D6C7)
-       Light Mode = Moonlit Parchment (#E2D6C7) & Deep Slate Ink (#232636)
+       DARK MODE: OBSIDIAN / DEEP GRAPHITE / OXIDIZED TEAL / AGED BRASS
+       LIGHT MODE: MOON HAZE (UNCHANGED, DEFAULT)
        ========================================================================= */
     :root {
-      --serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+      --display: 'Neue Montreal', 'PP Neue Montreal', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-      --gradient-moon-haze: linear-gradient(180deg, #3a404e 0%, #a19d9b 25%, #e2d6c7 50%, #747683 75%, #232636 100%);
 
-      --bg: #232636;
-      --bg-intermediary: #1b1e2b;
-      --bg-intermediary-glow: rgba(116, 118, 131, 0.22);
-      --intermediary-ink: #e2d6c7;
-      --intermediary-sub: rgba(226, 214, 199, 0.72);
-      --intermediary-track: rgba(226, 214, 199, 0.14);
-      --intermediary-bar: #e2d6c7;
-      --intermediary-rule: rgba(226, 214, 199, 0.14);
+      --bg: #171B1A;
+      --bg-intermediary: #171B1A;
+      --bg-intermediary-glow: rgba(83, 103, 94, 0.22);
+      --intermediary-ink: #D8D0BF;
+      --intermediary-sub: #929D96;
+      --intermediary-track: rgba(155, 185, 169, 0.16);
+      --intermediary-bar: #9BB9A9;
 
-      --hal-bezel: #a19d9b;
-      --hal-ring: #747683;
-      --hal-core: #ff2b1f;
-      --hal-core-bright: #ffe1cc;
-      --hal-glow: rgba(255, 43, 31, 0.56);
-      --hal-panel-bg: rgba(27, 30, 43, 0.9);
-      --hal-panel-border: rgba(226, 214, 199, 0.22);
+      --bg-nav: rgba(32, 39, 37, 0.84);
+      --bg-panel: rgba(41, 51, 47, 0.94);
+      --bg-well: rgba(32, 39, 37, 0.86);
+      --bg-well-hover: rgba(52, 65, 59, 0.9);
+      --bg-well-active: rgba(83, 103, 94, 0.36);
+      --bg-row-hover: rgba(52, 65, 59, 0.34);
 
-      --bg-nav: rgba(35, 38, 54, 0.82);
-      --bg-panel: rgba(29, 32, 46, 0.9);
-      --bg-well: rgba(26, 29, 42, 0.84);
-      --bg-well-hover: rgba(58, 64, 78, 0.82);
-      --bg-well-active: rgba(116, 118, 131, 0.36);
-      --bg-chip: rgba(58, 64, 78, 0.42);
+      --reader-bg: rgba(18, 22, 21, 0.96);
+      --reader-bar: rgba(23, 27, 26, 0.94);
+      --reader-glow: rgba(155, 185, 169, 0.14);
+      --reader-accent: #9BB9A9;
+      --reader-ink: #D8D0BF;
 
-      --reader-bg: rgba(22, 24, 36, 0.95);
-      --reader-bar: rgba(29, 32, 46, 0.92);
-      --reader-glow: rgba(226, 214, 199, 0.12);
+      --accent: #9BB9A9;
+      --accent-vivid: #C2A878;
+      --accent-ice: #D8D0BF;
+      --accent-rgb: 155, 185, 169;
+      --accent-ice-rgb: 216, 208, 191;
+      --accent2: #C2A878;
 
-      --accent: #e2d6c7;
-      --accent-vivid: #e2d6c7;
-      --accent-ice: #f3ebe0;
-      --accent-rgb: 226, 214, 199;
-      --accent-ice-rgb: 243, 235, 224;
-      --accent2: #a19d9b;
+      --text: #D8D0BF;
+      --text-muted: #929D96;
+      --text-dim: #B0AAA0;
 
-      --text: #f3ede5;
-      --text-muted: #c8c3bd;
-      --text-dim: #92939e;
-
-      --border: rgba(226, 214, 199, 0.2);
-      --border-hover: rgba(226, 214, 199, 0.64);
-      --border-subtle: rgba(226, 214, 199, 0.11);
+      --border: rgba(83, 103, 94, 0.5);
+      --border-hover: rgba(155, 185, 169, 0.72);
+      --border-subtle: rgba(119, 107, 84, 0.32);
+      --rule: rgba(83, 103, 94, 0.42);
 
       --well-shadow:
-        inset 0 2px 5px rgba(15, 17, 26, 0.88),
-        inset 0 1px 1px rgba(15, 17, 26, 0.94),
-        inset 0 -1px 0 rgba(226, 214, 199, 0.14),
-        0 1px 0 rgba(226, 214, 199, 0.06);
+        inset 0 2px 5px rgba(10, 12, 11, 0.86),
+        inset 0 1px 1px rgba(10, 12, 11, 0.92),
+        inset 0 -1px 0 rgba(155, 185, 169, 0.14),
+        0 1px 0 rgba(216, 208, 191, 0.05);
       --well-shadow-hover:
-        inset 0 2px 6px rgba(15, 17, 26, 0.82),
-        inset 0 -1px 0 rgba(226, 214, 199, 0.26),
-        0 0 0 1px rgba(226, 214, 199, 0.24),
-        0 6px 18px -8px rgba(35, 38, 54, 0.6);
+        inset 0 2px 6px rgba(10, 12, 11, 0.78),
+        inset 0 -1px 0 rgba(194, 168, 120, 0.28),
+        0 0 0 1px rgba(155, 185, 169, 0.28),
+        0 6px 18px -8px rgba(15, 18, 17, 0.65);
       --well-shadow-active:
-        inset 0 3px 8px rgba(15, 17, 26, 0.92),
-        inset 0 0 0 1px rgba(226, 214, 199, 0.38),
-        0 1px 0 rgba(226, 214, 199, 0.12);
+        inset 0 3px 8px rgba(10, 12, 11, 0.9),
+        inset 0 0 0 1px rgba(194, 168, 120, 0.42),
+        0 1px 0 rgba(155, 185, 169, 0.14);
       --panel-shadow:
-        0 24px 60px -18px rgba(12, 14, 22, 0.78),
-        inset 0 1px 0 rgba(226, 214, 199, 0.16),
-        0 0 0 1px rgba(116, 118, 131, 0.24);
+        0 24px 60px -18px rgba(8, 10, 9, 0.82),
+        inset 0 1px 0 rgba(216, 208, 191, 0.14),
+        0 0 0 1px rgba(83, 103, 94, 0.32);
       --book-shadow:
-        -10px 26px 56px rgba(12, 14, 22, 0.72),
-        0 6px 18px rgba(12, 14, 22, 0.42),
-        inset 10px 0 18px rgba(12, 14, 22, 0.32);
+        -10px 26px 56px rgba(8, 10, 9, 0.74),
+        0 6px 18px rgba(8, 10, 9, 0.44),
+        inset 10px 0 18px rgba(8, 10, 9, 0.32);
       --book-active-shadow:
-        -12px 32px 72px rgba(12, 14, 22, 0.84),
-        0 0 0 1px rgba(226, 214, 199, 0.36),
-        inset 10px 0 18px rgba(12, 14, 22, 0.28);
-      --panel-top-rule: linear-gradient(90deg, transparent, #3a404e 18%, #747683 44%, #a19d9b 68%, #e2d6c7 88%, transparent);
-      --vignette-edge: rgba(20, 22, 34, 0.68);
-      --swatch-next: #e2d6c7;
+        -12px 32px 72px rgba(8, 10, 9, 0.86),
+        0 0 0 1px rgba(155, 185, 169, 0.44),
+        inset 10px 0 18px rgba(8, 10, 9, 0.28);
+      --vignette-edge: rgba(12, 15, 14, 0.7);
+      --swatch-next: #E2D6C7;
 
-      --max-w: 1120px;
+      --max-w: 1080px;
       --nav-h: 64px;
     }
 
@@ -130,26 +121,19 @@
       --intermediary-sub: rgba(58, 64, 78, 0.82);
       --intermediary-track: rgba(35, 38, 54, 0.15);
       --intermediary-bar: #3a404e;
-      --intermediary-rule: rgba(58, 64, 78, 0.18);
 
-      --hal-bezel: #3a404e;
-      --hal-ring: #747683;
-      --hal-core: #c81e14;
-      --hal-core-bright: #ff7e52;
-      --hal-glow: rgba(200, 30, 20, 0.36);
-      --hal-panel-bg: rgba(237, 229, 218, 0.88);
-      --hal-panel-border: rgba(58, 64, 78, 0.24);
-
-      --bg-nav: rgba(235, 226, 214, 0.88);
-      --bg-panel: rgba(242, 235, 226, 0.92);
+      --bg-nav: rgba(235, 226, 214, 0.86);
+      --bg-panel: rgba(242, 235, 226, 0.95);
       --bg-well: rgba(221, 211, 199, 0.84);
       --bg-well-hover: rgba(204, 195, 185, 0.92);
       --bg-well-active: rgba(116, 118, 131, 0.22);
-      --bg-chip: rgba(116, 118, 131, 0.16);
+      --bg-row-hover: rgba(58, 64, 78, 0.06);
 
       --reader-bg: rgba(29, 32, 46, 0.95);
       --reader-bar: rgba(35, 38, 54, 0.92);
       --reader-glow: rgba(226, 214, 199, 0.14);
+      --reader-accent: #e2d6c7;
+      --reader-ink: #f3ede5;
 
       --accent: #3a404e;
       --accent-vivid: #232636;
@@ -164,7 +148,8 @@
 
       --border: rgba(35, 38, 54, 0.22);
       --border-hover: rgba(35, 38, 54, 0.58);
-      --border-subtle: rgba(35, 38, 54, 0.12);
+      --border-subtle: rgba(35, 38, 54, 0.14);
+      --rule: rgba(35, 38, 54, 0.18);
 
       --well-shadow:
         inset 0 2px 4px rgba(35, 38, 54, 0.16),
@@ -192,8 +177,7 @@
         -10px 28px 64px rgba(35, 38, 54, 0.34),
         0 0 0 1px rgba(58, 64, 78, 0.4),
         inset 8px 0 14px rgba(35, 38, 54, 0.1);
-      --panel-top-rule: linear-gradient(90deg, transparent, #232636 16%, #3a404e 38%, #747683 62%, #a19d9b 84%, #e2d6c7 96%, transparent);
-      --vignette-edge: rgba(58, 64, 78, 0.26);
+      --vignette-edge: rgba(58, 64, 78, 0.24);
       --swatch-next: #3a404e;
     }
 
@@ -214,10 +198,10 @@
       min-height: 100dvh;
       background-color: var(--bg);
       color: var(--text);
-      font-family: var(--serif);
+      font-family: var(--body);
       font-weight: 400;
-      font-size: 16px;
-      line-height: 1.65;
+      font-size: 15.5px;
+      line-height: 1.68;
       font-variant-numeric: lining-nums;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -262,7 +246,7 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 35%, transparent 52%, var(--vignette-edge) 100%);
+      background: radial-gradient(circle at 50% 35%, transparent 54%, var(--vignette-edge) 100%);
       transition: background 0.45s ease;
     }
 
@@ -279,7 +263,7 @@
     }
 
     /* =========================================================================
-       OUTBOUND-ONLY HAL 9000 ASCII INTERMEDIARY PAGE
+       OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION OVERLAY
        ========================================================================= */
     #page-stage {
       position: relative;
@@ -301,31 +285,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+      padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
       background-color: var(--bg-intermediary);
-      background-image:
-        radial-gradient(circle at 50% 44%, var(--bg-intermediary-glow) 0%, transparent 62%),
-        radial-gradient(circle at 50% 50%, rgba(255, 43, 31, 0.045) 0%, transparent 48%);
+      background-image: radial-gradient(circle at 50% 48%, var(--bg-intermediary-glow) 0%, transparent 60%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
     }
     #physics-transition-veil.visible {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-    }
-    #physics-transition-veil::before {
-      content: '';
-      position: absolute;
-      inset: 12px;
-      border: 1px solid var(--intermediary-rule);
-      border-radius: 6px;
-      pointer-events: none;
-    }
-    @media (min-width: 640px) {
-      #physics-transition-veil::before { inset: 28px; }
     }
 
     .loader-inner {
@@ -335,128 +306,35 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      padding: 14px 16px;
       width: 100%;
-      max-width: 396px;
-      transform: translateY(10px) scale(0.975);
+      max-width: 260px;
+      transform: translateY(6px);
       opacity: 0;
-      transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.42s ease;
+      transition: transform 0.46s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
     }
     #physics-transition-veil.visible .loader-inner {
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
       opacity: 1;
     }
 
-    .hal-console {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      max-width: 348px;
-      padding: 12px 14px 15px;
-      border-radius: 8px;
-      background: var(--hal-panel-bg);
-      border: 1px solid var(--hal-panel-border);
-      box-shadow:
-        0 22px 58px -18px rgba(10, 12, 20, 0.68),
-        0 0 42px -14px var(--hal-glow),
-        inset 0 1px 0 rgba(226, 214, 199, 0.15);
-      overflow: hidden;
-    }
-    .hal-console::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 56%, rgba(255, 43, 31, 0.12) 0%, transparent 56%);
-    }
-    .hal-console::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent 0px,
-        transparent 2px,
-        rgba(18, 20, 30, 0.09) 2px,
-        rgba(18, 20, 30, 0.09) 3px
-      );
-    }
-
-    .hal-header {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--intermediary-rule);
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--intermediary-ink);
-    }
-    .hal-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .loader-name {
+      font-family: var(--display);
+      font-size: 18px;
       font-weight: 500;
-    }
-    .hal-badge-led {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--hal-core);
-      box-shadow: 0 0 9px var(--hal-glow);
-      animation: halLedPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes halLedPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.42; transform: scale(0.84); }
-    }
-
-    #hal-ascii-stage {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      font-family: var(--mono);
-      font-size: clamp(6px, 2.15vw, 10px);
-      line-height: 1.04;
-      letter-spacing: 0.05em;
-      white-space: pre;
+      letter-spacing: -0.01em;
+      color: var(--intermediary-ink);
       text-align: center;
-      color: var(--hal-bezel);
-      user-select: none;
-      will-change: contents;
-    }
-    #hal-ascii-stage .hal-r { color: var(--hal-ring); opacity: 0.85; }
-    #hal-ascii-stage .hal-b { color: var(--hal-bezel); }
-    #hal-ascii-stage .hal-c {
-      color: var(--hal-core);
-      text-shadow: 0 0 10px var(--hal-glow);
-    }
-    #hal-ascii-stage .hal-h {
-      color: var(--hal-core-bright);
-      text-shadow: 0 0 14px var(--hal-glow);
     }
 
     .loader-track {
-      width: 172px;
-      height: 2px;
+      width: 100%;
+      height: 1.5px;
       border-radius: 2px;
       overflow: hidden;
       background: var(--intermediary-track);
       position: relative;
     }
-    @media (min-width: 640px) {
-      .loader-track { width: 212px; }
-    }
+
     .loader-bar {
       position: absolute;
       left: 0;
@@ -464,35 +342,31 @@
       bottom: 0;
       width: 0%;
       border-radius: 2px;
-      background: linear-gradient(90deg, var(--hal-ring), var(--hal-core) 58%, var(--intermediary-bar));
+      background: var(--intermediary-bar);
       will-change: width;
     }
-    .loader-label {
+
+    .loader-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       font-family: var(--mono);
       font-size: 9px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--intermediary-ink);
-      text-align: center;
-    }
-    @media (min-width: 640px) {
-      .loader-label {
-        font-size: 9.5px;
-        letter-spacing: 0.24em;
-      }
-    }
-    .loader-sub {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 14.5px;
       color: var(--intermediary-sub);
-      letter-spacing: 0.02em;
-      margin-top: -6px;
-      text-align: center;
+    }
+
+    .loader-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* =========================================================================
-       INDENTED MAGNETIC BUTTONS & ARCHITECTURAL SURFACES
+       INDENTED MAGNETIC BUTTONS (PHYSICAL DEPTH PRESERVED)
        ========================================================================= */
     .ui-btn,
     .ui-pill {
@@ -535,7 +409,7 @@
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.26), transparent 72%);
+      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.22), transparent 72%);
       transition: opacity 0.25s ease;
     }
     .ui-btn:hover::after,
@@ -577,8 +451,8 @@
     }
 
     .ui-icon-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       padding: 0;
     }
 
@@ -591,31 +465,8 @@
       transition: background-color 0.35s ease;
     }
 
-    .glass-sheet {
-      position: relative;
-      background: var(--bg-panel);
-      backdrop-filter: blur(22px) saturate(124%);
-      -webkit-backdrop-filter: blur(22px) saturate(124%);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      box-shadow: var(--panel-shadow);
-      overflow: hidden;
-      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    .glass-sheet::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1.5px;
-      background: var(--panel-top-rule);
-      opacity: 0.92;
-      pointer-events: none;
-    }
-
     /* =========================================================================
-       TOP NAVIGATION & MOBILE DRAWER
+       GLASSY TOP NAVIGATION & MOBILE DRAWER
        ========================================================================= */
     .site-nav {
       position: sticky;
@@ -632,27 +483,24 @@
       max-width: var(--max-w);
       height: 100%;
       margin: 0 auto;
-      padding: 0 clamp(1rem, 3vw, 2rem);
+      padding: 0 clamp(1.25rem, 3.5vw, 2.25rem);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
     }
     .nav-logo {
-      font-family: var(--serif);
-      font-size: 1.28rem;
+      font-family: var(--display);
+      font-size: 1.24rem;
       font-weight: 500;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       color: var(--text);
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
       transition: color 0.2s ease;
     }
-    .nav-logo span {
-      color: var(--accent);
-      font-style: italic;
-    }
+    .nav-logo span { color: var(--accent); }
     .nav-logo:hover { color: var(--accent); }
 
     .nav-links {
@@ -747,17 +595,14 @@
       position: fixed;
       inset: 0;
       z-index: 70;
-      background: rgba(18, 20, 30, 0.56);
+      background: rgba(12, 15, 14, 0.56);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.28s ease, visibility 0.28s ease;
     }
-    .mobile-drawer-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-    }
+    .mobile-drawer-backdrop.open { opacity: 1; visibility: visible; }
     .mobile-drawer {
       position: fixed;
       top: 0;
@@ -805,19 +650,35 @@
     }
 
     /* =========================================================================
-       PAGE SHELL & HEADERS
+       OPEN EDITORIAL SHELL & TYPOGRAPHY
        ========================================================================= */
     .page-shell {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: clamp(1.35rem, 3.2vw, 2.5rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 4.5rem);
-      display: flex;
-      flex-direction: column;
-      gap: clamp(1.35rem, 2.6vw, 2rem);
+      padding: 0 clamp(1.25rem, 3.5vw, 2.25rem);
     }
 
-    .sheet-pad {
-      padding: clamp(1.35rem, 3.2vw, 2.5rem);
+    .editorial-section {
+      position: relative;
+      padding: clamp(2.5rem, 5vw, 4rem) 0;
+    }
+    .editorial-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--rule);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-section.in-view::before { transform: scaleX(1); }
+    .editorial-section.hero-section::before { display: none; }
+    .editorial-section.hero-section {
+      padding-top: clamp(2.4rem, 5vw, 4.1rem);
+      padding-bottom: clamp(2rem, 4vw, 3.1rem);
     }
 
     .eyebrow {
@@ -829,50 +690,99 @@
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.7rem;
     }
     .eyebrow::before {
       content: '';
       width: 22px;
       height: 1px;
       background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
     }
+    .in-view .eyebrow::before { transform: scaleX(1); }
 
     .page-title {
-      margin: 0 0 0.7rem;
-      font-family: var(--serif);
-      font-size: clamp(2.2rem, 4.8vw, 3.65rem);
-      font-weight: 400;
-      line-height: 1.06;
-      letter-spacing: -0.018em;
+      margin: 0 0 0.75rem;
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 5.4vw, 4.15rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.028em;
       color: var(--text);
     }
-    .page-title em {
-      font-style: italic;
+    .page-title .accent-word,
+    .section-title .accent-word {
       color: var(--accent);
       font-weight: 400;
     }
 
     .page-subtitle {
       margin: 0;
-      font-size: clamp(0.98rem, 1.3vw, 1.1rem);
-      line-height: 1.7;
+      font-size: clamp(0.96rem, 1.25vw, 1.06rem);
+      line-height: 1.74;
       color: var(--text-muted);
       max-width: 62ch;
     }
 
+    .section-title {
+      margin: 0 0 1.45rem;
+      font-family: var(--display);
+      font-size: clamp(1.6rem, 2.9vw, 2.15rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
     /* =========================================================================
-       READING ROOM: FILTER BAR + 3D BOOKLET STAGE + ACTIVE ESSAY DOSSIER
+       WORD-BY-WORD MASKED REVEAL & STAGGERED ENTRANCE ANIMATIONS
+       ========================================================================= */
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+    .word-inner {
+      display: inline-block;
+      transform: translateY(108%);
+      opacity: 0;
+      transition:
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--wd, 0ms),
+        opacity 0.52s ease var(--wd, 0ms);
+      will-change: transform, opacity;
+    }
+    .in-view .word-inner {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .anim-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+      will-change: transform, opacity;
+    }
+    .in-view .anim-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       OPEN READING ROOM: FILTER BAR + 3D BOOKLET STAGE + ACTIVE ESSAY NOTES
        ========================================================================= */
     .blog-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.8rem;
-      padding-bottom: 1.15rem;
-      margin-bottom: 0.65rem;
-      border-bottom: 1px solid var(--border-subtle);
+      gap: 0.85rem;
+      margin-bottom: 1rem;
     }
 
     .blog-filters {
@@ -882,7 +792,7 @@
     }
 
     .filter-pill {
-      padding: 0.44rem 0.9rem;
+      padding: 0.42rem 0.88rem;
       font-size: 9.5px;
     }
 
@@ -891,11 +801,6 @@
       font-size: 10.5px;
       letter-spacing: 0.16em;
       color: var(--text-dim);
-      padding: 0.34rem 0.72rem;
-      border-radius: 4px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
     }
     .blog-counter strong {
       color: var(--accent);
@@ -906,7 +811,7 @@
     .shelf-shell {
       position: relative;
       width: 100%;
-      padding: 0.35rem 0 0.5rem;
+      padding: 0.5rem 0 0.75rem;
       user-select: none;
       -webkit-user-select: none;
       overflow: hidden;
@@ -915,7 +820,7 @@
     .shelf-stage {
       position: relative;
       width: 100%;
-      height: 430px;
+      height: 432px;
       perspective: 1500px;
       overflow: hidden;
       touch-action: pan-y;
@@ -932,7 +837,7 @@
       width: 52%;
       height: 76%;
       transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.14) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.13) 0%, transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -965,7 +870,6 @@
       transition: none !important;
     }
 
-    /* Realistic Book Spine Crease */
     .book-card::before {
       content: '';
       position: absolute;
@@ -984,7 +888,6 @@
       pointer-events: none;
     }
 
-    /* Subtle Paper Sheen */
     .book-card::after {
       content: '';
       position: absolute;
@@ -1045,8 +948,8 @@
       margin-bottom: 0.85rem;
     }
     .book-cover-placeholder .ph-title {
-      font-family: var(--serif);
-      font-size: 1.25rem;
+      font-family: var(--display);
+      font-size: 1.2rem;
       font-weight: 500;
       line-height: 1.3;
       margin-bottom: 0.75rem;
@@ -1085,11 +988,11 @@
       font-size: 9px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #f3ede5;
+      color: #D8D0BF;
       padding: 0.26rem 0.58rem;
       border-radius: 4px;
-      background: rgba(35, 38, 54, 0.78);
-      border: 1px solid rgba(226, 214, 199, 0.26);
+      background: rgba(23, 27, 26, 0.82);
+      border: 1px solid rgba(155, 185, 169, 0.28);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       pointer-events: none;
@@ -1105,7 +1008,7 @@
       inset: auto 0 0 0;
       z-index: 6;
       padding: 2.2rem 1rem 0.95rem;
-      background: linear-gradient(to top, rgba(22, 24, 36, 0.84), transparent);
+      background: linear-gradient(to top, rgba(18, 22, 21, 0.86), transparent);
       display: flex;
       justify-content: center;
       opacity: 0;
@@ -1124,9 +1027,9 @@
       pointer-events: auto;
       padding: 0.44rem 1rem;
       font-size: 9.5px;
-      background: rgba(35, 38, 54, 0.9);
-      color: #f3ede5;
-      border-color: rgba(226, 214, 199, 0.5);
+      background: rgba(23, 27, 26, 0.92);
+      color: #D8D0BF;
+      border-color: rgba(155, 185, 169, 0.55);
     }
     [data-theme="light"] .book-open-chip {
       background: rgba(35, 38, 54, 0.92);
@@ -1147,25 +1050,22 @@
     .shelf-nav:active {
       transform: translate3d(var(--mag-x), calc(-50% + var(--mag-y) + 1px), 0) scale(0.96);
     }
-    .shelf-nav.prev { left: 0.45rem; }
-    .shelf-nav.next { right: 0.45rem; }
+    .shelf-nav.prev { left: 0.25rem; }
+    .shelf-nav.next { right: 0.25rem; }
 
-    /* Active Essay Dossier (Recessed Well Inside Sheet) */
+    /* Open Active Essay Summary (No Box, Separated by Hairline) */
     .essay-panel {
-      margin-top: 0.5rem;
-      padding: 1.35rem 1.55rem;
-      border-radius: 6px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
+      margin-top: 1.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 1.15rem 1.75rem;
-      align-items: center;
+      gap: 1.25rem 2.25rem;
+      align-items: start;
       transition: opacity 0.24s ease, transform 0.24s ease;
     }
     .essay-panel.switching {
-      opacity: 0.28;
+      opacity: 0.24;
       transform: translateY(4px);
     }
 
@@ -1175,21 +1075,22 @@
       color: var(--accent);
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.45rem;
     }
     .essay-title {
-      margin: 0 0 0.45rem;
-      font-family: var(--serif);
-      font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+      margin: 0 0 0.55rem;
+      font-family: var(--display);
+      font-size: clamp(1.32rem, 2.3vw, 1.68rem);
       font-weight: 500;
-      line-height: 1.26;
+      letter-spacing: -0.018em;
+      line-height: 1.24;
       color: var(--text);
     }
     .essay-desc {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
-      line-height: 1.68;
+      line-height: 1.72;
       max-width: 66ch;
     }
     .essay-actions {
@@ -1197,15 +1098,16 @@
       flex-direction: column;
       align-items: stretch;
       gap: 0.55rem;
-      min-width: 176px;
+      min-width: 180px;
+      padding-top: 0.25rem;
     }
     .essay-actions .ui-btn {
       width: 100%;
     }
 
-    /* Shelf Dots & Subtle Hint */
+    /* Shelf Dots & Hint */
     .shelf-footer-bar {
-      margin-top: 1.1rem;
+      margin-top: 1.5rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1218,7 +1120,7 @@
     }
     .shelf-dot {
       width: 24px;
-      height: 3px;
+      height: 2.5px;
       border-radius: 2px;
       border: none;
       background: var(--border);
@@ -1240,114 +1142,90 @@
     }
 
     /* =========================================================================
-       COMPACT ESSAY INDEX SHELF (ALL VISIBLE AT A GLANCE)
+       OPEN ESSAY CATALOGUE (EDITORIAL LIST ROWS, NO BOXES)
        ========================================================================= */
-    .index-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.85rem;
-    }
-    .index-card {
-      --mag-x: 0px;
-      --mag-y: 0px;
-      --mx: 50%;
-      --my: 50%;
-      position: relative;
+    .index-list {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 0.8rem;
-      text-align: left;
-      padding: 1.2rem 1.25rem;
-      border-radius: 6px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
-      cursor: pointer;
-      overflow: hidden;
-      will-change: transform;
-      transform: translate3d(var(--mag-x), var(--mag-y), 0);
-      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+      border-top: 1px solid var(--border-subtle);
     }
-    .index-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(120px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.16), transparent 72%);
-      transition: opacity 0.25s ease;
-    }
-    .index-card:hover::after { opacity: 1; }
-    .index-card:hover {
-      border-color: var(--border-hover);
-      background: var(--bg-well-hover);
-      box-shadow: var(--well-shadow-hover);
-    }
-    .index-card.is-selected {
-      background: var(--bg-well-active);
-      border-color: var(--border-hover);
-      box-shadow: var(--well-shadow-active);
-    }
-    .index-card.is-selected::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1.5px;
-      background: var(--accent-vivid);
-    }
-    .idx-top {
-      display: flex;
+    .index-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.25rem 0.5rem;
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) auto;
+      gap: 1.25rem;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      border-radius: 3px;
+      transition: background-color 0.2s ease, padding-left 0.22s ease;
+    }
+    .index-row:hover {
+      background: var(--bg-row-hover);
+      padding-left: 0.85rem;
+    }
+    .index-row.is-selected {
+      background: var(--bg-row-hover);
+    }
+    .idx-num {
       font-family: var(--mono);
-      font-size: 9.5px;
+      font-size: 10.5px;
       letter-spacing: 0.12em;
-      text-transform: uppercase;
       color: var(--accent);
     }
-    .idx-pages {
-      color: var(--text-dim);
-    }
-    .idx-title {
-      font-family: var(--serif);
-      font-size: 1.08rem;
-      font-weight: 500;
-      line-height: 1.32;
-      color: var(--text);
-      margin-top: 0.35rem;
-    }
-    .idx-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .idx-tag {
       font-family: var(--mono);
       font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent2);
+    }
+    .idx-title {
+      font-family: var(--display);
+      font-size: 1.14rem;
+      font-weight: 500;
+      letter-spacing: -0.012em;
+      line-height: 1.32;
+      color: var(--text);
+      margin-top: 0.18rem;
+    }
+    .idx-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: var(--mono);
+      font-size: 10px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--border-subtle);
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+    .idx-cta {
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+    .index-row:hover .idx-cta {
+      transform: translateX(3px);
     }
 
     @media (max-width: 900px) {
       .essay-panel {
         grid-template-columns: 1fr;
-        gap: 1rem;
+        gap: 1.1rem;
       }
       .essay-actions {
         flex-direction: row;
         min-width: 0;
+        padding-top: 0;
       }
       .essay-actions .ui-btn {
         width: auto;
         flex: 1;
-      }
-      .index-grid {
-        grid-template-columns: 1fr;
       }
       .shelf-stage {
         height: 380px;
@@ -1360,7 +1238,7 @@
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .shelf-stage {
         height: 336px;
       }
@@ -1374,16 +1252,26 @@
         width: 36px;
         height: 36px;
       }
-      .shelf-nav.prev { left: 0.2rem; }
-      .shelf-nav.next { right: 0.2rem; }
-      .essay-panel {
-        padding: 1.1rem 1.1rem;
-      }
+      .shelf-nav.prev { left: 0.15rem; }
+      .shelf-nav.next { right: 0.15rem; }
       .essay-actions {
         flex-direction: column;
       }
       .essay-actions .ui-btn {
         width: 100%;
+      }
+      .index-row {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+        padding: 1.1rem 0;
+      }
+      .index-row:hover {
+        padding-left: 0;
+        background: transparent;
+      }
+      .idx-right {
+        justify-content: space-between;
+        margin-top: 0.25rem;
       }
     }
 
@@ -1416,9 +1304,9 @@
       justify-content: space-between;
       gap: 1rem;
       padding: calc(0.75rem + env(safe-area-inset-top, 0px)) clamp(0.85rem, 2.5vw, 1.5rem) 0.75rem;
-      border-bottom: 1px solid rgba(226, 214, 199, 0.14);
+      border-bottom: 1px solid rgba(155, 185, 169, 0.18);
       background: var(--reader-bar);
-      color: #f3ede5;
+      color: var(--reader-ink);
       flex-shrink: 0;
     }
 
@@ -1429,18 +1317,18 @@
       font-family: var(--mono);
       font-size: 9.5px;
       letter-spacing: 0.16em;
-      color: #e2d6c7;
+      color: var(--reader-accent);
       text-transform: uppercase;
     }
     .reader-title {
-      font-family: var(--serif);
-      font-size: clamp(1.02rem, 1.8vw, 1.25rem);
+      font-family: var(--display);
+      font-size: clamp(1rem, 1.8vw, 1.22rem);
       font-weight: 500;
       color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 0.1rem;
+      margin-top: 0.12rem;
     }
 
     .reader-toolbar {
@@ -1464,24 +1352,24 @@
       text-transform: uppercase;
       padding: 0.46rem 0.78rem;
       border-radius: 5px;
-      border: 1px solid rgba(226, 214, 199, 0.22);
-      background: rgba(15, 17, 26, 0.42);
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(226, 214, 199, 0.14);
-      color: #e2d6c7;
+      border: 1px solid rgba(216, 208, 191, 0.22);
+      background: rgba(14, 17, 16, 0.45);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(216, 208, 191, 0.14);
+      color: var(--reader-ink);
       text-decoration: none;
       cursor: pointer;
       transform: translate3d(var(--mag-x), var(--mag-y), 0);
       transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
     .reader-btn:hover {
-      border-color: #f3ebe0;
+      border-color: var(--reader-accent);
       color: #ffffff;
-      background: rgba(226, 214, 199, 0.14);
+      background: rgba(155, 185, 169, 0.14);
     }
     .reader-btn.active {
-      border-color: #e2d6c7;
-      color: #f3ebe0;
-      background: rgba(226, 214, 199, 0.12);
+      border-color: var(--reader-accent);
+      color: #ffffff;
+      background: rgba(155, 185, 169, 0.16);
     }
     .reader-close {
       width: 34px;
@@ -1490,7 +1378,6 @@
       font-size: 1.15rem;
     }
 
-    /* Book Stage & Spread */
     .reader-stage {
       flex: 1;
       position: relative;
@@ -1510,7 +1397,7 @@
       border-radius: 5px;
       box-shadow:
         0 34px 85px rgba(0, 0, 0, 0.78),
-        0 0 0 1px rgba(226, 214, 199, 0.16);
+        0 0 0 1px rgba(216, 208, 191, 0.16);
       transform: scale(0.95) rotateX(4deg);
       opacity: 0;
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
@@ -1538,9 +1425,7 @@
       border-radius: 0 5px 5px 0;
       cursor: e-resize;
     }
-    .book-page-slot.disabled {
-      cursor: default;
-    }
+    .book-page-slot.disabled { cursor: default; }
     .book-wrapper.single-mode .book-page-slot.right-slot {
       border-radius: 5px;
       cursor: pointer;
@@ -1564,9 +1449,7 @@
         transparent
       );
     }
-    .book-wrapper.single-mode .book-spine-shadow {
-      display: none;
-    }
+    .book-wrapper.single-mode .book-spine-shadow { display: none; }
 
     .book-page-slot canvas,
     .flip-face canvas {
@@ -1577,16 +1460,14 @@
     }
 
     .page-empty-note {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 0.96rem;
+      font-family: var(--display);
+      font-size: 0.94rem;
       color: #7c756c;
       padding: 1.5rem;
       text-align: center;
       user-select: none;
     }
 
-    /* 3D Flipping Leaf */
     .flip-leaf {
       position: absolute;
       top: 0;
@@ -1625,7 +1506,6 @@
       pointer-events: none;
     }
 
-    /* Reader Side Arrows */
     .reader-arrow {
       position: absolute;
       top: 50%;
@@ -1644,7 +1524,6 @@
     .reader-arrow.prev { left: 1rem; }
     .reader-arrow.next { right: 1rem; }
 
-    /* Booklet Opening Loader */
     .reader-loader {
       position: absolute;
       inset: 0;
@@ -1654,8 +1533,8 @@
       align-items: center;
       justify-content: center;
       gap: 0.85rem;
-      background: rgba(22, 24, 36, 0.62);
-      color: #f3ede5;
+      background: rgba(18, 22, 21, 0.68);
+      color: var(--reader-ink);
       font-family: var(--mono);
       font-size: 10px;
       letter-spacing: 0.18em;
@@ -1663,27 +1542,26 @@
     }
     .reader-loader.show { display: flex; }
     .reader-spinner {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      border: 1.5px solid rgba(226, 214, 199, 0.22);
-      border-top-color: #e2d6c7;
+      border: 1.5px solid rgba(216, 208, 191, 0.22);
+      border-top-color: var(--reader-accent);
       animation: spin 0.75s linear infinite;
     }
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
 
-    /* Bottom Scrubber Bar */
     .reader-bottombar {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 1rem;
       padding: 0.72rem 1.25rem calc(0.72rem + env(safe-area-inset-bottom, 0px));
-      border-top: 1px solid rgba(226, 214, 199, 0.14);
+      border-top: 1px solid rgba(155, 185, 169, 0.18);
       background: var(--reader-bar);
-      color: #e2d6c7;
+      color: var(--reader-ink);
       font-family: var(--mono);
       font-size: 10px;
       letter-spacing: 0.12em;
@@ -1691,7 +1569,7 @@
     }
     .page-scrubber {
       width: min(280px, 48vw);
-      accent-color: #e2d6c7;
+      accent-color: var(--reader-accent);
       cursor: pointer;
     }
 
@@ -1712,15 +1590,15 @@
     }
 
     /* =========================================================================
-       FOOTER
+       OPEN FOOTER
        ========================================================================= */
     .site-footer {
-      margin-top: 0.25rem;
-      padding: 1.35rem 1.75rem;
+      border-top: 1px solid var(--rule);
+      padding: 2rem 0 3.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
     }
     .footer-links {
@@ -1743,6 +1621,9 @@
       color: var(--text-dim);
     }
 
+    /* =========================================================================
+       REDUCED MOTION OVERRIDE
+       ========================================================================= */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       ::view-transition-old(root),
@@ -1750,34 +1631,40 @@
       #physics-transition-veil,
       #page-stage,
       .book-card,
-      .hal-badge-led {
+      .editorial-section::before,
+      .eyebrow::before,
+      .word-inner,
+      .anim-item {
         animation: none !important;
-        transition: opacity 0.2s ease !important;
+        transition: none !important;
+      }
+      .editorial-section::before,
+      .eyebrow::before { transform: scaleX(1) !important; }
+      .word-inner,
+      .anim-item {
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Fixed Procedural Moon Haze Film Grain Backdrop (Dark & Light) -->
+  <!-- Fixed Procedural Film Grain Backdrop (Dark & Light) -->
   <canvas id="texture-backdrop" aria-hidden="true"></canvas>
   <div class="atmosphere-vignette" aria-hidden="true"></div>
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Outbound-Only HAL 9000 ASCII Intermediary Page (activates only when navigating to another page) -->
+  <!-- Outbound-Only Minimalist Route Transition Overlay -->
   <div id="physics-transition-veil" role="status" aria-live="polite">
     <div class="loader-inner">
-      <div class="hal-console">
-        <div class="hal-header">
-          <span class="hal-badge"><span class="hal-badge-led" aria-hidden="true"></span>HAL 9000</span>
-          <span id="hal-status-code">OPTIC // ONLINE</span>
-        </div>
-        <pre id="hal-ascii-stage" aria-hidden="true"></pre>
-      </div>
+      <div class="loader-name" id="loader-sub">Samriddha Ganguly</div>
       <div class="loader-track" aria-hidden="true">
         <div class="loader-bar" id="loader-bar"></div>
       </div>
-      <div class="loader-label" id="loader-label">TRANSITIONING</div>
-      <div class="loader-sub" id="loader-sub">Samriddha Ganguly</div>
+      <div class="loader-meta">
+        <span class="loader-label" id="loader-label">LOADING</span>
+        <span id="loader-pct">00%</span>
+      </div>
     </div>
   </div>
 
@@ -1799,16 +1686,16 @@
       <a href="/gallery/" class="ui-btn"><span>Gallery</span><span>&rarr;</span></a>
       <a href="/interests/" class="ui-btn"><span>Interests</span><span>&rarr;</span></a>
       <a href="/contact/" class="ui-btn"><span>Contact</span><span>&rarr;</span></a>
-      <a href="/" class="ui-btn" data-transition-label="ENTERING LANDING PAGE"><span>Start Here</span><span>&rarr;</span></a>
+      <a href="/" class="ui-btn" data-transition-label="LANDING PAGE"><span>Start Here</span><span>&rarr;</span></a>
     </nav>
   </aside>
 
   <!-- Main Page Stage -->
   <div id="page-stage">
-    <!-- TOP NAVIGATION -->
+    <!-- TOP NAVIGATION (GLASSY) -->
     <header class="site-nav">
       <div class="nav-inner">
-        <a href="/" class="nav-logo" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
+        <a href="/" class="nav-logo" data-transition-label="LANDING PAGE">S<span>.</span>Ganguly</a>
 
         <ul class="nav-links" aria-label="Primary Navigation">
           <li><a href="/home/" class="mag-target" data-mag="3">Home</a></li>
@@ -1826,7 +1713,7 @@
         <div class="nav-actions">
           <button id="theme-btn" type="button" class="ui-pill nav-theme-btn mag-target" data-mag="4.5" aria-label="Switch Light or Dark Theme">
             <span class="theme-swatch" aria-hidden="true"></span>
-            <span id="theme-label">LIGHT</span>
+            <span id="theme-label">DARK</span>
           </button>
           <button id="menu-btn" type="button" class="ui-pill nav-menu-btn mag-target" data-mag="4" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
             <span></span><span></span><span></span>
@@ -1837,18 +1724,17 @@
 
     <main class="page-shell">
       <!-- PAGE HEADER -->
-      <header class="glass-sheet sheet-pad">
-        <div class="eyebrow">Notes, Expositions &amp; Essays</div>
-        <h1 class="page-title">My <em>Blog</em></h1>
-        <p class="page-subtitle">
+      <header id="blog-hero" class="editorial-section hero-section anim-section">
+        <div class="eyebrow anim-item" style="--d: 40ms;">Notes, Expositions &amp; Essays</div>
+        <h1 class="page-title word-reveal" data-word-delay="85" data-word-step="75">My <span class="accent-word">Blog</span></h1>
+        <p class="page-subtitle anim-item" style="--d: 240ms;">
           Personal essays and expositions on condensed matter, symmetry, and quantum physics, presented as interactive readable booklets.
         </p>
       </header>
 
-      <!-- INTERACTIVE BOOKLET SHOWCASE -->
-      <section class="glass-sheet sheet-pad" aria-label="Interactive Booklet Shelf">
-        <!-- Filter Bar & Counter -->
-        <div class="blog-controls">
+      <!-- INTERACTIVE BOOKLET SHELF -->
+      <section class="editorial-section anim-section" aria-label="Interactive Booklet Shelf">
+        <div class="blog-controls anim-item" style="--d: 60ms;">
           <div class="blog-filters" id="filterBar" role="group" aria-label="Filter essays by topic">
             <button type="button" class="ui-btn filter-pill is-active mag-target" data-mag="3.5" data-filter="all">All Essays</button>
             <button type="button" class="ui-btn filter-pill mag-target" data-mag="3.5" data-filter="intro">Condensed Matter</button>
@@ -1859,7 +1745,7 @@
         </div>
 
         <!-- 3D Coverflow Stage -->
-        <div class="shelf-shell">
+        <div class="shelf-shell anim-item" style="--d: 140ms;">
           <button type="button" class="ui-pill shelf-nav prev mag-target" data-mag="5" id="shelfPrev" aria-label="Previous article">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
@@ -1871,8 +1757,8 @@
           </button>
         </div>
 
-        <!-- Active Essay Dossier -->
-        <div class="essay-panel" id="essayPanel">
+        <!-- Open Active Essay Summary -->
+        <div class="essay-panel anim-item" style="--d: 220ms;" id="essayPanel">
           <div>
             <div class="essay-meta" id="essayMeta"></div>
             <h2 class="essay-title" id="essayTitle"></h2>
@@ -1887,27 +1773,28 @@
           </div>
         </div>
 
-        <div class="shelf-footer-bar">
+        <div class="shelf-footer-bar anim-item" style="--d: 280ms;">
           <div class="shelf-dots" id="shelfDots"></div>
           <div class="swipe-hint">Swipe, click side covers, or use arrow keys &middot; Click center cover to read</div>
         </div>
       </section>
 
-      <!-- COMPLETE INDEX SHELF -->
-      <section class="glass-sheet sheet-pad" aria-label="Essay Catalogue">
-        <div class="eyebrow">Catalogue</div>
-        <div class="index-grid" id="indexGrid"></div>
+      <!-- OPEN ESSAY CATALOGUE -->
+      <section class="editorial-section anim-section" aria-label="Essay Catalogue">
+        <div class="eyebrow anim-item" style="--d: 40ms;">Archive</div>
+        <h2 class="section-title word-reveal" data-word-delay="75" data-word-step="60">Essay <span class="accent-word">Catalogue</span></h2>
+        <div class="index-list anim-item" style="--d: 150ms;" id="indexGrid"></div>
       </section>
 
-      <!-- FOOTER -->
-      <footer class="glass-sheet site-footer">
-        <a href="/" class="nav-logo" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
-        <ul class="footer-links">
+      <!-- OPEN FOOTER -->
+      <footer class="site-footer anim-section">
+        <a href="/" class="nav-logo anim-item" style="--d: 40ms;" data-transition-label="LANDING PAGE">S<span>.</span>Ganguly</a>
+        <ul class="footer-links anim-item" style="--d: 110ms;">
+          <li><a href="/home/" class="ui-btn mag-target" data-mag="3">Home</a></li>
           <li><a href="/research/" class="ui-btn mag-target" data-mag="3">Research</a></li>
-          <li><a href="/research/#publications" class="ui-btn mag-target" data-mag="3">Publications</a></li>
           <li><a href="/contact/" class="ui-btn mag-target" data-mag="3">Contact</a></li>
         </ul>
-        <span class="footer-copy">&copy; 2026 Samriddha Ganguly</span>
+        <span class="footer-copy anim-item" style="--d: 180ms;">&copy; 2026 Samriddha Ganguly</span>
       </footer>
     </main>
   </div>
@@ -1964,7 +1851,7 @@
   </div>
 
   <!-- =========================================================================
-       MOON HAZE FILM GRAIN, MAGNETICS, BOOKLET SHELF, 3D READER & HAL 9000
+       FILM GRAIN BACKDROP, MAGNETICS, BOOKLET SHELF, 3D READER & TRANSITIONS
        ========================================================================= -->
   <script>
     (function () {
@@ -1978,13 +1865,98 @@
       const prefersReducedMotion = () =>
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      let currentThemeKey = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      let currentThemeKey = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', currentThemeKey);
       document.body.classList.toggle('light', currentThemeKey === 'light');
 
       /* -----------------------------------------------------------------------
-         1. PROCEDURAL MOON HAZE FILM GRAIN BACKDROP (5% LIGHTNESS FILM GRAIN)
-            Palette: #3A404E (0%) -> #A19D9B (25%) -> #E2D6C7 (50%) -> #747683 (75%) -> #232636 (100%)
+         1. WORD-BY-WORD MASKED HEADER SPLITTER & ENTRANCE CHOREOGRAPHY
+         ----------------------------------------------------------------------- */
+      function prepareWordReveals() {
+        const els = document.querySelectorAll('.word-reveal');
+        els.forEach((el) => {
+          const baseDelay = parseInt(el.dataset.wordDelay || '60', 10);
+          const stepDelay = parseInt(el.dataset.wordStep || '55', 10);
+          let wordIndex = 0;
+
+          function wrapNode(node) {
+            if (node.nodeType === Node.TEXT_NODE) {
+              const frag = document.createDocumentFragment();
+              const parts = node.textContent.split(/(\s+)/);
+              parts.forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  frag.appendChild(document.createTextNode(part));
+                } else {
+                  const mask = document.createElement('span');
+                  mask.className = 'word-mask';
+                  const inner = document.createElement('span');
+                  inner.className = 'word-inner';
+                  inner.style.setProperty('--wd', `${baseDelay + wordIndex * stepDelay}ms`);
+                  inner.textContent = part;
+                  mask.appendChild(inner);
+                  frag.appendChild(mask);
+                  wordIndex++;
+                }
+              });
+              return frag;
+            }
+            if (node.nodeType === Node.ELEMENT_NODE) {
+              const clone = node.cloneNode(false);
+              Array.from(node.childNodes).forEach((child) => {
+                clone.appendChild(wrapNode(child));
+              });
+              return clone;
+            }
+            return node.cloneNode(true);
+          }
+
+          const newChildren = Array.from(el.childNodes).map((child) => wrapNode(child));
+          el.textContent = '';
+          newChildren.forEach((c) => el.appendChild(c));
+        });
+      }
+
+      prepareWordReveals();
+
+      function initEntranceAnimations() {
+        const sections = document.querySelectorAll('.anim-section');
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+          sections.forEach((s) => s.classList.add('in-view'));
+          return;
+        }
+
+        const hero = document.getElementById('blog-hero');
+        if (hero) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              hero.classList.add('in-view');
+            });
+          });
+        }
+
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+        sections.forEach((s) => {
+          if (s !== hero) io.observe(s);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initEntranceAnimations, { once: true });
+      } else {
+        initEntranceAnimations();
+      }
+
+      /* -----------------------------------------------------------------------
+         2. PROCEDURAL FILM GRAIN BACKDROP (DARK: OBSIDIAN/GRAPHITE, LIGHT: MOON HAZE)
          ----------------------------------------------------------------------- */
       const textureCanvas = document.getElementById('texture-backdrop');
 
@@ -2010,14 +1982,14 @@
             const delta = (g - 0.5) * 2;
 
             if (delta >= 0) {
-              data[idx] = isLight ? 248 : 232;
-              data[idx + 1] = isLight ? 242 : 222;
-              data[idx + 2] = isLight ? 234 : 210;
-              data[idx + 3] = Math.round(delta * (isLight ? 22 : 26));
+              data[idx] = isLight ? 248 : 216;
+              data[idx + 1] = isLight ? 242 : 208;
+              data[idx + 2] = isLight ? 234 : 191;
+              data[idx + 3] = Math.round(delta * (isLight ? 22 : 24));
             } else {
-              data[idx] = 35;
-              data[idx + 1] = 38;
-              data[idx + 2] = 54;
+              data[idx] = isLight ? 35 : 23;
+              data[idx + 1] = isLight ? 38 : 27;
+              data[idx + 2] = isLight ? 54 : 26;
               data[idx + 3] = Math.round(-delta * (isLight ? 24 : 30));
             }
           }
@@ -2045,23 +2017,23 @@
 
         if (themeKey === 'dark') {
           const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
-          baseGrad.addColorStop(0.0,  '#2d3242');
-          baseGrad.addColorStop(0.28, '#3a404e');
-          baseGrad.addColorStop(0.54, '#4e5261');
-          baseGrad.addColorStop(0.80, '#2f3344');
-          baseGrad.addColorStop(1.0,  '#232636');
+          baseGrad.addColorStop(0.0,  '#202725');
+          baseGrad.addColorStop(0.28, '#29332F');
+          baseGrad.addColorStop(0.56, '#1E2422');
+          baseGrad.addColorStop(0.82, '#1A1F1E');
+          baseGrad.addColorStop(1.0,  '#171B1A');
           ctx.fillStyle = baseGrad;
           ctx.fillRect(0, 0, w, h);
 
-          const moonSheen = ctx.createRadialGradient(
+          const ambientSheen = ctx.createRadialGradient(
             w * 0.68, h * 0.46, 10,
             w * 0.62, h * 0.48, Math.max(w, h) * 0.72
           );
-          moonSheen.addColorStop(0.0,  'rgba(226, 214, 199, 0.24)');
-          moonSheen.addColorStop(0.32, 'rgba(161, 157, 155, 0.16)');
-          moonSheen.addColorStop(0.65, 'rgba(116, 118, 131, 0.08)');
-          moonSheen.addColorStop(1.0,  'rgba(35, 38, 54, 0)');
-          ctx.fillStyle = moonSheen;
+          ambientSheen.addColorStop(0.0,  'rgba(155, 185, 169, 0.14)');
+          ambientSheen.addColorStop(0.36, 'rgba(83, 103, 94, 0.1)');
+          ambientSheen.addColorStop(0.68, 'rgba(119, 107, 84, 0.06)');
+          ambientSheen.addColorStop(1.0,  'rgba(23, 27, 26, 0)');
+          ctx.fillStyle = ambientSheen;
           ctx.fillRect(0, 0, w, h);
         } else {
           const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
@@ -2096,13 +2068,13 @@
       renderBackdropTexture(currentThemeKey);
 
       /* -----------------------------------------------------------------------
-         2. LIVE THEME SWITCHER (LIGHT <-> DARK) + SITE-EXTRAS SYNC
+         3. LIVE THEME SWITCHER (LIGHT <-> DARK) + SITE-EXTRAS SYNC
          ----------------------------------------------------------------------- */
       const themeBtn = document.getElementById('theme-btn');
       const themeLabel = document.getElementById('theme-label');
 
       function applyTheme(key) {
-        currentThemeKey = key === 'light' ? 'light' : 'dark';
+        currentThemeKey = key === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', currentThemeKey);
         document.body.classList.toggle('light', currentThemeKey === 'light');
         localStorage.setItem('theme', currentThemeKey);
@@ -2128,14 +2100,14 @@
       });
 
       window.addEventListener('site-theme-changed', (e) => {
-        const nextKey = e.detail && e.detail.theme === 'light' ? 'light' : 'dark';
+        const nextKey = e.detail && e.detail.theme === 'dark' ? 'dark' : 'light';
         if (nextKey !== currentThemeKey) {
           applyTheme(nextKey);
         }
       });
 
       /* -----------------------------------------------------------------------
-         3. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER
+         4. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER
          ----------------------------------------------------------------------- */
       const magneticStates = new Map();
       const canMagnet = () =>
@@ -2224,7 +2196,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         4. MOBILE DRAWER NAVIGATION
+         5. MOBILE DRAWER NAVIGATION
          ----------------------------------------------------------------------- */
       const menuBtn = document.getElementById('menu-btn');
       const mobileDrawer = document.getElementById('mobile-drawer');
@@ -2251,7 +2223,7 @@
       drawerBackdrop.addEventListener('click', () => setDrawer(false));
 
       /* -----------------------------------------------------------------------
-         5. BLOG BOOKLET DATA & PAGE-TURN SOUND SYNTHESIZER
+         6. BLOG BOOKLET DATA & PAGE-TURN SOUND SYNTHESIZER
          ----------------------------------------------------------------------- */
       const ALL_POSTS = [
         {
@@ -2335,13 +2307,13 @@
       }
 
       /* -----------------------------------------------------------------------
-         6. INTERACTIVE BOOKLET SHELF & CATALOGUE INDEX
+         7. INTERACTIVE BOOKLET SHELF & OPEN CATALOGUE INDEX
          ----------------------------------------------------------------------- */
       let currentPosts = [...ALL_POSTS];
       let activeIndex = 0;
       let shelfCards = [];
       let shelfDots = [];
-      let indexCards = [];
+      let indexRows = [];
       const pdfDocCache = new Map();
 
       const shelfStage = document.getElementById('shelfStage');
@@ -2413,43 +2385,40 @@
 
       function buildIndexCatalogue() {
         indexGrid.innerHTML = '';
-        indexCards = [];
+        indexRows = [];
 
         ALL_POSTS.forEach((post, i) => {
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'index-card mag-target';
-          card.dataset.mag = '3';
-          card.dataset.postId = post.id;
-          card.innerHTML = `
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'index-row';
+          row.dataset.postId = post.id;
+          row.innerHTML = `
+            <span class="idx-num">${formatNum(i)}</span>
             <div>
-              <div class="idx-top">
-                <span>${formatNum(i)} / ${post.tag}</span>
-                <span class="idx-pages">${post.pagesCount} pp.</span>
-              </div>
+              <div class="idx-tag">${post.tag}</div>
               <div class="idx-title">${post.title}</div>
             </div>
-            <div class="idx-foot">
-              <span>Read Booklet</span>
-              <span>&rarr;</span>
+            <div class="idx-right">
+              <span>${post.pagesCount} pp.</span>
+              <span class="idx-cta">Read &rarr;</span>
             </div>
           `;
-          card.addEventListener('click', () => {
+          row.addEventListener('click', () => {
             const matchIdx = currentPosts.findIndex((p) => p.id === post.id);
             if (matchIdx !== -1) {
               goToShelf(matchIdx);
             }
             openBookReader(post);
           });
-          indexGrid.appendChild(card);
-          indexCards.push(card);
+          indexGrid.appendChild(row);
+          indexRows.push(row);
         });
       }
 
       function syncIndexSelection() {
         const activePostObj = currentPosts[activeIndex];
-        indexCards.forEach((c) => {
-          c.classList.toggle('is-selected', activePostObj && c.dataset.postId === activePostObj.id);
+        indexRows.forEach((r) => {
+          r.classList.toggle('is-selected', activePostObj && r.dataset.postId === activePostObj.id);
         });
       }
 
@@ -2537,7 +2506,7 @@
 
       function updateShelfPositions(dragPx = 0) {
         const len = currentPosts.length;
-        const isMobile = window.innerWidth <= 600;
+        const isMobile = window.innerWidth <= 640;
         const isTablet = window.innerWidth <= 900;
         const baseSpacing = isMobile ? 190 : isTablet ? 250 : 300;
         const dragFraction = len > 1 ? dragPx / baseSpacing : 0;
@@ -2663,7 +2632,7 @@
         if (shelfHorizontal && currentPosts.length > 1) {
           const elapsed = Math.max(1, performance.now() - shelfStartTime);
           const velocity = Math.abs(shelfDragX) / elapsed;
-          const threshold = window.innerWidth <= 600 ? 40 : 55;
+          const threshold = window.innerWidth <= 640 ? 40 : 55;
           if (shelfDragX < -threshold || (shelfDragX < -18 && velocity > 0.35)) {
             goToShelf(activeIndex + 1);
           } else if (shelfDragX > threshold || (shelfDragX > 18 && velocity > 0.35)) {
@@ -2694,7 +2663,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         7. 3D BOOK READER ENGINE
+         8. 3D BOOK READER ENGINE
          ----------------------------------------------------------------------- */
       const readerTitle = document.getElementById('readerTitle');
       const readerSub = document.getElementById('readerSub');
@@ -3128,142 +3097,54 @@
       });
 
       /* -----------------------------------------------------------------------
-         8. OUTBOUND-ONLY SMOOTH HAL 9000 ASCII INTERMEDIARY PAGE
+         9. OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION
          ----------------------------------------------------------------------- */
       const pageStage = document.getElementById('page-stage');
       const transitionVeil = document.getElementById('physics-transition-veil');
-      const halAsciiStage = document.getElementById('hal-ascii-stage');
-      const halStatusCode = document.getElementById('hal-status-code');
       const loaderBar = document.getElementById('loader-bar');
       const loaderLabel = document.getElementById('loader-label');
       const loaderSub = document.getElementById('loader-sub');
+      const loaderPct = document.getElementById('loader-pct');
 
-      let glyphRafId = null;
-      let glyphRunning = false;
+      let loaderRafId = null;
+      let loaderRunning = false;
       let isNavigatingOut = false;
       let navTimer = null;
       let progressStartTime = 0;
-      let progressDuration = 1220;
+      let progressDuration = 620;
 
-      function renderHalAsciiFrame(t) {
-        const cols = 37;
-        const rows = 19;
-        const cx = (cols - 1) * 0.5;
-        const cy = (rows - 1) * 0.5;
-        const breath = 0.5 + 0.5 * Math.sin(t * 2.6);
-        const scanAng = t * 1.85;
-        const glintX = -0.34 + Math.cos(t * 0.75) * 0.035;
-        const glintY = -0.31 + Math.sin(t * 0.75) * 0.035;
-
-        const lines = new Array(rows);
-        for (let y = 0; y < rows; y++) {
-          let rowHtml = '';
-          let runCls = '';
-          let runBuf = '';
-
-          const flushRun = () => {
-            if (!runBuf) return;
-            rowHtml += runCls ? `<span class="${runCls}">${runBuf}</span>` : runBuf;
-            runBuf = '';
-          };
-
-          for (let x = 0; x < cols; x++) {
-            const nx = (x - cx) / (cx * 0.92);
-            const ny = (y - cy) / (cy * 0.94);
-            const r = Math.hypot(nx, ny);
-            const ang = Math.atan2(ny, nx);
-
-            let cls = '';
-            let ch = ' ';
-
-            if (r <= 1.02) {
-              if (r > 0.91) {
-                cls = 'hal-b';
-                const sheen = Math.sin(ang * 2 + 0.8);
-                ch = sheen > 0.45 ? '=' : (sheen > -0.35 ? '-' : '.');
-              } else if (r > 0.78) {
-                cls = 'hal-r';
-                const wave = Math.sin(ang * 6 - scanAng);
-                ch = wave > 0.42 ? '#' : (wave > -0.2 ? '+' : ':');
-              } else if (r > 0.55) {
-                const dGlint = Math.hypot(nx - glintX * 1.42, ny - glintY * 1.42);
-                if (dGlint < 0.19) {
-                  cls = 'hal-b';
-                  ch = dGlint < 0.09 ? '*' : '.';
-                } else {
-                  cls = 'hal-r';
-                  ch = ((x + y) % 3 === 0) ? '.' : ' ';
-                }
-              } else if (r > 0.30) {
-                const dGlint = Math.hypot(nx - glintX * 0.92, ny - glintY * 0.92);
-                if (dGlint < 0.14) {
-                  cls = 'hal-h';
-                  ch = '+';
-                } else {
-                  cls = 'hal-c';
-                  const radial = Math.sin(r * 13.5 - t * 4.2);
-                  ch = (radial + breath * 0.55) > 0.38 ? '%' : '*';
-                }
-              } else if (r > 0.125) {
-                cls = 'hal-c';
-                ch = breath > 0.42 ? '@' : '#';
-              } else {
-                cls = 'hal-h';
-                ch = breath > 0.48 ? 'O' : '@';
-              }
-            }
-
-            if (cls !== runCls) {
-              flushRun();
-              runCls = cls;
-            }
-            runBuf += ch;
-          }
-          flushRun();
-          lines[y] = rowHtml;
-        }
-        return lines.join('\n');
-      }
-
-      function startPhysicsGlyph(durationMs) {
+      function startLoaderProgress(durationMs) {
         progressStartTime = performance.now();
-        progressDuration = durationMs || 1220;
+        progressDuration = durationMs || 620;
         if (loaderBar) loaderBar.style.width = '0%';
-        if (glyphRunning || !halAsciiStage) return;
+        if (loaderPct) loaderPct.textContent = '00%';
+        if (loaderRunning) return;
 
-        glyphRunning = true;
-        let lastAsciiUpdate = 0;
+        loaderRunning = true;
 
-        halAsciiStage.innerHTML = renderHalAsciiFrame(performance.now() * 0.001);
-
-        function drawFrame(now) {
-          if (!glyphRunning) return;
-
+        function tick(now) {
+          if (!loaderRunning) return;
           const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
           const easedP = 1 - Math.pow(1 - rawP, 2.8);
           if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+          if (loaderPct) loaderPct.textContent = `${String(Math.round(easedP * 100)).padStart(2, '0')}%`;
 
-          if (halStatusCode) {
-            const pct = String(Math.round(easedP * 100)).padStart(3, '0');
-            halStatusCode.textContent = `OPTIC // ${pct}%`;
+          if (rawP < 1) {
+            loaderRafId = requestAnimationFrame(tick);
+          } else {
+            loaderRunning = false;
+            loaderRafId = null;
           }
-
-          if (!prefersReducedMotion() && now - lastAsciiUpdate >= 34) {
-            lastAsciiUpdate = now;
-            halAsciiStage.innerHTML = renderHalAsciiFrame(now * 0.001);
-          }
-
-          glyphRafId = requestAnimationFrame(drawFrame);
         }
 
-        glyphRafId = requestAnimationFrame(drawFrame);
+        loaderRafId = requestAnimationFrame(tick);
       }
 
-      function stopPhysicsGlyph() {
-        glyphRunning = false;
-        if (glyphRafId) {
-          cancelAnimationFrame(glyphRafId);
-          glyphRafId = null;
+      function stopLoaderProgress() {
+        loaderRunning = false;
+        if (loaderRafId) {
+          cancelAnimationFrame(loaderRafId);
+          loaderRafId = null;
         }
       }
 
@@ -3271,26 +3152,29 @@
         if (explicitLabel) return explicitLabel.toUpperCase();
         try {
           const parsed = new URL(urlStr, window.location.origin);
+          if (parsed.hash.toLowerCase() === '#publications') {
+            return 'PUBLICATIONS';
+          }
           const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
-          if (!clean) return 'ENTERING LANDING PAGE';
+          if (!clean) return 'LANDING PAGE';
           const map = {
-            home: 'OPENING HOME',
-            cv: 'OPENING CURRICULUM VITAE',
-            research: 'OPENING RESEARCH',
-            publications: 'OPENING PUBLICATIONS',
-            open_board: 'OPENING OPEN_BOARD',
-            resources: 'OPENING PHYSICS LIBRARY',
-            courses: 'OPENING COURSEWORK',
-            blog: 'OPENING ESSAYS',
-            gallery: 'OPENING GALLERY',
-            reading: 'OPENING READING SHELF',
-            interests: 'OPENING INTERESTS',
-            contact: 'OPENING CORRESPONDENCE'
+            home: 'HOME',
+            cv: 'CURRICULUM VITAE',
+            research: 'RESEARCH',
+            publications: 'PUBLICATIONS',
+            open_board: 'OPEN_BOARD',
+            resources: 'RESOURCES',
+            courses: 'COURSEWORK',
+            blog: 'BLOG',
+            gallery: 'GALLERY',
+            reading: 'READING',
+            interests: 'INTERESTS',
+            contact: 'CONTACT'
           };
           const firstSeg = clean.split('/')[0].toLowerCase();
-          return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
+          return map[firstSeg] || firstSeg.replace(/[-_]/g, ' ').toUpperCase();
         } catch (e) {
-          return 'TRANSITIONING';
+          return 'LOADING';
         }
       }
 
@@ -3323,7 +3207,7 @@
         isNavigatingOut = true;
         if (mobileDrawer.classList.contains('open')) setDrawer(false);
 
-        const dwell = prefersReducedMotion() ? 300 : 1220;
+        const dwell = prefersReducedMotion() ? 220 : 620;
         const customLabel = link.getAttribute('data-transition-label') || '';
         const textHint = (link.textContent || '').replace(/[→\s]+/g, ' ').trim();
 
@@ -3332,7 +3216,7 @@
 
         pageStage.classList.add('stage-hidden');
         transitionVeil.classList.add('visible');
-        startPhysicsGlyph(dwell);
+        startLoaderProgress(dwell);
 
         navTimer = setTimeout(() => {
           window.location.href = link.href;
@@ -3347,11 +3231,11 @@
         }
         transitionVeil.classList.remove('visible');
         pageStage.classList.remove('stage-hidden');
-        stopPhysicsGlyph();
+        stopLoaderProgress();
       });
 
       /* -----------------------------------------------------------------------
-         9. SCROLL PROGRESS & INIT
+         10. SCROLL PROGRESS & INIT
          ----------------------------------------------------------------------- */
       const scrollProgress = document.getElementById('scroll-progress');
       let scrollTicking = false;
