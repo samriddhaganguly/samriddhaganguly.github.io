@@ -970,6 +970,7 @@
     .sci-figure-frame {
       width: 100%;
       aspect-ratio: 16 / 10;
+      padding: 0.65rem;
       border-radius: 4px;
       overflow: hidden;
       background: var(--bg-fig);
@@ -981,7 +982,8 @@
     .sci-figure-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      object-position: center;
       display: block;
       transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -1895,7 +1897,7 @@
       document.body.classList.toggle('light', currentThemeKey === 'light');
 
       /* -----------------------------------------------------------------------
-         1. KATEX AUTO-RENDER INITIALIZATION
+1. KATEX AUTO-RENDER INITIALIZATION
          ----------------------------------------------------------------------- */
       function initKaTeX() {
         if (typeof window.renderMathInElement === 'function') {
@@ -1911,7 +1913,7 @@
       window.addEventListener('load', initKaTeX);
 
       /* -----------------------------------------------------------------------
-         2. WORD-BY-WORD MASKED HEADER SPLITTER & ENTRANCE CHOREOGRAPHY
+2. WORD-BY-WORD MASKED HEADER SPLITTER & ENTRANCE CHOREOGRAPHY
          ----------------------------------------------------------------------- */
       function prepareWordReveals() {
         const els = document.querySelectorAll('.word-reveal');
@@ -1997,7 +1999,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         3. PROCEDURAL FILM GRAIN BACKDROP (DARK: OBSIDIAN/GRAPHITE, LIGHT: MOON HAZE)
+3. PROCEDURAL FILM GRAIN BACKDROP (DARK: OBSIDIAN/GRAPHITE, LIGHT: MOON HAZE)
          ----------------------------------------------------------------------- */
       const textureCanvas = document.getElementById('texture-backdrop');
 
@@ -2115,7 +2117,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         4. LIVE THEME SWITCHER (LIGHT <-> DARK) + SITE-EXTRAS SYNC
+4. LIVE THEME SWITCHER (LIGHT <-> DARK) + SITE-EXTRAS SYNC
          ----------------------------------------------------------------------- */
       const themeBtn = document.getElementById('theme-btn');
       const themeLabel = document.getElementById('theme-label');
@@ -2154,7 +2156,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         5. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER
+5. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER
          ----------------------------------------------------------------------- */
       const magneticStates = new Map();
       const canMagnet = () =>
@@ -2243,7 +2245,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         6. MOBILE DRAWER NAVIGATION
+6. MOBILE DRAWER NAVIGATION
          ----------------------------------------------------------------------- */
       const menuBtn = document.getElementById('menu-btn');
       const mobileDrawer = document.getElementById('mobile-drawer');
@@ -2269,7 +2271,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         7. INLINE EXPANDABLE RESEARCH DESCRIPTIONS & PUBLICATION ABSTRACTS
+7. INLINE EXPANDABLE RESEARCH DESCRIPTIONS & PUBLICATION ABSTRACTS
          ----------------------------------------------------------------------- */
       const topicToggleBtns = document.querySelectorAll('.topic-toggle');
       const toggleAllTopicsBtn = document.getElementById('toggle-all-topics');
@@ -2335,7 +2337,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         8. STICKY SECTION SUB-NAV ACTIVE HIGHLIGHT
+8. STICKY SECTION SUB-NAV ACTIVE HIGHLIGHT
          ----------------------------------------------------------------------- */
       const sectionIds = ['current', 'topics', 'methods', 'publications', 'posters'];
       const subNavLinks = document.querySelectorAll('#sectionNav a[data-target]');
@@ -2366,7 +2368,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         9. OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION
+9. OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION
          ----------------------------------------------------------------------- */
       const pageStage = document.getElementById('page-stage');
       const transitionVeil = document.getElementById('physics-transition-veil');
@@ -2504,7 +2506,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         10. SMOOTH SCROLL PROGRESS
+10. SMOOTH SCROLL PROGRESS
          ----------------------------------------------------------------------- */
       const scrollProgress = document.getElementById('scroll-progress');
       let scrollTicking = false;
