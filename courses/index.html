@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,106 +11,94 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
 
-  <!-- Instant pre-paint theme sync -->
+  <!-- Instant pre-paint theme sync (defaults to light mode unless dark is saved) -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        var saved = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', saved);
       } catch (e) {}
     })();
   </script>
 
-  <!-- Formal Physics Literature Typography (STIX Two Text + IBM Plex Mono) -->
+  <!-- Typography: Neue Montreal (display), Inter (body), IBM Plex Mono (metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/neue-montreal" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Site-wide Search, Keyboard Shortcuts & Radial Theme Controller -->
   <script src="/site-extras.js" defer></script>
 
   <style>
     /* =========================================================================
-       MOON HAZE PALETTE (--gradient-moon-haze)
-       Stops: #3A404E (0%), #A19D9B (25%), #E2D6C7 (50%), #747683 (75%), #232636 (100%)
-       Effect: Film Grain (5% lightness)
-       Dark Mode  = Midnight Slate (#232636) & Luminous Moonlit Ivory (#E2D6C7)
-       Light Mode = Moonlit Parchment (#E2D6C7) & Deep Slate Ink (#232636)
+       DARK MODE: OBSIDIAN / DEEP GRAPHITE / OXIDIZED TEAL / AGED BRASS
+       LIGHT MODE: MOON HAZE (UNCHANGED, DEFAULT)
        ========================================================================= */
     :root {
-      --serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+      --display: 'Neue Montreal', 'PP Neue Montreal', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-      --gradient-moon-haze: linear-gradient(180deg, #3a404e 0%, #a19d9b 25%, #e2d6c7 50%, #747683 75%, #232636 100%);
 
-      --bg: #232636;
-      --bg-intermediary: #1b1e2b;
-      --bg-intermediary-glow: rgba(116, 118, 131, 0.22);
-      --intermediary-ink: #e2d6c7;
-      --intermediary-sub: rgba(226, 214, 199, 0.72);
-      --intermediary-track: rgba(226, 214, 199, 0.14);
-      --intermediary-bar: #e2d6c7;
-      --intermediary-rule: rgba(226, 214, 199, 0.14);
+      --bg: #171B1A;
+      --bg-intermediary: #171B1A;
+      --bg-intermediary-glow: rgba(83, 103, 94, 0.22);
+      --intermediary-ink: #D8D0BF;
+      --intermediary-sub: #929D96;
+      --intermediary-track: rgba(155, 185, 169, 0.16);
+      --intermediary-bar: #9BB9A9;
 
-      --hal-bezel: #a19d9b;
-      --hal-ring: #747683;
-      --hal-core: #ff2b1f;
-      --hal-core-bright: #ffe1cc;
-      --hal-glow: rgba(255, 43, 31, 0.56);
-      --hal-panel-bg: rgba(27, 30, 43, 0.9);
-      --hal-panel-border: rgba(226, 214, 199, 0.22);
+      --bg-nav: rgba(32, 39, 37, 0.84);
+      --bg-panel: rgba(41, 51, 47, 0.94);
+      --bg-well: rgba(32, 39, 37, 0.84);
+      --bg-well-hover: rgba(52, 65, 59, 0.9);
+      --bg-well-active: rgba(83, 103, 94, 0.36);
+      --bg-row-hover: rgba(52, 65, 59, 0.32);
 
-      --bg-nav: rgba(35, 38, 54, 0.82);
-      --bg-panel: rgba(29, 32, 46, 0.9);
-      --bg-well: rgba(26, 29, 42, 0.84);
-      --bg-well-hover: rgba(58, 64, 78, 0.82);
-      --bg-well-active: rgba(116, 118, 131, 0.36);
-      --bg-chip: rgba(58, 64, 78, 0.42);
+      --accent: #9BB9A9;
+      --accent-vivid: #C2A878;
+      --accent-ice: #D8D0BF;
+      --accent-rgb: 155, 185, 169;
+      --accent-ice-rgb: 216, 208, 191;
+      --accent2: #C2A878;
 
-      --accent: #e2d6c7;
-      --accent-vivid: #e2d6c7;
-      --accent-ice: #f3ebe0;
-      --accent-rgb: 226, 214, 199;
-      --accent-ice-rgb: 243, 235, 224;
-      --accent2: #a19d9b;
+      --spine-phy: #9BB9A9;
+      --spine-mth: #C2A878;
+      --spine-chm: #B0AAA0;
+      --spine-ecs: #929D96;
+      --spine-other: #53675E;
 
-      --spine-phy: #e2d6c7;
-      --spine-mth: #f3ebe0;
-      --spine-chm: #a19d9b;
-      --spine-ecs: #b8b5b2;
-      --spine-other: #747683;
-      --spine-upcoming: #e2d6c7;
+      --text: #D8D0BF;
+      --text-muted: #929D96;
+      --text-dim: #B0AAA0;
 
-      --text: #f3ede5;
-      --text-muted: #c8c3bd;
-      --text-dim: #92939e;
-
-      --border: rgba(226, 214, 199, 0.2);
-      --border-hover: rgba(226, 214, 199, 0.64);
-      --border-subtle: rgba(226, 214, 199, 0.11);
+      --border: rgba(83, 103, 94, 0.5);
+      --border-hover: rgba(155, 185, 169, 0.72);
+      --border-subtle: rgba(119, 107, 84, 0.32);
+      --rule: rgba(83, 103, 94, 0.42);
 
       --well-shadow:
-        inset 0 2px 5px rgba(15, 17, 26, 0.88),
-        inset 0 1px 1px rgba(15, 17, 26, 0.94),
-        inset 0 -1px 0 rgba(226, 214, 199, 0.14),
-        0 1px 0 rgba(226, 214, 199, 0.06);
+        inset 0 2px 5px rgba(10, 12, 11, 0.86),
+        inset 0 1px 1px rgba(10, 12, 11, 0.92),
+        inset 0 -1px 0 rgba(155, 185, 169, 0.14),
+        0 1px 0 rgba(216, 208, 191, 0.05);
       --well-shadow-hover:
-        inset 0 2px 6px rgba(15, 17, 26, 0.82),
-        inset 0 -1px 0 rgba(226, 214, 199, 0.26),
-        0 0 0 1px rgba(226, 214, 199, 0.24),
-        0 6px 18px -8px rgba(35, 38, 54, 0.6);
+        inset 0 2px 6px rgba(10, 12, 11, 0.78),
+        inset 0 -1px 0 rgba(194, 168, 120, 0.28),
+        0 0 0 1px rgba(155, 185, 169, 0.28),
+        0 6px 18px -8px rgba(15, 18, 17, 0.65);
       --well-shadow-active:
-        inset 0 3px 8px rgba(15, 17, 26, 0.92),
-        inset 0 0 0 1px rgba(226, 214, 199, 0.38),
-        0 1px 0 rgba(226, 214, 199, 0.12);
+        inset 0 3px 8px rgba(10, 12, 11, 0.9),
+        inset 0 0 0 1px rgba(194, 168, 120, 0.42),
+        0 1px 0 rgba(155, 185, 169, 0.14);
       --panel-shadow:
-        0 24px 60px -18px rgba(12, 14, 22, 0.78),
-        inset 0 1px 0 rgba(226, 214, 199, 0.16),
-        0 0 0 1px rgba(116, 118, 131, 0.24);
-      --panel-top-rule: linear-gradient(90deg, transparent, #3a404e 18%, #747683 44%, #a19d9b 68%, #e2d6c7 88%, transparent);
-      --vignette-edge: rgba(20, 22, 34, 0.68);
-      --swatch-next: #e2d6c7;
+        0 24px 60px -18px rgba(8, 10, 9, 0.82),
+        inset 0 1px 0 rgba(216, 208, 191, 0.14),
+        0 0 0 1px rgba(83, 103, 94, 0.32);
+      --vignette-edge: rgba(12, 15, 14, 0.7);
+      --swatch-next: #E2D6C7;
 
-      --max-w: 1120px;
+      --max-w: 1080px;
       --nav-h: 64px;
     }
 
@@ -122,22 +110,13 @@
       --intermediary-sub: rgba(58, 64, 78, 0.82);
       --intermediary-track: rgba(35, 38, 54, 0.15);
       --intermediary-bar: #3a404e;
-      --intermediary-rule: rgba(58, 64, 78, 0.18);
 
-      --hal-bezel: #3a404e;
-      --hal-ring: #747683;
-      --hal-core: #c81e14;
-      --hal-core-bright: #ff7e52;
-      --hal-glow: rgba(200, 30, 20, 0.36);
-      --hal-panel-bg: rgba(237, 229, 218, 0.88);
-      --hal-panel-border: rgba(58, 64, 78, 0.24);
-
-      --bg-nav: rgba(235, 226, 214, 0.88);
-      --bg-panel: rgba(242, 235, 226, 0.92);
+      --bg-nav: rgba(235, 226, 214, 0.86);
+      --bg-panel: rgba(242, 235, 226, 0.95);
       --bg-well: rgba(221, 211, 199, 0.84);
       --bg-well-hover: rgba(204, 195, 185, 0.92);
       --bg-well-active: rgba(116, 118, 131, 0.22);
-      --bg-chip: rgba(116, 118, 131, 0.16);
+      --bg-row-hover: rgba(58, 64, 78, 0.06);
 
       --accent: #3a404e;
       --accent-vivid: #232636;
@@ -151,7 +130,6 @@
       --spine-chm: #5c606e;
       --spine-ecs: #747683;
       --spine-other: #8c8a8d;
-      --spine-upcoming: #232636;
 
       --text: #232636;
       --text-muted: #3a404e;
@@ -159,7 +137,8 @@
 
       --border: rgba(35, 38, 54, 0.22);
       --border-hover: rgba(35, 38, 54, 0.58);
-      --border-subtle: rgba(35, 38, 54, 0.12);
+      --border-subtle: rgba(35, 38, 54, 0.14);
+      --rule: rgba(35, 38, 54, 0.18);
 
       --well-shadow:
         inset 0 2px 4px rgba(35, 38, 54, 0.16),
@@ -179,8 +158,7 @@
         0 24px 56px -18px rgba(35, 38, 54, 0.28),
         inset 0 1px 0 rgba(250, 246, 240, 0.9),
         0 0 0 1px rgba(58, 64, 78, 0.18);
-      --panel-top-rule: linear-gradient(90deg, transparent, #232636 16%, #3a404e 38%, #747683 62%, #a19d9b 84%, #e2d6c7 96%, transparent);
-      --vignette-edge: rgba(58, 64, 78, 0.26);
+      --vignette-edge: rgba(58, 64, 78, 0.24);
       --swatch-next: #3a404e;
     }
 
@@ -201,10 +179,10 @@
       min-height: 100dvh;
       background-color: var(--bg);
       color: var(--text);
-      font-family: var(--serif);
+      font-family: var(--body);
       font-weight: 400;
-      font-size: 16px;
-      line-height: 1.65;
+      font-size: 15.5px;
+      line-height: 1.68;
       font-variant-numeric: lining-nums;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -249,7 +227,7 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 35%, transparent 52%, var(--vignette-edge) 100%);
+      background: radial-gradient(circle at 50% 35%, transparent 54%, var(--vignette-edge) 100%);
       transition: background 0.45s ease;
     }
 
@@ -266,7 +244,7 @@
     }
 
     /* =========================================================================
-       OUTBOUND-ONLY HAL 9000 ASCII INTERMEDIARY PAGE
+       OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION OVERLAY
        ========================================================================= */
     #page-stage {
       position: relative;
@@ -288,31 +266,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+      padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
       background-color: var(--bg-intermediary);
-      background-image:
-        radial-gradient(circle at 50% 44%, var(--bg-intermediary-glow) 0%, transparent 62%),
-        radial-gradient(circle at 50% 50%, rgba(255, 43, 31, 0.045) 0%, transparent 48%);
+      background-image: radial-gradient(circle at 50% 48%, var(--bg-intermediary-glow) 0%, transparent 60%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
     }
     #physics-transition-veil.visible {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-    }
-    #physics-transition-veil::before {
-      content: '';
-      position: absolute;
-      inset: 12px;
-      border: 1px solid var(--intermediary-rule);
-      border-radius: 6px;
-      pointer-events: none;
-    }
-    @media (min-width: 640px) {
-      #physics-transition-veil::before { inset: 28px; }
     }
 
     .loader-inner {
@@ -322,128 +287,35 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      padding: 14px 16px;
       width: 100%;
-      max-width: 396px;
-      transform: translateY(10px) scale(0.975);
+      max-width: 260px;
+      transform: translateY(6px);
       opacity: 0;
-      transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.42s ease;
+      transition: transform 0.46s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
     }
     #physics-transition-veil.visible .loader-inner {
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
       opacity: 1;
     }
 
-    .hal-console {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      max-width: 348px;
-      padding: 12px 14px 15px;
-      border-radius: 8px;
-      background: var(--hal-panel-bg);
-      border: 1px solid var(--hal-panel-border);
-      box-shadow:
-        0 22px 58px -18px rgba(10, 12, 20, 0.68),
-        0 0 42px -14px var(--hal-glow),
-        inset 0 1px 0 rgba(226, 214, 199, 0.15);
-      overflow: hidden;
-    }
-    .hal-console::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 56%, rgba(255, 43, 31, 0.12) 0%, transparent 56%);
-    }
-    .hal-console::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent 0px,
-        transparent 2px,
-        rgba(18, 20, 30, 0.09) 2px,
-        rgba(18, 20, 30, 0.09) 3px
-      );
-    }
-
-    .hal-header {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--intermediary-rule);
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--intermediary-ink);
-    }
-    .hal-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .loader-name {
+      font-family: var(--display);
+      font-size: 18px;
       font-weight: 500;
-    }
-    .hal-badge-led {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--hal-core);
-      box-shadow: 0 0 9px var(--hal-glow);
-      animation: halLedPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes halLedPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.42; transform: scale(0.84); }
-    }
-
-    #hal-ascii-stage {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      font-family: var(--mono);
-      font-size: clamp(6px, 2.15vw, 10px);
-      line-height: 1.04;
-      letter-spacing: 0.05em;
-      white-space: pre;
+      letter-spacing: -0.01em;
+      color: var(--intermediary-ink);
       text-align: center;
-      color: var(--hal-bezel);
-      user-select: none;
-      will-change: contents;
-    }
-    #hal-ascii-stage .hal-r { color: var(--hal-ring); opacity: 0.85; }
-    #hal-ascii-stage .hal-b { color: var(--hal-bezel); }
-    #hal-ascii-stage .hal-c {
-      color: var(--hal-core);
-      text-shadow: 0 0 10px var(--hal-glow);
-    }
-    #hal-ascii-stage .hal-h {
-      color: var(--hal-core-bright);
-      text-shadow: 0 0 14px var(--hal-glow);
     }
 
     .loader-track {
-      width: 172px;
-      height: 2px;
+      width: 100%;
+      height: 1.5px;
       border-radius: 2px;
       overflow: hidden;
       background: var(--intermediary-track);
       position: relative;
     }
-    @media (min-width: 640px) {
-      .loader-track { width: 212px; }
-    }
+
     .loader-bar {
       position: absolute;
       left: 0;
@@ -451,35 +323,31 @@
       bottom: 0;
       width: 0%;
       border-radius: 2px;
-      background: linear-gradient(90deg, var(--hal-ring), var(--hal-core) 58%, var(--intermediary-bar));
+      background: var(--intermediary-bar);
       will-change: width;
     }
-    .loader-label {
+
+    .loader-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       font-family: var(--mono);
       font-size: 9px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--intermediary-ink);
-      text-align: center;
-    }
-    @media (min-width: 640px) {
-      .loader-label {
-        font-size: 9.5px;
-        letter-spacing: 0.24em;
-      }
-    }
-    .loader-sub {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 14.5px;
       color: var(--intermediary-sub);
-      letter-spacing: 0.02em;
-      margin-top: -6px;
-      text-align: center;
+    }
+
+    .loader-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* =========================================================================
-       INDENTED MAGNETIC BUTTONS & ARCHITECTURAL SURFACES
+       INDENTED MAGNETIC BUTTONS (PHYSICAL DEPTH PRESERVED)
        ========================================================================= */
     .ui-btn,
     .ui-pill {
@@ -522,7 +390,7 @@
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.26), transparent 72%);
+      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.22), transparent 72%);
       transition: opacity 0.25s ease;
     }
     .ui-btn:hover::after,
@@ -578,31 +446,8 @@
       transition: background-color 0.35s ease;
     }
 
-    .glass-sheet {
-      position: relative;
-      background: var(--bg-panel);
-      backdrop-filter: blur(22px) saturate(124%);
-      -webkit-backdrop-filter: blur(22px) saturate(124%);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      box-shadow: var(--panel-shadow);
-      overflow: hidden;
-      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    .glass-sheet::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1.5px;
-      background: var(--panel-top-rule);
-      opacity: 0.92;
-      pointer-events: none;
-    }
-
     /* =========================================================================
-       TOP NAVIGATION & MOBILE DRAWER
+       GLASSY TOP NAVIGATION & MOBILE DRAWER
        ========================================================================= */
     .site-nav {
       position: sticky;
@@ -619,27 +464,24 @@
       max-width: var(--max-w);
       height: 100%;
       margin: 0 auto;
-      padding: 0 clamp(1rem, 3vw, 2rem);
+      padding: 0 clamp(1.25rem, 3.5vw, 2.25rem);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
     }
     .nav-logo {
-      font-family: var(--serif);
-      font-size: 1.28rem;
+      font-family: var(--display);
+      font-size: 1.24rem;
       font-weight: 500;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       color: var(--text);
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
       transition: color 0.2s ease;
     }
-    .nav-logo span {
-      color: var(--accent);
-      font-style: italic;
-    }
+    .nav-logo span { color: var(--accent); }
     .nav-logo:hover { color: var(--accent); }
 
     .nav-links {
@@ -734,17 +576,14 @@
       position: fixed;
       inset: 0;
       z-index: 70;
-      background: rgba(18, 20, 30, 0.56);
+      background: rgba(12, 15, 14, 0.56);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.28s ease, visibility 0.28s ease;
     }
-    .mobile-drawer-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-    }
+    .mobile-drawer-backdrop.open { opacity: 1; visibility: visible; }
     .mobile-drawer {
       position: fixed;
       top: 0;
@@ -792,19 +631,35 @@
     }
 
     /* =========================================================================
-       PAGE SHELL, HEADER & STATS STRIP
+       OPEN EDITORIAL SHELL & TYPOGRAPHY
        ========================================================================= */
     .page-shell {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: clamp(1.35rem, 3.2vw, 2.5rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 4.5rem);
-      display: flex;
-      flex-direction: column;
-      gap: clamp(1.35rem, 2.6vw, 2rem);
+      padding: 0 clamp(1.25rem, 3.5vw, 2.25rem);
     }
 
-    .sheet-pad {
-      padding: clamp(1.35rem, 3.2vw, 2.5rem);
+    .editorial-section {
+      position: relative;
+      padding: clamp(2.4rem, 4.8vw, 3.8rem) 0;
+    }
+    .editorial-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--rule);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-section.in-view::before { transform: scaleX(1); }
+    .editorial-section.hero-section::before { display: none; }
+    .editorial-section.hero-section {
+      padding-top: clamp(2.4rem, 5vw, 4.1rem);
+      padding-bottom: clamp(2rem, 4vw, 3.2rem);
     }
 
     .eyebrow {
@@ -816,135 +671,148 @@
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.7rem;
     }
     .eyebrow::before {
       content: '';
       width: 22px;
       height: 1px;
       background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
     }
+    .in-view .eyebrow::before { transform: scaleX(1); }
 
     .page-title {
-      margin: 0 0 0.7rem;
-      font-family: var(--serif);
-      font-size: clamp(2.25rem, 5vw, 3.8rem);
-      font-weight: 400;
-      line-height: 1.05;
-      letter-spacing: -0.018em;
+      margin: 0 0 0.75rem;
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 5.4vw, 4.15rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.028em;
       color: var(--text);
     }
-    .page-title em {
-      font-style: italic;
+    .page-title .accent-word {
       color: var(--accent);
       font-weight: 400;
     }
 
     .page-subtitle {
       margin: 0;
-      font-size: clamp(0.98rem, 1.3vw, 1.1rem);
-      line-height: 1.72;
+      font-size: clamp(0.96rem, 1.25vw, 1.06rem);
+      line-height: 1.74;
       color: var(--text-muted);
       max-width: 64ch;
     }
 
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.75rem;
-      margin-top: 1.65rem;
-      padding-top: 1.45rem;
-      border-top: 1px solid var(--border-subtle);
+    /* =========================================================================
+       WORD-BY-WORD MASKED REVEAL & STAGGERED ENTRANCE ANIMATIONS
+       ========================================================================= */
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
     }
-    .stat-well {
-      padding: 0.95rem 1.15rem;
-      border-radius: 6px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.65rem;
+    .word-inner {
+      display: inline-block;
+      transform: translateY(108%);
+      opacity: 0;
+      transition:
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--wd, 0ms),
+        opacity 0.52s ease var(--wd, 0ms);
+      will-change: transform, opacity;
     }
-    .stat-val {
-      font-family: var(--serif);
-      font-size: clamp(1.65rem, 2.6vw, 2.15rem);
-      font-weight: 400;
-      color: var(--accent);
-      line-height: 1;
-      white-space: nowrap;
-    }
-    .stat-key {
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      text-align: right;
-      line-height: 1.35;
+    .in-view .word-inner {
+      transform: translateY(0);
+      opacity: 1;
     }
 
-    .thoughts-note {
-      margin-top: 1rem;
-      padding: 0.8rem 1.05rem;
-      border-radius: 5px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      line-height: 1.55;
+    .anim-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+      will-change: transform, opacity;
     }
-    .thoughts-note-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 1px;
-      background: var(--accent-vivid);
-      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.75);
-      flex-shrink: 0;
-    }
-
-    @media (max-width: 860px) {
-      .stats-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    @media (max-width: 460px) {
-      .stat-well {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.25rem;
-        padding: 0.8rem 0.95rem;
-      }
-      .stat-key { text-align: left; }
+    .in-view .anim-item {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* =========================================================================
-       INTERACTIVE COMMAND DOCK
+       OPEN METRICS LEDGER & INLINE NOTE (NO BOXES)
+       ========================================================================= */
+    .metrics-ledger {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: clamp(2rem, 3.8vw, 2.85rem);
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--rule);
+    }
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .metric-val {
+      font-family: var(--display);
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.05;
+    }
+    .metric-label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .thoughts-note {
+      margin-top: 1.6rem;
+      padding-left: 1rem;
+      border-left: 1.5px solid var(--accent-vivid);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+
+    @media (max-width: 820px) {
+      .metrics-ledger {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 1.5rem;
+      }
+    }
+
+    /* =========================================================================
+       OPEN INTERACTIVE COMMAND DOCK (SEARCH + SEMESTER + SUBJECT FILTERS)
        ========================================================================= */
     .course-dock {
       display: flex;
       flex-direction: column;
-      gap: 0.95rem;
-      padding-bottom: 1.35rem;
-      margin-bottom: 1.5rem;
+      gap: 1rem;
+      padding-bottom: 1.75rem;
+      margin-bottom: 2.25rem;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .dock-top {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
 
     .search-box {
       position: relative;
-      flex: 1 1 260px;
+      flex: 1 1 280px;
       min-width: 0;
     }
     .search-box svg {
@@ -957,20 +825,19 @@
     }
     .search-input {
       width: 100%;
-      padding: 0.65rem 2.35rem 0.65rem 2.45rem;
+      padding: 0.68rem 2.35rem 0.68rem 2.45rem;
       border-radius: 5px;
       background: var(--bg-well);
       border: 1px solid var(--border);
       box-shadow: var(--well-shadow);
       color: var(--text);
-      font-family: var(--serif);
-      font-size: 0.98rem;
+      font-family: var(--body);
+      font-size: 0.94rem;
       outline: none;
       transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
     }
     .search-input::placeholder {
       color: var(--text-dim);
-      font-style: italic;
     }
     .search-input:focus {
       border-color: var(--border-hover);
@@ -992,12 +859,11 @@
     }
 
     .dock-btn {
-      padding: 0.6rem 0.95rem;
+      padding: 0.64rem 1rem;
       font-size: 9.5px;
       white-space: nowrap;
     }
 
-    /* Semester Filter Strip */
     .sem-strip {
       display: flex;
       gap: 0.45rem;
@@ -1008,7 +874,7 @@
     .sem-strip::-webkit-scrollbar { display: none; }
 
     .sem-pill {
-      padding: 0.44rem 0.85rem;
+      padding: 0.42rem 0.85rem;
       font-size: 9.5px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -1022,12 +888,11 @@
       display: inline-block;
     }
 
-    /* Department Sub-Filters & Counter */
     .dock-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
     }
     .dept-filters {
@@ -1053,10 +918,10 @@
     }
 
     /* =========================================================================
-       SEMESTER GROUPS & COURSE CARDS
+       OPEN TRANSCRIPT LEDGER (SEMESTER GROUPS + INLINE EXPANDABLE COURSE ROWS)
        ========================================================================= */
     .sem-block {
-      margin-bottom: 2.35rem;
+      margin-bottom: clamp(2.4rem, 4.5vw, 3.4rem);
     }
     .sem-block:last-child {
       margin-bottom: 0;
@@ -1064,97 +929,85 @@
 
     .sem-heading {
       display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin-bottom: 1rem;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .sem-heading-left {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
     .sem-heading-title {
+      font-family: var(--display);
+      font-size: clamp(1.28rem, 2.2vw, 1.55rem);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .sem-period {
       font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.16em;
+      font-size: 10px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent2);
     }
     .sem-status-tag {
       font-family: var(--mono);
       font-size: 9px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-      background: var(--bg-chip);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-    }
-    .sem-status-tag.upcoming {
-      border-color: var(--border-hover);
       color: var(--accent);
-    }
-    .sem-heading-line {
-      flex: 1;
-      height: 1px;
-      background: var(--border-subtle);
-      min-width: 36px;
     }
     .sem-credits-meta {
       font-family: var(--mono);
-      font-size: 9.5px;
+      font-size: 10px;
       letter-spacing: 0.1em;
       color: var(--text-dim);
       text-transform: uppercase;
     }
 
-    .course-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem;
-      align-items: start;
+    .course-ledger {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-subtle);
     }
 
-    .course-card {
+    .course-row {
       position: relative;
-      border-radius: 6px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
-      overflow: hidden;
-      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.2s ease;
     }
-    .course-card::before {
+    .course-row::before {
       content: '';
       position: absolute;
       left: 0;
       top: 0;
       bottom: 0;
-      width: 2.5px;
+      width: 2px;
       background: var(--spine, var(--accent));
-      opacity: 0.62;
-      transition: opacity 0.22s ease, width 0.22s ease;
+      opacity: 0;
+      transition: opacity 0.22s ease;
     }
-    .course-card[data-dept="phy"]   { --spine: var(--spine-phy); }
-    .course-card[data-dept="mth"]   { --spine: var(--spine-mth); }
-    .course-card[data-dept="chm"]   { --spine: var(--spine-chm); }
-    .course-card[data-dept="ecs"]   { --spine: var(--spine-ecs); }
-    .course-card[data-dept="other"] { --spine: var(--spine-other); }
-    .course-card.upcoming-card      { --spine: var(--spine-upcoming); border-color: var(--border); }
-    .course-card.thesis-card        { --spine: var(--accent-vivid); border-color: var(--border); }
+    .course-row[data-dept="phy"]   { --spine: var(--spine-phy); }
+    .course-row[data-dept="mth"]   { --spine: var(--spine-mth); }
+    .course-row[data-dept="chm"]   { --spine: var(--spine-chm); }
+    .course-row[data-dept="ecs"]   { --spine: var(--spine-ecs); }
+    .course-row[data-dept="other"] { --spine: var(--spine-other); }
+    .course-row.thesis-row         { --spine: var(--accent-vivid); }
 
-    .course-card:hover {
-      border-color: var(--border-hover);
-      background: var(--bg-well-hover);
-      box-shadow: var(--well-shadow-hover);
+    .course-row:hover {
+      background: var(--bg-row-hover);
     }
-    .course-card:hover::before,
-    .course-card.open::before {
+    .course-row:hover::before,
+    .course-row.open::before {
       opacity: 1;
-      width: 3.5px;
     }
-    .course-card.open {
-      grid-column: 1 / -1;
-      border-color: var(--border-hover);
-      background: var(--bg-well);
-      box-shadow: var(--well-shadow-active);
+    .course-row.open {
+      background: var(--bg-row-hover);
     }
 
     .course-trigger {
@@ -1163,45 +1016,42 @@
       background: transparent;
       border: none;
       color: inherit;
-      padding: 1.2rem 1.35rem 1.05rem;
+      padding: 1.05rem 0.65rem 1.05rem 0.9rem;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) auto;
+      gap: 1.15rem;
+      align-items: start;
     }
 
-    .card-top-row {
+    .course-code-col {
+      padding-top: 2px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      width: 100%;
+      flex-direction: column;
+      gap: 0.2rem;
     }
     .course-code {
       font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
+      font-size: 11px;
+      letter-spacing: 0.08em;
       color: var(--accent);
       text-transform: uppercase;
     }
-    .credit-pill {
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.18rem 0.52rem;
-      border-radius: 4px;
-      background: var(--bg-chip);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-dim);
-      white-space: nowrap;
-      flex-shrink: 0;
+    .course-row.thesis-row .course-code {
+      color: var(--accent-vivid);
     }
 
+    .course-main-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.26rem;
+    }
     .course-title-text {
-      font-family: var(--serif);
-      font-size: 1.2rem;
+      font-family: var(--display);
+      font-size: 1.12rem;
       font-weight: 500;
+      letter-spacing: -0.012em;
       line-height: 1.3;
       color: var(--text);
     }
@@ -1209,38 +1059,35 @@
       font-family: var(--mono);
       font-size: 10px;
       color: var(--text-dim);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       line-height: 1.5;
     }
     .course-instructor span {
-      color: var(--accent2);
-    }
-
-    .card-bottom-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      margin-top: 0.3rem;
-      width: 100%;
-      flex-wrap: wrap;
-    }
-    .course-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-    .ctag {
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.07em;
-      padding: 0.18rem 0.5rem;
-      border-radius: 4px;
-      background: var(--bg-chip);
-      border: 1px solid var(--border-subtle);
       color: var(--text-muted);
     }
+    .course-tags-line {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: var(--accent2);
+      margin-top: 0.15rem;
+      line-height: 1.55;
+    }
 
+    .course-right-col {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      padding-top: 3px;
+      white-space: nowrap;
+    }
+    .credit-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
     .expand-cue {
       font-family: var(--mono);
       font-size: 9.5px;
@@ -1249,23 +1096,22 @@
       color: var(--text-dim);
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      margin-left: auto;
+      gap: 0.3rem;
       transition: color 0.2s ease;
     }
-    .course-card:hover .expand-cue,
-    .course-card.open .expand-cue {
+    .course-row:hover .expand-cue,
+    .course-row.open .expand-cue {
       color: var(--accent);
     }
     .expand-chevron {
       display: inline-block;
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .course-card.open .expand-chevron {
+    .course-row.open .expand-chevron {
       transform: rotate(90deg);
     }
 
-    /* Smooth Accordion Drawer */
+    /* Smooth Inline Syllabus Drawer */
     .course-panel-wrap {
       display: grid;
       grid-template-rows: 0fr;
@@ -1274,7 +1120,7 @@
         grid-template-rows 0.36s cubic-bezier(0.16, 1, 0.3, 1),
         opacity 0.28s ease;
     }
-    .course-card.open .course-panel-wrap {
+    .course-row.open .course-panel-wrap {
       grid-template-rows: 1fr;
       opacity: 1;
     }
@@ -1282,11 +1128,12 @@
       overflow: hidden;
     }
     .course-panel-body {
-      border-top: 1px solid var(--border-subtle);
-      padding: 1.25rem 1.35rem 1.4rem;
+      margin: 0 0.65rem 1.35rem calc(92px + 2.05rem);
+      padding-left: 1.15rem;
+      border-left: 1.5px solid var(--accent-vivid);
       display: grid;
       grid-template-columns: 1.35fr 1fr;
-      gap: 1.4rem;
+      gap: 1.4rem 2.25rem;
     }
     .course-panel-body.single-col {
       grid-template-columns: 1fr;
@@ -1294,13 +1141,11 @@
 
     .panel-objective {
       grid-column: 1 / -1;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
       line-height: 1.72;
-      padding: 0.9rem 1.05rem;
-      border-radius: 5px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
+      padding-bottom: 0.95rem;
+      border-bottom: 1px solid var(--border-subtle);
     }
     .panel-objective strong {
       font-family: var(--mono);
@@ -1319,9 +1164,7 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 0.7rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 0.65rem;
     }
 
     .panel-list {
@@ -1330,53 +1173,54 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.42rem;
     }
     .panel-list li {
-      font-size: 0.93rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       line-height: 1.62;
       padding-left: 0.95rem;
       position: relative;
     }
     .panel-list li::before {
-      content: '\2022';
+      content: '+';
       position: absolute;
       left: 0;
-      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent2);
     }
 
-    /* Empty State */
+    /* Open Empty State */
     .empty-state {
       text-align: center;
       padding: 3rem 1.5rem;
-      border-radius: 6px;
-      background: var(--bg-well);
-      border: 1px dashed var(--border);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
       color: var(--text-muted);
     }
     .empty-state h3 {
       margin: 0 0 0.4rem;
-      font-family: var(--serif);
-      font-size: 1.35rem;
+      font-family: var(--display);
+      font-size: 1.3rem;
       font-weight: 500;
       color: var(--text);
     }
     .empty-state p {
-      margin: 0 0 1.15rem;
-      font-size: 0.94rem;
+      margin: 0 0 1.2rem;
+      font-size: 0.92rem;
     }
 
     /* =========================================================================
-       FOOTER
+       OPEN FOOTER
        ========================================================================= */
     .site-footer {
-      margin-top: 0.25rem;
-      padding: 1.35rem 1.75rem;
+      border-top: 1px solid var(--rule);
+      padding: 2rem 0 3.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
     }
     .footer-links {
@@ -1400,33 +1244,32 @@
     }
 
     /* =========================================================================
-       RESPONSIVE
+       RESPONSIVE & REDUCED MOTION
        ========================================================================= */
-    @media (max-width: 860px) {
-      .course-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 820px) {
       .course-panel-body {
+        margin-left: 0.9rem;
         grid-template-columns: 1fr;
         gap: 1.15rem;
       }
     }
 
-    @media (max-width: 600px) {
-      .search-kbd {
-        display: none;
-      }
-      .dock-btn {
-        width: 100%;
-      }
+    @media (max-width: 640px) {
+      .search-kbd { display: none; }
+      .dock-btn { width: 100%; }
       .course-trigger {
-        padding: 1.05rem 1.1rem 0.95rem;
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+        padding: 1rem 0.25rem 1rem 0.75rem;
+      }
+      .course-right-col {
+        justify-content: space-between;
+        width: 100%;
+        padding-top: 0.25rem;
       }
       .course-panel-body {
-        padding: 1.05rem 1.1rem 1.2rem;
-      }
-      .sem-heading-line {
-        display: none;
+        margin: 0 0.25rem 1.2rem 0.75rem;
+        padding-left: 0.9rem;
       }
     }
 
@@ -1434,37 +1277,43 @@
       html { scroll-behavior: auto; }
       ::view-transition-old(root),
       ::view-transition-new(root),
-      .course-panel-wrap,
       #physics-transition-veil,
       #page-stage,
-      .hal-badge-led {
+      .course-panel-wrap,
+      .editorial-section::before,
+      .eyebrow::before,
+      .word-inner,
+      .anim-item {
         animation: none !important;
-        transition: opacity 0.2s ease !important;
+        transition: none !important;
+      }
+      .editorial-section::before,
+      .eyebrow::before { transform: scaleX(1) !important; }
+      .word-inner,
+      .anim-item {
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Fixed Procedural Moon Haze Film Grain Backdrop (Dark & Light) -->
+  <!-- Fixed Procedural Film Grain Backdrop (Dark & Light) -->
   <canvas id="texture-backdrop" aria-hidden="true"></canvas>
   <div class="atmosphere-vignette" aria-hidden="true"></div>
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Outbound-Only HAL 9000 ASCII Intermediary Page (activates only when navigating to another page) -->
+  <!-- Outbound-Only Minimalist Route Transition Overlay -->
   <div id="physics-transition-veil" role="status" aria-live="polite">
     <div class="loader-inner">
-      <div class="hal-console">
-        <div class="hal-header">
-          <span class="hal-badge"><span class="hal-badge-led" aria-hidden="true"></span>HAL 9000</span>
-          <span id="hal-status-code">OPTIC // ONLINE</span>
-        </div>
-        <pre id="hal-ascii-stage" aria-hidden="true"></pre>
-      </div>
+      <div class="loader-name" id="loader-sub">Samriddha Ganguly</div>
       <div class="loader-track" aria-hidden="true">
         <div class="loader-bar" id="loader-bar"></div>
       </div>
-      <div class="loader-label" id="loader-label">TRANSITIONING</div>
-      <div class="loader-sub" id="loader-sub">Samriddha Ganguly</div>
+      <div class="loader-meta">
+        <span class="loader-label" id="loader-label">LOADING</span>
+        <span id="loader-pct">00%</span>
+      </div>
     </div>
   </div>
 
@@ -1486,16 +1335,16 @@
       <a href="/gallery/" class="ui-btn"><span>Gallery</span><span>&rarr;</span></a>
       <a href="/interests/" class="ui-btn"><span>Interests</span><span>&rarr;</span></a>
       <a href="/contact/" class="ui-btn"><span>Contact</span><span>&rarr;</span></a>
-      <a href="/" class="ui-btn" data-transition-label="ENTERING LANDING PAGE"><span>Start Here</span><span>&rarr;</span></a>
+      <a href="/" class="ui-btn" data-transition-label="LANDING PAGE"><span>Start Here</span><span>&rarr;</span></a>
     </nav>
   </aside>
 
   <!-- Main Page Stage -->
   <div id="page-stage">
-    <!-- TOP NAVIGATION -->
+    <!-- TOP NAVIGATION (GLASSY) -->
     <header class="site-nav">
       <div class="nav-inner">
-        <a href="/" class="nav-logo" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
+        <a href="/" class="nav-logo" data-transition-label="LANDING PAGE">S<span>.</span>Ganguly</a>
 
         <ul class="nav-links" aria-label="Primary Navigation">
           <li><a href="/home/" class="mag-target" data-mag="3">Home</a></li>
@@ -1513,7 +1362,7 @@
         <div class="nav-actions">
           <button id="theme-btn" type="button" class="ui-pill nav-theme-btn mag-target" data-mag="4.5" aria-label="Switch Light or Dark Theme">
             <span class="theme-swatch" aria-hidden="true"></span>
-            <span id="theme-label">LIGHT</span>
+            <span id="theme-label">DARK</span>
           </button>
           <button id="menu-btn" type="button" class="ui-pill nav-menu-btn mag-target" data-mag="4" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
             <span></span><span></span><span></span>
@@ -1523,42 +1372,41 @@
     </header>
 
     <main class="page-shell">
-      <!-- HEADER + LIVE STATS + THOUGHTS NOTE -->
-      <header class="glass-sheet sheet-pad">
-        <div class="eyebrow">IISER Bhopal &middot; BS-MS Physics &middot; 2022-2027</div>
-        <h1 class="page-title">Academic <em>Coursework</em></h1>
-        <p class="page-subtitle">
+      <!-- OPEN HEADER + METRICS LEDGER -->
+      <header id="courses-hero" class="editorial-section hero-section anim-section">
+        <div class="eyebrow anim-item" style="--d: 40ms;">IISER Bhopal &middot; BS-MS Physics &middot; 2022-2027</div>
+        <h1 class="page-title word-reveal" data-word-delay="85" data-word-step="75">Academic <span class="accent-word">Coursework</span></h1>
+        <p class="page-subtitle anim-item" style="--d: 240ms;">
           A complete log of courses taken across nine completed semesters at IISER Bhopal, along with my upcoming final semester coursework and MS thesis.
         </p>
 
-        <div class="stats-strip" id="statsStrip" aria-label="Coursework Summary">
-          <div class="stat-well">
-            <span class="stat-val" id="statCredits">184</span>
-            <span class="stat-key">Credits Completed</span>
+        <div class="metrics-ledger anim-item" style="--d: 320ms;" id="statsStrip" aria-label="Coursework Summary">
+          <div class="metric-cell">
+            <span class="metric-val" id="statCredits">184</span>
+            <span class="metric-label">Credits Completed</span>
           </div>
-          <div class="stat-well">
-            <span class="stat-val" id="statSems">9 / 10</span>
-            <span class="stat-key">Semesters Completed</span>
+          <div class="metric-cell">
+            <span class="metric-val" id="statSems">9 / 10</span>
+            <span class="metric-label">Semesters Completed</span>
           </div>
-          <div class="stat-well">
-            <span class="stat-val" id="statCourses">58</span>
-            <span class="stat-key">Courses Completed</span>
+          <div class="metric-cell">
+            <span class="metric-val" id="statCourses">58</span>
+            <span class="metric-label">Courses Completed</span>
           </div>
-          <div class="stat-well">
-            <span class="stat-val" id="statUpcoming">22</span>
-            <span class="stat-key">Upcoming Sem X Credits</span>
+          <div class="metric-cell">
+            <span class="metric-val" id="statUpcoming">22</span>
+            <span class="metric-label">Upcoming Sem X Credits</span>
           </div>
         </div>
 
-        <div class="thoughts-note">
-          <span class="thoughts-note-dot" aria-hidden="true"></span>
-          <span>I will be sharing my thoughts on these courses soon. Click any course card below to view its syllabus and reading list.</span>
+        <div class="thoughts-note anim-item" style="--d: 400ms;">
+          I will be sharing my thoughts on these courses soon. Select any course row below to view its syllabus and reading list.
         </div>
       </header>
 
-      <!-- COMMAND DOCK & SEMESTER LEDGER -->
-      <section class="glass-sheet sheet-pad" aria-label="Coursework Archive">
-        <div class="course-dock">
+      <!-- OPEN COMMAND DOCK & SEMESTER TRANSCRIPT LEDGER -->
+      <section class="editorial-section anim-section" aria-label="Coursework Archive">
+        <div class="course-dock anim-item" style="--d: 60ms;">
           <div class="dock-top">
             <div class="search-box">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1583,25 +1431,25 @@
           </div>
         </div>
 
-        <div id="coursesContainer"></div>
+        <div class="anim-item" style="--d: 140ms;" id="coursesContainer"></div>
       </section>
 
-      <!-- FOOTER -->
-      <footer class="glass-sheet site-footer">
-        <a href="/" class="nav-logo" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
-        <ul class="footer-links">
+      <!-- OPEN FOOTER -->
+      <footer class="site-footer anim-section">
+        <a href="/" class="nav-logo anim-item" style="--d: 40ms;" data-transition-label="LANDING PAGE">S<span>.</span>Ganguly</a>
+        <ul class="footer-links anim-item" style="--d: 110ms;">
+          <li><a href="/home/" class="ui-btn mag-target" data-mag="3">Home</a></li>
           <li><a href="/research/" class="ui-btn mag-target" data-mag="3">Research</a></li>
-          <li><a href="/research/#publications" class="ui-btn mag-target" data-mag="3">Publications</a></li>
           <li><a href="/cv/" class="ui-btn mag-target" data-mag="3">CV</a></li>
           <li><a href="/contact/" class="ui-btn mag-target" data-mag="3">Contact</a></li>
         </ul>
-        <span class="footer-copy">&copy; 2026 Samriddha Ganguly</span>
+        <span class="footer-copy anim-item" style="--d: 180ms;">&copy; 2026 Samriddha Ganguly</span>
       </footer>
     </main>
   </div>
 
   <!-- =========================================================================
-       MOON HAZE FILM GRAIN, MAGNETICS, COURSE ARCHIVE & HAL 9000 INTERMEDIARY
+       FILM GRAIN BACKDROP, MAGNETICS, WORD REVEALS, COURSE ARCHIVE & TRANSITIONS
        ========================================================================= -->
   <script>
     (function () {
@@ -1610,13 +1458,98 @@
       const prefersReducedMotion = () =>
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      let currentThemeKey = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      let currentThemeKey = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', currentThemeKey);
       document.body.classList.toggle('light', currentThemeKey === 'light');
 
       /* -----------------------------------------------------------------------
-         1. PROCEDURAL MOON HAZE FILM GRAIN BACKDROP (5% LIGHTNESS FILM GRAIN)
-            Palette: #3A404E (0%) -> #A19D9B (25%) -> #E2D6C7 (50%) -> #747683 (75%) -> #232636 (100%)
+         1. WORD-BY-WORD MASKED HEADER SPLITTER & ENTRANCE CHOREOGRAPHY
+         ----------------------------------------------------------------------- */
+      function prepareWordReveals() {
+        const els = document.querySelectorAll('.word-reveal');
+        els.forEach((el) => {
+          const baseDelay = parseInt(el.dataset.wordDelay || '60', 10);
+          const stepDelay = parseInt(el.dataset.wordStep || '55', 10);
+          let wordIndex = 0;
+
+          function wrapNode(node) {
+            if (node.nodeType === Node.TEXT_NODE) {
+              const frag = document.createDocumentFragment();
+              const parts = node.textContent.split(/(\s+)/);
+              parts.forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  frag.appendChild(document.createTextNode(part));
+                } else {
+                  const mask = document.createElement('span');
+                  mask.className = 'word-mask';
+                  const inner = document.createElement('span');
+                  inner.className = 'word-inner';
+                  inner.style.setProperty('--wd', `${baseDelay + wordIndex * stepDelay}ms`);
+                  inner.textContent = part;
+                  mask.appendChild(inner);
+                  frag.appendChild(mask);
+                  wordIndex++;
+                }
+              });
+              return frag;
+            }
+            if (node.nodeType === Node.ELEMENT_NODE) {
+              const clone = node.cloneNode(false);
+              Array.from(node.childNodes).forEach((child) => {
+                clone.appendChild(wrapNode(child));
+              });
+              return clone;
+            }
+            return node.cloneNode(true);
+          }
+
+          const newChildren = Array.from(el.childNodes).map((child) => wrapNode(child));
+          el.textContent = '';
+          newChildren.forEach((c) => el.appendChild(c));
+        });
+      }
+
+      prepareWordReveals();
+
+      function initEntranceAnimations() {
+        const sections = document.querySelectorAll('.anim-section');
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+          sections.forEach((s) => s.classList.add('in-view'));
+          return;
+        }
+
+        const hero = document.getElementById('courses-hero');
+        if (hero) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              hero.classList.add('in-view');
+            });
+          });
+        }
+
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.04, rootMargin: '0px 0px -24px 0px' });
+
+        sections.forEach((s) => {
+          if (s !== hero) io.observe(s);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initEntranceAnimations, { once: true });
+      } else {
+        initEntranceAnimations();
+      }
+
+      /* -----------------------------------------------------------------------
+         2. PROCEDURAL FILM GRAIN BACKDROP (DARK: OBSIDIAN/GRAPHITE, LIGHT: MOON HAZE)
          ----------------------------------------------------------------------- */
       const textureCanvas = document.getElementById('texture-backdrop');
 
@@ -1642,14 +1575,14 @@
             const delta = (g - 0.5) * 2;
 
             if (delta >= 0) {
-              data[idx] = isLight ? 248 : 232;
-              data[idx + 1] = isLight ? 242 : 222;
-              data[idx + 2] = isLight ? 234 : 210;
-              data[idx + 3] = Math.round(delta * (isLight ? 22 : 26));
+              data[idx] = isLight ? 248 : 216;
+              data[idx + 1] = isLight ? 242 : 208;
+              data[idx + 2] = isLight ? 234 : 191;
+              data[idx + 3] = Math.round(delta * (isLight ? 22 : 24));
             } else {
-              data[idx] = 35;
-              data[idx + 1] = 38;
-              data[idx + 2] = 54;
+              data[idx] = isLight ? 35 : 23;
+              data[idx + 1] = isLight ? 38 : 27;
+              data[idx + 2] = isLight ? 54 : 26;
               data[idx + 3] = Math.round(-delta * (isLight ? 24 : 30));
             }
           }
@@ -1677,23 +1610,23 @@
 
         if (themeKey === 'dark') {
           const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
-          baseGrad.addColorStop(0.0,  '#2d3242');
-          baseGrad.addColorStop(0.28, '#3a404e');
-          baseGrad.addColorStop(0.54, '#4e5261');
-          baseGrad.addColorStop(0.80, '#2f3344');
-          baseGrad.addColorStop(1.0,  '#232636');
+          baseGrad.addColorStop(0.0,  '#202725');
+          baseGrad.addColorStop(0.28, '#29332F');
+          baseGrad.addColorStop(0.56, '#1E2422');
+          baseGrad.addColorStop(0.82, '#1A1F1E');
+          baseGrad.addColorStop(1.0,  '#171B1A');
           ctx.fillStyle = baseGrad;
           ctx.fillRect(0, 0, w, h);
 
-          const moonSheen = ctx.createRadialGradient(
+          const ambientSheen = ctx.createRadialGradient(
             w * 0.68, h * 0.46, 10,
             w * 0.62, h * 0.48, Math.max(w, h) * 0.72
           );
-          moonSheen.addColorStop(0.0,  'rgba(226, 214, 199, 0.24)');
-          moonSheen.addColorStop(0.32, 'rgba(161, 157, 155, 0.16)');
-          moonSheen.addColorStop(0.65, 'rgba(116, 118, 131, 0.08)');
-          moonSheen.addColorStop(1.0,  'rgba(35, 38, 54, 0)');
-          ctx.fillStyle = moonSheen;
+          ambientSheen.addColorStop(0.0,  'rgba(155, 185, 169, 0.14)');
+          ambientSheen.addColorStop(0.36, 'rgba(83, 103, 94, 0.1)');
+          ambientSheen.addColorStop(0.68, 'rgba(119, 107, 84, 0.06)');
+          ambientSheen.addColorStop(1.0,  'rgba(23, 27, 26, 0)');
+          ctx.fillStyle = ambientSheen;
           ctx.fillRect(0, 0, w, h);
         } else {
           const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
@@ -1734,13 +1667,13 @@
       });
 
       /* -----------------------------------------------------------------------
-         2. LIVE THEME SWITCHER (LIGHT <-> DARK) + SITE-EXTRAS SYNC
+         3. LIVE THEME SWITCHER (LIGHT <-> DARK) + SITE-EXTRAS SYNC
          ----------------------------------------------------------------------- */
       const themeBtn = document.getElementById('theme-btn');
       const themeLabel = document.getElementById('theme-label');
 
       function applyTheme(key) {
-        currentThemeKey = key === 'light' ? 'light' : 'dark';
+        currentThemeKey = key === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', currentThemeKey);
         document.body.classList.toggle('light', currentThemeKey === 'light');
         localStorage.setItem('theme', currentThemeKey);
@@ -1766,14 +1699,14 @@
       });
 
       window.addEventListener('site-theme-changed', (e) => {
-        const nextKey = e.detail && e.detail.theme === 'light' ? 'light' : 'dark';
+        const nextKey = e.detail && e.detail.theme === 'dark' ? 'dark' : 'light';
         if (nextKey !== currentThemeKey) {
           applyTheme(nextKey);
         }
       });
 
       /* -----------------------------------------------------------------------
-         3. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER (DELEGATED)
+         4. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER (DELEGATED)
          ----------------------------------------------------------------------- */
       const magneticStates = new Map();
       const canMagnet = () =>
@@ -1862,7 +1795,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         4. MOBILE DRAWER NAVIGATION
+         5. MOBILE DRAWER NAVIGATION
          ----------------------------------------------------------------------- */
       const menuBtn = document.getElementById('menu-btn');
       const mobileDrawer = document.getElementById('mobile-drawer');
@@ -1883,11 +1816,11 @@
       drawerBackdrop.addEventListener('click', () => setDrawer(false));
 
       /* -----------------------------------------------------------------------
-         5. COMPLETE TEN-SEMESTER COURSEWORK DATASET
+         6. COMPLETE TEN-SEMESTER COURSEWORK DATASET
          ----------------------------------------------------------------------- */
       const SEMESTERS = [
-        { id: 's10', label: 'Sem X (Upcoming)', shortLabel: 'Sem X', period: '2026-2027 · Semester II', status: 'upcoming' },
-        { id: 's9',  label: 'Sem IX (Completed)', shortLabel: 'Sem IX', period: '2026-2027 · Semester I', status: 'recent' },
+        { id: 's10', label: 'Semester X', shortLabel: 'Sem X', period: '2026-2027 · Semester II', status: 'upcoming' },
+        { id: 's9',  label: 'Semester IX', shortLabel: 'Sem IX', period: '2026-2027 · Semester I', status: 'recent' },
         { id: 's8',  label: 'Semester VIII', shortLabel: 'Sem VIII', period: '2025-2026 · Semester II', status: 'completed' },
         { id: 's7',  label: 'Semester VII', shortLabel: 'Sem VII', period: '2025-2026 · Semester I', status: 'completed' },
         { id: 's6',  label: 'Semester VI', shortLabel: 'Sem VI', period: '2024-2025 · Semester II', status: 'completed' },
@@ -3185,7 +3118,7 @@
       ];
 
       /* -----------------------------------------------------------------------
-         6. COURSEWORK FILTERING, ACCORDIONS & STATS ENGINE
+         7. COURSEWORK FILTERING, INLINE LEDGER ACCORDIONS & STATS ENGINE
          ----------------------------------------------------------------------- */
       let activeSem = 'all';
       let activeDept = 'all';
@@ -3260,25 +3193,17 @@
         return true;
       }
 
-      function buildCourseCard(course, semStatus) {
-        const card = document.createElement('article');
-        card.className = 'course-card' +
-          (semStatus === 'upcoming' ? ' upcoming-card' : '') +
-          (course.isThesis ? ' thesis-card' : '') +
+      function buildCourseRow(course) {
+        const row = document.createElement('article');
+        row.className = 'course-row' +
+          (course.isThesis ? ' thesis-row' : '') +
           (allExpanded ? ' open' : '');
-        card.dataset.dept = course.dept;
+        row.dataset.dept = course.dept;
 
-        const tagsHtml = (course.tags || [])
-          .map((t) => `<span class="ctag">${t}</span>`)
-          .join('');
-
+        const tagsText = (course.tags || []).join(' / ');
         const hasRefs = course.references && course.references.length > 0;
-        const topicsHtml = (course.topics || [])
-          .map((t) => `<li>${t}</li>`)
-          .join('');
-        const refsHtml = (course.references || [])
-          .map((r) => `<li>${r}</li>`)
-          .join('');
+        const topicsHtml = (course.topics || []).map((t) => `<li>${t}</li>`).join('');
+        const refsHtml = (course.references || []).map((r) => `<li>${r}</li>`).join('');
 
         const objectiveHtml = course.objective
           ? `<div class="panel-objective"><strong>Learning Objectives</strong>${course.objective}</div>`
@@ -3288,16 +3213,18 @@
           ? 'Experiments &amp; Lab Work'
           : 'Course Contents';
 
-        card.innerHTML = `
+        row.innerHTML = `
           <button type="button" class="course-trigger" aria-expanded="${allExpanded ? 'true' : 'false'}">
-            <div class="card-top-row">
+            <div class="course-code-col">
               <span class="course-code">${course.code}</span>
-              <span class="credit-pill">${course.credits} ${course.credits === 1 ? 'Credit' : 'Credits'}</span>
             </div>
-            <div class="course-title-text">${course.title}</div>
-            <div class="course-instructor">Instructor: <span>${course.instructor}</span></div>
-            <div class="card-bottom-row">
-              <div class="course-tags">${tagsHtml}</div>
+            <div class="course-main-col">
+              <div class="course-title-text">${course.title}</div>
+              <div class="course-instructor">Instructor: <span>${course.instructor}</span></div>
+              ${tagsText ? `<div class="course-tags-line">${tagsText}</div>` : ''}
+            </div>
+            <div class="course-right-col">
+              <span class="credit-label">${course.credits} ${course.credits === 1 ? 'cr' : 'cr'}</span>
               <span class="expand-cue">Syllabus <span class="expand-chevron">&rsaquo;</span></span>
             </div>
           </button>
@@ -3305,12 +3232,12 @@
             <div class="course-panel-inner">
               <div class="course-panel-body ${hasRefs ? '' : 'single-col'}">
                 ${objectiveHtml}
-                <div class="panel-section">
+                <div>
                   <div class="panel-section-title">${topicHeading}</div>
                   <ul class="panel-list">${topicsHtml}</ul>
                 </div>
                 ${hasRefs ? `
-                  <div class="panel-section">
+                  <div>
                     <div class="panel-section-title">Textbooks &amp; Selected Readings</div>
                     <ul class="panel-list">${refsHtml}</ul>
                   </div>
@@ -3320,15 +3247,15 @@
           </div>
         `;
 
-        const trigger = card.querySelector('.course-trigger');
+        const trigger = row.querySelector('.course-trigger');
         trigger.addEventListener('click', () => {
-          const willOpen = !card.classList.contains('open');
-          card.classList.toggle('open', willOpen);
+          const willOpen = !row.classList.contains('open');
+          row.classList.toggle('open', willOpen);
           trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
           setTimeout(updateScrollProgress, 380);
         });
 
-        return card;
+        return row;
       }
 
       function renderCourses() {
@@ -3366,28 +3293,30 @@
           const block = document.createElement('div');
           block.className = 'sem-block';
 
-          let badgeHtml = '';
+          let statusHtml = '';
           if (sem.status === 'upcoming') {
-            badgeHtml = '<span class="sem-status-tag upcoming">Upcoming</span>';
+            statusHtml = '<span class="sem-status-tag">/ Upcoming</span>';
           } else if (sem.status === 'recent') {
-            badgeHtml = '<span class="sem-status-tag">Completed</span>';
+            statusHtml = '<span class="sem-status-tag">/ Completed</span>';
           }
 
           const heading = document.createElement('div');
           heading.className = 'sem-heading';
           heading.innerHTML = `
-            <span class="sem-heading-title">${sem.label} &middot; ${sem.period}</span>
-            ${badgeHtml}
-            <span class="sem-heading-line"></span>
+            <div class="sem-heading-left">
+              <span class="sem-heading-title">${sem.label}</span>
+              <span class="sem-period">${sem.period}</span>
+              ${statusHtml}
+            </div>
             <span class="sem-credits-meta">${semCourses.length} ${semCourses.length === 1 ? 'course' : 'courses'} &middot; ${semCredits} credits</span>
           `;
 
-          const grid = document.createElement('div');
-          grid.className = 'course-grid';
-          semCourses.forEach((course) => grid.appendChild(buildCourseCard(course, sem.status)));
+          const ledger = document.createElement('div');
+          ledger.className = 'course-ledger';
+          semCourses.forEach((course) => ledger.appendChild(buildCourseRow(course)));
 
           block.appendChild(heading);
-          block.appendChild(grid);
+          block.appendChild(ledger);
           coursesContainer.appendChild(block);
         });
 
@@ -3412,9 +3341,9 @@
         allExpanded = !allExpanded;
         expandToggleBtn.classList.toggle('is-active', allExpanded);
         expandToggleBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
-        document.querySelectorAll('.course-card').forEach((card) => {
-          card.classList.toggle('open', allExpanded);
-          const btn = card.querySelector('.course-trigger');
+        document.querySelectorAll('.course-row').forEach((row) => {
+          row.classList.toggle('open', allExpanded);
+          const btn = row.querySelector('.course-trigger');
           if (btn) btn.setAttribute('aria-expanded', allExpanded ? 'true' : 'false');
         });
         setTimeout(updateScrollProgress, 380);
@@ -3443,142 +3372,54 @@
       });
 
       /* -----------------------------------------------------------------------
-         7. OUTBOUND-ONLY SMOOTH HAL 9000 ASCII INTERMEDIARY PAGE
+         8. OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION
          ----------------------------------------------------------------------- */
       const pageStage = document.getElementById('page-stage');
       const transitionVeil = document.getElementById('physics-transition-veil');
-      const halAsciiStage = document.getElementById('hal-ascii-stage');
-      const halStatusCode = document.getElementById('hal-status-code');
       const loaderBar = document.getElementById('loader-bar');
       const loaderLabel = document.getElementById('loader-label');
       const loaderSub = document.getElementById('loader-sub');
+      const loaderPct = document.getElementById('loader-pct');
 
-      let glyphRafId = null;
-      let glyphRunning = false;
+      let loaderRafId = null;
+      let loaderRunning = false;
       let isNavigatingOut = false;
       let navTimer = null;
       let progressStartTime = 0;
-      let progressDuration = 1220;
+      let progressDuration = 620;
 
-      function renderHalAsciiFrame(t) {
-        const cols = 37;
-        const rows = 19;
-        const cx = (cols - 1) * 0.5;
-        const cy = (rows - 1) * 0.5;
-        const breath = 0.5 + 0.5 * Math.sin(t * 2.6);
-        const scanAng = t * 1.85;
-        const glintX = -0.34 + Math.cos(t * 0.75) * 0.035;
-        const glintY = -0.31 + Math.sin(t * 0.75) * 0.035;
-
-        const lines = new Array(rows);
-        for (let y = 0; y < rows; y++) {
-          let rowHtml = '';
-          let runCls = '';
-          let runBuf = '';
-
-          const flushRun = () => {
-            if (!runBuf) return;
-            rowHtml += runCls ? `<span class="${runCls}">${runBuf}</span>` : runBuf;
-            runBuf = '';
-          };
-
-          for (let x = 0; x < cols; x++) {
-            const nx = (x - cx) / (cx * 0.92);
-            const ny = (y - cy) / (cy * 0.94);
-            const r = Math.hypot(nx, ny);
-            const ang = Math.atan2(ny, nx);
-
-            let cls = '';
-            let ch = ' ';
-
-            if (r <= 1.02) {
-              if (r > 0.91) {
-                cls = 'hal-b';
-                const sheen = Math.sin(ang * 2 + 0.8);
-                ch = sheen > 0.45 ? '=' : (sheen > -0.35 ? '-' : '.');
-              } else if (r > 0.78) {
-                cls = 'hal-r';
-                const wave = Math.sin(ang * 6 - scanAng);
-                ch = wave > 0.42 ? '#' : (wave > -0.2 ? '+' : ':');
-              } else if (r > 0.55) {
-                const dGlint = Math.hypot(nx - glintX * 1.42, ny - glintY * 1.42);
-                if (dGlint < 0.19) {
-                  cls = 'hal-b';
-                  ch = dGlint < 0.09 ? '*' : '.';
-                } else {
-                  cls = 'hal-r';
-                  ch = ((x + y) % 3 === 0) ? '.' : ' ';
-                }
-              } else if (r > 0.30) {
-                const dGlint = Math.hypot(nx - glintX * 0.92, ny - glintY * 0.92);
-                if (dGlint < 0.14) {
-                  cls = 'hal-h';
-                  ch = '+';
-                } else {
-                  cls = 'hal-c';
-                  const radial = Math.sin(r * 13.5 - t * 4.2);
-                  ch = (radial + breath * 0.55) > 0.38 ? '%' : '*';
-                }
-              } else if (r > 0.125) {
-                cls = 'hal-c';
-                ch = breath > 0.42 ? '@' : '#';
-              } else {
-                cls = 'hal-h';
-                ch = breath > 0.48 ? 'O' : '@';
-              }
-            }
-
-            if (cls !== runCls) {
-              flushRun();
-              runCls = cls;
-            }
-            runBuf += ch;
-          }
-          flushRun();
-          lines[y] = rowHtml;
-        }
-        return lines.join('\n');
-      }
-
-      function startPhysicsGlyph(durationMs) {
+      function startLoaderProgress(durationMs) {
         progressStartTime = performance.now();
-        progressDuration = durationMs || 1220;
+        progressDuration = durationMs || 620;
         if (loaderBar) loaderBar.style.width = '0%';
-        if (glyphRunning || !halAsciiStage) return;
+        if (loaderPct) loaderPct.textContent = '00%';
+        if (loaderRunning) return;
 
-        glyphRunning = true;
-        let lastAsciiUpdate = 0;
+        loaderRunning = true;
 
-        halAsciiStage.innerHTML = renderHalAsciiFrame(performance.now() * 0.001);
-
-        function drawFrame(now) {
-          if (!glyphRunning) return;
-
+        function tick(now) {
+          if (!loaderRunning) return;
           const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
           const easedP = 1 - Math.pow(1 - rawP, 2.8);
           if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+          if (loaderPct) loaderPct.textContent = `${String(Math.round(easedP * 100)).padStart(2, '0')}%`;
 
-          if (halStatusCode) {
-            const pct = String(Math.round(easedP * 100)).padStart(3, '0');
-            halStatusCode.textContent = `OPTIC // ${pct}%`;
+          if (rawP < 1) {
+            loaderRafId = requestAnimationFrame(tick);
+          } else {
+            loaderRunning = false;
+            loaderRafId = null;
           }
-
-          if (!prefersReducedMotion() && now - lastAsciiUpdate >= 34) {
-            lastAsciiUpdate = now;
-            halAsciiStage.innerHTML = renderHalAsciiFrame(now * 0.001);
-          }
-
-          glyphRafId = requestAnimationFrame(drawFrame);
         }
 
-        glyphRafId = requestAnimationFrame(drawFrame);
+        loaderRafId = requestAnimationFrame(tick);
       }
 
-      function stopPhysicsGlyph() {
-        glyphRunning = false;
-        if (glyphRafId) {
-          cancelAnimationFrame(glyphRafId);
-          glyphRafId = null;
+      function stopLoaderProgress() {
+        loaderRunning = false;
+        if (loaderRafId) {
+          cancelAnimationFrame(loaderRafId);
+          loaderRafId = null;
         }
       }
 
@@ -3586,27 +3427,30 @@
         if (explicitLabel) return explicitLabel.toUpperCase();
         try {
           const parsed = new URL(urlStr, window.location.origin);
+          if (parsed.hash.toLowerCase() === '#publications') {
+            return 'PUBLICATIONS';
+          }
           const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
-          if (!clean) return 'ENTERING LANDING PAGE';
+          if (!clean) return 'LANDING PAGE';
           const map = {
-            home: 'OPENING HOME',
-            cv: 'OPENING CURRICULUM VITAE',
-            research: 'OPENING RESEARCH',
-            publications: 'OPENING PUBLICATIONS',
-            open_board: 'OPENING OPEN_BOARD',
-            resources: 'OPENING PHYSICS LIBRARY',
-            courses: 'OPENING COURSEWORK',
-            blog: 'OPENING ESSAYS',
-            gallery: 'OPENING GALLERY',
-            reading: 'OPENING READING ROOM',
-            movies: 'OPENING CINEMA ROOM',
-            interests: 'OPENING INTERESTS',
-            contact: 'OPENING CORRESPONDENCE'
+            home: 'HOME',
+            cv: 'CURRICULUM VITAE',
+            research: 'RESEARCH',
+            publications: 'PUBLICATIONS',
+            open_board: 'OPEN_BOARD',
+            resources: 'RESOURCES',
+            courses: 'COURSEWORK',
+            blog: 'BLOG',
+            gallery: 'GALLERY',
+            reading: 'READING',
+            movies: 'MOVIES',
+            interests: 'INTERESTS',
+            contact: 'CONTACT'
           };
           const firstSeg = clean.split('/')[0].toLowerCase();
-          return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
+          return map[firstSeg] || firstSeg.replace(/[-_]/g, ' ').toUpperCase();
         } catch (e) {
-          return 'TRANSITIONING';
+          return 'LOADING';
         }
       }
 
@@ -3639,16 +3483,16 @@
         isNavigatingOut = true;
         if (mobileDrawer.classList.contains('open')) setDrawer(false);
 
-        const dwell = prefersReducedMotion() ? 300 : 1220;
+        const dwell = prefersReducedMotion() ? 220 : 620;
         const customLabel = link.getAttribute('data-transition-label') || '';
-        const textHint = (link.textContent || '').replace(/[→←\s]+/g, ' ').trim();
+        const textHint = (link.textContent || '').replace(/[→←↗\s]+/g, ' ').trim();
 
         loaderLabel.textContent = inferRouteLabel(link.href, customLabel);
         loaderSub.textContent = textHint && textHint.length < 34 ? textHint : 'Samriddha Ganguly';
 
         pageStage.classList.add('stage-hidden');
         transitionVeil.classList.add('visible');
-        startPhysicsGlyph(dwell);
+        startLoaderProgress(dwell);
 
         navTimer = setTimeout(() => {
           window.location.href = link.href;
@@ -3663,11 +3507,11 @@
         }
         transitionVeil.classList.remove('visible');
         pageStage.classList.remove('stage-hidden');
-        stopPhysicsGlyph();
+        stopLoaderProgress();
       });
 
       /* -----------------------------------------------------------------------
-         8. SCROLL PROGRESS & INIT
+         9. SCROLL PROGRESS & INIT
          ----------------------------------------------------------------------- */
       const scrollProgress = document.getElementById('scroll-progress');
       let scrollTicking = false;
