@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,104 +11,92 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
 
-  <!-- Instant pre-paint theme sync -->
+  <!-- Instant pre-paint theme sync (defaults to light mode unless dark is saved) -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        var saved = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', saved);
       } catch (e) {}
     })();
   </script>
 
-  <!-- Formal Physics Literature Typography (STIX Two Text + IBM Plex Mono) -->
+  <!-- Typography: Neue Montreal (display), Inter (body), IBM Plex Mono (metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/neue-montreal" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Site-wide Search, Keyboard Shortcuts & Radial Theme Controller -->
   <script src="/site-extras.js" defer></script>
 
   <style>
     /* =========================================================================
-       MOON HAZE PALETTE (--gradient-moon-haze)
-       Stops: #3A404E (0%), #A19D9B (25%), #E2D6C7 (50%), #747683 (75%), #232636 (100%)
-       Effect: Film Grain (5% lightness)
-       Dark Mode  = Midnight Slate (#232636) & Luminous Moonlit Ivory (#E2D6C7)
-       Light Mode = Moonlit Parchment (#E2D6C7) & Deep Slate Ink (#232636)
+       DARK MODE: OBSIDIAN / DEEP GRAPHITE / OXIDIZED TEAL / AGED BRASS
+       LIGHT MODE: MOON HAZE (UNCHANGED, DEFAULT)
        ========================================================================= */
     :root {
-      --serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+      --display: 'Neue Montreal', 'PP Neue Montreal', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-      --gradient-moon-haze: linear-gradient(180deg, #3a404e 0%, #a19d9b 25%, #e2d6c7 50%, #747683 75%, #232636 100%);
 
-      --bg: #232636;
-      --bg-intermediary: #1b1e2b;
-      --bg-intermediary-glow: rgba(116, 118, 131, 0.22);
-      --intermediary-ink: #e2d6c7;
-      --intermediary-sub: rgba(226, 214, 199, 0.72);
-      --intermediary-track: rgba(226, 214, 199, 0.14);
-      --intermediary-bar: #e2d6c7;
-      --intermediary-rule: rgba(226, 214, 199, 0.14);
+      --bg: #171B1A;
+      --bg-intermediary: #171B1A;
+      --bg-intermediary-glow: rgba(83, 103, 94, 0.22);
+      --intermediary-ink: #D8D0BF;
+      --intermediary-sub: #929D96;
+      --intermediary-track: rgba(155, 185, 169, 0.16);
+      --intermediary-bar: #9BB9A9;
 
-      --hal-bezel: #a19d9b;
-      --hal-ring: #747683;
-      --hal-core: #ff2b1f;
-      --hal-core-bright: #ffe1cc;
-      --hal-glow: rgba(255, 43, 31, 0.56);
-      --hal-panel-bg: rgba(27, 30, 43, 0.9);
-      --hal-panel-border: rgba(226, 214, 199, 0.22);
+      --bg-nav: rgba(32, 39, 37, 0.84);
+      --bg-panel: rgba(41, 51, 47, 0.94);
+      --bg-well: rgba(32, 39, 37, 0.84);
+      --bg-well-hover: rgba(52, 65, 59, 0.9);
+      --bg-well-active: rgba(83, 103, 94, 0.36);
+      --bg-row-hover: rgba(52, 65, 59, 0.3);
 
-      --bg-nav: rgba(35, 38, 54, 0.82);
-      --bg-panel: rgba(29, 32, 46, 0.9);
-      --bg-well: rgba(26, 29, 42, 0.84);
-      --bg-well-hover: rgba(58, 64, 78, 0.82);
-      --bg-well-active: rgba(116, 118, 131, 0.36);
-      --bg-chip: rgba(58, 64, 78, 0.42);
+      --accent: #9BB9A9;
+      --accent-vivid: #C2A878;
+      --accent-ice: #D8D0BF;
+      --accent-rgb: 155, 185, 169;
+      --accent-ice-rgb: 216, 208, 191;
+      --accent2: #C2A878;
 
-      --accent: #e2d6c7;
-      --accent-vivid: #e2d6c7;
-      --accent-ice: #f3ebe0;
-      --accent-rgb: 226, 214, 199;
-      --accent-ice-rgb: 243, 235, 224;
-      --accent2: #a19d9b;
+      --spine-book: #9BB9A9;
+      --spine-paper: #C2A878;
+      --spine-notes: #B0AAA0;
 
-      --spine-book: #e2d6c7;
-      --spine-paper: #a19d9b;
-      --spine-notes: #747683;
+      --text: #D8D0BF;
+      --text-muted: #929D96;
+      --text-dim: #B0AAA0;
 
-      --text: #f3ede5;
-      --text-muted: #c8c3bd;
-      --text-dim: #92939e;
-
-      --border: rgba(226, 214, 199, 0.2);
-      --border-hover: rgba(226, 214, 199, 0.64);
-      --border-subtle: rgba(226, 214, 199, 0.11);
+      --border: rgba(83, 103, 94, 0.5);
+      --border-hover: rgba(155, 185, 169, 0.72);
+      --border-subtle: rgba(119, 107, 84, 0.32);
+      --rule: rgba(83, 103, 94, 0.42);
 
       --well-shadow:
-        inset 0 2px 5px rgba(15, 17, 26, 0.88),
-        inset 0 1px 1px rgba(15, 17, 26, 0.94),
-        inset 0 -1px 0 rgba(226, 214, 199, 0.14),
-        0 1px 0 rgba(226, 214, 199, 0.06);
+        inset 0 2px 5px rgba(10, 12, 11, 0.86),
+        inset 0 1px 1px rgba(10, 12, 11, 0.92),
+        inset 0 -1px 0 rgba(155, 185, 169, 0.14),
+        0 1px 0 rgba(216, 208, 191, 0.05);
       --well-shadow-hover:
-        inset 0 2px 6px rgba(15, 17, 26, 0.82),
-        inset 0 -1px 0 rgba(226, 214, 199, 0.26),
-        0 0 0 1px rgba(226, 214, 199, 0.24),
-        0 6px 18px -8px rgba(35, 38, 54, 0.6);
+        inset 0 2px 6px rgba(10, 12, 11, 0.78),
+        inset 0 -1px 0 rgba(194, 168, 120, 0.28),
+        0 0 0 1px rgba(155, 185, 169, 0.28),
+        0 6px 18px -8px rgba(15, 18, 17, 0.65);
       --well-shadow-active:
-        inset 0 3px 8px rgba(15, 17, 26, 0.92),
-        inset 0 0 0 1px rgba(226, 214, 199, 0.38),
-        0 1px 0 rgba(226, 214, 199, 0.12);
+        inset 0 3px 8px rgba(10, 12, 11, 0.9),
+        inset 0 0 0 1px rgba(194, 168, 120, 0.42),
+        0 1px 0 rgba(155, 185, 169, 0.14);
       --panel-shadow:
-        0 24px 60px -18px rgba(12, 14, 22, 0.78),
-        inset 0 1px 0 rgba(226, 214, 199, 0.16),
-        0 0 0 1px rgba(116, 118, 131, 0.24);
-      --panel-top-rule: linear-gradient(90deg, transparent, #3a404e 18%, #747683 44%, #a19d9b 68%, #e2d6c7 88%, transparent);
-      --vignette-edge: rgba(20, 22, 34, 0.68);
-      --modal-backdrop: rgba(18, 20, 30, 0.78);
-      --swatch-next: #e2d6c7;
+        0 24px 60px -18px rgba(8, 10, 9, 0.82),
+        inset 0 1px 0 rgba(216, 208, 191, 0.14),
+        0 0 0 1px rgba(83, 103, 94, 0.32);
+      --vignette-edge: rgba(12, 15, 14, 0.7);
+      --swatch-next: #E2D6C7;
 
-      --max-w: 1120px;
+      --max-w: 1080px;
       --nav-h: 64px;
     }
 
@@ -120,22 +108,13 @@
       --intermediary-sub: rgba(58, 64, 78, 0.82);
       --intermediary-track: rgba(35, 38, 54, 0.15);
       --intermediary-bar: #3a404e;
-      --intermediary-rule: rgba(58, 64, 78, 0.18);
 
-      --hal-bezel: #3a404e;
-      --hal-ring: #747683;
-      --hal-core: #c81e14;
-      --hal-core-bright: #ff7e52;
-      --hal-glow: rgba(200, 30, 20, 0.36);
-      --hal-panel-bg: rgba(237, 229, 218, 0.88);
-      --hal-panel-border: rgba(58, 64, 78, 0.24);
-
-      --bg-nav: rgba(235, 226, 214, 0.88);
-      --bg-panel: rgba(242, 235, 226, 0.92);
+      --bg-nav: rgba(235, 226, 214, 0.86);
+      --bg-panel: rgba(242, 235, 226, 0.95);
       --bg-well: rgba(221, 211, 199, 0.84);
       --bg-well-hover: rgba(204, 195, 185, 0.92);
       --bg-well-active: rgba(116, 118, 131, 0.22);
-      --bg-chip: rgba(116, 118, 131, 0.16);
+      --bg-row-hover: rgba(58, 64, 78, 0.055);
 
       --accent: #3a404e;
       --accent-vivid: #232636;
@@ -154,7 +133,8 @@
 
       --border: rgba(35, 38, 54, 0.22);
       --border-hover: rgba(35, 38, 54, 0.58);
-      --border-subtle: rgba(35, 38, 54, 0.12);
+      --border-subtle: rgba(35, 38, 54, 0.14);
+      --rule: rgba(35, 38, 54, 0.18);
 
       --well-shadow:
         inset 0 2px 4px rgba(35, 38, 54, 0.16),
@@ -174,9 +154,7 @@
         0 24px 56px -18px rgba(35, 38, 54, 0.28),
         inset 0 1px 0 rgba(250, 246, 240, 0.9),
         0 0 0 1px rgba(58, 64, 78, 0.18);
-      --panel-top-rule: linear-gradient(90deg, transparent, #232636 16%, #3a404e 38%, #747683 62%, #a19d9b 84%, #e2d6c7 96%, transparent);
-      --vignette-edge: rgba(58, 64, 78, 0.26);
-      --modal-backdrop: rgba(35, 38, 54, 0.68);
+      --vignette-edge: rgba(58, 64, 78, 0.24);
       --swatch-next: #3a404e;
     }
 
@@ -197,17 +175,17 @@
       min-height: 100dvh;
       background-color: var(--bg);
       color: var(--text);
-      font-family: var(--serif);
+      font-family: var(--body);
       font-weight: 400;
-      font-size: 16px;
-      line-height: 1.65;
+      font-size: 15.5px;
+      line-height: 1.68;
       font-variant-numeric: lining-nums;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       transition: background-color 0.4s ease, color 0.3s ease;
     }
 
-    body.scroll-locked {
+    body.drawer-open {
       overflow: hidden;
     }
 
@@ -245,7 +223,7 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 35%, transparent 52%, var(--vignette-edge) 100%);
+      background: radial-gradient(circle at 50% 35%, transparent 54%, var(--vignette-edge) 100%);
       transition: background 0.45s ease;
     }
 
@@ -262,7 +240,7 @@
     }
 
     /* =========================================================================
-       OUTBOUND-ONLY HAL 9000 ASCII INTERMEDIARY PAGE
+       OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION OVERLAY
        ========================================================================= */
     #page-stage {
       position: relative;
@@ -284,31 +262,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+      padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
       background-color: var(--bg-intermediary);
-      background-image:
-        radial-gradient(circle at 50% 44%, var(--bg-intermediary-glow) 0%, transparent 62%),
-        radial-gradient(circle at 50% 50%, rgba(255, 43, 31, 0.045) 0%, transparent 48%);
+      background-image: radial-gradient(circle at 50% 48%, var(--bg-intermediary-glow) 0%, transparent 60%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
     }
     #physics-transition-veil.visible {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-    }
-    #physics-transition-veil::before {
-      content: '';
-      position: absolute;
-      inset: 12px;
-      border: 1px solid var(--intermediary-rule);
-      border-radius: 6px;
-      pointer-events: none;
-    }
-    @media (min-width: 640px) {
-      #physics-transition-veil::before { inset: 28px; }
     }
 
     .loader-inner {
@@ -318,128 +283,35 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      padding: 14px 16px;
       width: 100%;
-      max-width: 396px;
-      transform: translateY(10px) scale(0.975);
+      max-width: 260px;
+      transform: translateY(6px);
       opacity: 0;
-      transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.42s ease;
+      transition: transform 0.46s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
     }
     #physics-transition-veil.visible .loader-inner {
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
       opacity: 1;
     }
 
-    .hal-console {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      max-width: 348px;
-      padding: 12px 14px 15px;
-      border-radius: 8px;
-      background: var(--hal-panel-bg);
-      border: 1px solid var(--hal-panel-border);
-      box-shadow:
-        0 22px 58px -18px rgba(10, 12, 20, 0.68),
-        0 0 42px -14px var(--hal-glow),
-        inset 0 1px 0 rgba(226, 214, 199, 0.15);
-      overflow: hidden;
-    }
-    .hal-console::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 56%, rgba(255, 43, 31, 0.12) 0%, transparent 56%);
-    }
-    .hal-console::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent 0px,
-        transparent 2px,
-        rgba(18, 20, 30, 0.09) 2px,
-        rgba(18, 20, 30, 0.09) 3px
-      );
-    }
-
-    .hal-header {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--intermediary-rule);
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--intermediary-ink);
-    }
-    .hal-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .loader-name {
+      font-family: var(--display);
+      font-size: 18px;
       font-weight: 500;
-    }
-    .hal-badge-led {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--hal-core);
-      box-shadow: 0 0 9px var(--hal-glow);
-      animation: halLedPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes halLedPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.42; transform: scale(0.84); }
-    }
-
-    #hal-ascii-stage {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      font-family: var(--mono);
-      font-size: clamp(6px, 2.15vw, 10px);
-      line-height: 1.04;
-      letter-spacing: 0.05em;
-      white-space: pre;
+      letter-spacing: -0.01em;
+      color: var(--intermediary-ink);
       text-align: center;
-      color: var(--hal-bezel);
-      user-select: none;
-      will-change: contents;
-    }
-    #hal-ascii-stage .hal-r { color: var(--hal-ring); opacity: 0.85; }
-    #hal-ascii-stage .hal-b { color: var(--hal-bezel); }
-    #hal-ascii-stage .hal-c {
-      color: var(--hal-core);
-      text-shadow: 0 0 10px var(--hal-glow);
-    }
-    #hal-ascii-stage .hal-h {
-      color: var(--hal-core-bright);
-      text-shadow: 0 0 14px var(--hal-glow);
     }
 
     .loader-track {
-      width: 172px;
-      height: 2px;
+      width: 100%;
+      height: 1.5px;
       border-radius: 2px;
       overflow: hidden;
       background: var(--intermediary-track);
       position: relative;
     }
-    @media (min-width: 640px) {
-      .loader-track { width: 212px; }
-    }
+
     .loader-bar {
       position: absolute;
       left: 0;
@@ -447,35 +319,31 @@
       bottom: 0;
       width: 0%;
       border-radius: 2px;
-      background: linear-gradient(90deg, var(--hal-ring), var(--hal-core) 58%, var(--intermediary-bar));
+      background: var(--intermediary-bar);
       will-change: width;
     }
-    .loader-label {
+
+    .loader-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       font-family: var(--mono);
       font-size: 9px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--intermediary-ink);
-      text-align: center;
-    }
-    @media (min-width: 640px) {
-      .loader-label {
-        font-size: 9.5px;
-        letter-spacing: 0.24em;
-      }
-    }
-    .loader-sub {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 14.5px;
       color: var(--intermediary-sub);
-      letter-spacing: 0.02em;
-      margin-top: -6px;
-      text-align: center;
+    }
+
+    .loader-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* =========================================================================
-       INDENTED MAGNETIC BUTTONS & ARCHITECTURAL SURFACES
+       INDENTED MAGNETIC BUTTONS (PHYSICAL DEPTH PRESERVED)
        ========================================================================= */
     .ui-btn,
     .ui-pill {
@@ -500,7 +368,7 @@
       font-size: 10px;
       letter-spacing: 0.13em;
       text-transform: uppercase;
-      padding: 0.56rem 1.02rem;
+      padding: 0.54rem 1rem;
       will-change: transform;
       transform: translate3d(var(--mag-x), var(--mag-y), 0);
       transition:
@@ -518,7 +386,7 @@
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.26), transparent 72%);
+      background: radial-gradient(76px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.22), transparent 72%);
       transition: opacity 0.25s ease;
     }
     .ui-btn:hover::after,
@@ -574,31 +442,8 @@
       transition: background-color 0.35s ease;
     }
 
-    .glass-sheet {
-      position: relative;
-      background: var(--bg-panel);
-      backdrop-filter: blur(22px) saturate(124%);
-      -webkit-backdrop-filter: blur(22px) saturate(124%);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      box-shadow: var(--panel-shadow);
-      overflow: hidden;
-      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    .glass-sheet::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1.5px;
-      background: var(--panel-top-rule);
-      opacity: 0.92;
-      pointer-events: none;
-    }
-
     /* =========================================================================
-       TOP NAVIGATION & MOBILE DRAWER
+       GLASSY TOP NAVIGATION & MOBILE DRAWER
        ========================================================================= */
     .site-nav {
       position: sticky;
@@ -615,27 +460,24 @@
       max-width: var(--max-w);
       height: 100%;
       margin: 0 auto;
-      padding: 0 clamp(1rem, 3vw, 2rem);
+      padding: 0 clamp(1.25rem, 3.5vw, 2.25rem);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
     }
     .nav-logo {
-      font-family: var(--serif);
-      font-size: 1.28rem;
+      font-family: var(--display);
+      font-size: 1.24rem;
       font-weight: 500;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
       color: var(--text);
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
       transition: color 0.2s ease;
     }
-    .nav-logo span {
-      color: var(--accent);
-      font-style: italic;
-    }
+    .nav-logo span { color: var(--accent); }
     .nav-logo:hover { color: var(--accent); }
 
     .nav-links {
@@ -730,17 +572,14 @@
       position: fixed;
       inset: 0;
       z-index: 70;
-      background: rgba(18, 20, 30, 0.56);
+      background: rgba(12, 15, 14, 0.56);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.28s ease, visibility 0.28s ease;
     }
-    .mobile-drawer-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-    }
+    .mobile-drawer-backdrop.open { opacity: 1; visibility: visible; }
     .mobile-drawer {
       position: fixed;
       top: 0;
@@ -788,19 +627,35 @@
     }
 
     /* =========================================================================
-       PAGE SHELL & HEADERS
+       OPEN EDITORIAL SHELL & TYPOGRAPHY
        ========================================================================= */
     .page-shell {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: clamp(1.35rem, 3.2vw, 2.5rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 4.5rem);
-      display: flex;
-      flex-direction: column;
-      gap: clamp(1.35rem, 2.6vw, 2rem);
+      padding: 0 clamp(1.25rem, 3.5vw, 2.25rem);
     }
 
-    .sheet-pad {
-      padding: clamp(1.35rem, 3.2vw, 2.5rem);
+    .editorial-section {
+      position: relative;
+      padding: clamp(2.4rem, 4.8vw, 3.8rem) 0;
+    }
+    .editorial-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--rule);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-section.in-view::before { transform: scaleX(1); }
+    .editorial-section.hero-section::before { display: none; }
+    .editorial-section.hero-section {
+      padding-top: clamp(2.4rem, 5vw, 4.1rem);
+      padding-bottom: clamp(2rem, 4vw, 3.1rem);
     }
 
     .eyebrow {
@@ -812,87 +667,252 @@
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.7rem;
     }
     .eyebrow::before {
       content: '';
       width: 22px;
       height: 1px;
       background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
     }
+    .in-view .eyebrow::before { transform: scaleX(1); }
 
     .header-row {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 1.5rem;
+      gap: 1.75rem;
       flex-wrap: wrap;
     }
 
     .page-title {
-      margin: 0 0 0.7rem;
-      font-family: var(--serif);
-      font-size: clamp(2.25rem, 5vw, 3.75rem);
-      font-weight: 400;
-      line-height: 1.06;
-      letter-spacing: -0.018em;
+      margin: 0 0 0.75rem;
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 5.4vw, 4.15rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.028em;
       color: var(--text);
     }
-    .page-title em {
-      font-style: italic;
+    .page-title .accent-word,
+    .section-title .accent-word {
       color: var(--accent);
       font-weight: 400;
     }
 
     .page-subtitle {
       margin: 0;
-      font-size: clamp(0.98rem, 1.3vw, 1.1rem);
-      line-height: 1.72;
+      font-size: clamp(0.96rem, 1.25vw, 1.06rem);
+      line-height: 1.74;
       color: var(--text-muted);
-      max-width: 66ch;
+      max-width: 62ch;
     }
 
+    .section-head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: clamp(1.6rem, 3vw, 2.25rem);
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    /* Open Header Metrics */
     .header-metrics {
       display: flex;
-      align-items: center;
-      gap: 0.6rem;
+      align-items: baseline;
+      gap: 2rem;
       flex-wrap: wrap;
     }
-    .metric-well {
-      padding: 0.6rem 0.95rem;
-      border-radius: 5px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
+    .metric-cell {
       display: flex;
-      align-items: baseline;
-      gap: 0.55rem;
+      flex-direction: column;
+      gap: 0.2rem;
     }
     .metric-val {
-      font-family: var(--serif);
-      font-size: 1.45rem;
-      font-weight: 400;
-      color: var(--accent);
+      font-family: var(--display);
+      font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text);
       line-height: 1;
     }
     .metric-lbl {
       font-family: var(--mono);
-      font-size: 9px;
+      font-size: 9.5px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--text-dim);
+      color: var(--accent);
     }
 
     /* =========================================================================
-       INTERACTIVE COMMAND DOCK
+       WORD-BY-WORD MASKED REVEAL & STAGGERED ENTRANCE ANIMATIONS
        ========================================================================= */
-    .library-dock {
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+    .word-inner {
+      display: inline-block;
+      transform: translateY(108%);
+      opacity: 0;
+      transition:
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--wd, 0ms),
+        opacity 0.52s ease var(--wd, 0ms);
+      will-change: transform, opacity;
+    }
+    .in-view .word-inner {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .anim-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+      will-change: transform, opacity;
+    }
+    .in-view .anim-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       FOUR DISTINCT EDITORIAL COLLECTIONS (OPEN 2x2 GRID, NO BOXES)
+       ========================================================================= */
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.85rem, 3.8vw, 3rem) clamp(2rem, 4.5vw, 4rem);
+    }
+
+    .collection-item {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      padding-bottom: 1.35rem;
-      margin-bottom: 1.45rem;
-      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.35rem 0 0.5rem;
+      cursor: pointer;
+      color: inherit;
+      transition: border-color 0.25s ease;
+    }
+    .collection-item::after {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 0%;
+      height: 1.5px;
+      background: var(--accent-vivid);
+      transition: width 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .collection-item:hover::after,
+    .collection-item.is-selected::after {
+      width: 100%;
+    }
+
+    .col-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+    .col-code {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .col-count {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+    }
+
+    .col-title {
+      margin: 0 0 0.45rem;
+      font-family: var(--display);
+      font-size: clamp(1.22rem, 2vw, 1.44rem);
+      font-weight: 500;
+      letter-spacing: -0.016em;
+      line-height: 1.24;
+      color: var(--text);
+      transition: color 0.2s ease;
+    }
+    .collection-item:hover .col-title,
+    .collection-item.is-selected .col-title {
+      color: var(--accent);
+    }
+
+    .col-desc {
+      margin: 0 0 0.85rem;
+      font-size: 0.91rem;
+      line-height: 1.66;
+      color: var(--text-muted);
+      max-width: 48ch;
+    }
+
+    .col-meta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .col-arrow {
+      color: var(--accent);
+      transition: transform 0.22s ease;
+    }
+    .collection-item:hover .col-arrow,
+    .collection-item.is-selected .col-arrow {
+      transform: translateX(3px);
+    }
+
+    @media (max-width: 760px) {
+      .collections-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+    }
+
+    /* =========================================================================
+       OPEN ARCHIVE COMMAND BAR (CLEAN & MINIMAL)
+       ========================================================================= */
+    .archive-dock {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 0.5rem;
     }
 
     .dock-top {
@@ -904,7 +924,7 @@
 
     .search-box {
       position: relative;
-      flex: 1 1 260px;
+      flex: 1 1 280px;
       min-width: 0;
     }
     .search-box svg {
@@ -917,20 +937,19 @@
     }
     .search-input {
       width: 100%;
-      padding: 0.65rem 2.35rem 0.65rem 2.45rem;
+      padding: 0.66rem 2.35rem 0.66rem 2.45rem;
       border-radius: 5px;
       background: var(--bg-well);
       border: 1px solid var(--border);
       box-shadow: var(--well-shadow);
       color: var(--text);
-      font-family: var(--serif);
-      font-size: 0.98rem;
+      font-family: var(--body);
+      font-size: 0.93rem;
       outline: none;
       transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
     }
     .search-input::placeholder {
       color: var(--text-dim);
-      font-style: italic;
     }
     .search-input:focus {
       border-color: var(--border-hover);
@@ -958,53 +977,11 @@
       flex-wrap: wrap;
     }
     .dock-btn {
-      padding: 0.56rem 0.9rem;
+      padding: 0.58rem 0.92rem;
       font-size: 9.5px;
       white-space: nowrap;
     }
 
-    .view-switch {
-      display: inline-flex;
-      gap: 0.25rem;
-      padding: 0.2rem;
-      border-radius: 5px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
-    }
-    .view-btn {
-      padding: 0.38rem 0.72rem;
-      font-size: 9px;
-      border-color: transparent;
-      background: transparent;
-      box-shadow: none;
-    }
-    .view-btn:hover {
-      border-color: var(--border-subtle);
-    }
-
-    /* Subject Category Strip */
-    .cat-strip {
-      display: flex;
-      gap: 0.45rem;
-      overflow-x: auto;
-      padding: 2px 1px 4px;
-      scrollbar-width: none;
-    }
-    .cat-strip::-webkit-scrollbar { display: none; }
-
-    .cat-pill {
-      padding: 0.44rem 0.85rem;
-      font-size: 9.5px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .pill-count {
-      opacity: 0.62;
-      font-size: 8.5px;
-    }
-
-    /* Sub-filters & Result Counter */
     .dock-bottom {
       display: flex;
       align-items: center;
@@ -1018,7 +995,7 @@
       flex-wrap: wrap;
     }
     .type-chip {
-      padding: 0.36rem 0.72rem;
+      padding: 0.36rem 0.74rem;
       font-size: 9px;
     }
 
@@ -1035,315 +1012,215 @@
     }
 
     /* =========================================================================
-       SHELF CARD GRID
+       EXPANDABLE ARCHIVE LEDGER (HOVER PREVIEW ON DESKTOP + CLICK PIN)
        ========================================================================= */
-    .shelf-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
-      gap: 0.95rem;
-    }
-
-    .res-card {
-      position: relative;
-      padding: 1.35rem 1.4rem 1.15rem;
-      border-radius: 6px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
+    .archive-list {
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      cursor: pointer;
-      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+      border-top: 1px solid var(--border-subtle);
     }
-    .res-card::before {
+
+    .res-entry {
+      position: relative;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.22s ease;
+    }
+    .res-entry::before {
       content: '';
       position: absolute;
       left: 0;
       top: 0;
       bottom: 0;
-      width: 2.5px;
+      width: 2px;
       background: var(--spine-color, var(--accent));
-      opacity: 0.62;
-      transition: opacity 0.22s ease, width 0.22s ease;
+      opacity: 0;
+      transition: opacity 0.22s ease;
     }
-    .res-card[data-type="book"]  { --spine-color: var(--spine-book); }
-    .res-card[data-type="paper"] { --spine-color: var(--spine-paper); }
-    .res-card[data-type="notes"] { --spine-color: var(--spine-notes); }
+    .res-entry[data-type="book"]  { --spine-color: var(--spine-book); }
+    .res-entry[data-type="paper"] { --spine-color: var(--spine-paper); }
+    .res-entry[data-type="notes"] { --spine-color: var(--spine-notes); }
 
-    .res-card:hover {
-      border-color: var(--border-hover);
-      background: var(--bg-well-hover);
-      box-shadow: var(--well-shadow-hover);
+    .res-entry.is-open,
+    .res-entry.is-flash {
+      background: var(--bg-row-hover);
     }
-    .res-card:hover::before {
+    .res-entry.is-open::before,
+    .res-entry.is-flash::before {
       opacity: 1;
-      width: 3.5px;
     }
 
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.8rem;
-    }
-    .card-badges {
-      display: flex;
-      align-items: center;
-      gap: 0.38rem;
-      flex-wrap: wrap;
+    @media (hover: hover) and (pointer: fine) {
+      .res-entry:hover {
+        background: var(--bg-row-hover);
+      }
+      .res-entry:hover::before {
+        opacity: 1;
+      }
+      .res-entry:hover .res-drawer {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+      .res-entry:hover .res-chevron {
+        transform: rotate(90deg);
+        color: var(--accent);
+      }
     }
 
-    .tag-chip {
+    .res-row-trigger {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) auto;
+      gap: 1.25rem;
+      align-items: start;
+      padding: 1.1rem 0.65rem 1.1rem 0.9rem;
+      cursor: pointer;
+    }
+
+    .res-type-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+      padding-top: 2px;
+    }
+    .res-type-label {
       font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.1em;
+      font-size: 9.5px;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      padding: 0.2rem 0.52rem;
-      border-radius: 4px;
-      background: var(--bg-chip);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-    }
-    .tag-chip.is-highlight {
-      border-color: var(--border-hover);
       color: var(--accent);
     }
-    .tag-chip.is-dim {
-      background: transparent;
+    .res-level-label {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--text-dim);
     }
 
-    .save-btn {
+    .res-main-col {
+      min-width: 0;
+    }
+    .res-title {
+      margin: 0 0 0.2rem;
+      font-family: var(--display);
+      font-size: 1.12rem;
+      font-weight: 500;
+      letter-spacing: -0.012em;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .res-author {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+    .res-venue {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--accent2);
+      margin-top: 0.18rem;
+      letter-spacing: 0.04em;
+    }
+
+    .res-right-col {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .save-icon-btn {
       width: 30px;
       height: 30px;
       padding: 0;
-      flex-shrink: 0;
     }
-    .save-btn.saved {
-      color: var(--accent);
+    .save-icon-btn.saved {
+      color: var(--accent-vivid);
       background: var(--bg-well-active);
       border-color: var(--border-hover);
       box-shadow: var(--well-shadow-active);
     }
 
-    .card-title {
-      margin: 0 0 0.3rem;
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      font-weight: 500;
-      line-height: 1.3;
-      color: var(--text);
-    }
-    .card-author {
-      font-size: 0.9rem;
-      color: var(--accent2);
-      margin-bottom: 0.55rem;
-      line-height: 1.45;
-    }
-    .card-note {
-      margin: 0 0 0.95rem;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      line-height: 1.66;
-      flex: 1;
-    }
-    .card-id-line {
+    .res-chevron {
       font-family: var(--mono);
-      font-size: 9.5px;
+      font-size: 12px;
       color: var(--text-dim);
-      letter-spacing: 0.04em;
-      margin-bottom: 0.85rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      padding: 0 0.25rem;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+    }
+    .res-entry.is-open .res-chevron {
+      transform: rotate(90deg);
+      color: var(--accent);
     }
 
-    .card-footer {
+    /* Smooth Expandable Detail Drawer */
+    .res-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.28s ease;
+    }
+    .res-entry.is-open .res-drawer {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .res-drawer-inner {
+      overflow: hidden;
+    }
+    .res-drawer-body {
+      margin: 0 0.65rem 1.25rem calc(112px + 2.15rem);
+      padding-left: 1.1rem;
+      border-left: 1.5px solid var(--accent-vivid);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      max-width: 68ch;
+    }
+    .res-note {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: var(--text-muted);
+    }
+    .res-id-meta {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      line-height: 1.6;
+      word-break: break-word;
+    }
+    .res-drawer-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding-top: 0.8rem;
-      border-top: 1px solid var(--border-subtle);
+      gap: 0.55rem;
+      flex-wrap: wrap;
     }
-    .card-mini-btn {
-      padding: 0.3rem 0.68rem;
+    .res-mini-btn {
+      padding: 0.34rem 0.78rem;
       font-size: 9px;
     }
 
-    /* =========================================================================
-       COMPACT INDEX VIEW
-       ========================================================================= */
-    .index-list {
-      display: flex;
-      flex-direction: column;
-      border-radius: 6px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
-      overflow: hidden;
-    }
-    .index-row {
-      display: grid;
-      grid-template-columns: 98px minmax(0, 1fr) minmax(0, 210px) auto;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.9rem 1.15rem;
-      border-bottom: 1px solid var(--border-subtle);
-      cursor: pointer;
-      transition: background-color 0.2s ease;
-    }
-    .index-row:last-child { border-bottom: none; }
-    .index-row:hover { background: var(--bg-well-hover); }
-
-    .index-title {
-      font-family: var(--serif);
-      font-size: 1.06rem;
-      font-weight: 500;
-      color: var(--text);
-      line-height: 1.3;
-    }
-    .index-sub {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-top: 0.16rem;
-      line-height: 1.4;
-    }
-    .index-id {
-      font-family: var(--mono);
-      font-size: 9.5px;
-      color: var(--text-dim);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .index-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    /* =========================================================================
-       EMPTY STATE
-       ========================================================================= */
+    /* Open Empty State */
     .empty-state {
       text-align: center;
       padding: 3rem 1.5rem;
-      border-radius: 6px;
-      background: var(--bg-well);
-      border: 1px dashed var(--border);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
       color: var(--text-muted);
     }
     .empty-state h3 {
       margin: 0 0 0.4rem;
-      font-family: var(--serif);
-      font-size: 1.35rem;
+      font-family: var(--display);
+      font-size: 1.3rem;
       font-weight: 500;
       color: var(--text);
     }
     .empty-state p {
-      margin: 0 0 1.15rem;
-      font-size: 0.94rem;
-    }
-
-    /* =========================================================================
-       DETAIL MODAL (MATCHING MATERIAL THEME)
-       ========================================================================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: var(--modal-backdrop);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.26s ease, visibility 0.26s ease;
-    }
-    .modal-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    .modal-card {
-      width: min(620px, 100%);
-      max-height: 88dvh;
-      overflow-y: auto;
-      padding: clamp(1.35rem, 3vw, 2rem);
-      transform: translateY(10px) scale(0.98);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .modal-backdrop.open .modal-card {
-      transform: translateY(0) scale(1);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 0.65rem;
-    }
-    .modal-eyebrow {
-      font-family: var(--mono);
-      font-size: 9.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.45rem;
-    }
-    .modal-title {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(1.35rem, 2.5vw, 1.7rem);
-      font-weight: 500;
-      line-height: 1.25;
-      color: var(--text);
-    }
-    .modal-author {
-      font-size: 0.96rem;
-      color: var(--accent2);
-      margin-bottom: 0.95rem;
-    }
-    .modal-desc {
       margin: 0 0 1.2rem;
-      font-size: 0.97rem;
-      color: var(--text-muted);
-      line-height: 1.74;
-    }
-    .modal-meta-box {
-      padding: 0.95rem 1.1rem;
-      border-radius: 6px;
-      background: var(--bg-well);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--well-shadow);
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 1.3rem;
-      word-break: break-word;
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-    .modal-meta-box strong {
-      color: var(--accent);
-      font-weight: 500;
-    }
-    .modal-footer {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
+      font-size: 0.92rem;
     }
 
     /* =========================================================================
@@ -1377,15 +1254,15 @@
     }
 
     /* =========================================================================
-       FOOTER
+       OPEN FOOTER
        ========================================================================= */
     .site-footer {
-      margin-top: 0.25rem;
-      padding: 1.35rem 1.75rem;
+      border-top: 1px solid var(--rule);
+      padding: 2rem 0 3.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
     }
     .footer-links {
@@ -1409,34 +1286,33 @@
     }
 
     /* =========================================================================
-       RESPONSIVE REFINEMENTS
+       RESPONSIVE & REDUCED MOTION
        ========================================================================= */
-    @media (max-width: 820px) {
-      .index-row {
+    @media (max-width: 760px) {
+      .res-row-trigger {
         grid-template-columns: 1fr auto;
-        gap: 0.75rem;
+        gap: 0.45rem 0.75rem;
+        padding: 1rem 0.35rem 1rem 0.75rem;
       }
-      .index-row .tag-chip,
-      .index-row .index-id {
-        display: none;
+      .res-type-col {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.6rem;
+        padding-top: 0;
+      }
+      .res-drawer-body {
+        margin: 0 0.35rem 1.2rem 0.75rem;
+        padding-left: 0.9rem;
       }
     }
 
-    @media (max-width: 640px) {
-      .shelf-grid {
-        grid-template-columns: 1fr;
-      }
-      .search-kbd {
-        display: none;
-      }
+    @media (max-width: 600px) {
+      .search-kbd { display: none; }
       .dock-actions {
         width: 100%;
-        justify-content: space-between;
       }
       .dock-btn {
-        flex: 1 1 auto;
-      }
-      .modal-footer .ui-btn {
         flex: 1 1 auto;
       }
       .toast {
@@ -1452,34 +1328,41 @@
       ::view-transition-new(root),
       #physics-transition-veil,
       #page-stage,
-      .hal-badge-led {
+      .editorial-section::before,
+      .eyebrow::before,
+      .word-inner,
+      .anim-item,
+      .res-drawer {
         animation: none !important;
-        transition: opacity 0.2s ease !important;
+        transition: none !important;
+      }
+      .editorial-section::before,
+      .eyebrow::before { transform: scaleX(1) !important; }
+      .word-inner,
+      .anim-item {
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Fixed Procedural Moon Haze Film Grain Backdrop (Dark & Light) -->
+  <!-- Fixed Procedural Film Grain Backdrop (Dark & Light) -->
   <canvas id="texture-backdrop" aria-hidden="true"></canvas>
   <div class="atmosphere-vignette" aria-hidden="true"></div>
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Outbound-Only HAL 9000 ASCII Intermediary Page (activates only when navigating to another page) -->
+  <!-- Outbound-Only Minimalist Route Transition Overlay -->
   <div id="physics-transition-veil" role="status" aria-live="polite">
     <div class="loader-inner">
-      <div class="hal-console">
-        <div class="hal-header">
-          <span class="hal-badge"><span class="hal-badge-led" aria-hidden="true"></span>HAL 9000</span>
-          <span id="hal-status-code">OPTIC // ONLINE</span>
-        </div>
-        <pre id="hal-ascii-stage" aria-hidden="true"></pre>
-      </div>
+      <div class="loader-name" id="loader-sub">Samriddha Ganguly</div>
       <div class="loader-track" aria-hidden="true">
         <div class="loader-bar" id="loader-bar"></div>
       </div>
-      <div class="loader-label" id="loader-label">TRANSITIONING</div>
-      <div class="loader-sub" id="loader-sub">Samriddha Ganguly</div>
+      <div class="loader-meta">
+        <span class="loader-label" id="loader-label">LOADING</span>
+        <span id="loader-pct">00%</span>
+      </div>
     </div>
   </div>
 
@@ -1501,16 +1384,16 @@
       <a href="/gallery/" class="ui-btn"><span>Gallery</span><span>&rarr;</span></a>
       <a href="/interests/" class="ui-btn"><span>Interests</span><span>&rarr;</span></a>
       <a href="/contact/" class="ui-btn"><span>Contact</span><span>&rarr;</span></a>
-      <a href="/" class="ui-btn" data-transition-label="ENTERING LANDING PAGE"><span>Start Here</span><span>&rarr;</span></a>
+      <a href="/" class="ui-btn" data-transition-label="LANDING PAGE"><span>Start Here</span><span>&rarr;</span></a>
     </nav>
   </aside>
 
   <!-- Main Page Stage -->
   <div id="page-stage">
-    <!-- TOP NAVIGATION -->
+    <!-- TOP NAVIGATION (GLASSY) -->
     <header class="site-nav">
       <div class="nav-inner">
-        <a href="/" class="nav-logo" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
+        <a href="/" class="nav-logo" data-transition-label="LANDING PAGE">S<span>.</span>Ganguly</a>
 
         <ul class="nav-links" aria-label="Primary Navigation">
           <li><a href="/home/" class="mag-target" data-mag="3">Home</a></li>
@@ -1528,7 +1411,7 @@
         <div class="nav-actions">
           <button id="theme-btn" type="button" class="ui-pill nav-theme-btn mag-target" data-mag="4.5" aria-label="Switch Light or Dark Theme">
             <span class="theme-swatch" aria-hidden="true"></span>
-            <span id="theme-label">LIGHT</span>
+            <span id="theme-label">DARK</span>
           </button>
           <button id="menu-btn" type="button" class="ui-pill nav-menu-btn mag-target" data-mag="4" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
             <span></span><span></span><span></span>
@@ -1538,32 +1421,53 @@
     </header>
 
     <main class="page-shell">
-      <!-- HEADER SHEET -->
-      <header class="glass-sheet sheet-pad">
+      <!-- OPEN EDITORIAL HEADER -->
+      <header id="resources-hero" class="editorial-section hero-section anim-section">
         <div class="header-row">
           <div>
-            <div class="eyebrow">Reading Shelf &amp; References</div>
-            <h1 class="page-title">Physics <em>Resources</em></h1>
-            <p class="page-subtitle">
-              Textbooks, review articles, and lecture notes I keep coming back to across condensed matter, superconductivity, topology, open quantum systems, and mathematical physics.
+            <div class="eyebrow anim-item" style="--d: 40ms;">Reading Shelf &amp; References</div>
+            <h1 class="page-title word-reveal" data-word-delay="85" data-word-step="75">Physics <span class="accent-word">Resources</span></h1>
+            <p class="page-subtitle anim-item" style="--d: 240ms;">
+              Textbooks, review articles, and lecture notes I keep returning to across condensed matter, superconductivity, topology, open quantum systems, and mathematical physics.
             </p>
           </div>
-          <div class="header-metrics" aria-label="Library overview">
-            <div class="metric-well">
-              <span class="metric-val" id="totalCountVal">30</span>
+          <div class="header-metrics anim-item" style="--d: 310ms;" aria-label="Library overview">
+            <div class="metric-cell">
+              <span class="metric-val" id="totalCountVal">35</span>
               <span class="metric-lbl">Entries</span>
             </div>
-            <div class="metric-well">
-              <span class="metric-val">7</span>
-              <span class="metric-lbl">Fields</span>
+            <div class="metric-cell">
+              <span class="metric-val">04</span>
+              <span class="metric-lbl">Collections</span>
             </div>
           </div>
         </div>
       </header>
 
-      <!-- LIBRARY COMMAND DOCK & SHELF SHEET -->
-      <section class="glass-sheet sheet-pad" aria-label="Curated Physics Library">
-        <div class="library-dock">
+      <!-- FOUR DISTINCT COLLECTIONS -->
+      <section class="editorial-section anim-section" aria-label="Curated Collections">
+        <div class="section-head-row">
+          <div>
+            <div class="eyebrow anim-item" style="--d: 40ms;">Curated Tracks</div>
+            <h2 class="section-title word-reveal" data-word-delay="75" data-word-step="60">Four <span class="accent-word">Collections</span></h2>
+          </div>
+          <button type="button" class="ui-btn dock-btn mag-target anim-item" style="--d: 160ms;" data-mag="3.5" id="showAllCollectionsBtn">Show All Entries</button>
+        </div>
+
+        <div class="collections-grid" id="collectionsGrid"></div>
+      </section>
+
+      <!-- COMPLETE EXPANDABLE REFERENCE ARCHIVE -->
+      <section id="archive-section" class="editorial-section anim-section" aria-label="Reference Archive">
+        <div class="section-head-row" style="margin-bottom: 1.4rem;">
+          <div>
+            <div class="eyebrow anim-item" style="--d: 40ms;">Bibliography</div>
+            <h2 class="section-title word-reveal" data-word-delay="75" data-word-step="60">Reference <span class="accent-word">Index</span></h2>
+          </div>
+          <div class="status-meta anim-item" style="--d: 140ms;" id="statusMeta">Showing <strong>35</strong> entries</div>
+        </div>
+
+        <div class="archive-dock anim-item" style="--d: 120ms;">
           <div class="dock-top">
             <div class="search-box">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1581,18 +1485,9 @@
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
                 Saved (<span id="savedCount">0</span>)
               </button>
-
-              <div class="view-switch" role="group" aria-label="View mode">
-                <button type="button" class="ui-btn view-btn is-active mag-target" data-mag="3" data-view="cards">Shelf</button>
-                <button type="button" class="ui-btn view-btn mag-target" data-mag="3" data-view="index">Index</button>
-              </div>
             </div>
           </div>
 
-          <!-- CATEGORY PILLS -->
-          <div class="cat-strip" id="catStrip" role="group" aria-label="Filter by subject"></div>
-
-          <!-- TYPE FILTERS & COUNT -->
           <div class="dock-bottom">
             <div class="type-filters" id="typeFilters" role="group" aria-label="Filter by format">
               <button type="button" class="ui-btn type-chip is-active mag-target" data-mag="3" data-type="all">All Formats</button>
@@ -1600,53 +1495,32 @@
               <button type="button" class="ui-btn type-chip mag-target" data-mag="3" data-type="paper">Papers &amp; Reviews</button>
               <button type="button" class="ui-btn type-chip mag-target" data-mag="3" data-type="notes">Lecture Notes &amp; Docs</button>
             </div>
-            <div class="status-meta" id="statusMeta">Showing <strong>0</strong> items</div>
+            <div class="status-meta">Hover or click any entry for notes</div>
           </div>
         </div>
 
-        <!-- DYNAMIC SHELF / INDEX CONTAINER -->
-        <div id="libraryContainer"></div>
+        <div class="anim-item" style="--d: 180ms;" id="libraryContainer"></div>
       </section>
 
-      <!-- FOOTER -->
-      <footer class="glass-sheet site-footer">
-        <a href="/" class="nav-logo" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
-        <ul class="footer-links">
+      <!-- OPEN FOOTER -->
+      <footer class="site-footer anim-section">
+        <a href="/" class="nav-logo anim-item" style="--d: 40ms;" data-transition-label="LANDING PAGE">S<span>.</span>Ganguly</a>
+        <ul class="footer-links anim-item" style="--d: 110ms;">
+          <li><a href="/home/" class="ui-btn mag-target" data-mag="3">Home</a></li>
           <li><a href="/research/" class="ui-btn mag-target" data-mag="3">Research</a></li>
           <li><a href="/research/#publications" class="ui-btn mag-target" data-mag="3">Publications</a></li>
           <li><a href="/contact/" class="ui-btn mag-target" data-mag="3">Contact</a></li>
         </ul>
-        <span class="footer-copy">&copy; 2026 Samriddha Ganguly</span>
+        <span class="footer-copy anim-item" style="--d: 180ms;">&copy; 2026 Samriddha Ganguly</span>
       </footer>
     </main>
-  </div>
-
-  <!-- DETAIL MODAL -->
-  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="glass-sheet modal-card">
-      <div class="modal-head">
-        <div>
-          <div class="modal-eyebrow" id="modalEyebrow"></div>
-          <h2 class="modal-title" id="modalTitle"></h2>
-        </div>
-        <button type="button" class="ui-btn ui-icon-btn mag-target" data-mag="3.5" id="modalClose" aria-label="Close details">&times;</button>
-      </div>
-      <div class="modal-author" id="modalAuthor"></div>
-      <p class="modal-desc" id="modalDesc"></p>
-      <div class="modal-meta-box" id="modalMeta"></div>
-      <div class="modal-footer">
-        <a href="#" target="_blank" rel="noopener noreferrer" class="ui-btn is-primary mag-target" data-mag="4" id="modalLink">Open Resource &nearr;</a>
-        <button type="button" class="ui-btn mag-target" data-mag="4" id="modalCopyBtn">Copy Citation</button>
-        <button type="button" class="ui-btn mag-target" data-mag="4" id="modalSaveBtn">Save to List</button>
-      </div>
-    </div>
   </div>
 
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite">Citation copied to clipboard</div>
 
   <!-- =========================================================================
-       MOON HAZE FILM GRAIN, MAGNETICS, LIBRARY ENGINE & HAL 9000 INTERMEDIARY
+       FILM GRAIN BACKDROP, MAGNETICS, WORD REVEALS, LIBRARY & TRANSITIONS
        ========================================================================= -->
   <script>
     (function () {
@@ -1655,13 +1529,98 @@
       const prefersReducedMotion = () =>
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      let currentThemeKey = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      let currentThemeKey = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', currentThemeKey);
       document.body.classList.toggle('light', currentThemeKey === 'light');
 
       /* -----------------------------------------------------------------------
-         1. PROCEDURAL MOON HAZE FILM GRAIN BACKDROP (5% LIGHTNESS FILM GRAIN)
-            Palette: #3A404E (0%) -> #A19D9B (25%) -> #E2D6C7 (50%) -> #747683 (75%) -> #232636 (100%)
+         1. WORD-BY-WORD MASKED HEADER SPLITTER & ENTRANCE CHOREOGRAPHY
+         ----------------------------------------------------------------------- */
+      function prepareWordReveals() {
+        const els = document.querySelectorAll('.word-reveal');
+        els.forEach((el) => {
+          const baseDelay = parseInt(el.dataset.wordDelay || '60', 10);
+          const stepDelay = parseInt(el.dataset.wordStep || '55', 10);
+          let wordIndex = 0;
+
+          function wrapNode(node) {
+            if (node.nodeType === Node.TEXT_NODE) {
+              const frag = document.createDocumentFragment();
+              const parts = node.textContent.split(/(\s+)/);
+              parts.forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  frag.appendChild(document.createTextNode(part));
+                } else {
+                  const mask = document.createElement('span');
+                  mask.className = 'word-mask';
+                  const inner = document.createElement('span');
+                  inner.className = 'word-inner';
+                  inner.style.setProperty('--wd', `${baseDelay + wordIndex * stepDelay}ms`);
+                  inner.textContent = part;
+                  mask.appendChild(inner);
+                  frag.appendChild(mask);
+                  wordIndex++;
+                }
+              });
+              return frag;
+            }
+            if (node.nodeType === Node.ELEMENT_NODE) {
+              const clone = node.cloneNode(false);
+              Array.from(node.childNodes).forEach((child) => {
+                clone.appendChild(wrapNode(child));
+              });
+              return clone;
+            }
+            return node.cloneNode(true);
+          }
+
+          const newChildren = Array.from(el.childNodes).map((child) => wrapNode(child));
+          el.textContent = '';
+          newChildren.forEach((c) => el.appendChild(c));
+        });
+      }
+
+      prepareWordReveals();
+
+      function initEntranceAnimations() {
+        const sections = document.querySelectorAll('.anim-section');
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+          sections.forEach((s) => s.classList.add('in-view'));
+          return;
+        }
+
+        const hero = document.getElementById('resources-hero');
+        if (hero) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              hero.classList.add('in-view');
+            });
+          });
+        }
+
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
+
+        sections.forEach((s) => {
+          if (s !== hero) io.observe(s);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initEntranceAnimations, { once: true });
+      } else {
+        initEntranceAnimations();
+      }
+
+      /* -----------------------------------------------------------------------
+         2. PROCEDURAL FILM GRAIN BACKDROP (DARK: OBSIDIAN/GRAPHITE, LIGHT: MOON HAZE)
          ----------------------------------------------------------------------- */
       const textureCanvas = document.getElementById('texture-backdrop');
 
@@ -1687,14 +1646,14 @@
             const delta = (g - 0.5) * 2;
 
             if (delta >= 0) {
-              data[idx] = isLight ? 248 : 232;
-              data[idx + 1] = isLight ? 242 : 222;
-              data[idx + 2] = isLight ? 234 : 210;
-              data[idx + 3] = Math.round(delta * (isLight ? 22 : 26));
+              data[idx] = isLight ? 248 : 216;
+              data[idx + 1] = isLight ? 242 : 208;
+              data[idx + 2] = isLight ? 234 : 191;
+              data[idx + 3] = Math.round(delta * (isLight ? 22 : 24));
             } else {
-              data[idx] = 35;
-              data[idx + 1] = 38;
-              data[idx + 2] = 54;
+              data[idx] = isLight ? 35 : 23;
+              data[idx + 1] = isLight ? 38 : 27;
+              data[idx + 2] = isLight ? 54 : 26;
               data[idx + 3] = Math.round(-delta * (isLight ? 24 : 30));
             }
           }
@@ -1722,23 +1681,23 @@
 
         if (themeKey === 'dark') {
           const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
-          baseGrad.addColorStop(0.0,  '#2d3242');
-          baseGrad.addColorStop(0.28, '#3a404e');
-          baseGrad.addColorStop(0.54, '#4e5261');
-          baseGrad.addColorStop(0.80, '#2f3344');
-          baseGrad.addColorStop(1.0,  '#232636');
+          baseGrad.addColorStop(0.0,  '#202725');
+          baseGrad.addColorStop(0.28, '#29332F');
+          baseGrad.addColorStop(0.56, '#1E2422');
+          baseGrad.addColorStop(0.82, '#1A1F1E');
+          baseGrad.addColorStop(1.0,  '#171B1A');
           ctx.fillStyle = baseGrad;
           ctx.fillRect(0, 0, w, h);
 
-          const moonSheen = ctx.createRadialGradient(
+          const ambientSheen = ctx.createRadialGradient(
             w * 0.68, h * 0.46, 10,
             w * 0.62, h * 0.48, Math.max(w, h) * 0.72
           );
-          moonSheen.addColorStop(0.0,  'rgba(226, 214, 199, 0.24)');
-          moonSheen.addColorStop(0.32, 'rgba(161, 157, 155, 0.16)');
-          moonSheen.addColorStop(0.65, 'rgba(116, 118, 131, 0.08)');
-          moonSheen.addColorStop(1.0,  'rgba(35, 38, 54, 0)');
-          ctx.fillStyle = moonSheen;
+          ambientSheen.addColorStop(0.0,  'rgba(155, 185, 169, 0.14)');
+          ambientSheen.addColorStop(0.36, 'rgba(83, 103, 94, 0.1)');
+          ambientSheen.addColorStop(0.68, 'rgba(119, 107, 84, 0.06)');
+          ambientSheen.addColorStop(1.0,  'rgba(23, 27, 26, 0)');
+          ctx.fillStyle = ambientSheen;
           ctx.fillRect(0, 0, w, h);
         } else {
           const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
@@ -1779,13 +1738,13 @@
       });
 
       /* -----------------------------------------------------------------------
-         2. LIVE THEME SWITCHER (LIGHT <-> DARK) + SITE-EXTRAS SYNC
+         3. LIVE THEME SWITCHER (LIGHT <-> DARK) + SITE-EXTRAS SYNC
          ----------------------------------------------------------------------- */
       const themeBtn = document.getElementById('theme-btn');
       const themeLabel = document.getElementById('theme-label');
 
       function applyTheme(key) {
-        currentThemeKey = key === 'light' ? 'light' : 'dark';
+        currentThemeKey = key === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', currentThemeKey);
         document.body.classList.toggle('light', currentThemeKey === 'light');
         localStorage.setItem('theme', currentThemeKey);
@@ -1811,14 +1770,14 @@
       });
 
       window.addEventListener('site-theme-changed', (e) => {
-        const nextKey = e.detail && e.detail.theme === 'light' ? 'light' : 'dark';
+        const nextKey = e.detail && e.detail.theme === 'dark' ? 'dark' : 'light';
         if (nextKey !== currentThemeKey) {
           applyTheme(nextKey);
         }
       });
 
       /* -----------------------------------------------------------------------
-         3. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER (DELEGATED)
+         4. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER (DELEGATED)
          ----------------------------------------------------------------------- */
       const magneticStates = new Map();
       const canMagnet = () =>
@@ -1907,26 +1866,20 @@
       });
 
       /* -----------------------------------------------------------------------
-         4. MOBILE DRAWER NAVIGATION & SHARED SCROLL LOCK
+         5. MOBILE DRAWER NAVIGATION
          ----------------------------------------------------------------------- */
       const menuBtn = document.getElementById('menu-btn');
       const mobileDrawer = document.getElementById('mobile-drawer');
       const drawerBackdrop = document.getElementById('drawer-backdrop');
       const drawerClose = document.getElementById('drawer-close');
-      const detailModal = document.getElementById('detailModal');
-
-      function syncScrollLock() {
-        const locked = mobileDrawer.classList.contains('open') || detailModal.classList.contains('open');
-        document.body.classList.toggle('scroll-locked', locked);
-      }
 
       function setDrawer(open) {
         mobileDrawer.classList.toggle('open', open);
         drawerBackdrop.classList.toggle('open', open);
+        document.body.classList.toggle('drawer-open', open);
         menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
         mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
         drawerBackdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
-        syncScrollLock();
       }
 
       menuBtn.addEventListener('click', () => setDrawer(!mobileDrawer.classList.contains('open')));
@@ -1934,17 +1887,41 @@
       drawerBackdrop.addEventListener('click', () => setDrawer(false));
 
       /* -----------------------------------------------------------------------
-         5. CURATED PHYSICS RESOURCES DATASET
+         6. FOUR DISTINCT COLLECTIONS & COMPLETE 35-ITEM DATASET
          ----------------------------------------------------------------------- */
-      const CATEGORIES = [
-        { id: 'all',   label: 'All Topics' },
-        { id: 'sc',    label: 'Superconductivity' },
-        { id: 'topo',  label: 'Topological Matter' },
-        { id: 'openq', label: 'Open Quantum Systems' },
-        { id: 'math',  label: 'Mathematical Physics' },
-        { id: 'qft',   label: 'Quantum Field Theory' },
-        { id: 'comp',  label: 'Computational' },
-        { id: 'pop',   label: 'Popular Science & Essays' }
+      const COLLECTIONS = [
+        {
+          id: 'matter',
+          code: '01 / COLLECTION',
+          title: 'Quantum Matter & Superconductivity',
+          desc: 'Unconventional and nonequilibrium superconductivity, Berry curvature, topological insulators, and magnonics.',
+          scope: 'Superconductivity / Topological Matter',
+          cats: ['sc', 'topo']
+        },
+        {
+          id: 'field',
+          code: '02 / COLLECTION',
+          title: 'Field Theory & Open Systems',
+          desc: 'Condensed matter field theory, renormalization group, Lindblad master equations, and environmental decoherence.',
+          scope: 'QFT / Open Quantum Systems',
+          cats: ['qft', 'openq']
+        },
+        {
+          id: 'foundations',
+          code: '03 / COLLECTION',
+          title: 'Mathematical & Computational Foundations',
+          desc: 'Differential geometry, algebraic topology, Lie groups, exact diagonalization, and tensor network methods.',
+          scope: 'Mathematical / Computational',
+          cats: ['math', 'comp']
+        },
+        {
+          id: 'essays',
+          code: '04 / COLLECTION',
+          title: 'Perspective & Scientific Essays',
+          desc: 'Foundational essays on emergence, symmetry principles, and biographies of physicists.',
+          scope: 'Essays / General Reading',
+          cats: ['pop']
+        }
       ];
 
       const RESOURCES = [
@@ -1952,6 +1929,7 @@
         {
           id: 'tinkham-sc',
           category: 'sc',
+          collection: 'matter',
           categoryLabel: 'Superconductivity',
           type: 'book',
           typeLabel: 'Textbook',
@@ -1967,6 +1945,7 @@
         {
           id: 'degennes-sc',
           category: 'sc',
+          collection: 'matter',
           categoryLabel: 'Superconductivity',
           type: 'book',
           typeLabel: 'Textbook',
@@ -1982,6 +1961,7 @@
         {
           id: 'kopnin-noneq',
           category: 'sc',
+          collection: 'matter',
           categoryLabel: 'Superconductivity',
           type: 'book',
           typeLabel: 'Textbook',
@@ -1997,6 +1977,7 @@
         {
           id: 'bergeret-rmp',
           category: 'sc',
+          collection: 'matter',
           categoryLabel: 'Superconductivity',
           type: 'paper',
           typeLabel: 'Review',
@@ -2012,6 +1993,7 @@
         {
           id: 'alicea-majorana',
           category: 'sc',
+          collection: 'matter',
           categoryLabel: 'Superconductivity',
           type: 'paper',
           typeLabel: 'Review',
@@ -2029,6 +2011,7 @@
         {
           id: 'bernevig-hughes',
           category: 'topo',
+          collection: 'matter',
           categoryLabel: 'Topological Matter',
           type: 'book',
           typeLabel: 'Textbook',
@@ -2044,6 +2027,7 @@
         {
           id: 'vanderbilt-berry',
           category: 'topo',
+          collection: 'matter',
           categoryLabel: 'Topological Matter',
           type: 'book',
           typeLabel: 'Textbook',
@@ -2059,6 +2043,7 @@
         {
           id: 'xiao-berry-rmp',
           category: 'topo',
+          collection: 'matter',
           categoryLabel: 'Topological Matter',
           type: 'paper',
           typeLabel: 'Review',
@@ -2074,6 +2059,7 @@
         {
           id: 'hasan-kane',
           category: 'topo',
+          collection: 'matter',
           categoryLabel: 'Topological Matter',
           type: 'paper',
           typeLabel: 'Review',
@@ -2089,6 +2075,7 @@
         {
           id: 'chiu-classification',
           category: 'topo',
+          collection: 'matter',
           categoryLabel: 'Topological Matter',
           type: 'paper',
           typeLabel: 'Review',
@@ -2104,6 +2091,7 @@
         {
           id: 'mcclarty-magnons',
           category: 'topo',
+          collection: 'matter',
           categoryLabel: 'Topological Matter',
           type: 'paper',
           typeLabel: 'Review',
@@ -2117,10 +2105,93 @@
           citation: 'P. A. McClarty, Annu. Rev. Condens. Matter Phys. 13, 171 (2022), arXiv:2106.01430.'
         },
 
+        // QUANTUM FIELD THEORY
+        {
+          id: 'altland-simons',
+          category: 'qft',
+          collection: 'field',
+          categoryLabel: 'Quantum Field Theory',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Graduate',
+          title: 'Condensed Matter Field Theory (2nd ed.)',
+          author: 'Alexander Altland and Ben Simons',
+          venue: 'Cambridge University Press (2010)',
+          identifier: 'ISBN 978-0-521-76975-4',
+          url: 'https://search.worldcat.org/search?q=bn:9780521769754',
+          note: 'Essential field theory reference for condensed matter: coherent-state path integrals, Hubbard-Stratonovich decoupling, renormalization group, and Keldysh methods.',
+          citation: 'A. Altland and B. Simons, Condensed Matter Field Theory, 2nd ed. (Cambridge University Press, 2010), ISBN 978-0-521-76975-4.'
+        },
+        {
+          id: 'peskin-schroeder',
+          category: 'qft',
+          collection: 'field',
+          categoryLabel: 'Quantum Field Theory',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Graduate',
+          title: 'An Introduction to Quantum Field Theory',
+          author: 'Michael E. Peskin and Daniel V. Schroeder',
+          venue: 'CRC Press / Westview (1995)',
+          identifier: 'ISBN 978-0-201-50397-5',
+          url: 'https://search.worldcat.org/search?q=bn:9780201503975',
+          note: 'Standard first graduate text for canonical quantization, Feynman diagrams, QED, renormalization, and non-Abelian gauge theory.',
+          citation: 'M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Westview Press, 1995), ISBN 978-0-201-50397-5.'
+        },
+        {
+          id: 'tong-qft',
+          category: 'qft',
+          collection: 'field',
+          categoryLabel: 'Quantum Field Theory',
+          type: 'notes',
+          typeLabel: 'Lecture Notes',
+          level: 'Graduate',
+          title: 'Lectures on Quantum Field Theory',
+          author: 'David Tong',
+          venue: 'University of Cambridge (DAMTP)',
+          identifier: 'Open PDF · DAMTP Cambridge',
+          url: 'https://www.damtp.cam.ac.uk/user/tong/qft.html',
+          note: 'Clear, well-paced lecture notes on classical fields, canonical quantization, Dirac spinors, and interacting field theories.',
+          citation: 'D. Tong, Lectures on Quantum Field Theory, University of Cambridge (DAMTP).'
+        },
+        {
+          id: 'shankar-rg',
+          category: 'qft',
+          collection: 'field',
+          categoryLabel: 'Quantum Field Theory',
+          type: 'paper',
+          typeLabel: 'Review',
+          level: 'Graduate',
+          title: 'Renormalization-group approach to interacting fermions',
+          author: 'R. Shankar',
+          venue: 'Rev. Mod. Phys. 66, 129 (1994)',
+          identifier: 'DOI: 10.1103/RevModPhys.66.129',
+          url: 'https://doi.org/10.1103/RevModPhys.66.129',
+          note: 'Pedagogical derivation of Wilsonian RG for Fermi liquids, showing directly why BCS pairing appears as a marginal instability.',
+          citation: 'R. Shankar, Rev. Mod. Phys. 66, 129 (1994).'
+        },
+        {
+          id: 'kardar-fields',
+          category: 'qft',
+          collection: 'field',
+          categoryLabel: 'Quantum Field Theory',
+          type: 'book',
+          typeLabel: 'Textbook',
+          level: 'Graduate',
+          title: 'Statistical Physics of Fields',
+          author: 'Mehran Kardar',
+          venue: 'Cambridge University Press (2007)',
+          identifier: 'ISBN 978-0-521-87341-3',
+          url: 'https://search.worldcat.org/search?q=bn:9780521873413',
+          note: 'Concise, well-structured treatment of Landau-Ginzburg theory, fluctuations, scaling, and the epsilon expansion.',
+          citation: 'M. Kardar, Statistical Physics of Fields (Cambridge University Press, 2007), ISBN 978-0-521-87341-3.'
+        },
+
         // OPEN QUANTUM SYSTEMS
         {
           id: 'breuer-petruccione',
           category: 'openq',
+          collection: 'field',
           categoryLabel: 'Open Quantum Systems',
           type: 'book',
           typeLabel: 'Textbook',
@@ -2136,6 +2207,7 @@
         {
           id: 'zurek-decoherence',
           category: 'openq',
+          collection: 'field',
           categoryLabel: 'Open Quantum Systems',
           type: 'paper',
           typeLabel: 'Review',
@@ -2151,6 +2223,7 @@
         {
           id: 'manzano-lindblad',
           category: 'openq',
+          collection: 'field',
           categoryLabel: 'Open Quantum Systems',
           type: 'paper',
           typeLabel: 'Tutorial',
@@ -2168,6 +2241,7 @@
         {
           id: 'nakahara-gtp',
           category: 'math',
+          collection: 'foundations',
           categoryLabel: 'Mathematical Physics',
           type: 'book',
           typeLabel: 'Textbook',
@@ -2183,6 +2257,7 @@
         {
           id: 'bott-tu',
           category: 'math',
+          collection: 'foundations',
           categoryLabel: 'Mathematical Physics',
           type: 'book',
           typeLabel: 'Textbook',
@@ -2198,6 +2273,7 @@
         {
           id: 'tung-groups',
           category: 'math',
+          collection: 'foundations',
           categoryLabel: 'Mathematical Physics',
           type: 'book',
           typeLabel: 'Textbook',
@@ -2213,6 +2289,7 @@
         {
           id: 'etingof-lie',
           category: 'math',
+          collection: 'foundations',
           categoryLabel: 'Mathematical Physics',
           type: 'notes',
           typeLabel: 'Lecture Notes',
@@ -2228,6 +2305,7 @@
         {
           id: 'arnold-mech',
           category: 'math',
+          collection: 'foundations',
           categoryLabel: 'Mathematical Physics',
           type: 'book',
           typeLabel: 'Textbook',
@@ -2241,87 +2319,11 @@
           citation: 'V. I. Arnold, Mathematical Methods of Classical Mechanics, 2nd ed. (Springer, 1989), ISBN 978-0-387-96890-2.'
         },
 
-        // QUANTUM FIELD THEORY
-        {
-          id: 'altland-simons',
-          category: 'qft',
-          categoryLabel: 'Quantum Field Theory',
-          type: 'book',
-          typeLabel: 'Textbook',
-          level: 'Graduate',
-          title: 'Condensed Matter Field Theory (2nd ed.)',
-          author: 'Alexander Altland and Ben Simons',
-          venue: 'Cambridge University Press (2010)',
-          identifier: 'ISBN 978-0-521-76975-4',
-          url: 'https://search.worldcat.org/search?q=bn:9780521769754',
-          note: 'Essential field theory reference for condensed matter: coherent-state path integrals, Hubbard-Stratonovich decoupling, renormalization group, and Keldysh methods.',
-          citation: 'A. Altland and B. Simons, Condensed Matter Field Theory, 2nd ed. (Cambridge University Press, 2010), ISBN 978-0-521-76975-4.'
-        },
-        {
-          id: 'peskin-schroeder',
-          category: 'qft',
-          categoryLabel: 'Quantum Field Theory',
-          type: 'book',
-          typeLabel: 'Textbook',
-          level: 'Graduate',
-          title: 'An Introduction to Quantum Field Theory',
-          author: 'Michael E. Peskin and Daniel V. Schroeder',
-          venue: 'CRC Press / Westview (1995)',
-          identifier: 'ISBN 978-0-201-50397-5',
-          url: 'https://search.worldcat.org/search?q=bn:9780201503975',
-          note: 'Standard first graduate text for canonical quantization, Feynman diagrams, QED, renormalization, and non-Abelian gauge theory.',
-          citation: 'M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Westview Press, 1995), ISBN 978-0-201-50397-5.'
-        },
-        {
-          id: 'tong-qft',
-          category: 'qft',
-          categoryLabel: 'Quantum Field Theory',
-          type: 'notes',
-          typeLabel: 'Lecture Notes',
-          level: 'Graduate',
-          title: 'Lectures on Quantum Field Theory',
-          author: 'David Tong',
-          venue: 'University of Cambridge (DAMTP)',
-          identifier: 'Open PDF · DAMTP Cambridge',
-          url: 'https://www.damtp.cam.ac.uk/user/tong/qft.html',
-          note: 'Clear, well-paced lecture notes on classical fields, canonical quantization, Dirac spinors, and interacting field theories.',
-          citation: 'D. Tong, Lectures on Quantum Field Theory, University of Cambridge (DAMTP).'
-        },
-        {
-          id: 'shankar-rg',
-          category: 'qft',
-          categoryLabel: 'Quantum Field Theory',
-          type: 'paper',
-          typeLabel: 'Review',
-          level: 'Graduate',
-          title: 'Renormalization-group approach to interacting fermions',
-          author: 'R. Shankar',
-          venue: 'Rev. Mod. Phys. 66, 129 (1994)',
-          identifier: 'DOI: 10.1103/RevModPhys.66.129',
-          url: 'https://doi.org/10.1103/RevModPhys.66.129',
-          note: 'Pedagogical derivation of Wilsonian RG for Fermi liquids, showing directly why BCS pairing appears as a marginal instability.',
-          citation: 'R. Shankar, Rev. Mod. Phys. 66, 129 (1994).'
-        },
-        {
-          id: 'kardar-fields',
-          category: 'qft',
-          categoryLabel: 'Quantum Field Theory',
-          type: 'book',
-          typeLabel: 'Textbook',
-          level: 'Graduate',
-          title: 'Statistical Physics of Fields',
-          author: 'Mehran Kardar',
-          venue: 'Cambridge University Press (2007)',
-          identifier: 'ISBN 978-0-521-87341-3',
-          url: 'https://search.worldcat.org/search?q=bn:9780521873413',
-          note: 'Concise, well-structured treatment of Landau-Ginzburg theory, fluctuations, scaling, and the epsilon expansion.',
-          citation: 'M. Kardar, Statistical Physics of Fields (Cambridge University Press, 2007), ISBN 978-0-521-87341-3.'
-        },
-
         // COMPUTATIONAL PHYSICS
         {
           id: 'sandvik-spin',
           category: 'comp',
+          collection: 'foundations',
           categoryLabel: 'Computational',
           type: 'paper',
           typeLabel: 'Lecture Notes',
@@ -2337,6 +2339,7 @@
         {
           id: 'schollwock-dmrg',
           category: 'comp',
+          collection: 'foundations',
           categoryLabel: 'Computational',
           type: 'paper',
           typeLabel: 'Review',
@@ -2352,6 +2355,7 @@
         {
           id: 'orus-tensor',
           category: 'comp',
+          collection: 'foundations',
           categoryLabel: 'Computational',
           type: 'paper',
           typeLabel: 'Review',
@@ -2367,6 +2371,7 @@
         {
           id: 'pythtb-docs',
           category: 'comp',
+          collection: 'foundations',
           categoryLabel: 'Computational',
           type: 'notes',
           typeLabel: 'Documentation',
@@ -2382,6 +2387,7 @@
         {
           id: 'carrasquilla-ml',
           category: 'comp',
+          collection: 'foundations',
           categoryLabel: 'Computational',
           type: 'paper',
           typeLabel: 'Paper',
@@ -2399,6 +2405,7 @@
         {
           id: 'anderson-more',
           category: 'pop',
+          collection: 'essays',
           categoryLabel: 'Popular Science & Essays',
           type: 'paper',
           typeLabel: 'Essay',
@@ -2414,6 +2421,7 @@
         {
           id: 'feynman-character',
           category: 'pop',
+          collection: 'essays',
           categoryLabel: 'Popular Science & Essays',
           type: 'book',
           typeLabel: 'Book',
@@ -2429,6 +2437,7 @@
         {
           id: 'feynman-qed',
           category: 'pop',
+          collection: 'essays',
           categoryLabel: 'Popular Science & Essays',
           type: 'book',
           typeLabel: 'Book',
@@ -2444,6 +2453,7 @@
         {
           id: 'laughlin-universe',
           category: 'pop',
+          collection: 'essays',
           categoryLabel: 'Popular Science & Essays',
           type: 'book',
           typeLabel: 'Book',
@@ -2459,6 +2469,7 @@
         {
           id: 'farmelo-dirac',
           category: 'pop',
+          collection: 'essays',
           categoryLabel: 'Popular Science & Essays',
           type: 'book',
           typeLabel: 'Book',
@@ -2474,6 +2485,7 @@
         {
           id: 'weinberg-dreams',
           category: 'pop',
+          collection: 'essays',
           categoryLabel: 'Popular Science & Essays',
           type: 'book',
           typeLabel: 'Book',
@@ -2489,21 +2501,22 @@
       ];
 
       /* -----------------------------------------------------------------------
-         6. LIBRARY STATE, FILTERING, BOOKMARKS & DETAIL MODAL
+         7. COLLECTIONS, EXPANDABLE LEDGER, BOOKMARKS & RANDOM PICK
          ----------------------------------------------------------------------- */
-      let activeCategory = 'all';
+      let activeCollection = 'all';
       let activeType = 'all';
       let searchQuery = '';
-      let viewMode = 'cards';
       let onlySaved = false;
+      let pinnedIds = new Set();
       let savedIds = new Set();
       try {
         savedIds = new Set(JSON.parse(localStorage.getItem('sg_saved_resources') || '[]'));
       } catch (e) {}
-      let activeModalItem = null;
 
       const totalCountVal = document.getElementById('totalCountVal');
-      const catStrip = document.getElementById('catStrip');
+      const collectionsGrid = document.getElementById('collectionsGrid');
+      const showAllCollectionsBtn = document.getElementById('showAllCollectionsBtn');
+      const archiveSection = document.getElementById('archive-section');
       const typeFilters = document.getElementById('typeFilters');
       const searchInput = document.getElementById('searchInput');
       const libraryContainer = document.getElementById('libraryContainer');
@@ -2511,16 +2524,6 @@
       const savedCountEl = document.getElementById('savedCount');
       const savedToggleBtn = document.getElementById('savedToggleBtn');
       const randomBtn = document.getElementById('randomBtn');
-
-      const modalClose = document.getElementById('modalClose');
-      const modalEyebrow = document.getElementById('modalEyebrow');
-      const modalTitle = document.getElementById('modalTitle');
-      const modalAuthor = document.getElementById('modalAuthor');
-      const modalDesc = document.getElementById('modalDesc');
-      const modalMeta = document.getElementById('modalMeta');
-      const modalLink = document.getElementById('modalLink');
-      const modalCopyBtn = document.getElementById('modalCopyBtn');
-      const modalSaveBtn = document.getElementById('modalSaveBtn');
       const toastEl = document.getElementById('toast');
 
       totalCountVal.textContent = String(RESOURCES.length);
@@ -2540,16 +2543,6 @@
         toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
       }
 
-      function copyText(text, msg = 'Citation copied to clipboard') {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => {
-            fallbackCopy(text, msg);
-          });
-        } else {
-          fallbackCopy(text, msg);
-        }
-      }
-
       function fallbackCopy(text, msg) {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -2562,6 +2555,14 @@
         showToast(msg);
       }
 
+      function copyText(text, msg = 'Citation copied to clipboard') {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
       function toggleSave(id) {
         if (savedIds.has(id)) {
           savedIds.delete(id);
@@ -2572,18 +2573,55 @@
         }
         persistSaved();
         renderLibrary();
-        if (activeModalItem && activeModalItem.id === id) {
-          const isSaved = savedIds.has(id);
-          modalSaveBtn.textContent = isSaved ? 'Saved' : 'Save to List';
-          modalSaveBtn.classList.toggle('is-active', isSaved);
-        }
+      }
+
+      function bookmarkSvg(filled) {
+        return `<svg width="13" height="13" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
+      }
+
+      function renderCollections() {
+        collectionsGrid.innerHTML = '';
+        COLLECTIONS.forEach((col, i) => {
+          const count = RESOURCES.filter((r) => r.collection === col.id).length;
+          const isSelected = activeCollection === col.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'collection-item anim-item' + (isSelected ? ' is-selected' : '');
+          btn.style.setProperty('--d', `${100 + i * 70}ms`);
+          btn.innerHTML = `
+            <div class="col-top">
+              <span class="col-code">${col.code}</span>
+              <span class="col-count">${String(count).padStart(2, '0')} entries</span>
+            </div>
+            <h3 class="col-title">${col.title}</h3>
+            <p class="col-desc">${col.desc}</p>
+            <div class="col-meta">
+              <span>${col.scope}</span>
+              <span class="col-arrow">${isSelected ? 'Active' : 'Explore &rarr;'}</span>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            activeCollection = activeCollection === col.id ? 'all' : col.id;
+            onlySaved = false;
+            savedToggleBtn.classList.remove('is-active');
+            renderCollections();
+            renderLibrary();
+            if (activeCollection !== 'all' && archiveSection) {
+              const y = archiveSection.getBoundingClientRect().top + window.scrollY - 76;
+              window.scrollTo({ top: Math.max(0, y), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+            }
+          });
+          collectionsGrid.appendChild(btn);
+        });
+
+        showAllCollectionsBtn.classList.toggle('is-active', activeCollection === 'all' && !onlySaved);
       }
 
       function getFilteredItems() {
         const q = searchQuery.trim().toLowerCase();
         return RESOURCES.filter((item) => {
           if (onlySaved && !savedIds.has(item.id)) return false;
-          if (activeCategory !== 'all' && item.category !== activeCategory) return false;
+          if (activeCollection !== 'all' && item.collection !== activeCollection) return false;
           if (activeType !== 'all' && item.type !== activeType) return false;
           if (q) {
             const hay = `${item.title} ${item.author} ${item.venue} ${item.identifier} ${item.note} ${item.categoryLabel}`.toLowerCase();
@@ -2593,39 +2631,19 @@
         });
       }
 
-      function renderCategories() {
-        catStrip.innerHTML = '';
-        CATEGORIES.forEach((cat) => {
-          const count = cat.id === 'all'
-            ? RESOURCES.length
-            : RESOURCES.filter((r) => r.category === cat.id).length;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'ui-btn cat-pill mag-target' + (cat.id === activeCategory ? ' is-active' : '');
-          btn.dataset.mag = '3';
-          btn.innerHTML = `${cat.label} <span class="pill-count">${count}</span>`;
-          btn.addEventListener('click', () => {
-            activeCategory = cat.id;
-            renderCategories();
-            renderLibrary();
-          });
-          catStrip.appendChild(btn);
-        });
-      }
-
-      function bookmarkSvg(filled) {
-        return `<svg width="13" height="13" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
-      }
-
       function renderLibrary() {
         const items = getFilteredItems();
-        statusMeta.innerHTML = `Showing <strong>${items.length}</strong> of ${RESOURCES.length} items`;
+        const activeColObj = COLLECTIONS.find((c) => c.id === activeCollection);
+        const scopeText = onlySaved
+          ? 'Saved List'
+          : (activeColObj ? activeColObj.title : 'All Collections');
+        statusMeta.innerHTML = `Showing <strong>${items.length}</strong> of ${RESOURCES.length} &middot; ${scopeText}`;
 
         if (items.length === 0) {
           libraryContainer.innerHTML = `
             <div class="empty-state">
               <h3>No matching resources</h3>
-              <p>Try clearing a filter or broadening your search query.</p>
+              <p>Try clearing a filter or searching for a different keyword.</p>
               <button type="button" class="ui-btn is-primary mag-target" data-mag="3.5" id="resetFiltersBtn">Reset All Filters</button>
             </div>
           `;
@@ -2634,149 +2652,106 @@
           return;
         }
 
-        if (viewMode === 'cards') {
-          const grid = document.createElement('div');
-          grid.className = 'shelf-grid';
+        const list = document.createElement('div');
+        list.className = 'archive-list';
 
-          items.forEach((item) => {
-            const isSaved = savedIds.has(item.id);
-            const card = document.createElement('article');
-            card.className = 'res-card';
-            card.dataset.type = item.type;
+        items.forEach((item) => {
+          const isSaved = savedIds.has(item.id);
+          const isOpen = pinnedIds.has(item.id);
+          const entry = document.createElement('article');
+          entry.className = 'res-entry' + (isOpen ? ' is-open' : '');
+          entry.dataset.id = item.id;
+          entry.dataset.type = item.type;
 
-            card.innerHTML = `
-              <div class="card-top">
-                <div class="card-badges">
-                  <span class="tag-chip is-highlight">${item.typeLabel}</span>
-                  <span class="tag-chip is-dim">${item.level}</span>
-                </div>
-                <button type="button" class="ui-btn save-btn mag-target ${isSaved ? 'saved' : ''}" data-mag="3" aria-label="Bookmark resource" title="Save to reading list">
+          entry.innerHTML = `
+            <div class="res-row-trigger" role="button" tabindex="0" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <div class="res-type-col">
+                <span class="res-type-label">${item.typeLabel}</span>
+                <span class="res-level-label">${item.level}</span>
+              </div>
+              <div class="res-main-col">
+                <h3 class="res-title">${item.title}</h3>
+                <div class="res-author">${item.author}</div>
+                <div class="res-venue">${item.venue} &middot; ${item.categoryLabel}</div>
+              </div>
+              <div class="res-right-col">
+                <button type="button" class="ui-btn save-icon-btn mag-target ${isSaved ? 'saved' : ''}" data-mag="3" aria-label="Bookmark resource" title="Save to reading list">
                   ${bookmarkSvg(isSaved)}
                 </button>
+                <span class="res-chevron" aria-hidden="true">&rsaquo;</span>
               </div>
-              <h3 class="card-title">${item.title}</h3>
-              <div class="card-author">${item.author}</div>
-              <p class="card-note">${item.note}</p>
-              <div class="card-id-line" title="${item.venue} · ${item.identifier}">${item.venue} &middot; ${item.identifier}</div>
-              <div class="card-footer">
-                <a class="ui-btn is-primary card-mini-btn mag-target" data-mag="3" href="${item.url}" target="_blank" rel="noopener noreferrer">Open &nearr;</a>
-                <button type="button" class="ui-btn card-mini-btn cite-mini-btn mag-target" data-mag="3">Copy Cite</button>
+            </div>
+            <div class="res-drawer">
+              <div class="res-drawer-inner">
+                <div class="res-drawer-body">
+                  <p class="res-note">${item.note}</p>
+                  <div class="res-id-meta">${item.identifier}</div>
+                  <div class="res-drawer-actions">
+                    <a class="ui-btn is-primary res-mini-btn mag-target" data-mag="3" href="${item.url}" target="_blank" rel="noopener noreferrer">Open Resource &nearr;</a>
+                    <button type="button" class="ui-btn res-mini-btn cite-btn mag-target" data-mag="3">Copy Citation</button>
+                  </div>
+                </div>
               </div>
-            `;
+            </div>
+          `;
 
-            card.addEventListener('click', (e) => {
-              if (e.target.closest('a') || e.target.closest('.save-btn') || e.target.closest('.cite-mini-btn')) return;
-              openModal(item);
-            });
+          const trigger = entry.querySelector('.res-row-trigger');
+          const togglePin = () => {
+            const next = !entry.classList.contains('is-open');
+            entry.classList.toggle('is-open', next);
+            trigger.setAttribute('aria-expanded', next ? 'true' : 'false');
+            if (next) pinnedIds.add(item.id);
+            else pinnedIds.delete(item.id);
+            setTimeout(updateScrollProgress, 360);
+          };
 
-            card.querySelector('.save-btn').addEventListener('click', (e) => {
-              e.stopPropagation();
-              toggleSave(item.id);
-            });
-
-            card.querySelector('.cite-mini-btn').addEventListener('click', (e) => {
-              e.stopPropagation();
-              copyText(item.citation);
-            });
-
-            grid.appendChild(card);
+          trigger.addEventListener('click', (e) => {
+            if (e.target.closest('.save-icon-btn')) return;
+            togglePin();
+          });
+          trigger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              togglePin();
+            }
           });
 
-          libraryContainer.innerHTML = '';
-          libraryContainer.appendChild(grid);
-        } else {
-          const list = document.createElement('div');
-          list.className = 'index-list';
-
-          items.forEach((item) => {
-            const isSaved = savedIds.has(item.id);
-            const row = document.createElement('div');
-            row.className = 'index-row';
-            row.innerHTML = `
-              <span class="tag-chip is-highlight">${item.typeLabel}</span>
-              <div>
-                <div class="index-title">${item.title}</div>
-                <div class="index-sub">${item.author} &middot; ${item.venue}</div>
-              </div>
-              <span class="index-id" title="${item.identifier}">${item.identifier}</span>
-              <div class="index-actions">
-                <button type="button" class="ui-btn card-mini-btn cite-mini-btn mag-target" data-mag="3">Cite</button>
-                <a class="ui-btn is-primary card-mini-btn mag-target" data-mag="3" href="${item.url}" target="_blank" rel="noopener noreferrer">&nearr;</a>
-                <button type="button" class="ui-btn save-btn mag-target ${isSaved ? 'saved' : ''}" data-mag="3" aria-label="Bookmark resource">${bookmarkSvg(isSaved)}</button>
-              </div>
-            `;
-
-            row.addEventListener('click', (e) => {
-              if (e.target.closest('a') || e.target.closest('.save-btn') || e.target.closest('.cite-mini-btn')) return;
-              openModal(item);
-            });
-
-            row.querySelector('.cite-mini-btn').addEventListener('click', (e) => {
-              e.stopPropagation();
-              copyText(item.citation);
-            });
-
-            row.querySelector('.save-btn').addEventListener('click', (e) => {
-              e.stopPropagation();
-              toggleSave(item.id);
-            });
-
-            list.appendChild(row);
+          entry.querySelector('.save-icon-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleSave(item.id);
           });
 
-          libraryContainer.innerHTML = '';
-          libraryContainer.appendChild(list);
-        }
+          entry.querySelector('.cite-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            copyText(item.citation);
+          });
 
+          list.appendChild(entry);
+        });
+
+        libraryContainer.innerHTML = '';
+        libraryContainer.appendChild(list);
         updateScrollProgress();
       }
 
       function resetAll() {
-        activeCategory = 'all';
+        activeCollection = 'all';
         activeType = 'all';
         searchQuery = '';
         onlySaved = false;
         searchInput.value = '';
         savedToggleBtn.classList.remove('is-active');
         typeFilters.querySelectorAll('.type-chip').forEach((c) => c.classList.toggle('is-active', c.dataset.type === 'all'));
-        renderCategories();
+        renderCollections();
         renderLibrary();
       }
 
-      function openModal(item) {
-        activeModalItem = item;
-        const isSaved = savedIds.has(item.id);
-        modalEyebrow.textContent = `${item.categoryLabel} · ${item.typeLabel} · ${item.level}`;
-        modalTitle.textContent = item.title;
-        modalAuthor.textContent = item.author;
-        modalDesc.textContent = item.note;
-        modalMeta.innerHTML = `
-          <div><strong>Publication:</strong> ${item.venue}</div>
-          <div><strong>Identifier:</strong> ${item.identifier}</div>
-          <div><strong>Citation:</strong> ${item.citation}</div>
-        `;
-        modalLink.href = item.url;
-        modalSaveBtn.textContent = isSaved ? 'Saved' : 'Save to List';
-        modalSaveBtn.classList.toggle('is-active', isSaved);
-        detailModal.classList.add('open');
-        syncScrollLock();
-      }
-
-      function closeModal() {
-        detailModal.classList.remove('open');
-        activeModalItem = null;
-        syncScrollLock();
-      }
-
-      modalClose.addEventListener('click', closeModal);
-      detailModal.addEventListener('click', (e) => {
-        if (e.target === detailModal) closeModal();
-      });
-      modalCopyBtn.addEventListener('click', () => {
-        if (activeModalItem) copyText(activeModalItem.citation);
-      });
-      modalSaveBtn.addEventListener('click', () => {
-        if (activeModalItem) toggleSave(activeModalItem.id);
+      showAllCollectionsBtn.addEventListener('click', () => {
+        activeCollection = 'all';
+        onlySaved = false;
+        savedToggleBtn.classList.remove('is-active');
+        renderCollections();
+        renderLibrary();
       });
 
       searchInput.addEventListener('input', (e) => {
@@ -2793,18 +2768,10 @@
         });
       });
 
-      document.querySelectorAll('.view-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.view-btn').forEach((b) => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
-          viewMode = btn.dataset.view;
-          renderLibrary();
-        });
-      });
-
       savedToggleBtn.addEventListener('click', () => {
         onlySaved = !onlySaved;
         savedToggleBtn.classList.toggle('is-active', onlySaved);
+        renderCollections();
         renderLibrary();
       });
 
@@ -2815,18 +2782,27 @@
           return;
         }
         const pick = items[Math.floor(Math.random() * items.length)];
-        openModal(pick);
+        pinnedIds.clear();
+        pinnedIds.add(pick.id);
+        renderLibrary();
+        const el = libraryContainer.querySelector(`.res-entry[data-id="${pick.id}"]`);
+        if (el) {
+          el.classList.add('is-flash');
+          const y = el.getBoundingClientRect().top + window.scrollY - 110;
+          window.scrollTo({ top: Math.max(0, y), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+          setTimeout(() => el.classList.remove('is-flash'), 1400);
+        }
+        showToast('Picked: ' + pick.title);
       });
 
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          if (detailModal.classList.contains('open')) {
-            closeModal();
-            return;
-          }
           if (mobileDrawer.classList.contains('open')) {
             setDrawer(false);
             return;
+          }
+          if (document.activeElement === searchInput) {
+            searchInput.blur();
           }
         }
         if (
@@ -2834,7 +2810,7 @@
           document.activeElement !== searchInput &&
           document.activeElement.tagName !== 'INPUT' &&
           document.activeElement.tagName !== 'TEXTAREA' &&
-          !detailModal.classList.contains('open')
+          !mobileDrawer.classList.contains('open')
         ) {
           e.preventDefault();
           searchInput.focus();
@@ -2842,142 +2818,54 @@
       });
 
       /* -----------------------------------------------------------------------
-         7. OUTBOUND-ONLY SMOOTH HAL 9000 ASCII INTERMEDIARY PAGE
+         8. OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION
          ----------------------------------------------------------------------- */
       const pageStage = document.getElementById('page-stage');
       const transitionVeil = document.getElementById('physics-transition-veil');
-      const halAsciiStage = document.getElementById('hal-ascii-stage');
-      const halStatusCode = document.getElementById('hal-status-code');
       const loaderBar = document.getElementById('loader-bar');
       const loaderLabel = document.getElementById('loader-label');
       const loaderSub = document.getElementById('loader-sub');
+      const loaderPct = document.getElementById('loader-pct');
 
-      let glyphRafId = null;
-      let glyphRunning = false;
+      let loaderRafId = null;
+      let loaderRunning = false;
       let isNavigatingOut = false;
       let navTimer = null;
       let progressStartTime = 0;
-      let progressDuration = 1220;
+      let progressDuration = 620;
 
-      function renderHalAsciiFrame(t) {
-        const cols = 37;
-        const rows = 19;
-        const cx = (cols - 1) * 0.5;
-        const cy = (rows - 1) * 0.5;
-        const breath = 0.5 + 0.5 * Math.sin(t * 2.6);
-        const scanAng = t * 1.85;
-        const glintX = -0.34 + Math.cos(t * 0.75) * 0.035;
-        const glintY = -0.31 + Math.sin(t * 0.75) * 0.035;
-
-        const lines = new Array(rows);
-        for (let y = 0; y < rows; y++) {
-          let rowHtml = '';
-          let runCls = '';
-          let runBuf = '';
-
-          const flushRun = () => {
-            if (!runBuf) return;
-            rowHtml += runCls ? `<span class="${runCls}">${runBuf}</span>` : runBuf;
-            runBuf = '';
-          };
-
-          for (let x = 0; x < cols; x++) {
-            const nx = (x - cx) / (cx * 0.92);
-            const ny = (y - cy) / (cy * 0.94);
-            const r = Math.hypot(nx, ny);
-            const ang = Math.atan2(ny, nx);
-
-            let cls = '';
-            let ch = ' ';
-
-            if (r <= 1.02) {
-              if (r > 0.91) {
-                cls = 'hal-b';
-                const sheen = Math.sin(ang * 2 + 0.8);
-                ch = sheen > 0.45 ? '=' : (sheen > -0.35 ? '-' : '.');
-              } else if (r > 0.78) {
-                cls = 'hal-r';
-                const wave = Math.sin(ang * 6 - scanAng);
-                ch = wave > 0.42 ? '#' : (wave > -0.2 ? '+' : ':');
-              } else if (r > 0.55) {
-                const dGlint = Math.hypot(nx - glintX * 1.42, ny - glintY * 1.42);
-                if (dGlint < 0.19) {
-                  cls = 'hal-b';
-                  ch = dGlint < 0.09 ? '*' : '.';
-                } else {
-                  cls = 'hal-r';
-                  ch = ((x + y) % 3 === 0) ? '.' : ' ';
-                }
-              } else if (r > 0.30) {
-                const dGlint = Math.hypot(nx - glintX * 0.92, ny - glintY * 0.92);
-                if (dGlint < 0.14) {
-                  cls = 'hal-h';
-                  ch = '+';
-                } else {
-                  cls = 'hal-c';
-                  const radial = Math.sin(r * 13.5 - t * 4.2);
-                  ch = (radial + breath * 0.55) > 0.38 ? '%' : '*';
-                }
-              } else if (r > 0.125) {
-                cls = 'hal-c';
-                ch = breath > 0.42 ? '@' : '#';
-              } else {
-                cls = 'hal-h';
-                ch = breath > 0.48 ? 'O' : '@';
-              }
-            }
-
-            if (cls !== runCls) {
-              flushRun();
-              runCls = cls;
-            }
-            runBuf += ch;
-          }
-          flushRun();
-          lines[y] = rowHtml;
-        }
-        return lines.join('\n');
-      }
-
-      function startPhysicsGlyph(durationMs) {
+      function startLoaderProgress(durationMs) {
         progressStartTime = performance.now();
-        progressDuration = durationMs || 1220;
+        progressDuration = durationMs || 620;
         if (loaderBar) loaderBar.style.width = '0%';
-        if (glyphRunning || !halAsciiStage) return;
+        if (loaderPct) loaderPct.textContent = '00%';
+        if (loaderRunning) return;
 
-        glyphRunning = true;
-        let lastAsciiUpdate = 0;
+        loaderRunning = true;
 
-        halAsciiStage.innerHTML = renderHalAsciiFrame(performance.now() * 0.001);
-
-        function drawFrame(now) {
-          if (!glyphRunning) return;
-
+        function tick(now) {
+          if (!loaderRunning) return;
           const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
           const easedP = 1 - Math.pow(1 - rawP, 2.8);
           if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+          if (loaderPct) loaderPct.textContent = `${String(Math.round(easedP * 100)).padStart(2, '0')}%`;
 
-          if (halStatusCode) {
-            const pct = String(Math.round(easedP * 100)).padStart(3, '0');
-            halStatusCode.textContent = `OPTIC // ${pct}%`;
+          if (rawP < 1) {
+            loaderRafId = requestAnimationFrame(tick);
+          } else {
+            loaderRunning = false;
+            loaderRafId = null;
           }
-
-          if (!prefersReducedMotion() && now - lastAsciiUpdate >= 34) {
-            lastAsciiUpdate = now;
-            halAsciiStage.innerHTML = renderHalAsciiFrame(now * 0.001);
-          }
-
-          glyphRafId = requestAnimationFrame(drawFrame);
         }
 
-        glyphRafId = requestAnimationFrame(drawFrame);
+        loaderRafId = requestAnimationFrame(tick);
       }
 
-      function stopPhysicsGlyph() {
-        glyphRunning = false;
-        if (glyphRafId) {
-          cancelAnimationFrame(glyphRafId);
-          glyphRafId = null;
+      function stopLoaderProgress() {
+        loaderRunning = false;
+        if (loaderRafId) {
+          cancelAnimationFrame(loaderRafId);
+          loaderRafId = null;
         }
       }
 
@@ -2985,26 +2873,30 @@
         if (explicitLabel) return explicitLabel.toUpperCase();
         try {
           const parsed = new URL(urlStr, window.location.origin);
+          if (parsed.hash.toLowerCase() === '#publications') {
+            return 'PUBLICATIONS';
+          }
           const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
-          if (!clean) return 'ENTERING LANDING PAGE';
+          if (!clean) return 'LANDING PAGE';
           const map = {
-            home: 'OPENING HOME',
-            cv: 'OPENING CURRICULUM VITAE',
-            research: 'OPENING RESEARCH',
-            publications: 'OPENING PUBLICATIONS',
-            open_board: 'OPENING OPEN_BOARD',
-            resources: 'OPENING PHYSICS LIBRARY',
-            courses: 'OPENING COURSEWORK',
-            blog: 'OPENING ESSAYS',
-            gallery: 'OPENING GALLERY',
-            reading: 'OPENING READING SHELF',
-            interests: 'OPENING INTERESTS',
-            contact: 'OPENING CORRESPONDENCE'
+            home: 'HOME',
+            cv: 'CURRICULUM VITAE',
+            research: 'RESEARCH',
+            publications: 'PUBLICATIONS',
+            open_board: 'OPEN_BOARD',
+            resources: 'RESOURCES',
+            courses: 'COURSEWORK',
+            blog: 'BLOG',
+            gallery: 'GALLERY',
+            reading: 'READING ROOM',
+            movies: 'CINEMA ROOM',
+            interests: 'INTERESTS',
+            contact: 'CONTACT'
           };
           const firstSeg = clean.split('/')[0].toLowerCase();
-          return map[firstSeg] || `OPENING ${firstSeg.replace(/[-_]/g, ' ').toUpperCase()}`;
+          return map[firstSeg] || firstSeg.replace(/[-_]/g, ' ').toUpperCase();
         } catch (e) {
-          return 'TRANSITIONING';
+          return 'LOADING';
         }
       }
 
@@ -3037,16 +2929,16 @@
         isNavigatingOut = true;
         if (mobileDrawer.classList.contains('open')) setDrawer(false);
 
-        const dwell = prefersReducedMotion() ? 300 : 1220;
+        const dwell = prefersReducedMotion() ? 220 : 620;
         const customLabel = link.getAttribute('data-transition-label') || '';
-        const textHint = (link.textContent || '').replace(/[→\s]+/g, ' ').trim();
+        const textHint = (link.textContent || '').replace(/[→←↗\s]+/g, ' ').trim();
 
         loaderLabel.textContent = inferRouteLabel(link.href, customLabel);
         loaderSub.textContent = textHint && textHint.length < 34 ? textHint : 'Samriddha Ganguly';
 
         pageStage.classList.add('stage-hidden');
         transitionVeil.classList.add('visible');
-        startPhysicsGlyph(dwell);
+        startLoaderProgress(dwell);
 
         navTimer = setTimeout(() => {
           window.location.href = link.href;
@@ -3061,11 +2953,11 @@
         }
         transitionVeil.classList.remove('visible');
         pageStage.classList.remove('stage-hidden');
-        stopPhysicsGlyph();
+        stopLoaderProgress();
       });
 
       /* -----------------------------------------------------------------------
-         8. SCROLL PROGRESS & INIT
+         9. SCROLL PROGRESS & INIT
          ----------------------------------------------------------------------- */
       const scrollProgress = document.getElementById('scroll-progress');
       let scrollTicking = false;
@@ -3086,7 +2978,7 @@
       }, { passive: true });
 
       persistSaved();
-      renderCategories();
+      renderCollections();
       renderLibrary();
       updateScrollProgress();
     })();
