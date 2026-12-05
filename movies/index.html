@@ -11,10 +11,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://samriddhaganguly.github.io/assets/preview.png" />
 
-  <!-- Formal Literature Typography (STIX Two Text + IBM Plex Mono + Noto Serif TC) -->
+  <!-- Typography: Neue Montreal (display), Inter (body), IBM Plex Mono (metadata), Noto Serif TC (CJK) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@300;400&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/neue-montreal" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Noto+Serif+TC:wght@300;400&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
@@ -23,7 +24,8 @@
        Accents : #282846, #574C74, #A8567E, #DE79A8, #F3B9D2
        ========================================================================= */
     :root {
-      --serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+      --display: 'Neue Montreal', 'PP Neue Montreal', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
       --cjk: 'Noto Serif TC', serif;
 
@@ -103,9 +105,9 @@
       min-height: 100dvh;
       background-color: var(--bg);
       color: var(--text);
-      font-family: var(--serif);
+      font-family: var(--body);
       font-weight: 400;
-      font-size: 16px;
+      font-size: 15.5px;
       line-height: 1.66;
       font-variant-numeric: lining-nums;
       -webkit-font-smoothing: antialiased;
@@ -261,11 +263,11 @@
     }
 
     .hal-caption {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(1.18rem, 2.4vw, 1.48rem);
+      font-family: var(--display);
+      font-size: clamp(1.15rem, 2.3vw, 1.44rem);
+      font-weight: 500;
       color: #f4d8d6;
-      letter-spacing: 0.015em;
+      letter-spacing: -0.01em;
       text-align: center;
       text-shadow: 0 0 22px rgba(255, 58, 48, 0.35);
       margin-top: -2px;
@@ -297,6 +299,43 @@
       text-transform: uppercase;
       color: rgba(255, 152, 140, 0.72);
       text-align: center;
+    }
+
+    /* =========================================================================
+       WORD-BY-WORD MASKED REVEAL & STAGGERED TEXT ENTRANCE ANIMATIONS
+       ========================================================================= */
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+    .word-inner {
+      display: inline-block;
+      transform: translateY(108%);
+      opacity: 0;
+      transition:
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--wd, 0ms),
+        opacity 0.52s ease var(--wd, 0ms);
+      will-change: transform, opacity;
+    }
+    .in-view .word-inner {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .anim-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+      will-change: transform, opacity;
+    }
+    .in-view .anim-item {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* =========================================================================
@@ -496,6 +535,12 @@
       width: 24px;
       height: 1px;
       background: linear-gradient(90deg, var(--joi-4), var(--la-5));
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+    }
+    .in-view .eyebrow::before {
+      transform: scaleX(1);
     }
 
     .section-head {
@@ -504,16 +549,16 @@
 
     .section-title {
       margin: 0;
-      font-family: var(--serif);
+      font-family: var(--display);
       font-size: clamp(1.95rem, 3.8vw, 2.95rem);
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.1;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.022em;
       color: var(--text);
       text-shadow: var(--text-halo);
     }
     .section-title em {
-      font-style: italic;
+      font-style: normal;
       color: var(--joi-5);
       font-weight: 400;
     }
@@ -548,21 +593,23 @@
 
     .hero-title {
       margin: 0;
-      font-family: var(--serif);
+      font-family: var(--display);
       font-size: clamp(3.5rem, 9.5vw, 7.2rem);
-      font-weight: 400;
-      line-height: 0.94;
-      letter-spacing: -0.022em;
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
       color: var(--text);
       text-shadow: 0 8px 38px rgba(5, 13, 18, 0.85);
     }
     .hero-title em {
-      font-style: italic;
+      font-style: normal;
+      font-weight: 500;
+    }
+    .hero-title em .word-inner {
       background: linear-gradient(125deg, #f0f7f8 10%, #95b2b8 62%, #f3b9d2 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      font-weight: 400;
     }
     .hero-cjk {
       display: block;
@@ -579,10 +626,10 @@
     .hero-tagline {
       margin: 1.75rem auto 0;
       max-width: 50ch;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(1.02rem, 1.6vw, 1.24rem);
-      line-height: 1.78;
+      font-family: var(--display);
+      font-size: clamp(1.02rem, 1.55vw, 1.2rem);
+      font-weight: 400;
+      line-height: 1.72;
       color: var(--text-muted);
       text-shadow: var(--text-halo);
     }
@@ -756,9 +803,10 @@
 
     .film-title {
       margin: 0 0 0.35rem;
-      font-family: var(--serif);
-      font-size: 1.3rem;
+      font-family: var(--display);
+      font-size: 1.26rem;
       font-weight: 500;
+      letter-spacing: -0.015em;
       line-height: 1.22;
       color: var(--text);
     }
@@ -776,7 +824,7 @@
 
     .film-synopsis {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.66;
       color: var(--text-muted);
     }
@@ -790,8 +838,8 @@
         gap: 0.95rem;
         padding: 0.95rem;
       }
-      .film-title { font-size: 1.14rem; }
-      .film-synopsis { font-size: 0.88rem; }
+      .film-title { font-size: 1.12rem; }
+      .film-synopsis { font-size: 0.87rem; }
     }
 
     /* =========================================================================
@@ -804,11 +852,11 @@
     .open-quote blockquote {
       margin: 0 auto 0.95rem;
       max-width: 54ch;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(1.28rem, 2.6vw, 1.95rem);
+      font-family: var(--display);
+      font-size: clamp(1.25rem, 2.5vw, 1.88rem);
       font-weight: 400;
-      line-height: 1.6;
+      letter-spacing: -0.015em;
+      line-height: 1.56;
       color: var(--text);
       text-shadow: var(--text-halo);
     }
@@ -901,26 +949,31 @@
     }
     .dir-name {
       margin: 0 0 0.85rem;
-      font-family: var(--serif);
-      font-size: clamp(1.6rem, 2.6vw, 2.15rem);
-      font-weight: 400;
+      font-family: var(--display);
+      font-size: clamp(1.58rem, 2.5vw, 2.1rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
       line-height: 1.12;
       color: var(--text);
     }
     .dir-name em {
-      font-style: italic;
+      font-style: normal;
       color: var(--joi-5);
       font-weight: 400;
     }
 
     .dir-body {
       margin: 0 0 1.25rem;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       line-height: 1.76;
       color: var(--text-muted);
       flex: 1;
     }
-    .dir-body em { color: var(--text); }
+    .dir-body em {
+      font-style: normal;
+      color: var(--text);
+      font-weight: 500;
+    }
 
     .dir-strip {
       display: flex;
@@ -1013,16 +1066,16 @@
     }
     .trivia-q {
       margin: 0;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.07rem;
+      font-family: var(--display);
+      font-size: 1.05rem;
       font-weight: 500;
-      line-height: 1.38;
+      letter-spacing: -0.01em;
+      line-height: 1.36;
       color: var(--text);
     }
     .trivia-a {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.66;
       color: var(--text-muted);
     }
@@ -1055,15 +1108,15 @@
       flex-wrap: wrap;
     }
     .footer-logo {
-      font-family: var(--serif);
-      font-size: 1.25rem;
+      font-family: var(--display);
+      font-size: 1.24rem;
       font-weight: 500;
+      letter-spacing: -0.02em;
       color: var(--text);
       text-decoration: none;
     }
     .footer-logo span {
       color: var(--joi-4);
-      font-style: italic;
     }
     .footer-copy {
       font-family: var(--mono);
@@ -1086,31 +1139,22 @@
       font-size: 9.5px;
     }
 
-    /* =========================================================================
-       SCROLL REVEALS
-       ========================================================================= */
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.64s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .ticker-track,
-      .reveal,
+      .eyebrow::before,
+      .word-inner,
+      .anim-item,
       #hal-transition-veil,
       #page-stage {
         animation: none !important;
-        transition: opacity 0.2s ease !important;
+        transition: none !important;
       }
-      .reveal {
-        opacity: 1;
-        transform: none;
+      .eyebrow::before { transform: scaleX(1) !important; }
+      .word-inner,
+      .anim-item {
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
@@ -1162,17 +1206,17 @@
 
     <main>
       <!-- OPEN HERO -->
-      <section class="cinema-hero">
-        <div class="hero-meta-tag">35mm &middot; letterbox &middot; 24fps</div>
-        <h1 class="hero-title">
+      <section id="cinema-hero" class="cinema-hero anim-section">
+        <div class="hero-meta-tag anim-item" style="--d: 40ms;">35mm &middot; letterbox &middot; 24fps</div>
+        <h1 class="hero-title word-reveal" data-word-delay="90" data-word-step="90">
           <em>Cinema</em>
           <span class="hero-cjk">電影之愛</span>
         </h1>
-        <p class="hero-tagline">
+        <p class="hero-tagline anim-item" style="--d: 260ms;">
           "The most beautiful things in life are useless: peacocks and lilies for instance, and films."
           <span class="hero-tagline-cite">after John Ruskin</span>
         </p>
-        <div class="hero-actions">
+        <div class="hero-actions anim-item" style="--d: 360ms;">
           <a href="https://boxd.it/3eINx" target="_blank" rel="noopener noreferrer" class="ui-btn is-primary mag-target" data-mag="4.5">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.663 14.426c.085.08.17.161.253.241l-.02-.018C8.811 14.543 8.737 14.485 8.663 14.426z"/><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-2.47 13.787c-.67-.599-1.062-1.435-1.062-2.287 0-.52.155-1.024.448-1.464A5.51 5.51 0 0 1 8 10.5c0-3.038 2.462-5.5 5.5-5.5S19 7.462 19 10.5s-2.462 5.5-5.5 5.5c-.603 0-1.182-.098-1.722-.278-.266.225-.57.402-.9.522A3.48 3.48 0 0 1 9.53 15.787z"/></svg>
             View on Letterboxd &nearr;
@@ -1190,11 +1234,11 @@
       </div>
 
       <!-- FAVOURITE FILMS -->
-      <section id="favourites" class="open-section anchor-target reveal">
+      <section id="favourites" class="open-section anchor-target anim-section">
         <div class="open-container">
           <div class="section-head">
-            <div class="eyebrow">Favourite Films</div>
-            <h2 class="section-title">Films that <em>changed</em> everything</h2>
+            <div class="eyebrow anim-item" style="--d: 40ms;">Favourite Films</div>
+            <h2 class="section-title word-reveal" data-word-delay="75" data-word-step="55">Films that <em>changed</em> everything</h2>
           </div>
           <div class="films-grid" id="favFilmsGrid"></div>
         </div>
@@ -1203,21 +1247,21 @@
       <div class="hairline-rule"></div>
 
       <!-- OPEN FLOATING QUOTE 1 -->
-      <section class="open-quote reveal" aria-label="Quote from Chungking Express">
-        <blockquote>
+      <section class="open-quote anim-section" aria-label="Quote from Chungking Express">
+        <blockquote class="anim-item" style="--d: 60ms;">
           "If memories could be canned, would they also have expiry dates? If so, I hope mine expire on a day I've long forgotten."
         </blockquote>
-        <cite>Chungking Express, 1994 &middot; Wong Kar-wai</cite>
+        <cite class="anim-item" style="--d: 180ms;">Chungking Express, 1994 &middot; Wong Kar-wai</cite>
       </section>
 
       <div class="hairline-rule"></div>
 
       <!-- RECENTLY WATCHED -->
-      <section id="recent" class="open-section anchor-target reveal">
+      <section id="recent" class="open-section anchor-target anim-section">
         <div class="open-container">
           <div class="section-head">
-            <div class="eyebrow">Recently Watched</div>
-            <h2 class="section-title">Current <em>dispatches</em></h2>
+            <div class="eyebrow anim-item" style="--d: 40ms;">Recently Watched</div>
+            <h2 class="section-title word-reveal" data-word-delay="75" data-word-step="60">Current <em>dispatches</em></h2>
           </div>
           <div class="films-grid" id="recentFilmsGrid"></div>
         </div>
@@ -1226,16 +1270,16 @@
       <div class="hairline-rule"></div>
 
       <!-- SIX VISIONS / DIRECTOR PROFILES -->
-      <section id="directors" class="open-section anchor-target reveal">
+      <section id="directors" class="open-section anchor-target anim-section">
         <div class="open-container">
           <div class="section-head">
-            <div class="eyebrow">Spotlight</div>
-            <h2 class="section-title">Six <em>visions</em> that haunt me</h2>
+            <div class="eyebrow anim-item" style="--d: 40ms;">Spotlight</div>
+            <h2 class="section-title word-reveal" data-word-delay="75" data-word-step="55">Six <em>visions</em> that haunt me</h2>
           </div>
 
           <div class="directors-grid">
             <!-- 01. Denis Villeneuve -->
-            <article class="dir-card mag-target" data-mag="2.5">
+            <article class="dir-card mag-target anim-item" style="--d: 120ms;" data-mag="2.5">
               <div class="dir-bg" style="background-image:url('https://static1.moviewebimages.com/wordpress/wp-content/uploads/2022/01/Blade-Runner-Still-03.jpg')"></div>
               <div class="dir-content">
                 <div class="dir-label">Director Profile &middot; 01</div>
@@ -1264,7 +1308,7 @@
             </article>
 
             <!-- 02. Wong Kar-wai -->
-            <article class="dir-card mag-target" data-mag="2.5">
+            <article class="dir-card mag-target anim-item" style="--d: 180ms;" data-mag="2.5">
               <div class="dir-bg" style="background-image:url('https://tse2.mm.bing.net/th/id/OIP.8Q80kJp4s58z5ZK_60ZJMgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3')"></div>
               <div class="dir-content">
                 <div class="dir-label">Director Profile &middot; 02</div>
@@ -1292,7 +1336,7 @@
             </article>
 
             <!-- 03. Stanley Kubrick -->
-            <article class="dir-card mag-target" data-mag="2.5">
+            <article class="dir-card mag-target anim-item" style="--d: 240ms;" data-mag="2.5">
               <div class="dir-bg" style="background-image:url('https://www.highsnobiety.com/static-assets/thumbor/ioVjtPkxim3r-apJ2YdxveJ6Nho=/1200x800/www.highsnobiety.com/static-assets/wp-content/uploads/2016/08/01164557/kubrick-style-main.jpg')"></div>
               <div class="dir-content">
                 <div class="dir-label">Director Profile &middot; 03</div>
@@ -1321,7 +1365,7 @@
             </article>
 
             <!-- 04. Andrei Tarkovsky -->
-            <article class="dir-card mag-target" data-mag="2.5">
+            <article class="dir-card mag-target anim-item" style="--d: 300ms;" data-mag="2.5">
               <div class="dir-bg" style="background-image:url('https://wondersinthedark.files.wordpress.com/2021/07/ivans-childhood-8.jpg')"></div>
               <div class="dir-content">
                 <div class="dir-label">Director Profile &middot; 04</div>
@@ -1349,7 +1393,7 @@
             </article>
 
             <!-- Special Study 01: The Beauty of Akira -->
-            <article class="dir-card mag-target" data-mag="2.5">
+            <article class="dir-card mag-target anim-item" style="--d: 360ms;" data-mag="2.5">
               <div class="dir-bg" style="background-image:url('https://wallpapers.com/images/hd/akira-background-ooda7y1vafi5ew6k.jpg')"></div>
               <div class="dir-content">
                 <div class="dir-label">Special Study &middot; 01</div>
@@ -1374,7 +1418,7 @@
             </article>
 
             <!-- 05. Akira Kurosawa -->
-            <article class="dir-card mag-target" data-mag="2.5">
+            <article class="dir-card mag-target anim-item" style="--d: 420ms;" data-mag="2.5">
               <div class="dir-bg" style="background-image:url('https://m.media-amazon.com/images/M/MV5BZGRlYTBiMDQtOTA4OC00YzkyLTljN2YtMDAzYzM1NzVlMGMyXkEyXkFqcGc@._V1_.jpg')"></div>
               <div class="dir-content">
                 <div class="dir-label">Director Profile &middot; 05</div>
@@ -1408,11 +1452,11 @@
       <div class="hairline-rule"></div>
 
       <!-- FILM TRIVIA -->
-      <section id="trivia" class="open-section anchor-target reveal">
+      <section id="trivia" class="open-section anchor-target anim-section">
         <div class="open-container">
           <div class="section-head">
-            <div class="eyebrow">Film Trivia</div>
-            <h2 class="section-title">Things you might not <em>know</em></h2>
+            <div class="eyebrow anim-item" style="--d: 40ms;">Film Trivia</div>
+            <h2 class="section-title word-reveal" data-word-delay="75" data-word-step="55">Things you might not <em>know</em></h2>
           </div>
           <div class="trivia-grid" id="triviaGrid"></div>
         </div>
@@ -1421,20 +1465,20 @@
       <div class="hairline-rule"></div>
 
       <!-- OPEN FLOATING QUOTE 2 -->
-      <section class="open-quote reveal" aria-label="Quote from Christopher Doyle">
-        <blockquote>
+      <section class="open-quote anim-section" aria-label="Quote from Christopher Doyle">
+        <blockquote class="anim-item" style="--d: 60ms;">
           "I used to think that there was only one way of looking at a light. But then I realized there were different kinds of light at different times of day."
         </blockquote>
-        <cite>Christopher Doyle, cinematographer &middot; In the Mood for Love</cite>
+        <cite class="anim-item" style="--d: 180ms;">Christopher Doyle, cinematographer &middot; In the Mood for Love</cite>
       </section>
     </main>
 
     <!-- OPEN MINIMAL FOOTER -->
-    <footer class="site-footer">
+    <footer class="site-footer anim-section">
       <div class="footer-inner">
-        <a href="/" class="footer-logo" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
-        <span class="footer-copy">Cinema / Letters / Light</span>
-        <ul class="footer-links">
+        <a href="/" class="footer-logo anim-item" style="--d: 40ms;" data-transition-label="ENTERING LANDING PAGE">S<span>.</span>Ganguly</a>
+        <span class="footer-copy anim-item" style="--d: 100ms;">Cinema / Letters / Light</span>
+        <ul class="footer-links anim-item" style="--d: 160ms;">
           <li><a href="https://boxd.it/3eINx" target="_blank" rel="noopener noreferrer" class="ui-btn mag-target" data-mag="3">Letterboxd &nearr;</a></li>
           <li><a href="/research/" class="ui-btn mag-target" data-mag="3">Research</a></li>
           <li><a href="/contact/" class="ui-btn mag-target" data-mag="3">Contact</a></li>
@@ -1444,7 +1488,7 @@
   </div>
 
   <!-- =========================================================================
-       BLURRY ASCII RAIN TEXTURE ENGINE, MAGNETICS, CONTENT & HAL 9000 LOADER
+       BLURRY ASCII RAIN TEXTURE ENGINE, WORD REVEALS, MAGNETICS & HAL 9000 LOADER
        ========================================================================= -->
   <script>
     (function () {
@@ -1567,7 +1611,7 @@
 
       function fallbackPoster(title) {
         const clean = title.replace(/[<>&"]/g, '');
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480" viewBox="0 0 320 480"><rect width="320" height="480" fill="#12232d"/><rect x="14" y="14" width="292" height="452" fill="none" stroke="#4e7480" stroke-opacity="0.4"/><text x="160" y="240" fill="#95b2b8" font-family="Georgia,serif" font-size="18" text-anchor="middle">${clean}</text></svg>`;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480" viewBox="0 0 320 480"><rect width="320" height="480" fill="#12232d"/><rect x="14" y="14" width="292" height="452" fill="none" stroke="#4e7480" stroke-opacity="0.4"/><text x="160" y="240" fill="#95b2b8" font-family="Inter,sans-serif" font-size="18" text-anchor="middle">${clean}</text></svg>`;
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
 
@@ -1578,10 +1622,11 @@
         return `<div class="film-stars" aria-label="${n}${half ? '.5' : ''} out of 5 stars">${s}</div>`;
       }
 
-      function renderFilmCard(f) {
+      function renderFilmCard(f, idx) {
         const fb = fallbackPoster(f.title);
+        const delay = 120 + idx * 75;
         return `
-          <article class="film-card mag-target" data-mag="2.5">
+          <article class="film-card mag-target anim-item" style="--d: ${delay}ms;" data-mag="2.5">
             <div class="film-poster-well">
               <img src="${f.poster}" alt="${f.title}" loading="lazy" onerror="this.onerror=null;this.src='${fb}';" />
             </div>
@@ -1598,11 +1643,11 @@
         `;
       }
 
-      document.getElementById('favFilmsGrid').innerHTML = FAVE_FILMS.map(renderFilmCard).join('');
-      document.getElementById('recentFilmsGrid').innerHTML = RECENT_FILMS.map(renderFilmCard).join('');
+      document.getElementById('favFilmsGrid').innerHTML = FAVE_FILMS.map((f, i) => renderFilmCard(f, i)).join('');
+      document.getElementById('recentFilmsGrid').innerHTML = RECENT_FILMS.map((f, i) => renderFilmCard(f, i)).join('');
 
       document.getElementById('triviaGrid').innerHTML = TRIVIA.map((t, i) => `
-        <article class="trivia-card">
+        <article class="trivia-card anim-item" style="--d: ${100 + i * 50}ms;">
           <div class="trivia-num">${String(i + 1).padStart(2, '0')} / ${String(TRIVIA.length).padStart(2, '0')}</div>
           <h3 class="trivia-q">${t.q}</h3>
           <p class="trivia-a">${t.a}</p>
@@ -1612,6 +1657,92 @@
       const track = document.getElementById('triviaTrack');
       const doubled = [...TICKER_TRIVIA, ...TICKER_TRIVIA];
       track.innerHTML = doubled.map((t) => `<div class="ticker-item">${t}</div>`).join('');
+
+      /* -----------------------------------------------------------------------
+         1b. WORD-BY-WORD MASKED HEADER SPLITTER & ENTRANCE CHOREOGRAPHY
+         ----------------------------------------------------------------------- */
+      function prepareWordReveals() {
+        const els = document.querySelectorAll('.word-reveal');
+        els.forEach((el) => {
+          const baseDelay = parseInt(el.dataset.wordDelay || '60', 10);
+          const stepDelay = parseInt(el.dataset.wordStep || '55', 10);
+          let wordIndex = 0;
+
+          function wrapNode(node) {
+            if (node.nodeType === Node.TEXT_NODE) {
+              const frag = document.createDocumentFragment();
+              const parts = node.textContent.split(/(\s+)/);
+              parts.forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  frag.appendChild(document.createTextNode(part));
+                } else {
+                  const mask = document.createElement('span');
+                  mask.className = 'word-mask';
+                  const inner = document.createElement('span');
+                  inner.className = 'word-inner';
+                  inner.style.setProperty('--wd', `${baseDelay + wordIndex * stepDelay}ms`);
+                  inner.textContent = part;
+                  mask.appendChild(inner);
+                  frag.appendChild(mask);
+                  wordIndex++;
+                }
+              });
+              return frag;
+            }
+            if (node.nodeType === Node.ELEMENT_NODE) {
+              const clone = node.cloneNode(false);
+              Array.from(node.childNodes).forEach((child) => {
+                clone.appendChild(wrapNode(child));
+              });
+              return clone;
+            }
+            return node.cloneNode(true);
+          }
+
+          const newChildren = Array.from(el.childNodes).map((child) => wrapNode(child));
+          el.textContent = '';
+          newChildren.forEach((c) => el.appendChild(c));
+        });
+      }
+
+      prepareWordReveals();
+
+      function initEntranceAnimations() {
+        const sections = document.querySelectorAll('.anim-section');
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+          sections.forEach((s) => s.classList.add('in-view'));
+          return;
+        }
+
+        const hero = document.getElementById('cinema-hero');
+        if (hero) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              hero.classList.add('in-view');
+            });
+          });
+        }
+
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+        sections.forEach((s) => {
+          if (s !== hero) io.observe(s);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initEntranceAnimations, { once: true });
+      } else {
+        initEntranceAnimations();
+      }
 
       /* -----------------------------------------------------------------------
          2. LIVE CLOCK
@@ -1640,11 +1771,9 @@
       const fCtx = fieldCanvas ? fieldCanvas.getContext('2d') : null;
       const cCtx = crispCanvas ? crispCanvas.getContext('2d') : null;
 
-      // Dense luminance ramp for the continuous blurry atmospheric ASCII texture
       const FIELD_RAMP = ' .·,:;-~=+*░▒▓';
       const RAIN_GLYPHS = ['|', ':', '¦', '.', '·', "'", '/'];
 
-      // Palette lookup buckets for fast per-frame rendering (no per-cell string alloc overhead)
       const LA_STYLES = [
         'rgba(29, 65, 77, 0.42)',
         'rgba(45, 92, 105, 0.52)',
@@ -1702,7 +1831,6 @@
           colPhases[c] = rnd * Math.PI * 2;
         }
 
-        // Foreground fine crisp ASCII rain drops
         const dropCount = isSmall ? 56 : 118;
         crispDrops = [];
         for (let i = 0; i < dropCount; i++) {
@@ -1723,7 +1851,6 @@
         renderCrispDrizzle(0.016);
       }
 
-      // 24fps continuous dreamy blurry ASCII luminance & rain-curtain texture
       function renderBlurredAsciiField(now) {
         if (!fCtx) return;
         const fw = vW + 28;
@@ -1735,7 +1862,6 @@
         fCtx.textAlign = 'center';
         fCtx.textBaseline = 'middle';
 
-        // Slowly drifting distant neon-haze centers (LA teal + subtle Joi rose/violet)
         const bloom1X = 0.22 + Math.sin(t * 0.18) * 0.08 + (smoothPX - 0.5) * 0.06;
         const bloom1Y = 0.26 + Math.cos(t * 0.14) * 0.07;
 
@@ -1759,30 +1885,25 @@
             const nx = c / fCols;
             const px = (c + 0.5) * cellW;
 
-            // 1. Soft atmospheric fog waves (continuous dreamy fabric)
             const mist =
               0.38 +
               0.22 * Math.sin(nx * 6.4 + ny * 2.1 + t * 0.28) +
               0.16 * Math.cos(nx * 11.2 - ny * 4.5 - t * 0.22) +
               0.12 * horizonWave;
 
-            // 2. Vertical rain curtain modulation running down each ASCII column
             const rainWave = Math.pow(
               0.5 + 0.5 * Math.sin(ny * 14.0 - t * colSpeeds[c] + colPhases[c]),
               2.6
             );
 
-            // 3. Soft distant LA teal city glow blooms
             const d1 = Math.hypot((nx - bloom1X) * 1.25, ny - bloom1Y);
             const d2 = Math.hypot((nx - bloom2X) * 1.25, ny - bloom2Y);
             const laBloom = Math.max(0, 1 - d1 * 2.1) * 0.42 + Math.max(0, 1 - d2 * 2.0) * 0.36;
 
-            // 4. Subtle Joi holographic rose-violet undertones
             const dj1 = Math.hypot((nx - joiX) * 1.2, ny - joiY);
             const dj2 = Math.hypot((nx - joi2X) * 1.2, ny - joi2Y);
             const joiInfluence = Math.max(0, 1 - dj1 * 2.35) * 0.65 + Math.max(0, 1 - dj2 * 2.45) * 0.52;
 
-            // Combined atmospheric density [0..1]
             let val = mist * 0.55 + rainWave * 0.36 + laBloom + joiInfluence * 0.26;
             if (val < 0.16) continue;
             if (val > 1) val = 1;
@@ -1803,7 +1924,6 @@
         }
       }
 
-      // 60fps delicate crisp foreground ASCII drizzle
       function renderCrispDrizzle(dt) {
         if (!cCtx) return;
         cCtx.clearRect(0, 0, vW, vH);
@@ -1858,7 +1978,6 @@
 
         renderCrispDrizzle(dt);
 
-        // Update the full-field blurry ASCII texture at cinematic 24fps (~41.6ms)
         if (now - lastFieldFrame >= 42) {
           lastFieldFrame = now;
           renderBlurredAsciiField(now);
@@ -2253,7 +2372,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         6. SMOOTH SCROLL PROGRESS & INTERSECTION REVEALS
+         6. SMOOTH SCROLL PROGRESS
          ----------------------------------------------------------------------- */
       const scrollProgress = document.getElementById('scroll-progress');
       let scrollTicking = false;
@@ -2273,21 +2392,6 @@
         }
       }, { passive: true });
       updateScrollProgress();
-
-      const reveals = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && !prefersReducedMotion()) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
-        reveals.forEach((el) => io.observe(el));
-      } else {
-        reveals.forEach((el) => el.classList.add('visible'));
-      }
     })();
   </script>
 </body>
