@@ -1,318 +1,287 @@
-/* =========================================================================
-   SAMRIDDHA GANGULY — SITE-WIDE SEARCH, KEYBOARD SHORTCUTS & THEME IRIS
-   Drop into repository root as /site-extras.js alongside /search-index.json
-   ========================================================================= */
+/* ============================================================================
+   /site-extras.js
+   Site-wide Command Palette (Cmd/Ctrl + K), Keyboard Shortcuts &
+   Radial Iris Theme Controller (Light-first Moon Haze + Obsidian Dark)
+   ============================================================================ */
 (function () {
   'use strict';
 
-  const DEFAULT_INDEX = [
-    {
-      title: 'Home — Samriddha Ganguly',
-      url: '/',
-      section: 'Home',
-      summary: 'Quantum condensed matter physics, unconventional superconductivity, topology, and open quantum systems.',
-      tags: ['home', 'observatory', 'physics']
-    },
-    {
-      title: 'Research — Layered Superconductors & Topology',
-      url: '/research/',
-      section: 'Research',
-      summary: 'Misfit-layer heterostructures ((PbS)1.13TaS2), 4Hb-TaS2, Lawrence-Doniach models, topological magnons, and CEA Grenoble.',
-      tags: ['superconductivity', '4Hb-TaS2', 'PbS', 'CEA Grenoble', 'IISER Bhopal']
-    },
-    {
-      title: 'Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator',
-      url: '/publications/',
-      section: 'Publications',
-      summary: 'Journal of Physics: Condensed Matter, 38, 075801 (2026) — Focus Issue on Topological Physics.',
-      tags: ['2026', 'JPCM', 'magnon', 'chirality', 'decoherence', 'topology']
-    },
-    {
-      title: 'Pipeline Leak Identification Using Acoustic Sensing and Deep Learning',
-      url: '/publications/',
-      section: 'Publications',
-      summary: 'IEEE Sensors Letters, 10(1) (2025) — Acoustic sensing and deep learning for pipeline leak severity.',
-      tags: ['2025', 'IEEE', 'deep learning', 'acoustic']
-    },
-    {
-      title: 'Curriculum Vitae (CV)',
-      url: '/cv/',
-      section: 'CV',
-      summary: 'BS-MS Physics at IISER Bhopal, research internships, leadership roles, and experimental/computational skills.',
-      tags: ['cv', 'education', 'IISER Bhopal', 'skills']
-    },
-    {
-      title: 'Blog & Essays',
-      url: '/blog/',
-      section: 'Blog',
-      summary: 'Essays on condensed matter physics, Yoichiro Nambu and symmetry breaking, and quantum systems.',
-      tags: ['blog', 'nambu', 'condensed matter', 'essays']
-    },
-    {
-      title: 'Physics Resources & Library',
-      url: '/resources/',
-      section: 'Resources',
-      summary: 'Curated reference notes, guides, and study material for physics students.',
-      tags: ['resources', 'library', 'notes', 'physics']
-    },
-    {
-      title: 'open_board Seminar Series',
-      url: '/open_board/',
-      section: 'open_board',
-      summary: 'Peer-to-peer student knowledge-sharing platform and talk series at IISER Bhopal.',
-      tags: ['open_board', 'talks', 'seminars', 'IISER Bhopal']
-    },
-    {
-      title: 'Courses & Academic Record',
-      url: '/courses/',
-      section: 'Courses',
-      summary: 'Graduate and undergraduate coursework in physics and mathematics.',
-      tags: ['courses', 'quantum', 'statistical mechanics', 'field theory']
-    },
-    {
-      title: 'Simulations & Visualizers',
-      url: '/simulations.html',
-      section: 'Simulations',
-      summary: 'Interactive browser-based physics visualizers and models.',
-      tags: ['simulations', 'interactive', 'models']
-    },
-    {
-      title: 'Gallery',
-      url: '/gallery/',
-      section: 'Gallery',
-      summary: 'Photographs from research visits, conferences, and campus life.',
-      tags: ['gallery', 'photos', 'conferences']
-    },
-    {
-      title: 'Reading & Interests',
-      url: '/reading/',
-      section: 'Reading',
-      summary: 'Books on the shelf, literature, and personal curiosities.',
-      tags: ['reading', 'books', 'interests']
-    },
-    {
-      title: 'Contact & Correspondence',
-      url: '/contact/',
-      section: 'Contact',
-      summary: 'Academic email (samriddha22@iiserb.ac.in), Google Scholar, GitHub, and LinkedIn.',
-      tags: ['contact', 'email', 'scholar', 'github', 'linkedin']
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --------------------------------------------------------------------------
+     1. THEME CONTROLLER (LIGHT-FIRST DEFAULT)
+     -------------------------------------------------------------------------- */
+  function getStoredTheme() {
+    try {
+      return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      return 'light';
     }
+  }
+
+  function getActiveTheme() {
+    const attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'dark' || attr === 'light') return attr;
+    return getStoredTheme();
+  }
+
+  function applyThemeInternal(theme) {
+    const next = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    if (document.body) {
+      document.body.classList.toggle('light', next === 'light');
+    }
+    try {
+      localStorage.setItem('theme', next);
+    } catch (e) {}
+
+    window.dispatchEvent(new CustomEvent('site-theme-changed', {
+      detail: { theme: next }
+    }));
+  }
+
+  function toggleTheme(event) {
+    const current = getActiveTheme();
+    const next = current === 'dark' ? 'light' : 'dark';
+
+    let x = window.innerWidth * 0.5;
+    let y = window.innerHeight * 0.5;
+    if (event && typeof event.clientX === 'number' && typeof event.clientY === 'number' && (event.clientX !== 0 || event.clientY !== 0)) {
+      x = event.clientX;
+      y = event.clientY;
+    } else if (event && event.currentTarget && event.currentTarget.getBoundingClientRect) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      x = rect.left + rect.width * 0.5;
+      y = rect.top + rect.height * 0.5;
+    }
+
+    document.documentElement.style.setProperty('--sg-tx', `${x}px`);
+    document.documentElement.style.setProperty('--sg-ty', `${y}px`);
+
+    if (document.startViewTransition && !prefersReducedMotion()) {
+      document.startViewTransition(() => applyThemeInternal(next));
+    } else {
+      applyThemeInternal(next);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     2. SITE INDEX FOR COMMAND PALETTE
+     -------------------------------------------------------------------------- */
+  const SITE_ITEMS = [
+    { group: 'Pages', title: 'Start Here', sub: '3D Sculptural Landing Page', href: '/', keywords: 'landing intro start 3d' },
+    { group: 'Pages', title: 'Home', sub: 'Overview, bio, and recent updates', href: '/home/', keywords: 'index main profile' },
+    { group: 'Pages', title: 'Research', sub: 'Superconductivity, topology, and quantum matter', href: '/research/', keywords: 'thesis cea grenoble iiser bhopal physics' },
+    { group: 'Pages', title: 'Publications', sub: 'Journal articles and conference posters', href: '/research/#publications', keywords: 'papers ieee jpcm magnons' },
+    { group: 'Pages', title: 'About Me / CV', sub: 'Curriculum Vitae, education, and experience', href: '/cv/', keywords: 'resume academic background' },
+    { group: 'Pages', title: 'Blog', sub: 'Essays and technical notes', href: '/blog/', keywords: 'writing posts articles' },
+    { group: 'Pages', title: 'Resources', sub: 'Curated physics textbooks, reviews, and lecture notes', href: '/resources/', keywords: 'library books arxiv references' },
+    { group: 'Pages', title: 'open_board', sub: 'Peer-to-peer interdisciplinary talk series at IISERB', href: '/open_board/', keywords: 'talks lectures pedagogy entanglement' },
+    { group: 'Pages', title: 'Courses', sub: 'Completed physics and mathematics coursework', href: '/courses/', keywords: 'classes syllabus grades' },
+    { group: 'Pages', title: 'Gallery', sub: 'Visual archive of labs, travels, and life', href: '/gallery/', keywords: 'photos europe grenoble cern barcelona' },
+    { group: 'Pages', title: 'Interests', sub: 'Reading room and cinema archive', href: '/interests/', keywords: 'outside physics hobbies' },
+    { group: 'Pages', title: 'Reading Room', sub: 'Books for pleasure and academic reading stack', href: '/reading/', keywords: 'books papers bulgakov feynman' },
+    { group: 'Pages', title: 'Cinema Room', sub: 'Favourite films, director studies, and trivia', href: '/movies/', keywords: 'films letterboxd kubrick tarkovsky wong kar-wai' },
+    { group: 'Pages', title: 'Contact', sub: 'Correspondence and academic links', href: '/contact/', keywords: 'email social reach out' },
+    { group: 'Actions', title: 'Toggle Light / Dark Theme', sub: 'Switch between Moon Haze and Obsidian (Shift+T)', action: 'theme', keywords: 'mode appearance color dark light' },
+    { group: 'Actions', title: 'GitHub Profile', sub: 'github.com/samriddhaganguly', href: 'https://github.com/samriddhaganguly', external: true, keywords: 'code repositories' },
+    { group: 'Actions', title: 'Letterboxd', sub: 'boxd.it/3eINx', href: 'https://boxd.it/3eINx', external: true, keywords: 'movies diary' }
   ];
 
-  const CHORD_ROUTES = {
-    h: '/',
-    r: '/research/',
-    p: '/publications/',
-    c: '/cv/',
-    b: '/blog/',
-    l: '/resources/',
-    o: '/contact/'
-  };
-
-  const SHORTCUT_LIST = [
-    { keys: ['/', '⌘K'], desc: 'Open site search' },
-    { keys: ['T'], desc: 'Toggle dark / light theme' },
-    { keys: ['G', 'then', 'R'], desc: 'Go to Research' },
-    { keys: ['G', 'then', 'P'], desc: 'Go to Publications' },
-    { keys: ['G', 'then', 'C'], desc: 'Go to CV' },
-    { keys: ['G', 'then', 'B'], desc: 'Go to Blog' },
-    { keys: ['G', 'then', 'H'], desc: 'Go to Home' },
-    { keys: ['?'], desc: 'Show or hide shortcuts' },
-    { keys: ['Esc'], desc: 'Close overlay or panel' }
-  ];
-
-  /* -----------------------------------------------------------------------
-     1. INJECT STYLES FOR SEARCH MODAL, SHORTCUTS & RADIAL THEME IRIS
-     ----------------------------------------------------------------------- */
+  /* --------------------------------------------------------------------------
+     3. INJECT SCOPED STYLES FOR COMMAND PALETTE
+     -------------------------------------------------------------------------- */
   function injectStyles() {
-    if (document.getElementById('sg-extras-style')) return;
+    if (document.getElementById('sg-extras-styles')) return;
     const style = document.createElement('style');
-    style.id = 'sg-extras-style';
+    style.id = 'sg-extras-styles';
     style.textContent = `
-      /* Radial iris transition when View Transitions API is supported */
-      ::view-transition-old(root),
-      ::view-transition-new(root) {
-        animation: none;
-        mix-blend-mode: normal;
-      }
-      ::view-transition-new(root) {
-        animation: sgThemeIris 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      }
-      @keyframes sgThemeIris {
-        from { clip-path: circle(0px at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
-        to { clip-path: circle(150vmax at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
-      }
+      .sg-cmd-backdrop {
+        --sg-bg: rgba(41, 51, 47, 0.96);
+        --sg-well: rgba(32, 39, 37, 0.88);
+        --sg-hover: rgba(52, 65, 59, 0.55);
+        --sg-ink: #D8D0BF;
+        --sg-muted: #929D96;
+        --sg-dim: #B0AAA0;
+        --sg-accent: #9BB9A9;
+        --sg-brass: #C2A878;
+        --sg-border: rgba(83, 103, 94, 0.52);
+        --sg-rule: rgba(119, 107, 84, 0.3);
+        --sg-shadow: 0 28px 72px -18px rgba(8, 10, 9, 0.85), inset 0 1px 0 rgba(216, 208, 191, 0.14);
 
-      /* Fallback sweep overlay for browsers without View Transitions */
-      #sg-theme-fallback {
-        position: fixed;
-        inset: 0;
-        z-index: 9998;
-        pointer-events: none;
-        opacity: 0;
-        background: radial-gradient(circle at var(--sg-tx, 50%) var(--sg-ty, 50%), rgba(122, 162, 247, 0.14), transparent 65%);
-        transition: opacity 0.38s ease;
-      }
-      #sg-theme-fallback.is-animating {
-        opacity: 1;
-      }
-
-      /* Modal Backdrop */
-      .sg-modal-backdrop {
         position: fixed;
         inset: 0;
         z-index: 2000;
-        display: none;
+        display: flex;
         align-items: flex-start;
         justify-content: center;
-        padding: clamp(4.5rem, 10vh, 7rem) 1rem 1.5rem;
-        background: rgba(5, 8, 15, 0.62);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-      }
-      .sg-modal-backdrop.is-open {
-        display: flex;
+        padding: clamp(3.5rem, 12vh, 7.5rem) 16px 24px;
+        background: rgba(14, 17, 16, 0.62);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
       }
 
-      .sg-modal-box {
+      [data-theme="light"] .sg-cmd-backdrop {
+        --sg-bg: rgba(242, 235, 226, 0.96);
+        --sg-well: rgba(226, 216, 204, 0.86);
+        --sg-hover: rgba(58, 64, 78, 0.08);
+        --sg-ink: #232636;
+        --sg-muted: #3a404e;
+        --sg-dim: #656875;
+        --sg-accent: #3a404e;
+        --sg-brass: #232636;
+        --sg-border: rgba(35, 38, 54, 0.22);
+        --sg-rule: rgba(35, 38, 54, 0.14);
+        --sg-shadow: 0 26px 64px -16px rgba(35, 38, 54, 0.3), inset 0 1px 0 rgba(250, 246, 240, 0.92);
+        background: rgba(35, 38, 54, 0.34);
+      }
+
+      .sg-cmd-backdrop.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .sg-cmd-dialog {
         width: 100%;
         max-width: 560px;
-        max-height: 76dvh;
-        display: flex;
-        flex-direction: column;
+        border-radius: 8px;
+        background: var(--sg-bg);
+        border: 1px solid var(--sg-border);
+        box-shadow: var(--sg-shadow);
         overflow: hidden;
-        border-radius: 14px;
-        background: var(--bg2, #10151f);
-        color: var(--text, #eceff4);
-        border: 1px solid var(--border, rgba(122, 162, 247, 0.24));
-        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-        font-family: var(--sans, 'DM Sans', sans-serif);
+        transform: translateY(10px) scale(0.985);
+        transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--sg-ink);
       }
 
-      .sg-search-head {
+      .sg-cmd-backdrop.open .sg-cmd-dialog {
+        transform: translateY(0) scale(1);
+      }
+
+      .sg-cmd-head {
         display: flex;
         align-items: center;
-        gap: 0.65rem;
-        padding: 0.85rem 1rem;
-        border-bottom: 1px solid var(--border, rgba(122, 162, 247, 0.18));
+        gap: 10px;
+        padding: 13px 16px;
+        border-bottom: 1px solid var(--sg-rule);
       }
 
-      .sg-search-input {
+      .sg-cmd-input {
         flex: 1;
         min-width: 0;
         background: transparent;
-        border: none;
+        border: 0;
         outline: none;
-        color: var(--text, #eceff4);
-        font-family: var(--sans, 'DM Sans', sans-serif);
-        font-size: 0.95rem;
-      }
-      .sg-search-input::placeholder {
-        color: var(--text-dim, #6b7688);
+        color: var(--sg-ink);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 14.5px;
       }
 
-      .sg-kbd {
-        font-family: var(--mono, 'DM Mono', monospace);
-        font-size: 0.65rem;
-        letter-spacing: 0.06em;
-        padding: 0.18rem 0.45rem;
-        border-radius: 5px;
-        border: 1px solid var(--border, rgba(122, 162, 247, 0.24));
-        color: var(--text-muted, #9aa5b6);
-        background: rgba(122, 162, 247, 0.06);
+      .sg-cmd-input::placeholder {
+        color: var(--sg-dim);
       }
 
-      .sg-results {
-        overflow-y: auto;
-        padding: 0.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.3rem;
-      }
-
-      .sg-result-item {
-        display: flex;
-        flex-direction: column;
-        gap: 0.15rem;
-        padding: 0.65rem 0.8rem;
-        border-radius: 9px;
-        text-decoration: none;
-        color: inherit;
-        border: 1px solid transparent;
-        transition: background-color 0.15s ease, border-color 0.15s ease;
-      }
-      .sg-result-item:hover,
-      .sg-result-item.is-selected {
-        background: rgba(122, 162, 247, 0.12);
-        border-color: var(--border, rgba(122, 162, 247, 0.35));
-      }
-
-      .sg-result-meta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-        font-family: var(--mono, 'DM Mono', monospace);
-        font-size: 0.62rem;
+      .sg-cmd-kbd {
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-size: 9.5px;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--accent, #7aa2f7);
+        color: var(--sg-dim);
+        border: 1px solid var(--sg-rule);
+        border-radius: 4px;
+        padding: 2px 6px;
+        flex-shrink: 0;
       }
 
-      .sg-result-title {
-        font-weight: 500;
-        font-size: 0.9rem;
-        color: var(--text, #eceff4);
+      .sg-cmd-list {
+        max-height: min(56vh, 380px);
+        overflow-y: auto;
+        padding: 6px 0;
       }
 
-      .sg-result-summary {
-        font-size: 0.78rem;
-        color: var(--text-muted, #9aa5b6);
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+      .sg-cmd-group {
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-size: 9px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--sg-accent);
+        padding: 10px 16px 5px;
       }
 
-      .sg-shortcut-row {
+      .sg-cmd-item {
+        width: 100%;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
-        padding: 0.55rem 0.25rem;
-        border-bottom: 1px solid var(--border, rgba(122, 162, 247, 0.12));
-        font-size: 0.84rem;
+        gap: 12px;
+        padding: 10px 16px;
+        background: transparent;
+        border: 0;
+        border-left: 2px solid transparent;
+        text-align: left;
+        cursor: pointer;
+        color: var(--sg-ink);
+        transition: background-color 0.14s ease, border-color 0.14s ease;
       }
-      .sg-shortcut-row:last-child { border-bottom: none; }
 
-      .sg-toast {
-        position: fixed;
-        bottom: 1.25rem;
-        left: 50%;
-        transform: translateX(-50%) translateY(12px);
-        z-index: 2100;
-        padding: 0.45rem 0.9rem;
-        border-radius: 9999px;
-        font-family: var(--mono, 'DM Mono', monospace);
-        font-size: 0.68rem;
-        letter-spacing: 0.1em;
-        color: var(--text, #eceff4);
-        background: var(--bg2, #10151f);
-        border: 1px solid var(--border, rgba(122, 162, 247, 0.3));
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.2s ease, transform 0.22s ease;
+      .sg-cmd-item.is-selected,
+      .sg-cmd-item:hover {
+        background: var(--sg-hover);
+        border-left-color: var(--sg-brass);
       }
-      .sg-toast.is-visible {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
+
+      .sg-cmd-title {
+        font-family: 'Neue Montreal', 'Inter', sans-serif;
+        font-size: 14.5px;
+        font-weight: 500;
+        line-height: 1.25;
+        color: var(--sg-ink);
+      }
+
+      .sg-cmd-sub {
+        font-size: 12px;
+        color: var(--sg-muted);
+        margin-top: 2px;
+      }
+
+      .sg-cmd-arrow {
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-size: 11px;
+        color: var(--sg-accent);
+        flex-shrink: 0;
+      }
+
+      .sg-cmd-empty {
+        padding: 28px 16px;
+        text-align: center;
+        font-size: 13.5px;
+        color: var(--sg-muted);
+      }
+
+      .sg-cmd-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 16px;
+        border-top: 1px solid var(--sg-rule);
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--sg-dim);
       }
 
       @media (prefers-reduced-motion: reduce) {
-        ::view-transition-old(root),
-        ::view-transition-new(root),
-        #sg-theme-fallback {
-          animation: none !important;
+        .sg-cmd-backdrop,
+        .sg-cmd-dialog {
           transition: none !important;
         }
       }
@@ -320,328 +289,203 @@
     document.head.appendChild(style);
   }
 
-  /* -----------------------------------------------------------------------
-     2. BUILD MODALS & TOAST ELEMENT
-     ----------------------------------------------------------------------- */
-  let searchBackdrop, searchInput, resultsContainer, shortcutsBackdrop, toastEl;
-  let searchIndex = DEFAULT_INDEX.slice();
+  /* --------------------------------------------------------------------------
+     4. COMMAND PALETTE UI & LOGIC
+     -------------------------------------------------------------------------- */
+  let backdropEl = null;
+  let inputEl = null;
+  let listEl = null;
   let filteredItems = [];
-  let selectedIdx = 0;
+  let selectedIndex = 0;
 
-  function showToast(message) {
-    if (!toastEl) return;
-    toastEl.textContent = message;
-    toastEl.classList.add('is-visible');
-    clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(() => toastEl.classList.remove('is-visible'), 1500);
-  }
+  function ensurePaletteDOM() {
+    if (backdropEl) return;
+    injectStyles();
 
-  async function loadSearchIndex() {
-    try {
-      const res = await fetch('/search-index.json', { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          searchIndex = data;
+    backdropEl = document.createElement('div');
+    backdropEl.className = 'sg-cmd-backdrop';
+    backdropEl.setAttribute('role', 'dialog');
+    backdropEl.setAttribute('aria-modal', 'true');
+    backdropEl.setAttribute('aria-label', 'Site Command Palette');
+
+    backdropEl.innerHTML = `
+      <div class="sg-cmd-dialog">
+        <div class="sg-cmd-head">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.65;flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="sg-cmd-input" placeholder="Jump to a page or run an action..." autocomplete="off" spellcheck="false" aria-label="Search site pages and actions" />
+          <span class="sg-cmd-kbd">ESC</span>
+        </div>
+        <div class="sg-cmd-list"></div>
+        <div class="sg-cmd-foot">
+          <span>&uarr;&darr; Navigate &middot; Enter Open</span>
+          <span>Shift+T Theme</span>
+        </div>
+      </div>
+    `;
+
+    inputEl = backdropEl.querySelector('.sg-cmd-input');
+    listEl = backdropEl.querySelector('.sg-cmd-list');
+
+    backdropEl.addEventListener('click', (e) => {
+      if (e.target === backdropEl) closeSearch();
+    });
+
+    inputEl.addEventListener('input', () => {
+      selectedIndex = 0;
+      renderResults(inputEl.value);
+    });
+
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (filteredItems.length) {
+          selectedIndex = (selectedIndex + 1) % filteredItems.length;
+          updateSelection();
         }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (filteredItems.length) {
+          selectedIndex = (selectedIndex - 1 + filteredItems.length) % filteredItems.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (filteredItems[selectedIndex]) {
+          executeItem(filteredItems[selectedIndex]);
+        }
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeSearch();
       }
-    } catch (_) {
-      // Keep built-in fallback index when running offline or over file://
-    }
+    });
+
+    document.body.appendChild(backdropEl);
   }
 
-  function scoreAndFilter(query) {
-    const q = query.trim().toLowerCase();
-    if (!q) return searchIndex.slice(0, 8);
-    const terms = q.split(/\s+/).filter(Boolean);
-    return searchIndex
-      .map(item => {
-        const hayTitle = (item.title || '').toLowerCase();
-        const haySection = (item.section || '').toLowerCase();
-        const haySummary = (item.summary || '').toLowerCase();
-        const hayTags = (item.tags || []).join(' ').toLowerCase();
-        const combined = `${hayTitle} ${haySection} ${haySummary} ${hayTags}`;
+  function renderResults(query) {
+    const q = (query || '').trim().toLowerCase();
+    filteredItems = SITE_ITEMS.filter((item) => {
+      if (!q) return true;
+      const hay = `${item.title} ${item.sub} ${item.keywords || ''}`.toLowerCase();
+      return hay.includes(q);
+    });
 
-        const matchesAll = terms.every(t => combined.includes(t));
-        if (!matchesAll) return null;
-
-        let score = 0;
-        terms.forEach(t => {
-          if (hayTitle.includes(t)) score += 6;
-          if (haySection.includes(t)) score += 4;
-          if (hayTags.includes(t)) score += 3;
-          if (haySummary.includes(t)) score += 1;
-        });
-        return { item, score };
-      })
-      .filter(Boolean)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 10)
-      .map(x => x.item);
-  }
-
-  function renderResults() {
-    filteredItems = scoreAndFilter(searchInput.value);
-    selectedIdx = 0;
-
-    if (!filteredItems.length) {
-      resultsContainer.innerHTML = `
-        <div class="p-4 text-center text-sm" style="color: var(--text-dim, #6b7688);">
-          No matching pages, papers, or notes found.
-        </div>`;
+    if (filteredItems.length === 0) {
+      listEl.innerHTML = `<div class="sg-cmd-empty">No matching pages or actions.</div>`;
       return;
     }
 
-    resultsContainer.innerHTML = filteredItems
-      .map((item, idx) => `
-        <a href="${item.url}" class="sg-result-item ${idx === 0 ? 'is-selected' : ''}" data-idx="${idx}">
-          <div class="sg-result-meta">
-            <span>${item.section || 'Page'}</span>
-            <span>${item.url}</span>
+    let html = '';
+    let lastGroup = '';
+    filteredItems.forEach((item, idx) => {
+      if (item.group !== lastGroup) {
+        lastGroup = item.group;
+        html += `<div class="sg-cmd-group">${item.group}</div>`;
+      }
+      const arrow = item.external ? '&nearr;' : (item.action ? '&#8635;' : '&rarr;');
+      html += `
+        <button type="button" class="sg-cmd-item${idx === selectedIndex ? ' is-selected' : ''}" data-idx="${idx}">
+          <div>
+            <div class="sg-cmd-title">${item.title}</div>
+            <div class="sg-cmd-sub">${item.sub}</div>
           </div>
-          <div class="sg-result-title">${escapeHtml(item.title)}</div>
-          <div class="sg-result-summary">${escapeHtml(item.summary || '')}</div>
-        </a>
-      `)
-      .join('');
-  }
+          <span class="sg-cmd-arrow" aria-hidden="true">${arrow}</span>
+        </button>
+      `;
+    });
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+    listEl.innerHTML = html;
 
-  function setActiveResult(newIdx) {
-    if (!filteredItems.length) return;
-    selectedIdx = (newIdx + filteredItems.length) % filteredItems.length;
-    const nodes = resultsContainer.querySelectorAll('.sg-result-item');
-    nodes.forEach((n, i) => {
-      const active = i === selectedIdx;
-      n.classList.toggle('is-selected', active);
-      if (active) n.scrollIntoView({ block: 'nearest' });
+    listEl.querySelectorAll('.sg-cmd-item').forEach((btn) => {
+      btn.addEventListener('mouseenter', () => {
+        selectedIndex = parseInt(btn.dataset.idx, 10);
+        updateSelection(false);
+      });
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.idx, 10);
+        if (filteredItems[idx]) executeItem(filteredItems[idx]);
+      });
     });
   }
 
-  function openSearchModal() {
-    closeAllOverlays();
-    searchBackdrop.classList.add('is-open');
-    renderResults();
-    requestAnimationFrame(() => {
-      searchInput.focus();
-      searchInput.select();
-    });
-  }
-
-  function toggleShortcutsModal() {
-    const willOpen = !shortcutsBackdrop.classList.contains('is-open');
-    closeAllOverlays();
-    if (willOpen) shortcutsBackdrop.classList.add('is-open');
-  }
-
-  function closeAllOverlays() {
-    if (searchBackdrop) searchBackdrop.classList.remove('is-open');
-    if (shortcutsBackdrop) shortcutsBackdrop.classList.remove('is-open');
-  }
-
-  function buildUI() {
-    const fallback = document.createElement('div');
-    fallback.id = 'sg-theme-fallback';
-    document.body.appendChild(fallback);
-
-    searchBackdrop = document.createElement('div');
-    searchBackdrop.className = 'sg-modal-backdrop';
-    searchBackdrop.setAttribute('role', 'dialog');
-    searchBackdrop.setAttribute('aria-modal', 'true');
-    searchBackdrop.setAttribute('aria-label', 'Search website');
-    searchBackdrop.innerHTML = `
-      <div class="sg-modal-box">
-        <div class="sg-search-head">
-          <span class="sg-kbd">/</span>
-          <input id="sg-search-input" class="sg-search-input" type="search" placeholder="Search research, papers, open_board, courses, blog..." autocomplete="off" />
-          <button id="sg-search-close" type="button" class="sg-kbd" style="cursor:pointer;">ESC</button>
-        </div>
-        <div id="sg-search-results" class="sg-results"></div>
-      </div>
-    `;
-    document.body.appendChild(searchBackdrop);
-
-    searchInput = document.getElementById('sg-search-input');
-    resultsContainer = document.getElementById('sg-search-results');
-
-    searchInput.addEventListener('input', renderResults);
-    searchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        setActiveResult(selectedIdx + 1);
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        setActiveResult(selectedIdx - 1);
-      } else if (e.key === 'Enter' && filteredItems[selectedIdx]) {
-        e.preventDefault();
-        window.location.href = filteredItems[selectedIdx].url;
+  function updateSelection(scrollIntoView = true) {
+    const btns = listEl.querySelectorAll('.sg-cmd-item');
+    btns.forEach((b, i) => {
+      const active = i === selectedIndex;
+      b.classList.toggle('is-selected', active);
+      if (active && scrollIntoView) {
+        b.scrollIntoView({ block: 'nearest' });
       }
     });
-
-    document.getElementById('sg-search-close').addEventListener('click', closeAllOverlays);
-    searchBackdrop.addEventListener('click', (e) => {
-      if (e.target === searchBackdrop) closeAllOverlays();
-    });
-
-    shortcutsBackdrop = document.createElement('div');
-    shortcutsBackdrop.className = 'sg-modal-backdrop';
-    shortcutsBackdrop.setAttribute('role', 'dialog');
-    shortcutsBackdrop.setAttribute('aria-modal', 'true');
-    shortcutsBackdrop.setAttribute('aria-label', 'Keyboard shortcuts');
-    shortcutsBackdrop.innerHTML = `
-      <div class="sg-modal-box" style="max-width:440px;">
-        <div class="sg-search-head" style="justify-content:space-between;">
-          <span style="font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent,#7aa2f7);font-family:var(--mono,'DM Mono',monospace);">
-            Keyboard Shortcuts
-          </span>
-          <button id="sg-shortcuts-close" type="button" class="sg-kbd" style="cursor:pointer;">ESC</button>
-        </div>
-        <div class="sg-results">
-          ${SHORTCUT_LIST.map(row => `
-            <div class="sg-shortcut-row">
-              <span style="color:var(--text-muted,#9aa5b6);">${row.desc}</span>
-              <span style="display:inline-flex;align-items:center;gap:0.25rem;">
-                ${row.keys.map(k => k === 'then'
-                  ? `<span style="font-size:0.7rem;color:var(--text-dim,#6b7688);">then</span>`
-                  : `<kbd class="sg-kbd">${k}</kbd>`
-                ).join('')}
-              </span>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    `;
-    document.body.appendChild(shortcutsBackdrop);
-
-    document.getElementById('sg-shortcuts-close').addEventListener('click', closeAllOverlays);
-    shortcutsBackdrop.addEventListener('click', (e) => {
-      if (e.target === shortcutsBackdrop) closeAllOverlays();
-    });
-
-    toastEl = document.createElement('div');
-    toastEl.className = 'sg-toast';
-    document.body.appendChild(toastEl);
   }
 
-  /* -----------------------------------------------------------------------
-     3. RADIAL THEME TRANSITION CONTROLLER
-     ----------------------------------------------------------------------- */
-  function applyThemeState(nextTheme) {
-    document.body.classList.toggle('light', nextTheme === 'light');
-    document.documentElement.setAttribute('data-theme', nextTheme);
-    localStorage.setItem('theme', nextTheme);
-
-    const legacyToggleBtn = document.getElementById('themeBtn');
-    if (legacyToggleBtn) {
-      legacyToggleBtn.textContent = nextTheme === 'light' ? 'DARK' : 'LIGHT';
+  function executeItem(item) {
+    closeSearch();
+    if (item.action === 'theme') {
+      toggleTheme();
+      return;
     }
-
-    window.dispatchEvent(new CustomEvent('site-theme-changed', { detail: { theme: nextTheme } }));
-  }
-
-  window.SGExtras = {
-    openSearch: openSearchModal,
-    openShortcuts: toggleShortcutsModal,
-    toggleTheme: function (event) {
-      const isLight = document.body.classList.contains('light') ||
-                      document.documentElement.getAttribute('data-theme') === 'light';
-      const nextTheme = isLight ? 'dark' : 'light';
-
-      const x = (event && typeof event.clientX === 'number' && event.clientX > 0) ? `${event.clientX}px` : '50%';
-      const y = (event && typeof event.clientY === 'number' && event.clientY > 0) ? `${event.clientY}px` : '50%';
-      document.documentElement.style.setProperty('--sg-tx', x);
-      document.documentElement.style.setProperty('--sg-ty', y);
-
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (document.startViewTransition && !reduced) {
-        document.startViewTransition(() => applyThemeState(nextTheme));
+    if (item.href) {
+      if (item.external) {
+        window.open(item.href, '_blank', 'noopener,noreferrer');
       } else {
-        applyThemeState(nextTheme);
-        const fb = document.getElementById('sg-theme-fallback');
-        if (fb && !reduced) {
-          fb.classList.add('is-animating');
-          setTimeout(() => fb.classList.remove('is-animating'), 420);
-        }
+        window.location.href = item.href;
       }
-      showToast(`THEME: ${nextTheme.toUpperCase()}`);
     }
+  }
+
+  function openSearch() {
+    ensurePaletteDOM();
+    selectedIndex = 0;
+    inputEl.value = '';
+    renderResults('');
+    backdropEl.classList.add('open');
+    requestAnimationFrame(() => inputEl.focus());
+  }
+
+  function closeSearch() {
+    if (!backdropEl) return;
+    backdropEl.classList.remove('open');
+  }
+
+  function isSearchOpen() {
+    return !!(backdropEl && backdropEl.classList.contains('open'));
+  }
+
+  /* --------------------------------------------------------------------------
+     5. GLOBAL KEYBOARD SHORTCUTS
+     -------------------------------------------------------------------------- */
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || (document.activeElement && document.activeElement.isContentEditable);
+
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (isSearchOpen()) closeSearch();
+      else openSearch();
+      return;
+    }
+
+    if (e.key === 'Escape' && isSearchOpen()) {
+      e.preventDefault();
+      closeSearch();
+      return;
+    }
+
+    if (!isTyping && e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 't') {
+      e.preventDefault();
+      toggleTheme();
+    }
+  });
+
+  /* --------------------------------------------------------------------------
+     6. PUBLIC API
+     -------------------------------------------------------------------------- */
+  window.SGExtras = {
+    getTheme: getActiveTheme,
+    setTheme: applyThemeInternal,
+    toggleTheme,
+    openSearch,
+    closeSearch
   };
-
-  /* -----------------------------------------------------------------------
-     4. GLOBAL KEYBOARD SHORTCUTS
-     ----------------------------------------------------------------------- */
-  let awaitingChord = false;
-  let chordTimeout = null;
-
-  function bindGlobalShortcuts() {
-    document.addEventListener('keydown', (e) => {
-      const active = document.activeElement;
-      const tag = active ? active.tagName : '';
-      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' ||
-                       Boolean(active && active.isContentEditable);
-
-      if (e.key === 'Escape') {
-        if (
-          (searchBackdrop && searchBackdrop.classList.contains('is-open')) ||
-          (shortcutsBackdrop && shortcutsBackdrop.classList.contains('is-open'))
-        ) {
-          e.stopImmediatePropagation();
-          closeAllOverlays();
-        }
-        return;
-      }
-
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        openSearchModal();
-        return;
-      }
-
-      if (isTyping || e.metaKey || e.ctrlKey || e.altKey) return;
-
-      const key = e.key.toLowerCase();
-
-      if (e.key === '/') {
-        e.preventDefault();
-        openSearchModal();
-      } else if (e.key === '?') {
-        e.preventDefault();
-        toggleShortcutsModal();
-      } else if (key === 't') {
-        e.preventDefault();
-        window.SGExtras.toggleTheme(e);
-      } else if (key === 'g') {
-        awaitingChord = true;
-        clearTimeout(chordTimeout);
-        showToast('GO TO: R RESEARCH · P PUBS · C CV · B BLOG · H HOME');
-        chordTimeout = setTimeout(() => { awaitingChord = false; }, 1100);
-      } else if (awaitingChord) {
-        awaitingChord = false;
-        clearTimeout(chordTimeout);
-        if (CHORD_ROUTES[key]) {
-          window.location.href = CHORD_ROUTES[key];
-        }
-      }
-    }, true);
-  }
-
-  function init() {
-    injectStyles();
-    buildUI();
-    bindGlobalShortcuts();
-    loadSearchIndex();
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
 })();
