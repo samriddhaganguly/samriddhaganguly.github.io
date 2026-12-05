@@ -1,0 +1,63 @@
+name: Update Sitemap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+
+permissions:
+  contents: write
+
+jobs:
+  build-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate sitemap.xml
+        run: |
+          python3 - << 'EOF'
+          import os, subprocess
+
+          BASE_URL = "https://samriddhaganguly.github.io"
+          EXCLUDE_DIRS = {".git", ".github", "assets", "node_modules"}
+
+          urls = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in EXCLUDE_DIRS]
+              for f in files:
+                  if f != "index.html":
+                      continue
+                  rel_dir = os.path.relpath(root, ".")
+                  path = "/" if rel_dir == "." else f"/{rel_dir.replace(os.sep, '/')}/"
+                  filepath = os.path.join(root, f)
+                  lastmod = subprocess.check_output(
+                      ["git", "log", "-1", "--format=%cs", filepath], text=True
+                  ).strip() or "2026-12-05"
+                  priority = "1.0" if path == "/" else "0.8"
+                  urls.append((path, lastmod, priority))
+
+          urls.sort(key=lambda x: x[0])
+
+          with open("sitemap.xml", "w", encoding="utf-8") as out:
+              out.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+              out.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+              for path, lastmod, priority in urls:
+                  out.write("  <url>\n")
+                  out.write(f"    <loc>{BASE_URL}{path}</loc>\n")
+                  out.write(f"    <lastmod>{lastmod}</lastmod>\n")
+                  out.write(f"    <priority>{priority}</priority>\n")
+                  out.write("  </url>\n")
+              out.write("</urlset>\n")
+          EOF
+
+      - name: Commit updated sitemap.xml
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git diff --cached --quiet || git commit -m "chore: update sitemap.xml"
+          git push
