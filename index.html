@@ -22,10 +22,10 @@
     })();
   </script>
 
-  <!-- Archival Scientific Typography: Cormorant Garamond, STIX Two Text, IM Fell English, IBM Plex Mono -->
+  <!-- Formal Physics Literature Typography (STIX Two Text + IBM Plex Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=IM+Fell+English:ital@0;1&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -38,156 +38,149 @@
 
   <style>
     /* =========================================================================
-       THE FORGOTTEN SCIENTIFIC ARCHIVE
-       Dark Mode  : #171513, #29221C, #493528, #69503B, #B69A67, #E4D6BA
-       Light Mode : #E8DCC2, #F1E8D5, #D8C6A3, #A18460, #554536, #30271F
+       MOON HAZE PALETTE (--gradient-moon-haze)
+       Stops: #3A404E (0%), #A19D9B (25%), #E2D6C7 (50%), #747683 (75%), #232636 (100%)
+       Effect: Film Grain (5% lightness)
+       Dark Mode  = Midnight Slate (#232636) & Luminous Moonlit Ivory (#E2D6C7)
+       Light Mode = Moonlit Parchment (#E2D6C7) & Deep Slate Ink (#232636)
        ========================================================================= */
     :root {
-      --bg: #171513;
-      --bg-intermediary: #171513;
-      --bg-intermediary-glow: rgba(105, 80, 59, 0.24);
-      --intermediary-ink: #e4d6ba;
-      --intermediary-sub: rgba(228, 214, 186, 0.72);
-      --intermediary-track: rgba(182, 154, 103, 0.18);
-      --intermediary-bar: #b69a67;
-      --intermediary-rule: rgba(182, 154, 103, 0.24);
+      --gradient-moon-haze: linear-gradient(180deg, #3a404e 0%, #a19d9b 25%, #e2d6c7 50%, #747683 75%, #232636 100%);
+      --bg: #232636;
+      --bg-intermediary: #1b1e2b;
+      --bg-intermediary-glow: rgba(116, 118, 131, 0.22);
+      --intermediary-ink: #e2d6c7;
+      --intermediary-sub: rgba(226, 214, 199, 0.72);
+      --intermediary-track: rgba(226, 214, 199, 0.14);
+      --intermediary-bar: #e2d6c7;
+      --intermediary-rule: rgba(226, 214, 199, 0.14);
 
-      /* Vintage Brass Optical Console (Muted Oxblood & Amber) */
-      --hal-bezel: #b69a67;
-      --hal-ring: #69503b;
-      --hal-core: #9e3f2d;
-      --hal-core-bright: #e4c298;
-      --hal-glow: rgba(158, 63, 45, 0.42);
-      --hal-panel-bg: rgba(31, 25, 20, 0.94);
-      --hal-panel-border: rgba(182, 154, 103, 0.34);
+      --hal-bezel: #a19d9b;
+      --hal-ring: #747683;
+      --hal-core: #ff2b1f;
+      --hal-core-bright: #ffe1cc;
+      --hal-glow: rgba(255, 43, 31, 0.56);
+      --hal-panel-bg: rgba(27, 30, 43, 0.9);
+      --hal-panel-border: rgba(226, 214, 199, 0.22);
 
-      /* Folio Paper, Worn Leather & Oxidised Brass Surfaces */
-      --bg-surface: rgba(41, 34, 28, 0.9);
-      --bg-surface-strong: rgba(35, 29, 24, 0.96);
-      --bg-leather: linear-gradient(180deg, rgba(48, 37, 29, 0.95) 0%, rgba(32, 25, 20, 0.97) 100%);
-      --bg-well: rgba(28, 23, 19, 0.9);
-      --bg-well-hover: rgba(73, 53, 40, 0.78);
-      --bg-well-active: rgba(105, 80, 59, 0.46);
-      --bg-card: rgba(48, 38, 30, 0.58);
-      --blur-tint: rgba(23, 21, 19, 0.68);
+      --bg-surface: rgba(35, 38, 54, 0.8);
+      --bg-surface-strong: rgba(29, 32, 46, 0.92);
+      --bg-well: rgba(26, 29, 42, 0.84);
+      --bg-well-hover: rgba(58, 64, 78, 0.82);
+      --bg-well-active: rgba(116, 118, 131, 0.36);
+      --bg-card: rgba(58, 64, 78, 0.42);
+      --blur-tint: rgba(27, 30, 43, 0.64);
 
-      --accent: #b69a67;
-      --accent-vivid: #e4d6ba;
-      --accent-ice: #e4d6ba;
-      --accent-rgb: 182, 154, 103;
-      --accent-ice-rgb: 228, 214, 186;
-      --accent2: #9b8468;
+      --accent: #e2d6c7;
+      --accent-vivid: #e2d6c7;
+      --accent-ice: #f3ebe0;
+      --accent-rgb: 226, 214, 199;
+      --accent-ice-rgb: 243, 235, 224;
+      --accent2: #a19d9b;
 
-      --text: #e4d6ba;
-      --text-muted: #c2b296;
-      --text-dim: #8c7a62;
+      --text: #f3ede5;
+      --text-muted: #c8c3bd;
+      --text-dim: #92939e;
 
-      --border: rgba(182, 154, 103, 0.3);
-      --border-hover: rgba(182, 154, 103, 0.68);
-      --border-subtle: rgba(182, 154, 103, 0.16);
-      --rule-double: rgba(182, 154, 103, 0.22);
+      --border: rgba(226, 214, 199, 0.2);
+      --border-hover: rgba(226, 214, 199, 0.64);
+      --border-subtle: rgba(226, 214, 199, 0.11);
 
       --well-shadow:
-        inset 0 2px 5px rgba(12, 10, 8, 0.86),
-        inset 0 1px 1px rgba(12, 10, 8, 0.92),
-        inset 0 -1px 0 rgba(182, 154, 103, 0.14),
-        0 1px 0 rgba(228, 214, 186, 0.05);
+        inset 0 2px 5px rgba(15, 17, 26, 0.88),
+        inset 0 1px 1px rgba(15, 17, 26, 0.94),
+        inset 0 -1px 0 rgba(226, 214, 199, 0.14),
+        0 1px 0 rgba(226, 214, 199, 0.06);
       --well-shadow-hover:
-        inset 0 2px 5px rgba(12, 10, 8, 0.76),
-        inset 0 -1px 0 rgba(182, 154, 103, 0.3),
-        0 0 0 1px rgba(182, 154, 103, 0.24),
-        0 8px 20px -10px rgba(12, 10, 8, 0.75);
+        inset 0 2px 6px rgba(15, 17, 26, 0.82),
+        inset 0 -1px 0 rgba(226, 214, 199, 0.26),
+        0 0 0 1px rgba(226, 214, 199, 0.24),
+        0 6px 18px -8px rgba(35, 38, 54, 0.6);
       --well-shadow-active:
-        inset 0 3px 7px rgba(12, 10, 8, 0.92),
-        inset 0 0 0 1px rgba(182, 154, 103, 0.42),
-        0 1px 0 rgba(228, 214, 186, 0.1);
+        inset 0 3px 8px rgba(15, 17, 26, 0.92),
+        inset 0 0 0 1px rgba(226, 214, 199, 0.38),
+        0 1px 0 rgba(226, 214, 199, 0.12);
       --dock-shadow:
-        inset 0 1px 0 rgba(182, 154, 103, 0.22),
-        inset 0 -2px 5px rgba(12, 10, 8, 0.84),
-        0 18px 42px -12px rgba(10, 8, 6, 0.86);
+        inset 0 2px 6px rgba(15, 17, 26, 0.84),
+        inset 0 -1px 0 rgba(226, 214, 199, 0.13),
+        0 18px 44px -12px rgba(12, 14, 22, 0.78);
       --shadow-panel:
-        0 28px 66px -18px rgba(10, 8, 6, 0.88),
-        inset 0 1px 0 rgba(228, 214, 186, 0.14),
-        0 0 0 1px rgba(105, 80, 59, 0.34);
-      --panel-top-rule: linear-gradient(90deg, transparent, #69503b 16%, #b69a67 50%, #69503b 84%, transparent);
-      --vignette-edge: rgba(15, 13, 11, 0.72);
-      --swatch-next: #e8dcc2;
-      --title-glow: 0 2px 16px rgba(16, 13, 11, 0.8);
-      --paper-grain-opacity: 0.045;
+        0 26px 64px -16px rgba(12, 14, 22, 0.82),
+        inset 0 1px 0 rgba(226, 214, 199, 0.16),
+        0 0 0 1px rgba(116, 118, 131, 0.24);
+      --panel-top-rule: linear-gradient(90deg, transparent, #3a404e 18%, #747683 44%, #a19d9b 68%, #e2d6c7 88%, transparent);
+      --vignette-edge: rgba(20, 22, 34, 0.68);
+      --swatch-next: #e2d6c7;
+      --title-glow: 0 2px 18px rgba(23, 26, 38, 0.7);
     }
 
     [data-theme="light"] {
-      --bg: #e8dcc2;
-      --bg-intermediary: #e8dcc2;
-      --bg-intermediary-glow: rgba(161, 132, 96, 0.26);
-      --intermediary-ink: #30271f;
-      --intermediary-sub: rgba(85, 69, 54, 0.84);
-      --intermediary-track: rgba(48, 39, 31, 0.16);
-      --intermediary-bar: #554536;
-      --intermediary-rule: rgba(85, 69, 54, 0.26);
+      --bg: #e2d6c7;
+      --bg-intermediary: #e2d6c7;
+      --bg-intermediary-glow: rgba(161, 157, 155, 0.34);
+      --intermediary-ink: #232636;
+      --intermediary-sub: rgba(58, 64, 78, 0.82);
+      --intermediary-track: rgba(35, 38, 54, 0.15);
+      --intermediary-bar: #3a404e;
+      --intermediary-rule: rgba(58, 64, 78, 0.18);
 
-      /* Vintage Brass Optical Console (Parchment Edition) */
-      --hal-bezel: #554536;
-      --hal-ring: #a18460;
-      --hal-core: #853324;
-      --hal-core-bright: #c77b52;
-      --hal-glow: rgba(133, 51, 36, 0.26);
-      --hal-panel-bg: rgba(241, 232, 213, 0.94);
-      --hal-panel-border: rgba(85, 69, 54, 0.32);
+      --hal-bezel: #3a404e;
+      --hal-ring: #747683;
+      --hal-core: #c81e14;
+      --hal-core-bright: #ff7e52;
+      --hal-glow: rgba(200, 30, 20, 0.36);
+      --hal-panel-bg: rgba(237, 229, 218, 0.88);
+      --hal-panel-border: rgba(58, 64, 78, 0.24);
 
-      /* Aged Parchment Folio & Tooled Leather Dock */
-      --bg-surface: rgba(232, 220, 194, 0.92);
-      --bg-surface-strong: rgba(241, 232, 213, 0.96);
-      --bg-leather: linear-gradient(180deg, rgba(64, 49, 38, 0.95) 0%, rgba(44, 34, 26, 0.97) 100%);
-      --bg-well: rgba(216, 198, 163, 0.72);
-      --bg-well-hover: rgba(204, 182, 144, 0.88);
-      --bg-well-active: rgba(161, 132, 96, 0.3);
-      --bg-card: rgba(232, 220, 194, 0.64);
-      --blur-tint: rgba(48, 39, 31, 0.24);
+      --bg-surface: rgba(235, 226, 214, 0.86);
+      --bg-surface-strong: rgba(242, 235, 226, 0.93);
+      --bg-well: rgba(221, 211, 199, 0.84);
+      --bg-well-hover: rgba(204, 195, 185, 0.92);
+      --bg-well-active: rgba(116, 118, 131, 0.22);
+      --bg-card: rgba(161, 157, 155, 0.2);
+      --blur-tint: rgba(35, 38, 54, 0.28);
 
-      --accent: #7a5c3a;
-      --accent-vivid: #30271f;
-      --accent-ice: #f1e8d5;
-      --accent-rgb: 122, 92, 58;
-      --accent-ice-rgb: 241, 232, 213;
-      --accent2: #554536;
+      --accent: #3a404e;
+      --accent-vivid: #232636;
+      --accent-ice: #e2d6c7;
+      --accent-rgb: 58, 64, 78;
+      --accent-ice-rgb: 226, 214, 199;
+      --accent2: #5c606e;
 
-      --text: #30271f;
-      --text-muted: #554536;
-      --text-dim: #7c6852;
+      --text: #232636;
+      --text-muted: #3a404e;
+      --text-dim: #656875;
 
-      --border: rgba(85, 69, 54, 0.28);
-      --border-hover: rgba(48, 39, 31, 0.6);
-      --border-subtle: rgba(85, 69, 54, 0.16);
-      --rule-double: rgba(85, 69, 54, 0.22);
+      --border: rgba(35, 38, 54, 0.22);
+      --border-hover: rgba(35, 38, 54, 0.58);
+      --border-subtle: rgba(35, 38, 54, 0.12);
 
       --well-shadow:
-        inset 0 2px 4px rgba(48, 39, 31, 0.15),
-        inset 0 1px 1px rgba(48, 39, 31, 0.11),
-        inset 0 -1px 0 rgba(241, 232, 213, 0.84),
-        0 1px 0 rgba(241, 232, 213, 0.56);
+        inset 0 2px 4px rgba(35, 38, 54, 0.16),
+        inset 0 1px 1px rgba(35, 38, 54, 0.12),
+        inset 0 -1px 0 rgba(250, 246, 240, 0.86),
+        0 1px 0 rgba(250, 246, 240, 0.52);
       --well-shadow-hover:
-        inset 0 2px 5px rgba(48, 39, 31, 0.18),
-        inset 0 -1px 0 rgba(241, 232, 213, 0.92),
-        0 0 0 1px rgba(85, 69, 54, 0.24),
-        0 8px 18px -10px rgba(48, 39, 31, 0.28);
+        inset 0 2px 5px rgba(35, 38, 54, 0.2),
+        inset 0 -1px 0 rgba(250, 246, 240, 0.94),
+        0 0 0 1px rgba(58, 64, 78, 0.22),
+        0 6px 16px -8px rgba(35, 38, 54, 0.26);
       --well-shadow-active:
-        inset 0 3px 6px rgba(48, 39, 31, 0.22),
-        inset 0 0 0 1px rgba(85, 69, 54, 0.36),
-        0 1px 0 rgba(241, 232, 213, 0.78);
+        inset 0 3px 7px rgba(35, 38, 54, 0.24),
+        inset 0 0 0 1px rgba(58, 64, 78, 0.36),
+        0 1px 0 rgba(250, 246, 240, 0.78);
       --dock-shadow:
-        inset 0 1px 0 rgba(182, 154, 103, 0.26),
-        inset 0 -2px 5px rgba(24, 18, 14, 0.7),
-        0 16px 38px -12px rgba(48, 39, 31, 0.38);
+        inset 0 2px 5px rgba(35, 38, 54, 0.15),
+        inset 0 -1px 0 rgba(250, 246, 240, 0.78),
+        0 16px 38px -12px rgba(35, 38, 54, 0.28);
       --shadow-panel:
-        0 26px 56px -16px rgba(48, 39, 31, 0.32),
-        inset 0 1px 0 rgba(241, 232, 213, 0.92),
-        0 0 0 1px rgba(161, 132, 96, 0.32);
-      --panel-top-rule: linear-gradient(90deg, transparent, #a18460 18%, #554536 50%, #a18460 82%, transparent);
-      --vignette-edge: rgba(120, 96, 68, 0.24);
-      --swatch-next: #29221c;
-      --title-glow: 0 1px 12px rgba(241, 232, 213, 0.85);
-      --paper-grain-opacity: 0.06;
+        0 26px 58px -16px rgba(35, 38, 54, 0.3),
+        inset 0 1px 0 rgba(250, 246, 240, 0.9),
+        0 0 0 1px rgba(58, 64, 78, 0.18);
+      --panel-top-rule: linear-gradient(90deg, transparent, #232636 16%, #3a404e 38%, #747683 62%, #a19d9b 84%, #e2d6c7 96%, transparent);
+      --vignette-edge: rgba(58, 64, 78, 0.26);
+      --swatch-next: #3a404e;
+      --title-glow: 0 1px 14px rgba(226, 214, 199, 0.9);
     }
 
     *, *::before, *::after {
@@ -209,14 +202,12 @@
       font-variant-numeric: lining-nums;
       -webkit-font-smoothing: antialiased;
       user-select: none;
-      transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.38s ease;
+      transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
     }
 
-    .font-display-ed { font-family: 'Cormorant Garamond', 'STIX Two Text', Georgia, serif; }
-    .font-serif-ed   { font-family: 'STIX Two Text', 'Times New Roman', Georgia, serif; }
-    .font-sans-ed    { font-family: 'STIX Two Text', 'Times New Roman', Georgia, serif; }
-    .font-note-ed    { font-family: 'IM Fell English', 'STIX Two Text', Georgia, serif; }
-    .font-mono-ed    { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+    .font-serif-ed { font-family: 'STIX Two Text', 'Times New Roman', Georgia, serif; }
+    .font-sans-ed  { font-family: 'STIX Two Text', 'Times New Roman', Georgia, serif; }
+    .font-mono-ed  { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
 
     /* =========================================================================
        RADIAL IRIS THEME TRANSITION (VIEW TRANSITIONS API)
@@ -227,7 +218,7 @@
       mix-blend-mode: normal;
     }
     ::view-transition-new(root) {
-      animation: themeIrisReveal 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: themeIrisReveal 0.54s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes themeIrisReveal {
       from { clip-path: circle(0px at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
@@ -246,9 +237,9 @@
       visibility: visible;
       transform: scale(1);
       transition:
-        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
-        visibility 0.6s ease;
+        opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.58s ease;
     }
     #page-stage.stage-hidden {
       opacity: 0;
@@ -258,7 +249,7 @@
     }
 
     /* =========================================================================
-       HAL 9000 VINTAGE OPTICAL INSTRUMENT INTERMEDIARY PAGE
+       HAL 9000 ASCII INTERMEDIARY LOADING PAGE (LOAD & ALL OUTBOUND ROUTES)
        ========================================================================= */
     #physics-transition-veil {
       position: fixed;
@@ -272,13 +263,13 @@
       background-color: var(--bg-intermediary);
       background-image:
         radial-gradient(circle at 50% 44%, var(--bg-intermediary-glow) 0%, transparent 62%),
-        radial-gradient(circle at 50% 50%, rgba(158, 63, 45, 0.05) 0%, transparent 46%);
+        radial-gradient(circle at 50% 50%, rgba(255, 43, 31, 0.045) 0%, transparent 48%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       transition:
-        opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0.5s ease;
+        opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.48s ease;
     }
     #physics-transition-veil.visible {
       opacity: 1;
@@ -286,15 +277,12 @@
       pointer-events: auto;
     }
 
-    /* Double-ruled engraved plate border on intermediary screen */
     #physics-transition-veil::before {
       content: '';
       position: absolute;
       inset: 12px;
       border: 1px solid var(--intermediary-rule);
-      outline: 1px solid var(--intermediary-rule);
-      outline-offset: -5px;
-      border-radius: 3px;
+      border-radius: 6px;
       pointer-events: none;
     }
     @media (min-width: 640px) {
@@ -313,11 +301,11 @@
       padding: 14px 16px;
       width: 100%;
       max-width: 396px;
-      transform: translateY(10px) scale(0.978);
+      transform: translateY(10px) scale(0.975);
       opacity: 0;
       transition:
-        transform 0.56s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.44s ease;
+        transform 0.54s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.42s ease;
     }
     #physics-transition-veil.visible .loader-inner {
       transform: translateY(0) scale(1);
@@ -330,17 +318,15 @@
       flex-direction: column;
       align-items: center;
       width: 100%;
-      max-width: 352px;
-      padding: 13px 16px 16px;
-      border-radius: 4px;
+      max-width: 348px;
+      padding: 12px 14px 15px;
+      border-radius: 8px;
       background: var(--hal-panel-bg);
       border: 1px solid var(--hal-panel-border);
-      outline: 1px solid var(--intermediary-rule);
-      outline-offset: -5px;
       box-shadow:
-        0 24px 56px -18px rgba(10, 8, 6, 0.72),
-        0 0 38px -16px var(--hal-glow),
-        inset 0 1px 0 rgba(228, 214, 186, 0.14);
+        0 22px 58px -18px rgba(10, 12, 20, 0.68),
+        0 0 42px -14px var(--hal-glow),
+        inset 0 1px 0 rgba(226, 214, 199, 0.15);
       overflow: hidden;
     }
     .hal-console::before {
@@ -348,7 +334,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 58%, rgba(158, 63, 45, 0.11) 0%, transparent 56%);
+      background: radial-gradient(circle at 50% 56%, rgba(255, 43, 31, 0.12) 0%, transparent 56%);
     }
     .hal-console::after {
       content: '';
@@ -358,9 +344,9 @@
       background: repeating-linear-gradient(
         0deg,
         transparent 0px,
-        transparent 3px,
-        rgba(23, 21, 19, 0.06) 3px,
-        rgba(23, 21, 19, 0.06) 4px
+        transparent 2px,
+        rgba(18, 20, 30, 0.09) 2px,
+        rgba(18, 20, 30, 0.09) 3px
       );
     }
 
@@ -392,12 +378,12 @@
       height: 6px;
       border-radius: 50%;
       background: var(--hal-core);
-      box-shadow: 0 0 8px var(--hal-glow);
-      animation: halLedPulse 2.2s ease-in-out infinite;
+      box-shadow: 0 0 9px var(--hal-glow);
+      animation: halLedPulse 1.8s ease-in-out infinite;
     }
     @keyframes halLedPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.86); }
+      50% { opacity: 0.42; transform: scale(0.84); }
     }
 
     #hal-ascii-stage {
@@ -414,28 +400,28 @@
       user-select: none;
       will-change: contents;
     }
-    #hal-ascii-stage .hal-r { color: var(--hal-ring); opacity: 0.88; }
+    #hal-ascii-stage .hal-r { color: var(--hal-ring); opacity: 0.85; }
     #hal-ascii-stage .hal-b { color: var(--hal-bezel); }
     #hal-ascii-stage .hal-c {
       color: var(--hal-core);
-      text-shadow: 0 0 9px var(--hal-glow);
+      text-shadow: 0 0 10px var(--hal-glow);
     }
     #hal-ascii-stage .hal-h {
       color: var(--hal-core-bright);
-      text-shadow: 0 0 12px var(--hal-glow);
+      text-shadow: 0 0 14px var(--hal-glow);
     }
 
     .loader-track {
-      width: 176px;
+      width: 172px;
       height: 2px;
-      border-radius: 1px;
+      border-radius: 2px;
       overflow: hidden;
       background: var(--intermediary-track);
       position: relative;
     }
     @media (min-width: 640px) {
       .loader-track {
-        width: 218px;
+        width: 212px;
       }
     }
     .loader-bar {
@@ -444,8 +430,8 @@
       top: 0;
       bottom: 0;
       width: 0%;
-      border-radius: 1px;
-      background: linear-gradient(90deg, var(--hal-ring), var(--hal-bezel) 62%, var(--hal-core-bright));
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--hal-ring), var(--hal-core) 58%, var(--intermediary-bar));
       will-change: width;
     }
 
@@ -465,9 +451,9 @@
     }
 
     .loader-sub {
-      font-family: 'IM Fell English', 'STIX Two Text', Georgia, serif;
+      font-family: 'STIX Two Text', Georgia, serif;
       font-style: italic;
-      font-size: 15.5px;
+      font-size: 14.5px;
       color: var(--intermediary-sub);
       letter-spacing: 0.02em;
       margin-top: -6px;
@@ -475,7 +461,7 @@
     }
 
     /* =========================================================================
-       PROCEDURAL PARCHMENT TEXTURE LAYER + DUAL-LAYER 3D STAGE
+       PROCEDURAL MATERIAL TEXTURE LAYER + DUAL-LAYER 3D STAGE
        ========================================================================= */
     #texture-backdrop {
       position: fixed;
@@ -501,7 +487,7 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 48%, transparent 54%, var(--vignette-edge) 100%);
+      background: radial-gradient(circle at 50% 48%, transparent 56%, var(--vignette-edge) 100%);
       transition: background 0.45s ease;
     }
 
@@ -511,10 +497,10 @@
       z-index: 4;
       pointer-events: none;
       background: var(--blur-tint);
-      backdrop-filter: blur(16px) sepia(12%) saturate(96%);
-      -webkit-backdrop-filter: blur(16px) sepia(12%) saturate(96%);
+      backdrop-filter: blur(18px) saturate(110%);
+      -webkit-backdrop-filter: blur(18px) saturate(110%);
       opacity: 0;
-      transition: opacity 0.46s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.45s ease;
+      transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.45s ease;
     }
     #focus-blur-veil.active {
       opacity: 1;
@@ -550,97 +536,41 @@
     }
 
     /* =========================================================================
-       WORN LEATHER NAVIGATION, MANUSCRIPT FOLIO PANELS & INDENTED BRASS CONTROLS
+       MINIMALIST ARCHITECTURAL SURFACES & INDENTED MAGNETIC BUTTONS
        ========================================================================= */
     .glass-surface {
       position: relative;
-      background: var(--bg-leather);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(182, 154, 103, 0.38);
-      border-radius: 5px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px) saturate(120%);
+      -webkit-backdrop-filter: blur(20px) saturate(120%);
+      border: 1px solid var(--border);
+      border-radius: 7px;
       box-shadow: var(--dock-shadow);
-      transition: background 0.38s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    .glass-surface::before {
-      content: '';
-      position: absolute;
-      inset: 3px;
-      border: 1px dashed rgba(182, 154, 103, 0.22);
-      border-radius: 3px;
-      pointer-events: none;
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
-    /* Keep leather dock buttons legible in both dark & light themes */
-    #bottom-dock-wrap .ui-btn {
-      background: rgba(24, 19, 15, 0.68);
-      border-color: rgba(182, 154, 103, 0.22);
-      color: #d6c5a7;
-      box-shadow:
-        inset 0 2px 4px rgba(10, 8, 6, 0.78),
-        inset 0 -1px 0 rgba(182, 154, 103, 0.14);
-    }
-    #bottom-dock-wrap .ui-btn:hover {
-      background: rgba(73, 53, 40, 0.78);
-      border-color: rgba(182, 154, 103, 0.62);
-      color: #f1e8d5;
-      box-shadow:
-        inset 0 2px 4px rgba(10, 8, 6, 0.7),
-        inset 0 -1px 0 rgba(228, 214, 186, 0.26),
-        0 4px 14px -8px rgba(10, 8, 6, 0.7);
-    }
-    #bottom-dock-wrap .ui-btn.is-active {
-      background: rgba(105, 80, 59, 0.56);
-      border-color: rgba(182, 154, 103, 0.74);
-      color: #f1e8d5;
-      box-shadow:
-        inset 0 3px 6px rgba(10, 8, 6, 0.85),
-        inset 0 0 0 1px rgba(182, 154, 103, 0.38);
-    }
-    #bottom-dock-wrap .ui-btn.is-active::before {
-      background: #b69a67;
-    }
-    #bottom-dock-wrap .dock-code {
-      color: #b69a67;
-    }
-
-    /* Open Manuscript Folio Panel */
     .glass-panel {
       position: relative;
-      background-color: var(--bg-surface-strong);
-      background-image:
-        radial-gradient(ellipse at 12% 8%, rgba(var(--accent-rgb), 0.08) 0%, transparent 52%),
-        radial-gradient(ellipse at 88% 92%, rgba(var(--accent-rgb), 0.07) 0%, transparent 48%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      background: var(--bg-surface-strong);
+      backdrop-filter: blur(24px) saturate(125%);
+      -webkit-backdrop-filter: blur(24px) saturate(125%);
       border: 1px solid var(--border);
-      border-radius: 5px;
+      border-radius: 8px;
       box-shadow: var(--shadow-panel);
-      transition: background-color 0.38s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
-    /* Double-ruled editorial folio top & inner border */
     .glass-panel::before {
       content: '';
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 2px;
+      height: 1.5px;
       background: var(--panel-top-rule);
       opacity: 0.92;
       pointer-events: none;
     }
-    .glass-panel::after {
-      content: '';
-      position: absolute;
-      inset: 5px;
-      border: 1px solid var(--rule-double);
-      border-radius: 2px;
-      pointer-events: none;
-    }
 
-    /* Tactile Indented Buttons with Smooth Restrained Magnetic Hover */
     .ui-btn,
     .ui-pill {
       --mag-x: 0px;
@@ -651,9 +581,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.42rem;
+      gap: 0.4rem;
       overflow: hidden;
-      border-radius: 3px;
+      border-radius: 5px;
       background: var(--bg-well);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
@@ -662,15 +592,15 @@
       will-change: transform;
       transform: translate3d(var(--mag-x), var(--mag-y), 0);
       transition:
-        color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        color 0.2s ease,
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
     }
 
     .ui-pill {
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-color: var(--border);
     }
 
@@ -682,8 +612,8 @@
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(78px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.2), transparent 72%);
-      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      background: radial-gradient(72px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.26), transparent 72%);
+      transition: opacity 0.25s ease;
     }
     .ui-btn:hover::after,
     .ui-pill:hover::after {
@@ -701,7 +631,7 @@
     .ui-btn:active,
     .ui-pill:active {
       box-shadow: var(--well-shadow-active);
-      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.978);
+      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.975);
     }
 
     .ui-btn.is-active,
@@ -715,31 +645,12 @@
     .ui-pill.is-active::before {
       content: '';
       position: absolute;
-      left: 18%;
-      right: 18%;
+      left: 20%;
+      right: 20%;
       bottom: 0;
       height: 1.5px;
-      background: var(--accent);
+      background: var(--accent-vivid);
       pointer-events: none;
-    }
-
-    /* Editorial Chapter Tabs inside Inspection Folio */
-    #dp-tabs .ui-btn {
-      background: transparent;
-      border-color: transparent;
-      box-shadow: none;
-      border-radius: 2px;
-    }
-    #dp-tabs .ui-btn:hover {
-      background: var(--bg-card);
-      border-color: var(--border-subtle);
-      box-shadow: var(--well-shadow);
-    }
-    #dp-tabs .ui-btn.is-active {
-      background: var(--bg-well);
-      border-color: var(--border);
-      box-shadow: var(--well-shadow-active);
-      color: var(--text);
     }
 
     .nav-arrow-btn {
@@ -750,24 +661,13 @@
       transform: translate3d(var(--mag-x), calc(-50% + var(--mag-y) + 1px), 0) scale(0.96);
     }
 
-    /* Brass Instrument Theme Toggle Indicator */
     .theme-swatch {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
       background: var(--swatch-next);
-      border: 1px solid var(--border-hover);
-      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.35), 0 0 6px rgba(var(--accent-rgb), 0.36);
-      transition: background-color 0.38s ease, border-color 0.38s ease;
-    }
-
-    /* Printed Scientific Abstract Cards */
-    .folio-card {
-      position: relative;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 3px;
-      box-shadow: inset 0 1px 0 rgba(var(--accent-ice-rgb), 0.08);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.45);
+      transition: background-color 0.35s ease;
     }
 
     .card-link {
@@ -779,16 +679,16 @@
       display: block;
       overflow: hidden;
       text-decoration: none;
-      background: var(--bg-card);
+      background: var(--bg-well);
       border: 1px solid var(--border-subtle);
-      border-radius: 3px;
+      border-radius: 6px;
       box-shadow: var(--well-shadow);
       will-change: transform;
       transform: translate3d(var(--mag-x), var(--mag-y), 0);
       transition:
-        border-color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        box-shadow 0.22s ease;
     }
     .card-link::after {
       content: '';
@@ -796,8 +696,8 @@
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(125px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.16), transparent 72%);
-      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      background: radial-gradient(120px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.18), transparent 72%);
+      transition: opacity 0.25s ease;
     }
     .card-link:hover::after {
       opacity: 1;
@@ -813,7 +713,7 @@
     }
 
     /* =========================================================================
-       ENGRAVED 3D SPECIMEN ANNOTATIONS, CORE HOME TAG & HOVER CALLOUT
+       3D PROJECTED NODE TAGS, CENTRAL HOME PORTAL TAG & HOVER CALLOUT
        ========================================================================= */
     .projected-tag {
       --mag-x: 0px;
@@ -826,17 +726,17 @@
       pointer-events: auto;
       cursor: pointer;
       padding: 4px 10px;
-      border-radius: 2px;
+      border-radius: 4px;
       background: var(--bg-well);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       box-shadow: var(--well-shadow);
       transition:
-        opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.26s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.22s ease;
       white-space: nowrap;
     }
     @media (max-width: 639px) {
@@ -848,7 +748,7 @@
       border-color: var(--border-hover);
       background: var(--bg-well-hover);
       box-shadow: var(--well-shadow-hover);
-      transform: translate(calc(-50% + var(--mag-x)), calc(-114% + var(--mag-y))) scale(1.035);
+      transform: translate(calc(-50% + var(--mag-x)), calc(-114% + var(--mag-y))) scale(1.04);
     }
 
     .core-home-tag {
@@ -856,25 +756,25 @@
       border-color: var(--border-hover);
       display: inline-flex;
       align-items: center;
-      gap: 0.44rem;
+      gap: 0.42rem;
     }
     .core-home-tag.is-hovered {
       border-color: var(--accent-vivid);
       background: var(--bg-well-active);
       box-shadow: var(--well-shadow-hover);
-      transform: translate(calc(-50% + var(--mag-x)), calc(-114% + var(--mag-y))) scale(1.045);
+      transform: translate(calc(-50% + var(--mag-x)), calc(-114% + var(--mag-y))) scale(1.05);
     }
     .core-pulse-dot {
       width: 5px;
       height: 5px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 7px rgba(var(--accent-rgb), 0.72);
-      animation: coreDotPulse 2.8s ease-in-out infinite;
+      border-radius: 1px;
+      background: var(--accent-vivid);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.85);
+      animation: coreDotPulse 2.4s ease-in-out infinite;
     }
     @keyframes coreDotPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.78); }
+      50% { opacity: 0.42; transform: scale(0.75); }
     }
 
     #hover-callout {
@@ -882,10 +782,8 @@
       z-index: 16;
       pointer-events: none;
       opacity: 0;
-      transform: translate(14px, -50%) scale(0.975);
-      transition:
-        opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translate(14px, -50%) scale(0.97);
+      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
     #hover-callout.visible {
       opacity: 1;
@@ -893,14 +791,14 @@
     }
 
     /* =========================================================================
-       ARCHIVAL PUBLICATION IDENTITY (TOP-LEFT TITLE BLOCK)
+       FLOATING TITLE OVERLAY
        ========================================================================= */
     #title-block {
       text-shadow: var(--title-glow);
-      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
     }
     #title-block.compact {
-      opacity: 0.76;
+      opacity: 0.78;
       transform: scale(0.94);
       transform-origin: top left;
     }
@@ -913,7 +811,7 @@
     }
 
     /* =========================================================================
-       DETAIL INSPECTION FOLIO (SIDE CARD ON DESKTOP, BOTTOM SHEET ON MOBILE)
+       DETAIL INSPECTION PANEL (SIDE CARD ON DESKTOP, BOTTOM SHEET ON MOBILE)
        ========================================================================= */
     #detail-wrap {
       position: fixed;
@@ -925,11 +823,11 @@
       pointer-events: auto;
       opacity: 0;
       visibility: hidden;
-      transform: translateX(28px) scale(0.985);
+      transform: translateX(30px) scale(0.98);
       transition:
-        transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-        visibility 0.34s ease;
+        transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.3s ease;
       user-select: text;
     }
     #detail-panel.open {
@@ -947,18 +845,13 @@
         padding: 0;
       }
       #detail-panel {
-        border-radius: 12px 12px 0 0;
+        border-radius: 14px 14px 0 0;
         border-left: none;
         border-right: none;
         border-bottom: none;
-        max-height: 54dvh;
+        max-height: 52dvh;
         transform: translateY(100%);
         padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-      #detail-panel::after {
-        inset: 4px 4px 0 4px;
-        border-bottom: none;
-        border-radius: 9px 9px 0 0;
       }
       #detail-panel.open {
         transform: translateY(0);
@@ -966,7 +859,7 @@
     }
 
     #bottom-dock-wrap {
-      transition: opacity 0.34s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.3s ease, transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
     }
     @media (max-width: 1023px) {
       #bottom-dock-wrap.mobile-hidden {
@@ -981,7 +874,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .tab-animate {
-      animation: tabFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: tabFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .ed-scroll {
@@ -1007,19 +900,19 @@
       }
     }
 
-    .text-accent   { color: var(--accent); }
-    .text-accent2  { color: var(--accent2); }
-    .text-main     { color: var(--text); }
-    .text-muted    { color: var(--text-muted); }
-    .text-dim      { color: var(--text-dim); }
-    .border-soft   { border-color: var(--border-subtle); }
+    .text-accent  { color: var(--accent); }
+    .text-accent2 { color: var(--accent2); }
+    .text-main    { color: var(--text); }
+    .text-muted   { color: var(--text-muted); }
+    .text-dim     { color: var(--text-dim); }
+    .border-soft  { border-color: var(--border-subtle); }
     .border-accent { border-color: var(--border); }
-    .bg-card       { background: var(--bg-card); }
+    .bg-card      { background: var(--bg-card); }
   </style>
 </head>
 <body>
   <!-- =========================================================================
-       HAL 9000 VINTAGE OPTICAL INSTRUMENT INTERMEDIARY PAGE
+       HAL 9000 ASCII INTERMEDIARY LOADING PAGE (INITIAL ENTRY & OUTBOUND ROUTES)
        ========================================================================= -->
   <div id="physics-transition-veil" class="visible" role="status" aria-live="polite">
     <div class="loader-inner">
@@ -1042,13 +935,13 @@
        MAIN PAGE STAGE (CONCEALED UNTIL INTERMEDIARY PAGE COMPLETES)
        ========================================================================= -->
   <div id="page-stage" class="stage-hidden">
-    <!-- Layer 0: Procedural Aged Parchment & Paper Fibre Texture (Dark & Light) -->
+    <!-- Layer 0: Procedural Moon Haze Film Grain Texture (Dark & Light) -->
     <canvas id="texture-backdrop" aria-hidden="true"></canvas>
 
     <!-- Layer 1: Background 3D Stage (core & non-focused structures) -->
     <div id="webgl-bg" aria-hidden="true"></div>
 
-    <!-- Layer 2: Subtle Archival Vignette -->
+    <!-- Layer 2: Subtle Edge Vignette -->
     <div class="atmosphere-vignette"></div>
 
     <!-- Layer 3: Optical Background Blur Veil (activates when inspecting a structure) -->
@@ -1060,19 +953,19 @@
     <!-- Layer 5: Unified Touch / Pointer Interaction Surface -->
     <div id="interaction-stage" aria-label="Landing Page"></div>
 
-    <!-- Layer 6: Ink-Drawn Scientific Leader Lines -->
+    <!-- Layer 6: Architectural Hairline Leader Lines -->
     <svg id="tether-svg" aria-hidden="true">
-      <polyline id="hover-tether-line" fill="none" stroke="var(--accent)" stroke-width="0.95" stroke-dasharray="3 3" opacity="0" />
-      <circle id="hover-tether-dot" r="2.4" fill="var(--accent)" opacity="0" />
+      <polyline id="hover-tether-line" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3" opacity="0" />
+      <circle id="hover-tether-dot" r="2.6" fill="var(--accent)" opacity="0" />
 
-      <polyline id="detail-tether-line" fill="none" stroke="var(--accent)" stroke-width="0.95" opacity="0" />
-      <circle id="detail-tether-dot" r="3.0" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.35" opacity="0" />
+      <polyline id="detail-tether-line" fill="none" stroke="var(--accent)" stroke-width="1" opacity="0" />
+      <circle id="detail-tether-dot" r="3.2" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4" opacity="0" />
     </svg>
 
-    <!-- 3D Projected Specimen Annotations (Overview Mode) -->
+    <!-- 3D Projected Floating Labels (Overview Mode) -->
     <div id="projected-labels-layer">
       <!-- Central Core Home Portal Tag -->
-      <button id="core-home-tag" type="button" class="projected-tag core-home-tag mag-target" data-mag="4.2" aria-label="Enter Classic Home Page">
+      <button id="core-home-tag" type="button" class="projected-tag core-home-tag mag-target" data-mag="4.5" aria-label="Enter Classic Home Page">
         <span class="core-pulse-dot" aria-hidden="true"></span>
         <span class="font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.16em] uppercase text-accent">Home</span>
         <span class="font-mono-ed text-[9.5px] sm:text-[10px] text-main">&rarr;</span>
@@ -1080,116 +973,114 @@
     </div>
 
     <!-- Desktop Hover Summary Callout -->
-    <div id="hover-callout" class="glass-panel px-4 py-3.5 max-w-[260px]">
-      <div class="font-mono-ed text-[9px] tracking-[0.18em] text-accent" id="hc-code">01 / PROFILE</div>
-      <div class="font-display-ed text-[22px] font-semibold text-main mt-0.5 leading-tight" id="hc-title">Samriddha Ganguly</div>
+    <div id="hover-callout" class="glass-panel px-4 py-3 max-w-[250px]">
+      <div class="font-mono-ed text-[9.5px] tracking-[0.16em] text-accent" id="hc-code">01 / PROFILE</div>
+      <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5 leading-tight" id="hc-title">Samriddha Ganguly</div>
       <div class="font-serif-ed text-[13px] text-muted mt-1 leading-snug" id="hc-desc">BS-MS Physics at IISER Bhopal and CEA Grenoble.</div>
-      <div class="font-note-ed italic text-[12px] text-dim mt-2" id="hc-cta">Click to inspect</div>
+      <div class="font-mono-ed text-[9px] text-dim mt-2 uppercase tracking-widest" id="hc-cta">Click to inspect</div>
     </div>
 
-    <!-- Floating Archival Publication Identity (Top-Left) -->
+    <!-- Floating Title (Top-Left) -->
     <div id="title-block" class="fixed top-3.5 left-3.5 sm:top-7 sm:left-8 z-30 pointer-events-none max-w-[66vw] sm:max-w-none" style="padding-top: env(safe-area-inset-top, 0px);">
       <div class="pointer-events-auto">
         <div class="font-mono-ed text-[8.5px] sm:text-[9.5px] tracking-[0.2em] uppercase text-accent flex items-center gap-2">
-          <span class="w-4 sm:w-5 h-px bg-[var(--accent)]"></span>
+          <span class="w-3.5 sm:w-4 h-px bg-[var(--accent)]"></span>
           Quantum Condensed Matter
         </div>
         <a href="https://samriddhaganguly.github.io/" class="block no-underline text-main group" data-transition-label="LOADING LANDING PAGE">
-          <h1 class="font-display-ed text-[28px] sm:text-[44px] font-medium tracking-[-0.01em] text-main group-hover:text-accent transition-colors duration-300 leading-[1.04] mt-1">
+          <h1 class="font-serif-ed text-[24px] sm:text-[38px] font-normal tracking-[-0.015em] text-main group-hover:text-accent transition-colors leading-[1.08] mt-1">
             Samriddha <em class="italic text-accent font-normal">Ganguly</em>
           </h1>
         </a>
-        <div class="flex items-center gap-2 mt-1.5">
-          <p class="font-mono-ed text-[9px] sm:text-[10px] text-accent2 tracking-[0.12em] uppercase">
-            IISER Bhopal &middot; CEA Grenoble
-          </p>
-        </div>
+        <p class="font-mono-ed text-[9.5px] sm:text-[10.5px] text-accent2 tracking-[0.11em] mt-1">
+          IISER Bhopal &middot; CEA Grenoble
+        </p>
       </div>
     </div>
 
-    <!-- Floating Brass Instrument Theme Toggle (Top-Right: LIGHT / DARK) -->
+    <!-- Floating Theme Control (Top-Right: LIGHT / DARK) -->
     <div class="fixed top-3.5 right-3.5 sm:top-7 sm:right-8 z-30 flex items-center" style="padding-top: env(safe-area-inset-top, 0px);">
-      <button id="theme-btn" type="button" aria-label="Switch Light or Dark Theme" class="ui-pill mag-target px-3 py-1.5 sm:px-3.5 sm:py-1.5 font-mono-ed text-[9.5px] tracking-[0.18em] uppercase" data-mag="4.5">
+      <button id="theme-btn" type="button" aria-label="Switch Light or Dark Theme" class="ui-pill mag-target px-3 py-1.5 sm:px-3.5 sm:py-1.5 font-mono-ed text-[9.5px] tracking-[0.16em] uppercase" data-mag="5">
         <span class="theme-swatch" aria-hidden="true"></span>
         <span id="theme-label">LIGHT</span>
       </button>
     </div>
 
     <!-- Mobile Top-Left Back Pill (Appears only on mobile when inspecting a structure) -->
-    <button id="mobile-back-btn" type="button" class="lg:hidden fixed top-3.5 left-3.5 z-30 hidden ui-pill mag-target px-3 py-1.5 font-mono-ed text-[9.5px] tracking-[0.14em] uppercase" data-mag="3.5" style="margin-top: env(safe-area-inset-top, 0px);">
+    <button id="mobile-back-btn" type="button" class="lg:hidden fixed top-3.5 left-3.5 z-30 hidden ui-pill mag-target px-3 py-1.5 font-mono-ed text-[9.5px] tracking-[0.14em] uppercase" data-mag="4" style="margin-top: env(safe-area-inset-top, 0px);">
       &larr; Overview
     </button>
 
     <!-- Subtle Hint (Desktop Overview Only) -->
-    <div id="overview-hint" class="hidden lg:block fixed bottom-[4.85rem] left-1/2 -translate-x-1/2 z-20 pointer-events-none font-mono-ed text-[9px] tracking-[0.2em] uppercase text-dim transition-opacity duration-300">
-      Drag to Orbit &middot; Center Core for Home &middot; Click Any Specimen
+    <div id="overview-hint" class="hidden lg:block fixed bottom-[4.75rem] left-1/2 -translate-x-1/2 z-20 pointer-events-none font-mono-ed text-[9.5px] tracking-[0.2em] uppercase text-dim transition-opacity duration-300">
+      Drag to Orbit &middot; Center Core for Home &middot; Click Any Structure
     </div>
 
     <!-- Desktop Prev / Next Indented Magnetic Arrows -->
-    <button id="nav-prev" type="button" aria-label="Previous Section" class="hidden fixed left-6 z-25 ui-pill nav-arrow-btn mag-target w-10 h-10 font-mono-ed text-sm" data-mag="5">
+    <button id="nav-prev" type="button" aria-label="Previous Section" class="hidden fixed left-6 z-25 ui-pill nav-arrow-btn mag-target w-10 h-10 font-mono-ed text-sm" data-mag="6">
       &larr;
     </button>
-    <button id="nav-next" type="button" aria-label="Next Section" class="hidden fixed right-6 z-25 ui-pill nav-arrow-btn mag-target w-10 h-10 font-mono-ed text-sm" data-mag="5">
+    <button id="nav-next" type="button" aria-label="Next Section" class="hidden fixed right-6 z-25 ui-pill nav-arrow-btn mag-target w-10 h-10 font-mono-ed text-sm" data-mag="6">
       &rarr;
     </button>
 
-    <!-- Detail Inspection Folio (Side Card on Desktop, Bottom Sheet on Mobile) -->
-    <div id="detail-wrap" class="lg:right-16 lg:top-20 lg:bottom-24 lg:w-[426px] xl:w-[458px] flex items-end lg:items-center justify-center">
+    <!-- Detail Inspection Panel (Side Card on Desktop, Bottom Sheet on Mobile) -->
+    <div id="detail-wrap" class="lg:right-16 lg:top-20 lg:bottom-24 lg:w-[420px] xl:w-[452px] flex items-end lg:items-center justify-center">
       <section id="detail-panel" class="glass-panel relative w-full lg:max-h-[78dvh] flex flex-col overflow-hidden" aria-live="polite">
         <!-- Swipe-Down Mobile Sheet Handle -->
         <div id="sheet-drag-handle" class="lg:hidden w-full flex justify-center pt-2.5 pb-1.5 shrink-0 cursor-grab">
           <span class="w-10 h-[3px] rounded-sm" style="background: var(--border-hover);"></span>
         </div>
 
-        <!-- Folio Chapter Header -->
-        <div class="px-5 sm:px-6 py-3 sm:py-4 border-b border-soft flex items-center justify-between gap-2 shrink-0">
+        <!-- Panel Header -->
+        <div class="px-4 sm:px-5 py-2.5 sm:py-4 border-b border-soft flex items-center justify-between gap-2 shrink-0">
           <div class="min-w-0">
-            <div class="font-mono-ed text-[9px] tracking-[0.2em] uppercase text-accent" id="dp-code">01 / PROFILE</div>
-            <h2 class="font-display-ed text-[24px] sm:text-[29px] font-semibold text-main truncate leading-tight mt-0.5" id="dp-title">Samriddha Ganguly</h2>
+            <div class="font-mono-ed text-[9.5px] tracking-[0.18em] uppercase text-accent" id="dp-code">01 / PROFILE</div>
+            <h2 class="font-serif-ed text-[20px] sm:text-[25px] font-medium text-main truncate leading-tight mt-0.5" id="dp-title">Samriddha Ganguly</h2>
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
             <!-- Mobile Inline Prev/Next Steppers -->
-            <button id="m-prev-btn" type="button" aria-label="Previous Section" class="lg:hidden ui-btn mag-target w-8 h-8 font-mono-ed text-xs" data-mag="3">&larr;</button>
-            <button id="m-next-btn" type="button" aria-label="Next Section" class="lg:hidden ui-btn mag-target w-8 h-8 font-mono-ed text-xs" data-mag="3">&rarr;</button>
+            <button id="m-prev-btn" type="button" aria-label="Previous Section" class="lg:hidden ui-btn mag-target w-8 h-8 font-mono-ed text-xs" data-mag="3.5">&larr;</button>
+            <button id="m-next-btn" type="button" aria-label="Next Section" class="lg:hidden ui-btn mag-target w-8 h-8 font-mono-ed text-xs" data-mag="3.5">&rarr;</button>
 
-            <button id="explode-btn" type="button" class="ui-btn mag-target px-2.5 sm:px-3 py-1.5 font-mono-ed text-[9px] tracking-[0.15em] uppercase" data-mag="3.5">
+            <button id="explode-btn" type="button" class="ui-btn mag-target px-2.5 sm:px-3 py-1.5 font-mono-ed text-[9.5px] tracking-[0.14em] uppercase" data-mag="4">
               Explode
             </button>
-            <button id="close-detail-btn" type="button" aria-label="Close panel" class="hidden lg:inline-flex ui-btn mag-target w-8 h-8 font-mono-ed text-sm" data-mag="3.5">
+            <button id="close-detail-btn" type="button" aria-label="Close panel" class="hidden lg:inline-flex ui-btn mag-target w-8 h-8 font-mono-ed text-sm" data-mag="4">
               &times;
             </button>
           </div>
         </div>
 
-        <!-- Editorial Chapter Tabs -->
-        <div id="dp-tabs" class="px-5 sm:px-6 py-2 border-b border-soft flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <!-- Sub-Option Tabs -->
+        <div id="dp-tabs" class="px-4 sm:px-5 py-2 border-b border-soft flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
           <!-- Populated dynamically -->
         </div>
 
-        <!-- Scrollable Manuscript Body -->
-        <div id="dp-body" class="ed-scroll p-5 sm:p-6 overflow-y-auto space-y-3 text-[14.5px] sm:text-[15px] leading-[1.64] flex-1 text-main">
+        <!-- Scrollable Body -->
+        <div id="dp-body" class="ed-scroll p-4 sm:p-5 overflow-y-auto space-y-3 text-[14.5px] sm:text-[15px] leading-[1.6] flex-1 text-main">
           <!-- Populated dynamically -->
         </div>
 
         <!-- Footer with Direct Full-Page Link -->
-        <div class="px-5 sm:px-6 py-2.5 border-t border-soft flex items-center justify-between gap-2 font-mono-ed text-[9px] tracking-[0.14em] shrink-0">
+        <div class="px-4 sm:px-5 py-2.5 border-t border-soft flex items-center justify-between gap-2 font-mono-ed text-[9.5px] tracking-wider shrink-0">
           <span class="text-dim truncate" id="dp-telemetry">DRAG MODEL TO ROTATE</span>
-          <a id="dp-full-link" href="/cv/" class="text-accent hover:underline no-underline uppercase tracking-[0.16em] shrink-0">
+          <a id="dp-full-link" href="/cv/" class="text-accent hover:underline no-underline uppercase tracking-[0.14em] shrink-0">
             Full Page &rarr;
           </a>
         </div>
       </section>
     </div>
 
-    <!-- Leather-Bound Index Bottom Dock -->
+    <!-- Minimalist Indented Bottom Dock -->
     <nav id="bottom-dock-wrap" aria-label="Sections" class="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 w-[calc(100vw-1rem)] sm:w-auto max-w-3xl" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
-      <div class="glass-surface p-1.5 sm:p-2 flex items-center justify-between sm:justify-center gap-1.5">
-        <button id="dock-overview" type="button" class="ui-btn mag-target is-active px-2.5 sm:px-4 py-2 font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.12em] uppercase shrink-0" data-mag="3.5">
+      <div class="glass-surface p-1 sm:p-1.5 flex items-center justify-between sm:justify-center gap-1">
+        <button id="dock-overview" type="button" class="ui-btn mag-target is-active px-2.5 sm:px-4 py-2 font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.1em] uppercase shrink-0" data-mag="4">
           <span class="hidden sm:inline">Overview</span>
           <span class="sm:hidden">All</span>
         </button>
-        <div class="w-px h-4 shrink-0" style="background: rgba(182, 154, 103, 0.34);"></div>
+        <div class="w-px h-4 shrink-0" style="background: var(--border);"></div>
         <div id="dock-nodes" class="flex items-center justify-between sm:justify-start gap-1 flex-1 sm:flex-initial">
           <!-- 5 Module Pills populated by JS -->
         </div>
@@ -1198,29 +1089,30 @@
   </div>
 
   <!-- =========================================================================
-       DUAL-STAGE THREE.JS ENGINE, ARCHIVAL PARCHMENT CANVAS & OPTICAL LOADER
+       DUAL-STAGE THREE.JS ENGINE, MOON HAZE FILM GRAIN & HAL 9000 ASCII LOADER
        ========================================================================= -->
   <script>
     (function () {
       'use strict';
 
       /* -----------------------------------------------------------------------
-         1. ARCHIVAL PALETTES: DARK (UMBER/BRASS/IVORY) & LIGHT (PARCHMENT/INK)
+         1. DUAL MOON HAZE PALETTES: DARK & LIGHT
+            Stops: #3A404E, #A19D9B, #E2D6C7, #747683, #232636
          ----------------------------------------------------------------------- */
       const THEMES = {
         dark: {
           label: 'LIGHT',
-          primaryHex: 0xb69a67,   // Oxidised Antique Brass
-          secondaryHex: 0x69503b, // Patinated Dark Bronze
-          accentHex: 0xe4d6ba,    // Aged Ivory Highlight
-          bgHex: 0x171513
+          primaryHex: 0xe2d6c7,   // Luminous Moonlit Ivory
+          secondaryHex: 0x747683, // Cool Atmospheric Slate
+          accentHex: 0xf4ece2,    // Lunar Specular Highlight
+          bgHex: 0x232636
         },
         light: {
           label: 'DARK',
-          primaryHex: 0x30271f,   // Deep Sepia Iron-Gall Bronze
-          secondaryHex: 0x554536, // Aged Umber Bronze
-          accentHex: 0xa18460,    // Burnished Brass
-          bgHex: 0xe8dcc2
+          primaryHex: 0x232636,   // Deep Midnight Slate
+          secondaryHex: 0x3a404e, // Charcoal Slate
+          accentHex: 0x747683,    // Cool Silver-Slate
+          bgHex: 0xe2d6c7
         }
       };
 
@@ -1229,7 +1121,7 @@
 
       /* -----------------------------------------------------------------------
          2. SMOOTH HAL 9000 ASCII INTERMEDIARY PAGE CONTROLLER
-            (Run-length batched spans for smooth 30fps mobile & desktop motion)
+            (Run-length batched spans for buttery 30fps mobile & desktop motion)
          ----------------------------------------------------------------------- */
       const pageStage = document.getElementById('page-stage');
       const transitionVeil = document.getElementById('physics-transition-veil');
@@ -1256,10 +1148,10 @@
         const rows = 19;
         const cx = (cols - 1) * 0.5;
         const cy = (rows - 1) * 0.5;
-        const breath = 0.5 + 0.5 * Math.sin(t * 2.4);
-        const scanAng = t * 1.65;
-        const glintX = -0.34 + Math.cos(t * 0.72) * 0.032;
-        const glintY = -0.31 + Math.sin(t * 0.72) * 0.032;
+        const breath = 0.5 + 0.5 * Math.sin(t * 2.6);
+        const scanAng = t * 1.85;
+        const glintX = -0.34 + Math.cos(t * 0.75) * 0.035;
+        const glintY = -0.31 + Math.sin(t * 0.75) * 0.035;
 
         const lines = new Array(rows);
         for (let y = 0; y < rows; y++) {
@@ -1284,14 +1176,17 @@
 
             if (r <= 1.02) {
               if (r > 0.91) {
+                // Outer machined bezel
                 cls = 'hal-b';
                 const sheen = Math.sin(ang * 2 + 0.8);
                 ch = sheen > 0.45 ? '=' : (sheen > -0.35 ? '-' : '.');
               } else if (r > 0.78) {
+                // Recessed optical housing ring
                 cls = 'hal-r';
                 const wave = Math.sin(ang * 6 - scanAng);
                 ch = wave > 0.42 ? '#' : (wave > -0.2 ? '+' : ':');
               } else if (r > 0.55) {
+                // Dark lens chamber + smooth glass specular crescent
                 const dGlint = Math.hypot(nx - glintX * 1.42, ny - glintY * 1.42);
                 if (dGlint < 0.19) {
                   cls = 'hal-b';
@@ -1301,19 +1196,22 @@
                   ch = ((x + y) % 3 === 0) ? '.' : ' ';
                 }
               } else if (r > 0.30) {
+                // Outer crimson iris glow
                 const dGlint = Math.hypot(nx - glintX * 0.92, ny - glintY * 0.92);
                 if (dGlint < 0.14) {
                   cls = 'hal-h';
                   ch = '+';
                 } else {
                   cls = 'hal-c';
-                  const radial = Math.sin(r * 13.5 - t * 3.9);
+                  const radial = Math.sin(r * 13.5 - t * 4.2);
                   ch = (radial + breath * 0.55) > 0.38 ? '%' : '*';
                 }
               } else if (r > 0.125) {
+                // Deep red core lens
                 cls = 'hal-c';
                 ch = breath > 0.42 ? '@' : '#';
               } else {
+                // Incandescent central pupil
                 cls = 'hal-h';
                 ch = breath > 0.48 ? 'O' : '@';
               }
@@ -1340,12 +1238,14 @@
         glyphRunning = true;
         let lastAsciiUpdate = 0;
 
+        // Paint frame 0 immediately so there is never an empty flash
         halAsciiStage.innerHTML = renderHalAsciiFrame(performance.now() * 0.001);
 
         function drawFrame(now) {
           if (!glyphRunning) return;
 
           const rawP = Math.max(0, Math.min(1, (now - progressStartTime) / Math.max(1, progressDuration)));
+          // Smooth quintic-out easing for progress bar
           const easedP = 1 - Math.pow(1 - rawP, 2.8);
           if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
 
@@ -1476,8 +1376,8 @@
       });
 
       /* -----------------------------------------------------------------------
-         3. PROCEDURAL AGED PARCHMENT, PAPER FIBRE & FOXING BACKDROP
-            Restrained, static per-resize canvas so 3D remains crisp & fast
+         3. PROCEDURAL MOON HAZE FILM GRAIN BACKDROP (5% LIGHTNESS FILM GRAIN)
+            Palette: #3A404E (0%) -> #A19D9B (25%) -> #E2D6C7 (50%) -> #747683 (75%) -> #232636 (100%)
          ----------------------------------------------------------------------- */
       const textureCanvas = document.getElementById('texture-backdrop');
 
@@ -1486,7 +1386,7 @@
         return n - Math.floor(n);
       }
 
-      function buildArchivalTile(themeKey) {
+      function buildFilmGrainTile(themeKey) {
         const size = 256;
         const tile = document.createElement('canvas');
         tile.width = size;
@@ -1496,55 +1396,30 @@
         const data = img.data;
 
         const isLight = themeKey === 'light';
+        // Fine photographic film grain (~5% lightness modulation)
         for (let y = 0; y < size; y++) {
           for (let x = 0; x < size; x++) {
             const idx = (y * size + x) * 4;
-            const g1 = hash2D(x * 1.13 + 11.7, y * 1.57 + 23.1);
-            const g2 = hash2D(x * 2.39 + 67.4, y * 1.21 + 9.3);
-            // Subtle directional laid-paper fibre bias
-            const fibre = Math.sin((y + g1 * 1.4) * 0.42) * 0.14;
-            const delta = ((g1 + g2) * 0.5 - 0.5) * 2 + fibre;
+            // Triangular-distributed grain (sum of two uniform hashes) for authentic analog film look
+            const g = (hash2D(x * 1.17 + 13.4, y * 1.63 + 27.9) + hash2D(x * 2.41 + 71.2, y * 1.29 + 5.7)) * 0.5;
+            const delta = (g - 0.5) * 2; // -1 to +1
 
             if (delta >= 0) {
-              data[idx] = isLight ? 245 : 228;
-              data[idx + 1] = isLight ? 236 : 214;
-              data[idx + 2] = isLight ? 216 : 186;
-              data[idx + 3] = Math.min(28, Math.round(delta * (isLight ? 18 : 16)));
+              // Subtle lunar highlight grain (#E2D6C7 / #F3EDE5)
+              data[idx] = isLight ? 248 : 232;
+              data[idx + 1] = isLight ? 242 : 222;
+              data[idx + 2] = isLight ? 234 : 210;
+              data[idx + 3] = Math.round(delta * (isLight ? 22 : 26));
             } else {
-              data[idx] = isLight ? 85 : 23;
-              data[idx + 1] = isLight ? 69 : 21;
-              data[idx + 2] = isLight ? 54 : 19;
-              data[idx + 3] = Math.min(30, Math.round(-delta * (isLight ? 20 : 24)));
+              // Subtle shadow grain (#232636 / #3A404E)
+              data[idx] = 35;
+              data[idx + 1] = 38;
+              data[idx + 2] = 54;
+              data[idx + 3] = Math.round(-delta * (isLight ? 24 : 30));
             }
           }
         }
         tctx.putImageData(img, 0, 0);
-
-        // Very faint paper fibre wisps and subtle foxing flecks
-        tctx.save();
-        for (let i = 0; i < 26; i++) {
-          const fx = hash2D(i * 3.1, 14.2) * size;
-          const fy = hash2D(i * 5.7, 39.8) * size;
-          const len = 5 + hash2D(i * 7.3, 2.9) * 14;
-          const ang = (hash2D(i * 2.1, 88.4) - 0.5) * 0.45;
-          tctx.strokeStyle = isLight ? 'rgba(130, 102, 68, 0.055)' : 'rgba(228, 214, 186, 0.032)';
-          tctx.lineWidth = 0.6;
-          tctx.beginPath();
-          tctx.moveTo(fx, fy);
-          tctx.lineTo(fx + Math.cos(ang) * len, fy + Math.sin(ang) * len);
-          tctx.stroke();
-        }
-        for (let j = 0; j < 14; j++) {
-          const sx = hash2D(j * 9.2, 51.4) * size;
-          const sy = hash2D(j * 4.6, 17.9) * size;
-          const sr = 0.8 + hash2D(j * 6.4, 71.1) * 2.4;
-          tctx.fillStyle = isLight ? 'rgba(148, 108, 66, 0.045)' : 'rgba(182, 154, 103, 0.028)';
-          tctx.beginPath();
-          tctx.arc(sx, sy, sr, 0, Math.PI * 2);
-          tctx.fill();
-        }
-        tctx.restore();
-
         return tile;
       }
 
@@ -1562,52 +1437,55 @@
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
         if (!grainTileCache[themeKey]) {
-          grainTileCache[themeKey] = buildArchivalTile(themeKey);
+          grainTileCache[themeKey] = buildFilmGrainTile(themeKey);
         }
 
         if (themeKey === 'dark') {
-          const baseGrad = ctx.createLinearGradient(0, 0, w * 0.2, h);
-          baseGrad.addColorStop(0.0,  '#1c1815');
-          baseGrad.addColorStop(0.35, '#29221c');
-          baseGrad.addColorStop(0.72, '#1f1a16');
-          baseGrad.addColorStop(1.0,  '#171513');
+          // Dark Moon Haze: deep midnight slate (#232636 -> #3A404E -> #747683) with soft lunar haze bloom
+          const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
+          baseGrad.addColorStop(0.0,  '#2d3242');
+          baseGrad.addColorStop(0.28, '#3a404e');
+          baseGrad.addColorStop(0.54, '#4e5261');
+          baseGrad.addColorStop(0.80, '#2f3344');
+          baseGrad.addColorStop(1.0,  '#232636');
           ctx.fillStyle = baseGrad;
           ctx.fillRect(0, 0, w, h);
 
-          // Restrained warm candle-sepia glow behind the orbital specimen stage
-          const lampBloom = ctx.createRadialGradient(
-            w * 0.52, h * 0.48, 12,
-            w * 0.52, h * 0.48, Math.max(w, h) * 0.68
+          // Soft moonlit ivory atmospheric veil echoing the 50% #E2D6C7 band in Moon Haze
+          const moonSheen = ctx.createRadialGradient(
+            w * 0.68, h * 0.46, 10,
+            w * 0.62, h * 0.48, Math.max(w, h) * 0.72
           );
-          lampBloom.addColorStop(0.0,  'rgba(105, 80, 59, 0.26)');
-          lampBloom.addColorStop(0.38, 'rgba(73, 53, 40, 0.14)');
-          lampBloom.addColorStop(0.76, 'rgba(41, 34, 28, 0.05)');
-          lampBloom.addColorStop(1.0,  'rgba(23, 21, 19, 0)');
-          ctx.fillStyle = lampBloom;
+          moonSheen.addColorStop(0.0,  'rgba(226, 214, 199, 0.24)');
+          moonSheen.addColorStop(0.32, 'rgba(161, 157, 155, 0.16)');
+          moonSheen.addColorStop(0.65, 'rgba(116, 118, 131, 0.08)');
+          moonSheen.addColorStop(1.0,  'rgba(35, 38, 54, 0)');
+          ctx.fillStyle = moonSheen;
           ctx.fillRect(0, 0, w, h);
         } else {
-          const baseGrad = ctx.createLinearGradient(0, 0, w * 0.16, h);
-          baseGrad.addColorStop(0.0,  '#dfd0b2');
-          baseGrad.addColorStop(0.28, '#ebe0c8');
-          baseGrad.addColorStop(0.55, '#f1e8d5');
-          baseGrad.addColorStop(0.84, '#e5d7ba');
-          baseGrad.addColorStop(1.0,  '#d8c6a3');
+          // Light Moon Haze: moonlit ivory (#E2D6C7) framed by warm silver (#A19D9B) & cool slate haze (#747683)
+          const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
+          baseGrad.addColorStop(0.0,  '#b5b2b0');
+          baseGrad.addColorStop(0.24, '#cfc6ba');
+          baseGrad.addColorStop(0.50, '#e2d6c7');
+          baseGrad.addColorStop(0.78, '#b4b1b3');
+          baseGrad.addColorStop(1.0,  '#747683');
           ctx.fillStyle = baseGrad;
           ctx.fillRect(0, 0, w, h);
 
-          // Soft parchment center lift & gentle aged-edge warmth
-          const pageLight = ctx.createRadialGradient(
-            w * 0.52, h * 0.47, 18,
-            w * 0.52, h * 0.48, Math.max(w, h) * 0.72
+          // Luminous lunar mist highlight across the center-right
+          const moonGlow = ctx.createRadialGradient(
+            w * 0.62, h * 0.46, 16,
+            w * 0.56, h * 0.48, Math.max(w, h) * 0.76
           );
-          pageLight.addColorStop(0.0,  'rgba(241, 232, 213, 0.72)');
-          pageLight.addColorStop(0.54, 'rgba(232, 220, 194, 0.24)');
-          pageLight.addColorStop(1.0,  'rgba(161, 132, 96, 0.14)');
-          ctx.fillStyle = pageLight;
+          moonGlow.addColorStop(0.0,  'rgba(247, 240, 232, 0.58)');
+          moonGlow.addColorStop(0.42, 'rgba(226, 214, 199, 0.28)');
+          moonGlow.addColorStop(1.0,  'rgba(58, 64, 78, 0.12)');
+          ctx.fillStyle = moonGlow;
           ctx.fillRect(0, 0, w, h);
         }
 
-        // Subtle procedural parchment fibre & foxing pattern
+        // Composite subtle 5%-lightness photographic film grain evenly across the canvas
         const pat = ctx.createPattern(grainTileCache[themeKey], 'repeat');
         if (pat) {
           ctx.save();
@@ -1615,31 +1493,12 @@
           ctx.fillRect(0, 0, w, h);
           ctx.restore();
         }
-
-        // Delicate engraved atlas plate registration ticks near viewport corners
-        const pad = w < 640 ? 12 : 24;
-        const tick = w < 640 ? 9 : 14;
-        ctx.save();
-        ctx.strokeStyle = themeKey === 'dark' ? 'rgba(182, 154, 103, 0.18)' : 'rgba(85, 69, 54, 0.18)';
-        ctx.lineWidth = 0.85;
-        ctx.beginPath();
-        // Top-left
-        ctx.moveTo(pad, pad + tick); ctx.lineTo(pad, pad); ctx.lineTo(pad + tick, pad);
-        // Top-right
-        ctx.moveTo(w - pad - tick, pad); ctx.lineTo(w - pad, pad); ctx.lineTo(w - pad, pad + tick);
-        // Bottom-left
-        ctx.moveTo(pad, h - pad - tick); ctx.lineTo(pad, h - pad); ctx.lineTo(pad + tick, h - pad);
-        // Bottom-right
-        ctx.moveTo(w - pad - tick, h - pad); ctx.lineTo(w - pad, h - pad); ctx.lineTo(w - pad, h - pad - tick);
-        ctx.stroke();
-        ctx.restore();
       }
 
       renderBackdropTexture(currentThemeKey);
 
       /* -----------------------------------------------------------------------
          4. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER
-            Smooth, understated tactile pull toward cursor
          ----------------------------------------------------------------------- */
       const magneticStates = new Map();
       const canMagnet = () =>
@@ -1667,7 +1526,7 @@
             const relY = (e.clientY - rect.top) / rect.height;
             const nx = Math.max(-1, Math.min(1, (relX - 0.5) * 2));
             const ny = Math.max(-1, Math.min(1, (relY - 0.5) * 2));
-            const strength = parseFloat(target.dataset.mag || '4');
+            const strength = parseFloat(target.dataset.mag || '4.5');
 
             target.style.setProperty('--mx', `${(relX * 100).toFixed(1)}%`);
             target.style.setProperty('--my', `${(relY * 100).toFixed(1)}%`);
@@ -1690,7 +1549,7 @@
 
       function stepMagneticButtons(dt) {
         if (magneticStates.size === 0) return;
-        const factor = 1 - Math.exp(-10.5 * dt);
+        const factor = 1 - Math.exp(-13 * dt);
         magneticStates.forEach((st, el) => {
           if (!el.isConnected) {
             magneticStates.delete(el);
@@ -1710,7 +1569,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         5. PORTFOLIO MODULES (REAL ROUTES, RESTYLED AS PRINTED ABSTRACTS)
+         5. PORTFOLIO MODULES (CONNECTED TO REAL SITE ROUTES)
          ----------------------------------------------------------------------- */
       const MODULES = [
         {
@@ -1726,27 +1585,27 @@
             {
               label: 'Overview',
               html: `
-                <div class="flex items-start gap-3.5 pb-3 border-b border-soft">
-                  <img src="assets/photo.jpg" alt="Samriddha Ganguly" onerror="this.style.display='none'" class="w-14 h-18 sm:w-16 sm:h-20 object-cover object-top rounded-[2px] border border-accent shrink-0" />
+                <div class="flex items-start gap-3.5">
+                  <img src="assets/photo.jpg" alt="Samriddha Ganguly" onerror="this.style.display='none'" class="w-14 h-18 sm:w-16 sm:h-20 object-cover object-top rounded-[4px] border border-accent shrink-0" />
                   <p class="text-main">
                     Final-year BS-MS Physics student at <strong class="text-accent font-semibold">IISER Bhopal</strong> (2022-2027, CPI 9.48/10.00), working at the intersection of topology, quantum geometry, and unconventional superconductivity.
                   </p>
                 </div>
                 <div class="grid grid-cols-2 gap-2 font-mono-ed text-[11px]">
-                  <div class="folio-card p-2.5">
-                    <div class="text-[8.5px] text-dim uppercase tracking-[0.14em]">Institution</div>
+                  <div class="p-2.5 rounded-[5px] bg-card border border-soft">
+                    <div class="text-[9px] text-dim uppercase tracking-wider">Institution</div>
                     <div class="text-main mt-0.5">IISER Bhopal</div>
                   </div>
-                  <div class="folio-card p-2.5">
-                    <div class="text-[8.5px] text-dim uppercase tracking-[0.14em]">Collaboration</div>
+                  <div class="p-2.5 rounded-[5px] bg-card border border-soft">
+                    <div class="text-[9px] text-dim uppercase tracking-wider">Collaboration</div>
                     <div class="text-main mt-0.5">CEA Grenoble</div>
                   </div>
-                  <div class="folio-card p-2.5">
-                    <div class="text-[8.5px] text-dim uppercase tracking-[0.14em]">Standing</div>
+                  <div class="p-2.5 rounded-[5px] bg-card border border-soft">
+                    <div class="text-[9px] text-dim uppercase tracking-wider">Standing</div>
                     <div class="text-accent mt-0.5">9.48 / 10.00 CPI</div>
                   </div>
-                  <div class="folio-card p-2.5">
-                    <div class="text-[8.5px] text-dim uppercase tracking-[0.14em]">CV Document</div>
+                  <div class="p-2.5 rounded-[5px] bg-card border border-soft">
+                    <div class="text-[9px] text-dim uppercase tracking-wider">CV Document</div>
                     <a href="/assets/Samriddha_Ganguly_CV.pdf" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline no-underline mt-0.5 block">Download PDF &rarr;</a>
                   </div>
                 </div>
@@ -1755,17 +1614,17 @@
             {
               label: 'News',
               html: `
-                <div class="space-y-2.5 text-[14px]">
-                  <div class="folio-card p-3">
-                    <div class="font-mono-ed text-[9px] tracking-[0.16em] text-accent">DEC 2026</div>
-                    <p class="text-muted mt-1">Presenting a poster on <em class="font-note-ed text-main text-[14.5px]">Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</em> at GDR 2426 Physique Quantique Mésoscopique in Aussois, France.</p>
+                <div class="space-y-2 text-[14px]">
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="font-mono-ed text-[9.5px] text-accent">DEC 2026</div>
+                    <p class="text-muted mt-1">Presenting a poster on <em class="text-main">Spin Accumulation, Electronic Heating, and Pairing in a Driven Magnet-Superconductor Bilayer</em> at GDR 2426 Physique Quantique Mésoscopique in Aussois, France.</p>
                   </div>
-                  <div class="folio-card p-3">
-                    <div class="font-mono-ed text-[9px] tracking-[0.16em] text-accent">MAY 2026</div>
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="font-mono-ed text-[9.5px] text-accent">MAY 2026</div>
                     <p class="text-muted mt-1">MS thesis with Prof. Ravi Prakash Singh (IISER Bhopal) and Profs. Julia Meyer and Manuel Houzet (CEA-IRIG Grenoble) on quasi-2D Ising superconductivity in (PbS)<sub>1.13</sub>TaS<sub>2</sub> and Keldysh theory of driven S/FI bilayers.</p>
                   </div>
-                  <div class="folio-card p-3">
-                    <div class="font-mono-ed text-[9px] tracking-[0.16em] text-accent">FEB 2026</div>
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="font-mono-ed text-[9.5px] text-accent">FEB 2026</div>
                     <p class="text-muted mt-1">Working with Dr. Nirmal Ganguli on Floquet-induced topological phase transitions, with a manuscript currently in preparation.</p>
                   </div>
                 </div>
@@ -1774,17 +1633,17 @@
             {
               label: 'Toolkit',
               html: `
-                <div class="space-y-3.5">
+                <div class="space-y-3">
                   <div>
-                    <div class="font-mono-ed text-[9px] text-accent uppercase tracking-[0.18em] pb-1.5 mb-2 border-b border-soft">Experimental</div>
+                    <div class="font-mono-ed text-[9.5px] text-accent uppercase tracking-widest mb-1.5">Experimental</div>
                     <div class="flex flex-wrap gap-1.5">
-                      ${['CVT Growth', 'SQUID / MPMS3', 'PPMS', 'AFM', 'XRD Rietveld', 'Raman'].map(s => `<span class="px-2.5 py-1 rounded-[2px] bg-card border border-soft text-[12.5px] text-main">${s}</span>`).join('')}
+                      ${['CVT Growth', 'SQUID / MPMS3', 'PPMS', 'AFM', 'XRD Rietveld', 'Raman'].map(s => `<span class="px-2.5 py-1 rounded-[4px] bg-card border border-soft text-[12.5px] text-main">${s}</span>`).join('')}
                     </div>
                   </div>
                   <div>
-                    <div class="font-mono-ed text-[9px] text-accent uppercase tracking-[0.18em] pb-1.5 mb-2 border-b border-soft">Theory &amp; Compute</div>
+                    <div class="font-mono-ed text-[9.5px] text-accent uppercase tracking-widest mb-1.5">Theory &amp; Compute</div>
                     <div class="flex flex-wrap gap-1.5">
-                      ${['Eilenberger-Usadel', 'Lawrence-Doniach', 'Exact Diag.', 'Monte Carlo', 'Python / QuTiP', 'Mathematica', 'SystemVerilog'].map(s => `<span class="px-2.5 py-1 rounded-[2px] bg-card border border-soft text-[12.5px] text-main">${s}</span>`).join('')}
+                      ${['Eilenberger-Usadel', 'Lawrence-Doniach', 'Exact Diag.', 'Monte Carlo', 'Python / QuTiP', 'Mathematica', 'SystemVerilog'].map(s => `<span class="px-2.5 py-1 rounded-[4px] bg-card border border-soft text-[12.5px] text-main">${s}</span>`).join('')}
                     </div>
                   </div>
                 </div>
@@ -1806,15 +1665,15 @@
               label: 'Superconductivity',
               html: `
                 <div class="space-y-2.5">
-                  <div class="folio-card p-3.5">
-                    <div class="font-mono-ed text-[9px] tracking-[0.16em] text-accent">MISFIT HETEROSTRUCTURE</div>
-                    <div class="font-display-ed text-[22px] font-semibold text-main mt-0.5 leading-snug">(PbS)<sub>1.13</sub>TaS<sub>2</sub></div>
-                    <p class="text-[13.5px] text-muted mt-1.5 pt-1.5 border-t border-soft">Charge transfer, anisotropic upper critical fields, and weak interlayer Josephson coupling between PbS and TaS<sub>2</sub> sheets.</p>
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="font-mono-ed text-[9.5px] text-accent">MISFIT HETEROSTRUCTURE</div>
+                    <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">(PbS)<sub>1.13</sub>TaS<sub>2</sub></div>
+                    <p class="text-[13.5px] text-muted mt-1">Charge transfer, anisotropic upper critical fields, and weak interlayer Josephson coupling between PbS and TaS<sub>2</sub> sheets.</p>
                   </div>
-                  <div class="folio-card p-3.5">
-                    <div class="font-mono-ed text-[9px] tracking-[0.16em] text-accent">CHIRAL MULTILAYER TMD</div>
-                    <div class="font-display-ed text-[22px] font-semibold text-main mt-0.5 leading-snug">4Hb-TaS<sub>2</sub> &amp; Multilayer Models</div>
-                    <p class="text-[13.5px] text-muted mt-1.5 pt-1.5 border-t border-soft">Intertwined charge density waves, triplet correlations, Lawrence-Doniach modeling, and nonequilibrium stimulated superconductivity.</p>
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="font-mono-ed text-[9.5px] text-accent">CHIRAL MULTILAYER TMD</div>
+                    <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">4Hb-TaS<sub>2</sub> &amp; Multilayer Models</div>
+                    <p class="text-[13.5px] text-muted mt-1">Intertwined charge density waves, triplet correlations, Lawrence-Doniach modeling, and nonequilibrium stimulated superconductivity.</p>
                   </div>
                 </div>
               `
@@ -1823,15 +1682,15 @@
               label: 'Topology',
               html: `
                 <div class="space-y-2.5">
-                  <div class="folio-card p-3.5">
-                    <div class="font-mono-ed text-[9px] tracking-[0.16em] text-accent">QUANTUM GEOMETRY</div>
-                    <div class="font-display-ed text-[22px] font-semibold text-main mt-0.5 leading-snug">Dirac Nodal-Line Magnons</div>
-                    <p class="text-[13.5px] text-muted mt-1.5 pt-1.5 border-t border-soft">Symmetry-protected nodal-line magnon crossings and nontrivial topological band structures in layered quantum magnets.</p>
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="font-mono-ed text-[9.5px] text-accent">QUANTUM GEOMETRY</div>
+                    <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">Dirac Nodal-Line Magnons</div>
+                    <p class="text-[13.5px] text-muted mt-1">Symmetry-protected nodal-line magnon crossings and nontrivial topological band structures in layered quantum magnets.</p>
                   </div>
-                  <div class="folio-card p-3.5">
-                    <div class="font-mono-ed text-[9px] tracking-[0.16em] text-accent">OPEN QUANTUM SYSTEMS</div>
-                    <div class="font-display-ed text-[22px] font-semibold text-main mt-0.5 leading-snug">Floquet &amp; Dissipative Regimes</div>
-                    <p class="text-[13.5px] text-muted mt-1.5 pt-1.5 border-t border-soft">Environmental bath coupling, decoherence of chiral edge modes, and Floquet-induced topological phase transitions.</p>
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="font-mono-ed text-[9.5px] text-accent">OPEN QUANTUM SYSTEMS</div>
+                    <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">Floquet &amp; Dissipative Regimes</div>
+                    <p class="text-[13.5px] text-muted mt-1">Environmental bath coupling, decoherence of chiral edge modes, and Floquet-induced topological phase transitions.</p>
                   </div>
                 </div>
               `
@@ -1839,10 +1698,10 @@
             {
               label: 'Numerics',
               html: `
-                <div class="folio-card p-3.5">
-                  <div class="font-mono-ed text-[9px] tracking-[0.16em] text-accent">COMPUTATIONAL PHYSICS</div>
-                  <div class="font-display-ed text-[22px] font-semibold text-main mt-0.5 leading-snug">Data-Driven &amp; Many-Body Methods</div>
-                  <p class="text-[13.5px] text-muted mt-1.5 pt-1.5 border-t border-soft">Exact diagonalization, Monte Carlo sampling, quasiclassical Green's function solvers, and machine learning for phase identification.</p>
+                <div class="p-3.5 rounded-[5px] bg-card border border-soft">
+                  <div class="font-mono-ed text-[9.5px] text-accent">COMPUTATIONAL PHYSICS</div>
+                  <div class="font-serif-ed text-[19px] font-medium text-main mt-0.5">Data-Driven &amp; Many-Body Methods</div>
+                  <p class="text-[13.5px] text-muted mt-1.5">Exact diagonalization, Monte Carlo sampling, quasiclassical Green's function solvers, and machine learning for phase identification.</p>
                 </div>
               `
             }
@@ -1861,18 +1720,18 @@
             {
               label: 'JPCM (2026)',
               html: `
-                <div class="folio-card p-4 space-y-2">
-                  <div class="flex items-center justify-between font-mono-ed text-[9px] tracking-[0.14em] text-accent pb-1.5 border-b border-soft">
+                <div class="p-3.5 rounded-[5px] bg-card border border-soft space-y-2">
+                  <div class="flex items-center justify-between font-mono-ed text-[9.5px] text-accent">
                     <span>J. PHYS.: CONDENS. MATTER 38, 075801</span>
                     <span>2026</span>
                   </div>
-                  <h3 class="font-display-ed text-[22px] sm:text-[23px] font-semibold text-main leading-snug">
+                  <h3 class="font-serif-ed text-[19px] sm:text-[20px] font-medium text-main leading-snug">
                     Decoherence of chiral magnon edge modes in a topological bosonic Chern insulator
                   </h3>
                   <div class="text-[13.5px] text-muted"><strong class="text-main font-semibold">Samriddha Ganguly</strong></div>
-                  <p class="font-note-ed italic text-[14px] text-muted">Focus Issue on Topological Physics. Studies environmental decoherence and robustness of chiral magnon edge transport.</p>
-                  <div class="pt-1.5">
-                    <a href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer" class="ui-btn mag-target is-active px-3 py-1.5 font-mono-ed text-[9px] tracking-[0.14em] uppercase no-underline" data-mag="3">
+                  <p class="text-[13.5px] text-muted">Focus Issue on Topological Physics. Studies environmental decoherence and robustness of chiral magnon edge transport.</p>
+                  <div class="pt-1">
+                    <a href="https://doi.org/10.1088/1361-648X/ae44df" target="_blank" rel="noopener noreferrer" class="ui-btn mag-target is-active px-3 py-1.5 font-mono-ed text-[9.5px] tracking-wider uppercase no-underline" data-mag="3.5">
                       DOI: 10.1088/1361-648X/ae44df &rarr;
                     </a>
                   </div>
@@ -1882,17 +1741,17 @@
             {
               label: 'IEEE (2025)',
               html: `
-                <div class="folio-card p-4 space-y-2">
-                  <div class="flex items-center justify-between font-mono-ed text-[9px] tracking-[0.14em] text-accent pb-1.5 border-b border-soft">
+                <div class="p-3.5 rounded-[5px] bg-card border border-soft space-y-2">
+                  <div class="flex items-center justify-between font-mono-ed text-[9.5px] text-accent">
                     <span>IEEE SENSORS LETTERS, 10(1)</span>
                     <span>2025</span>
                   </div>
-                  <h3 class="font-display-ed text-[22px] sm:text-[23px] font-semibold text-main leading-snug">
+                  <h3 class="font-serif-ed text-[19px] sm:text-[20px] font-medium text-main leading-snug">
                     A Data-Driven Approach to Leak Identification and Severity Analysis in Pipelines Using Acoustic Sensing and Deep Learning
                   </h3>
                   <div class="text-[13.5px] text-muted">M. Biswas, A. Narayan, D. Ghosh, <strong class="text-main font-semibold">S. Ganguly</strong>, R. Rakshit, C. Bhaumik</div>
-                  <div class="pt-1.5">
-                    <a href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank" rel="noopener noreferrer" class="ui-btn mag-target is-active px-3 py-1.5 font-mono-ed text-[9px] tracking-[0.14em] uppercase no-underline" data-mag="3">
+                  <div class="pt-1">
+                    <a href="https://doi.org/10.1109/LSENS.2025.3638602" target="_blank" rel="noopener noreferrer" class="ui-btn mag-target is-active px-3 py-1.5 font-mono-ed text-[9.5px] tracking-wider uppercase no-underline" data-mag="3.5">
                       DOI: 10.1109/LSENS.2025.3638602 &rarr;
                     </a>
                   </div>
@@ -1915,24 +1774,24 @@
               label: 'Academic',
               html: `
                 <div class="space-y-2">
-                  <a href="/open_board/" class="card-link mag-target p-3" data-mag="2.2">
+                  <a href="/open_board/" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="flex items-center justify-between">
-                      <span class="font-display-ed text-[20px] font-semibold text-main">open_board</span>
-                      <span class="font-mono-ed text-[9px] tracking-[0.14em] text-accent">SEMINARS &rarr;</span>
+                      <span class="font-serif-ed text-[17px] font-medium text-main">open_board</span>
+                      <span class="font-mono-ed text-[9.5px] text-accent">SEMINARS &rarr;</span>
                     </div>
                     <p class="text-[13px] text-muted mt-0.5">Peer-to-peer student talk series and archive at IISER Bhopal.</p>
                   </a>
-                  <a href="/resources/" class="card-link mag-target p-3" data-mag="2.2">
+                  <a href="/resources/" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="flex items-center justify-between">
-                      <span class="font-display-ed text-[20px] font-semibold text-main">Physics Resources</span>
-                      <span class="font-mono-ed text-[9px] tracking-[0.14em] text-accent">LIBRARY &rarr;</span>
+                      <span class="font-serif-ed text-[17px] font-medium text-main">Physics Resources</span>
+                      <span class="font-mono-ed text-[9.5px] text-accent">LIBRARY &rarr;</span>
                     </div>
                     <p class="text-[13px] text-muted mt-0.5">Curated notes, reference guides, and study material.</p>
                   </a>
-                  <a href="/courses/" class="card-link mag-target p-3" data-mag="2.2">
+                  <a href="/courses/" class="card-link mag-target p-3" data-mag="2.5">
                     <div class="flex items-center justify-between">
-                      <span class="font-display-ed text-[20px] font-semibold text-main">Coursework</span>
-                      <span class="font-mono-ed text-[9px] tracking-[0.14em] text-accent">SYLLABI &rarr;</span>
+                      <span class="font-serif-ed text-[17px] font-medium text-main">Coursework</span>
+                      <span class="font-mono-ed text-[9.5px] text-accent">SYLLABI &rarr;</span>
                     </div>
                     <p class="text-[13px] text-muted mt-0.5">Graduate and undergraduate physics and mathematics courses.</p>
                   </a>
@@ -1943,19 +1802,19 @@
               label: 'Writing & Media',
               html: `
                 <div class="grid grid-cols-2 gap-2">
-                  <a href="/blog/" class="card-link mag-target p-3 col-span-2" data-mag="2.2">
-                    <div class="font-mono-ed text-[8.5px] tracking-[0.16em] text-accent">ESSAYS</div>
-                    <div class="font-display-ed text-[20px] font-semibold text-main mt-0.5">Blog &rarr;</div>
+                  <a href="/blog/" class="card-link mag-target p-3 col-span-2" data-mag="2.5">
+                    <div class="font-mono-ed text-[9px] text-accent">ESSAYS</div>
+                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Blog &rarr;</div>
                     <p class="text-[12.5px] text-muted mt-0.5">Condensed matter, Nambu formalism, and quantum systems.</p>
                   </a>
-                  <a href="/gallery/" class="card-link mag-target p-3" data-mag="2.2">
-                    <div class="font-mono-ed text-[8.5px] tracking-[0.16em] text-accent">PHOTOS</div>
-                    <div class="font-display-ed text-[20px] font-semibold text-main mt-0.5">Gallery &rarr;</div>
+                  <a href="/gallery/" class="card-link mag-target p-3" data-mag="2.5">
+                    <div class="font-mono-ed text-[9px] text-accent">PHOTOS</div>
+                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Gallery &rarr;</div>
                     <p class="text-[12.5px] text-muted mt-0.5">Visits, talks, and campus life.</p>
                   </a>
-                  <a href="/reading/" class="card-link mag-target p-3" data-mag="2.2">
-                    <div class="font-mono-ed text-[8.5px] tracking-[0.16em] text-accent">SHELF</div>
-                    <div class="font-display-ed text-[20px] font-semibold text-main mt-0.5">Reading &rarr;</div>
+                  <a href="/reading/" class="card-link mag-target p-3" data-mag="2.5">
+                    <div class="font-mono-ed text-[9px] text-accent">SHELF</div>
+                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Reading &rarr;</div>
                     <p class="text-[12.5px] text-muted mt-0.5">Literature and interests.</p>
                   </a>
                 </div>
@@ -1976,23 +1835,23 @@
             {
               label: 'Channels',
               html: `
-                <p class="font-note-ed italic text-[14.5px] text-muted">Open to discussions on research in condensed matter physics, collaborations, and invited talks.</p>
+                <p class="text-[13.5px] text-muted">Open to discussions on research in condensed matter physics, collaborations, and invited talks.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <a href="mailto:samriddha22@iiserb.ac.in" class="card-link mag-target p-3" data-mag="2.2">
-                    <div class="font-mono-ed text-[8.5px] tracking-[0.16em] text-accent">EMAIL</div>
+                  <a href="mailto:samriddha22@iiserb.ac.in" class="card-link mag-target p-3" data-mag="2.5">
+                    <div class="font-mono-ed text-[9px] text-accent">EMAIL</div>
                     <div class="font-mono-ed text-[10.5px] text-main mt-1 truncate">samriddha22@iiserb.ac.in</div>
                   </a>
-                  <a href="https://scholar.google.com/citations?user=A7Ec0RYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="card-link mag-target p-3" data-mag="2.2">
-                    <div class="font-mono-ed text-[8.5px] tracking-[0.16em] text-accent">GOOGLE SCHOLAR</div>
-                    <div class="font-display-ed text-[20px] font-semibold text-main mt-0.5">Citations &rarr;</div>
+                  <a href="https://scholar.google.com/citations?user=A7Ec0RYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="card-link mag-target p-3" data-mag="2.5">
+                    <div class="font-mono-ed text-[9px] text-accent">GOOGLE SCHOLAR</div>
+                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Citations &rarr;</div>
                   </a>
-                  <a href="https://github.com/samriddhaganguly" target="_blank" rel="noopener noreferrer" class="card-link mag-target p-3" data-mag="2.2">
-                    <div class="font-mono-ed text-[8.5px] tracking-[0.16em] text-accent">GITHUB</div>
+                  <a href="https://github.com/samriddhaganguly" target="_blank" rel="noopener noreferrer" class="card-link mag-target p-3" data-mag="2.5">
+                    <div class="font-mono-ed text-[9px] text-accent">GITHUB</div>
                     <div class="font-mono-ed text-[10.5px] text-main mt-1">@samriddhaganguly</div>
                   </a>
-                  <a href="https://www.linkedin.com/in/samriddha-ganguly-3360bb16a/" target="_blank" rel="noopener noreferrer" class="card-link mag-target p-3" data-mag="2.2">
-                    <div class="font-mono-ed text-[8.5px] tracking-[0.16em] text-accent">LINKEDIN</div>
-                    <div class="font-display-ed text-[20px] font-semibold text-main mt-0.5">Profile &rarr;</div>
+                  <a href="https://www.linkedin.com/in/samriddha-ganguly-3360bb16a/" target="_blank" rel="noopener noreferrer" class="card-link mag-target p-3" data-mag="2.5">
+                    <div class="font-mono-ed text-[9px] text-accent">LINKEDIN</div>
+                    <div class="font-serif-ed text-[17px] font-medium text-main mt-0.5">Profile &rarr;</div>
                   </a>
                 </div>
               `
@@ -2001,19 +1860,19 @@
               label: 'Coordinates',
               html: `
                 <div class="grid grid-cols-2 gap-2 font-mono-ed text-[11px]">
-                  <div class="folio-card p-3">
-                    <div class="text-[8.5px] text-dim uppercase tracking-[0.14em]">Bhopal, India</div>
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="text-[9px] text-dim uppercase">Bhopal, India</div>
                     <div class="text-main mt-1">IISER Bhopal</div>
                     <div class="text-accent text-[10px] mt-1">23.26&deg; N, 77.41&deg; E</div>
                   </div>
-                  <div class="folio-card p-3">
-                    <div class="text-[8.5px] text-dim uppercase tracking-[0.14em]">Grenoble, France</div>
+                  <div class="p-3 rounded-[5px] bg-card border border-soft">
+                    <div class="text-[9px] text-dim uppercase">Grenoble, France</div>
                     <div class="text-main mt-1">CEA Grenoble</div>
                     <div class="text-accent text-[10px] mt-1">45.19&deg; N, 5.72&deg; E</div>
                   </div>
                 </div>
                 <div class="pt-1">
-                  <a href="/assets/Samriddha_Ganguly_CV.pdf" target="_blank" rel="noopener noreferrer" class="ui-btn mag-target is-active px-3.5 py-1.5 font-mono-ed text-[9px] tracking-[0.16em] uppercase no-underline" data-mag="3">
+                  <a href="/assets/Samriddha_Ganguly_CV.pdf" target="_blank" rel="noopener noreferrer" class="ui-btn mag-target is-active px-3.5 py-1.5 font-mono-ed text-[9.5px] tracking-widest uppercase no-underline" data-mag="3.5">
                     Download Full CV (PDF) &rarr;
                   </a>
                 </div>
@@ -2024,7 +1883,7 @@
       ];
 
       /* -----------------------------------------------------------------------
-         6. DUAL THREE.JS SCENES (ANTIQUE BRONZE, BRASS & IVORY SPECIMENS)
+         6. DUAL THREE.JS SCENES (CLEAN STAGE: NO FLOOR GRID, ORBITS OR SPECKS)
          ----------------------------------------------------------------------- */
       const bgContainer = document.getElementById('webgl-bg');
       const fgContainer = document.getElementById('webgl-fg');
@@ -2054,12 +1913,12 @@
       fgContainer.appendChild(fgRenderer.domElement);
 
       function addStudioLights(targetScene) {
-        const hemi = new THREE.HemisphereLight(0xf1e8d5, 0x29221c, 1.15);
-        const key = new THREE.DirectionalLight(0xf4ebd9, 1.12);
+        const hemi = new THREE.HemisphereLight(0xf3ede5, 0x232636, 1.18);
+        const key = new THREE.DirectionalLight(0xf6f0e8, 1.08);
         key.position.set(11, 18, 15);
-        const fill = new THREE.DirectionalLight(THEMES[currentThemeKey].accentHex, 0.52);
+        const fill = new THREE.DirectionalLight(THEMES[currentThemeKey].accentHex, 0.56);
         fill.position.set(-12, -8, 10);
-        const rim = new THREE.DirectionalLight(THEMES[currentThemeKey].primaryHex, 0.94);
+        const rim = new THREE.DirectionalLight(THEMES[currentThemeKey].primaryHex, 0.92);
         rim.position.set(-13, 8, -14);
         targetScene.add(hemi, key, fill, rim);
         return { fill, rim };
@@ -2087,13 +1946,13 @@
         return mat;
       }
 
-      function makeGlassMat(role = 'primary', opacity = 0.26) {
+      function makeGlassMat(role = 'primary', opacity = 0.28) {
         const mat = new THREE.MeshPhysicalMaterial({
           color: getRoleColor(role),
-          roughness: 0.28,
-          metalness: 0.14,
-          clearcoat: 0.48,
-          clearcoatRoughness: 0.28,
+          roughness: 0.16,
+          metalness: 0.18,
+          clearcoat: 0.92,
+          clearcoatRoughness: 0.12,
           transparent: true,
           opacity,
           side: THREE.DoubleSide,
@@ -2106,10 +1965,10 @@
       function makeSolidMat(role = 'primary', opacity = 0.96) {
         const mat = new THREE.MeshPhysicalMaterial({
           color: getRoleColor(role),
-          roughness: 0.34,
-          metalness: 0.56,
-          clearcoat: 0.36,
-          clearcoatRoughness: 0.36,
+          roughness: 0.22,
+          metalness: 0.48,
+          clearcoat: 0.8,
+          clearcoatRoughness: 0.15,
           transparent: opacity < 1,
           opacity
         });
@@ -2153,7 +2012,7 @@
 
       const corePearl = new THREE.Mesh(new THREE.SphereGeometry(0.36, 32, 32), makeSolidMat('accent', 0.98));
       const coreOctGeo = new THREE.OctahedronGeometry(0.76, 0);
-      const coreOctFill = new THREE.Mesh(coreOctGeo, makeGlassMat('primary', 0.28));
+      const coreOctFill = new THREE.Mesh(coreOctGeo, makeGlassMat('primary', 0.3));
       const coreOctEdges = new THREE.LineSegments(new THREE.EdgesGeometry(coreOctGeo), makeLineMat('accent', 0.92));
       coreGroup.add(corePearl, coreOctFill, coreOctEdges);
 
@@ -2176,7 +2035,7 @@
       raycastTargets.push(coreHitMesh);
 
       /* -----------------------------------------------------------------------
-         8. FIVE SCIENTIFIC 3D SPECIMENS (CLEAN FLOATING INSTRUMENTS)
+         8. FIVE ARCHITECTURAL 3D SCULPTURES (CLEAN FLOATING OBJECTS)
          ----------------------------------------------------------------------- */
       const ORBIT_RADIUS = 5.65;
       const moduleObjects = [];
@@ -2198,7 +2057,7 @@
         if (index === 0) {
           // 01 PROFILE: Sculpted Torus-Knot + Solid Tubular Spine + Machined Gyro Hoops
           const knotGeo = new THREE.TorusKnotGeometry(0.62, 0.145, 220, 32, 2, 3);
-          const knotMesh = new THREE.Mesh(knotGeo, makeGlassMat('primary', 0.36));
+          const knotMesh = new THREE.Mesh(knotGeo, makeGlassMat('primary', 0.38));
           parts.push(registerPart(container, knotMesh, { hover: [0, 0.08, 0] }));
 
           class KnotCurve extends THREE.Curve {
@@ -2225,7 +2084,7 @@
           hoop1Group.add(satA, satB);
           parts.push(registerPart(container, hoop1Group, { hover: [0, 0.18, 0], focus: [0, 0.12, 0], explode: [0, 0.66, 0.14] }));
 
-          const hoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.014, 12, 112), makeSolidMat('primary', 0.78));
+          const hoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.014, 12, 112), makeSolidMat('primary', 0.76));
           hoop2.rotation.set(-Math.PI / 3, Math.PI / 4, 0);
           parts.push(registerPart(container, hoop2, { hover: [0, -0.16, 0], focus: [0, -0.12, 0], explode: [0, -0.66, -0.14] }));
 
@@ -2238,7 +2097,7 @@
             const role = li === 1 ? 'secondary' : 'primary';
 
             const hexGeo = new THREE.CylinderGeometry(0.98, 0.98, 0.048, 6, 1);
-            layerGroup.add(new THREE.Mesh(hexGeo, makeGlassMat(role, 0.26)));
+            layerGroup.add(new THREE.Mesh(hexGeo, makeGlassMat(role, 0.28)));
             layerGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(hexGeo), makeLineMat(role, 0.92)));
 
             const innerHex = makeCircleLoop(0.48, 6, role, 0.6);
@@ -2325,9 +2184,9 @@
           // 04 ARCHIVE: Faceted Brillouin-Zone Polyhedron + Orbital Nodes
           const dodecaGeo = new THREE.DodecahedronGeometry(0.84, 0);
           const hullGroup = new THREE.Group();
-          hullGroup.add(new THREE.Mesh(dodecaGeo, makeGlassMat('primary', 0.24)));
+          hullGroup.add(new THREE.Mesh(dodecaGeo, makeGlassMat('primary', 0.26)));
           hullGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(dodecaGeo), makeLineMat('primary', 0.92)));
-          hullGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), makeSolidMat('secondary', 0.82)));
+          hullGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), makeSolidMat('secondary', 0.8)));
           parts.push(registerPart(container, hullGroup));
 
           const coords = [
@@ -2366,7 +2225,7 @@
           // 05 CONTACT: Geodesic Armillary Globe + Bhopal-to-Grenoble Signal Arc
           const globeGroup = new THREE.Group();
           const R = 0.88;
-          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.96, 48, 36), makeGlassMat('primary', 0.2)));
+          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.96, 48, 36), makeGlassMat('primary', 0.22)));
 
           [-0.58, -0.29, 0, 0.29, 0.58].forEach((latY, li) => {
             const rLat = Math.sqrt(Math.max(0.01, R * R - latY * latY));
@@ -2455,7 +2314,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         9. PROJECTED SPECIMEN ANNOTATIONS, CORE HOME TAG & LEATHER INDEX DOCK
+         9. PROJECTED LABELS, CENTRAL HOME TAG & INDENTED MAGNETIC DOCK
          ----------------------------------------------------------------------- */
       const projectedLabelsLayer = document.getElementById('projected-labels-layer');
       const coreHomeTag = document.getElementById('core-home-tag');
@@ -2467,8 +2326,8 @@
         const tag = document.createElement('button');
         tag.type = 'button';
         tag.className = 'projected-tag mag-target text-left';
-        tag.dataset.mag = '3.5';
-        tag.innerHTML = `<span class="font-mono-ed text-[9px] sm:text-[9.5px] text-accent mr-1 sm:mr-1.5">${mod.code}</span><span class="font-display-ed text-[15px] sm:text-[16.5px] font-semibold tracking-wide text-main">${mod.name}</span>`;
+        tag.dataset.mag = '4';
+        tag.innerHTML = `<span class="font-mono-ed text-[9px] sm:text-[9.5px] text-accent mr-1 sm:mr-1.5">${mod.code}</span><span class="font-serif-ed text-[13px] sm:text-[14px] font-medium tracking-wide text-main">${mod.name}</span>`;
         tag.addEventListener('mouseenter', () => setHovered(idx));
         tag.addEventListener('mouseleave', () => setHovered(-1));
         tag.addEventListener('click', () => focusModule(idx));
@@ -2477,9 +2336,9 @@
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'ui-btn mag-target px-2 sm:px-3.5 py-2 font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.09em] uppercase shrink-0 flex-1 sm:flex-initial';
-        btn.dataset.mag = '3.5';
-        btn.innerHTML = `<span class="dock-code sm:mr-1">${mod.code}</span><span class="hidden sm:inline">${mod.name}</span>`;
+        btn.className = 'ui-btn mag-target px-2 sm:px-3.5 py-2 font-mono-ed text-[9.5px] sm:text-[10px] tracking-[0.08em] uppercase shrink-0 flex-1 sm:flex-initial';
+        btn.dataset.mag = '4';
+        btn.innerHTML = `<span class="text-accent sm:mr-1">${mod.code}</span><span class="hidden sm:inline">${mod.name}</span>`;
         btn.setAttribute('aria-label', `${mod.code} ${mod.name}`);
         btn.addEventListener('mouseenter', () => setHovered(idx));
         btn.addEventListener('mouseleave', () => setHovered(-1));
@@ -2642,8 +2501,8 @@
         mod.tabs.forEach((t, ti) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `ui-btn mag-target px-3 py-1 font-mono-ed text-[9px] tracking-[0.14em] uppercase shrink-0 ${ti === tabIdx ? 'is-active' : ''}`;
-          btn.dataset.mag = '3';
+          btn.className = `ui-btn mag-target px-3 py-1 font-mono-ed text-[9.5px] tracking-[0.12em] uppercase shrink-0 ${ti === tabIdx ? 'is-active' : ''}`;
+          btn.dataset.mag = '3.5';
           btn.textContent = t.label;
           btn.addEventListener('click', () => {
             moduleObjects[idx].subSpinTarget += Math.PI * 0.45;
@@ -2895,7 +2754,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         12. 3D-TO-SCREEN PROJECTION & INK-DRAWN LEADER LINES
+         12. 3D-TO-SCREEN PROJECTION & ARCHITECTURAL LEADER LINES
          ----------------------------------------------------------------------- */
       const hoverCalloutEl = document.getElementById('hover-callout');
       const hcCode = document.getElementById('hc-code');
@@ -2998,7 +2857,7 @@
           hcDesc.textContent = descStr;
           hcCta.textContent = ctaStr;
 
-          hoverCalloutEl.style.left = side > 0 ? `${cardX}px` : `${cardX - 260}px`;
+          hoverCalloutEl.style.left = side > 0 ? `${cardX}px` : `${cardX - 250}px`;
           hoverCalloutEl.style.top = `${cardY}px`;
           hoverCalloutEl.classList.add('visible');
 
@@ -3014,7 +2873,7 @@
           hoverTetherDot.setAttribute('opacity', '0');
         }
 
-        // 4. Desktop Inspection Ink Leader Line
+        // 4. Desktop Inspection Architectural Leader Line
         if (focusedIndex !== -1 && !isNavigatingOut && w >= 1024) {
           const modObj = moduleObjects[focusedIndex];
           const anchor = projectToScreen(modObj.pivot.getWorldPosition(new THREE.Vector3()));
@@ -3056,7 +2915,7 @@
 
         stepMagneticButtons(dt);
 
-        coreHoverAmount = damp(coreHoverAmount, isCoreHovered ? 1 : 0, 7, dt);
+        coreHoverAmount = damp(coreHoverAmount, isCoreHovered ? 1 : 0, 8, dt);
         const coreBoost = 1 + coreHoverAmount * 1.45;
 
         coreOctFill.rotation.y += 0.2 * coreBoost * dt;
@@ -3067,37 +2926,37 @@
         coreGroup.position.y = 0.25 + Math.sin(t * 1.1) * 0.08 + coreHoverAmount * 0.16;
 
         const targetCoreScale = 1 + coreHoverAmount * 0.12;
-        coreGroup.scale.setScalar(damp(coreGroup.scale.x, targetCoreScale, 7, dt));
+        coreGroup.scale.setScalar(damp(coreGroup.scale.x, targetCoreScale, 8, dt));
 
         if (signalPulseObj && signalCurveRef) {
           signalPulseObj.position.copy(signalCurveRef.getPoint((t * 0.32) % 1));
         }
 
-        const partDamp = 1 - Math.exp(-7.0 * dt);
+        const partDamp = 1 - Math.exp(-7.5 * dt);
 
         moduleObjects.forEach((m, idx) => {
           const isHovered = hoveredIndex === idx;
           const isFocused = focusedIndex === idx;
           const isReceded = focusedIndex !== -1 && !isFocused;
 
-          m.hoverAmount = damp(m.hoverAmount, isHovered ? 1 : 0, 7, dt);
-          m.focusAmount = damp(m.focusAmount, isFocused ? 1 : 0, 6.5, dt);
-          m.explodeAmount = damp(m.explodeAmount, (isFocused && isExploded) ? 1 : 0, 6.2, dt);
+          m.hoverAmount = damp(m.hoverAmount, isHovered ? 1 : 0, 8, dt);
+          m.focusAmount = damp(m.focusAmount, isFocused ? 1 : 0, 7, dt);
+          m.explodeAmount = damp(m.explodeAmount, (isFocused && isExploded) ? 1 : 0, 6.5, dt);
 
           const baseFloat = 0.28 + Math.sin(t * 1.15 + idx * 1.25) * 0.08;
           const targetY = baseFloat + m.hoverAmount * 0.34 + m.focusAmount * 0.26 - (isReceded ? 0.28 : 0);
-          m.pivot.position.y = damp(m.pivot.position.y, targetY, 7.5, dt);
+          m.pivot.position.y = damp(m.pivot.position.y, targetY, 8, dt);
 
           const targetScale = (isReceded ? 0.72 : 1.0) + m.hoverAmount * 0.14 + m.focusAmount * 0.16;
-          m.pivot.scale.setScalar(damp(m.pivot.scale.x, targetScale, 7.5, dt));
+          m.pivot.scale.setScalar(damp(m.pivot.scale.x, targetScale, 8, dt));
 
-          const spinRate = 0.18 + m.hoverAmount * 0.44 + m.focusAmount * 0.12;
+          const spinRate = 0.18 + m.hoverAmount * 0.46 + m.focusAmount * 0.12;
           if (!isPointerDown || !isFocused) {
             m.pivot.rotation.y += spinRate * dt;
             if (!isFocused) m.pivot.rotation.x = damp(m.pivot.rotation.x, 0, 5, dt);
           }
           if (m.subSpinTarget > 0.005) {
-            const step = m.subSpinTarget * (1 - Math.exp(-7.5 * dt));
+            const step = m.subSpinTarget * (1 - Math.exp(-8 * dt));
             m.pivot.rotation.y += step;
             m.subSpinTarget -= step;
           }
@@ -3113,8 +2972,8 @@
 
         if (focusedIndex === -1 && !isNavigatingOut) {
           if (!isPointerDown) targetOrbitTheta += 0.028 * dt;
-          orbitTheta = damp(orbitTheta, targetOrbitTheta, 5.2, dt);
-          orbitPhi = damp(orbitPhi, targetOrbitPhi, 5.2, dt);
+          orbitTheta = damp(orbitTheta, targetOrbitTheta, 5.5, dt);
+          orbitPhi = damp(orbitPhi, targetOrbitPhi, 5.5, dt);
 
           const aspect = window.innerWidth / window.innerHeight;
           const isSmall = window.innerWidth < 768;
@@ -3127,8 +2986,8 @@
           targetLookAt.set(0, isSmall ? -0.45 : -0.35, 0);
         }
 
-        const camLerp = 1 - Math.exp(-5.0 * dt);
-        const lookLerp = 1 - Math.exp(-5.8 * dt);
+        const camLerp = 1 - Math.exp(-5.4 * dt);
+        const lookLerp = 1 - Math.exp(-6.2 * dt);
         currentCamPos.lerp(targetCamPos, camLerp);
         currentLookAt.lerp(targetLookAt, lookLerp);
         camera.position.copy(currentCamPos);
