@@ -69,12 +69,12 @@
       --bg-well-hover: rgba(35, 37, 43, 0.9);
       --bg-well-active: rgba(255, 158, 69, 0.14);
       --bg-card: rgba(35, 37, 43, 0.54);
-      --blur-tint: rgba(16, 17, 20, 0.62);
+      --blur-tint: rgba(16, 17, 20, 0.58);
 
       --metal-brush: repeating-linear-gradient(
         0deg,
-        rgba(233, 227, 216, 0.018) 0px,
-        rgba(233, 227, 216, 0.018) 1px,
+        rgba(233, 227, 216, 0.016) 0px,
+        rgba(233, 227, 216, 0.016) 1px,
         transparent 1px,
         transparent 3px
       );
@@ -87,11 +87,9 @@
 
       /* Intermediary Terminal Surfaces */
       --bg-intermediary: #101114;
-      --intermediary-panel: rgba(25, 27, 32, 0.82);
+      --intermediary-panel: rgba(25, 27, 32, 0.84);
       --intermediary-ink: #E9E3D8;
       --intermediary-sub: #A49B8E;
-      --intermediary-rule: rgba(255, 158, 69, 0.24);
-      --intermediary-glow: rgba(255, 158, 69, 0.12);
 
       /* Tactile Layered Depth & Shadows */
       --well-shadow:
@@ -116,7 +114,6 @@
         inset 0 1px 0 rgba(233, 227, 216, 0.1),
         0 0 0 1px rgba(52, 54, 60, 0.75);
       --panel-top-rule: linear-gradient(90deg, transparent, rgba(217, 107, 54, 0.55) 22%, rgba(255, 158, 69, 0.9) 50%, rgba(99, 201, 208, 0.45) 78%, transparent);
-      --vignette-edge: rgba(8, 9, 12, 0.74);
       --swatch-next: #F4EFE5;
       --title-glow: 0 2px 20px rgba(16, 17, 20, 0.75);
     }
@@ -148,12 +145,12 @@
       --bg-well-hover: rgba(255, 249, 239, 0.95);
       --bg-well-active: rgba(200, 121, 41, 0.13);
       --bg-card: rgba(234, 226, 212, 0.56);
-      --blur-tint: rgba(244, 239, 229, 0.52);
+      --blur-tint: rgba(244, 239, 229, 0.5);
 
       --metal-brush: repeating-linear-gradient(
         0deg,
-        rgba(40, 37, 31, 0.018) 0px,
-        rgba(40, 37, 31, 0.018) 1px,
+        rgba(40, 37, 31, 0.016) 0px,
+        rgba(40, 37, 31, 0.016) 1px,
         transparent 1px,
         transparent 3px
       );
@@ -165,11 +162,9 @@
       );
 
       --bg-intermediary: #F4EFE5;
-      --intermediary-panel: rgba(255, 249, 239, 0.86);
+      --intermediary-panel: rgba(255, 249, 239, 0.88);
       --intermediary-ink: #28251F;
       --intermediary-sub: #70685C;
-      --intermediary-rule: rgba(200, 121, 41, 0.28);
-      --intermediary-glow: rgba(200, 121, 41, 0.13);
 
       --well-shadow:
         inset 0 1px 3px rgba(40, 37, 31, 0.14),
@@ -193,7 +188,6 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.9),
         0 0 0 1px rgba(215, 203, 185, 0.9);
       --panel-top-rule: linear-gradient(90deg, transparent, rgba(185, 92, 48, 0.5) 22%, rgba(200, 121, 41, 0.85) 50%, rgba(39, 140, 150, 0.4) 78%, transparent);
-      --vignette-edge: rgba(112, 104, 92, 0.2);
       --swatch-next: #101114;
       --title-glow: 0 1px 14px rgba(244, 239, 229, 0.92);
     }
@@ -282,8 +276,6 @@
       justify-content: center;
       padding: env(safe-area-inset-top, 0px) 18px env(safe-area-inset-bottom, 0px);
       background-color: var(--bg-intermediary);
-      background-image:
-        radial-gradient(ellipse 68% 54% at 50% 48%, var(--intermediary-glow) 0%, transparent 72%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -423,18 +415,8 @@
     }
 
     /* =========================================================================
-       ATMOSPHERE CANVAS, 35MM FILM GRAIN LAYER & DUAL-STAGE 3D CONTAINERS
+       DUAL-STAGE 3D CONTAINERS & SUBTLE INTERFACE GRAIN LAYER
        ========================================================================= */
-    #atmosphere-backdrop {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      display: block;
-    }
-
     #webgl-bg {
       position: fixed;
       inset: 0;
@@ -442,15 +424,6 @@
       height: 100%;
       z-index: 1;
       pointer-events: none;
-    }
-
-    .atmosphere-vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 48%, transparent 52%, var(--vignette-edge) 100%);
-      transition: background 0.45s ease;
     }
 
     #focus-blur-veil {
@@ -497,7 +470,7 @@
       pointer-events: none;
     }
 
-    /* Continuous 35mm Analog Film Grain Across Entire Interface */
+    /* Ultra-fine continuous 35mm film grain across glass surfaces & terminal */
     #film-grain-overlay {
       position: fixed;
       inset: 0;
@@ -505,12 +478,12 @@
       height: 100%;
       z-index: 140;
       pointer-events: none;
-      opacity: 0.42;
-      mix-blend-mode: overlay;
+      opacity: 0.26;
+      mix-blend-mode: soft-light;
     }
     @media (max-width: 767px) {
       #film-grain-overlay {
-        opacity: 0.28;
+        opacity: 0.18;
       }
     }
 
@@ -929,25 +902,19 @@
        MAIN PAGE STAGE (CONCEALED UNTIL TERMINAL LOADER COMPLETES)
        ========================================================================= -->
   <div id="page-stage" class="stage-hidden">
-    <!-- Layer 0: Slowly Shifting Amber Atmospheric Gradients & Subtle Floating Dust -->
-    <canvas id="atmosphere-backdrop" aria-hidden="true"></canvas>
-
-    <!-- Layer 1: Background 3D Stage (core & non-focused structures) -->
+    <!-- Layer 1: Background 3D Stage (includes float32 dithered dusty shader backdrop + 3D models) -->
     <div id="webgl-bg" aria-hidden="true"></div>
 
-    <!-- Layer 2: Subtle Edge Vignette -->
-    <div class="atmosphere-vignette"></div>
-
-    <!-- Layer 3: Optical Background Blur Veil (activates when inspecting a structure) -->
+    <!-- Layer 2: Optical Background Blur Veil (activates when inspecting a structure) -->
     <div id="focus-blur-veil" aria-hidden="true"></div>
 
-    <!-- Layer 4: Foreground Isolated 3D Stage (renders ONLY the focused structure sharply) -->
+    <!-- Layer 3: Foreground Isolated 3D Stage (renders ONLY the focused structure sharply) -->
     <div id="webgl-fg" aria-hidden="true"></div>
 
-    <!-- Layer 5: Unified Touch / Pointer Interaction Surface -->
+    <!-- Layer 4: Unified Touch / Pointer Interaction Surface -->
     <div id="interaction-stage" aria-label="Landing Page"></div>
 
-    <!-- Layer 6: Architectural Hairline Leader Lines -->
+    <!-- Layer 5: Architectural Hairline Leader Lines -->
     <svg id="tether-svg" aria-hidden="true">
       <polyline id="hover-tether-line" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3" opacity="0" />
       <circle id="hover-tether-dot" r="2.6" fill="var(--accent)" opacity="0" />
@@ -1082,33 +1049,59 @@
     </nav>
   </div>
 
-  <!-- Continuous 35mm Analog Film Grain Overlay -->
+  <!-- Subtle Continuous 35mm Analog Film Grain Over UI -->
   <canvas id="film-grain-overlay" aria-hidden="true"></canvas>
 
   <!-- =========================================================================
-       DUAL-STAGE THREE.JS ENGINE, ATMOSPHERIC BACKDROP & TERMINAL LOADER
+       DUAL-STAGE THREE.JS ENGINE, BANDING-FREE DUSTY SHADER & TERMINAL LOADER
        ========================================================================= -->
   <script>
     (function () {
       'use strict';
 
       /* -----------------------------------------------------------------------
-         1. DUAL COLOUR PALETTES (DARK & LIGHT)
+         1. DUAL COLOUR PALETTES & WARM AMBER MATERIAL SPECIFICATIONS
          ----------------------------------------------------------------------- */
       const THEMES = {
         dark: {
           label: 'LIGHT',
-          primaryHex: 0xE9E3D8,   // Warm Ivory
-          secondaryHex: 0x63C9D0, // Restrained Cyan
-          accentHex: 0xFF9E45,    // Warm Amber
-          bgHex: 0x101114
+          primaryHex: 0xE6DDD0,      // Warm Satin Champagne-Ivory
+          secondaryHex: 0x58BCC4,    // Anodized Muted Cyan-Steel
+          accentHex: 0xFF9E45,       // Burnished Warm Amber
+          accentEmissive: 0x5A2606,
+          accentEmissiveInt: 0.34,
+          glassTint: 0xD8C7B2,
+          bgColor: new THREE.Color('#101114'),
+          hazeWarm: new THREE.Color('#D96B36'),
+          hazeAmber: new THREE.Color('#FF9E45'),
+          hazeCool: new THREE.Color('#42577A'),
+          keyLight: 0xFFE3C2,
+          fillLight: 0xFF9E45,
+          rimLight: 0x63C9D0,
+          hemiSky: 0xF5DEC4,
+          hemiGround: 0x161419,
+          exposure: 1.14,
+          isLight: 0.0
         },
         light: {
           label: 'DARK',
-          primaryHex: 0x28251F,   // Deep Charcoal Ink
-          secondaryHex: 0x4C6F9E, // Muted Slate Blue
-          accentHex: 0xC87929,    // Warm Ochre Amber
-          bgHex: 0xF4EFE5
+          primaryHex: 0x2B2722,      // Oxidized Dark Bronze-Charcoal
+          secondaryHex: 0x3D628C,    // Slate Steel Blue
+          accentHex: 0xC87929,       // Burnished Ochre Copper
+          accentEmissive: 0x3B1A04,
+          accentEmissiveInt: 0.16,
+          glassTint: 0x8F7F6C,
+          bgColor: new THREE.Color('#F4EFE5'),
+          hazeWarm: new THREE.Color('#D9B690'),
+          hazeAmber: new THREE.Color('#C87929'),
+          hazeCool: new THREE.Color('#C9D2DC'),
+          keyLight: 0xFFF5E6,
+          fillLight: 0xD68A3E,
+          rimLight: 0x4C6F9E,
+          hemiSky: 0xFFF8EE,
+          hemiGround: 0xB8A994,
+          exposure: 1.06,
+          isLight: 1.0
         }
       };
 
@@ -1472,201 +1465,69 @@
       });
 
       /* -----------------------------------------------------------------------
-         3. CONTINUOUS 35MM ANALOG FILM GRAIN + SHIFTING AMBER ATMOSPHERE & DUST
+         3. ULTRA-FINE 35MM ANALOG FILM GRAIN OVERLAY (NO DOTS, NO BANDING)
          ----------------------------------------------------------------------- */
       const grainCanvas = document.getElementById('film-grain-overlay');
-      const atmoCanvas = document.getElementById('atmosphere-backdrop');
-      const atmoCtx = atmoCanvas.getContext('2d');
+      let cachedGrainTile = null;
 
-      function hash2D(ix, iy) {
-        const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
-        return n - Math.floor(n);
-      }
-
-      const grainTileCache = {};
-
-      function buildFilmGrainTile(themeKey) {
-        const size = 256;
+      function buildFineFilmGrainTile() {
+        const size = 512;
         const tile = document.createElement('canvas');
         tile.width = size;
         tile.height = size;
         const tctx = tile.getContext('2d');
         const img = tctx.createImageData(size, size);
         const data = img.data;
-        const isLight = themeKey === 'light';
 
-        for (let y = 0; y < size; y++) {
-          for (let x = 0; x < size; x++) {
-            const idx = (y * size + x) * 4;
-            const g = (hash2D(x * 1.19 + 11.7, y * 1.61 + 29.3) + hash2D(x * 2.37 + 67.1, y * 1.31 + 7.4)) * 0.5;
-            const delta = (g - 0.5) * 2;
+        // Deterministic xorshift32 for crisp, non-repeating photographic micro-grain
+        let seed = 2463534242;
+        const rand = () => {
+          seed ^= seed << 13;
+          seed ^= seed >>> 17;
+          seed ^= seed << 5;
+          return ((seed >>> 0) / 4294967296);
+        };
 
-            if (delta >= 0) {
-              data[idx] = isLight ? 255 : 233;
-              data[idx + 1] = isLight ? 249 : 227;
-              data[idx + 2] = isLight ? 239 : 216;
-              data[idx + 3] = Math.round(delta * (isLight ? 16 : 20));
-            } else {
-              data[idx] = 16;
-              data[idx + 1] = 17;
-              data[idx + 2] = 20;
-              data[idx + 3] = Math.round(-delta * (isLight ? 18 : 24));
-            }
-          }
+        for (let i = 0; i < data.length; i += 4) {
+          // Triangular distribution centered at neutral 128 for soft-light blend
+          const n = (rand() + rand() - 1.0) * 26.0;
+          const v = Math.max(0, Math.min(255, Math.round(128 + n)));
+          data[i] = v;
+          data[i + 1] = v;
+          data[i + 2] = v;
+          data[i + 3] = 255;
         }
         tctx.putImageData(img, 0, 0);
         return tile;
       }
 
-      function renderFilmGrain(themeKey) {
+      function renderFilmGrainOverlay() {
         const ctx = grainCanvas.getContext('2d');
         if (!ctx) return;
         const w = window.innerWidth;
         const h = window.innerHeight;
-        const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-        grainCanvas.width = Math.floor(w * ratio);
-        grainCanvas.height = Math.floor(h * ratio);
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-        if (!grainTileCache[themeKey]) {
-          grainTileCache[themeKey] = buildFilmGrainTile(themeKey);
+        grainCanvas.width = w;
+        grainCanvas.height = h;
+        if (!cachedGrainTile) {
+          cachedGrainTile = buildFineFilmGrainTile();
         }
-        ctx.clearRect(0, 0, w, h);
-        const pat = ctx.createPattern(grainTileCache[themeKey], 'repeat');
+        const pat = ctx.createPattern(cachedGrainTile, 'repeat');
         if (pat) {
           ctx.fillStyle = pat;
           ctx.fillRect(0, 0, w, h);
         }
       }
 
-      // Subtle floating dust particles (reduced count on mobile)
-      let dustParticles = [];
+      renderFilmGrainOverlay();
+
+      /* -----------------------------------------------------------------------
+         4. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER (DESKTOP ONLY)
+         ----------------------------------------------------------------------- */
       let parallaxX = 0;
       let parallaxY = 0;
       let targetParallaxX = 0;
       let targetParallaxY = 0;
 
-      function initDustParticles() {
-        const isMobile = window.innerWidth < 768;
-        const count = prefersReducedMotion() ? 0 : (isMobile ? 16 : 42);
-        dustParticles = [];
-        for (let i = 0; i < count; i++) {
-          dustParticles.push({
-            x: Math.random(),
-            y: Math.random(),
-            r: 0.6 + Math.random() * 1.4,
-            vx: (Math.random() - 0.5) * 0.0045,
-            vy: -0.0025 - Math.random() * 0.0055,
-            alpha: 0.08 + Math.random() * 0.22,
-            phase: Math.random() * Math.PI * 2,
-            depth: 0.4 + Math.random() * 0.9
-          });
-        }
-      }
-
-      function resizeAtmosphere() {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-        atmoCanvas.width = Math.floor(w * ratio);
-        atmoCanvas.height = Math.floor(h * ratio);
-        if (atmoCtx) atmoCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        renderFilmGrain(currentThemeKey);
-      }
-
-      function renderAtmosphereFrame(t, dt) {
-        if (!atmoCtx) return;
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        const isLight = currentThemeKey === 'light';
-        const isMobile = w < 768;
-
-        // Smooth pointer parallax on desktop
-        const pFactor = 1 - Math.exp(-4.5 * dt);
-        parallaxX += (targetParallaxX - parallaxX) * pFactor;
-        parallaxY += (targetParallaxY - parallaxY) * pFactor;
-
-        // Base color
-        atmoCtx.fillStyle = isLight ? '#F4EFE5' : '#101114';
-        atmoCtx.fillRect(0, 0, w, h);
-
-        // Slowly shifting amber atmospheric diffused glow
-        const driftX = prefersReducedMotion() ? 0 : Math.sin(t * 0.14) * w * 0.06;
-        const driftY = prefersReducedMotion() ? 0 : Math.cos(t * 0.11) * h * 0.05;
-        const px = isMobile ? 0 : parallaxX * 28;
-        const py = isMobile ? 0 : parallaxY * 22;
-
-        const amberCenterX = w * 0.58 + driftX + px;
-        const amberCenterY = h * 0.44 + driftY + py;
-        const amberGrad = atmoCtx.createRadialGradient(
-          amberCenterX, amberCenterY, 10,
-          amberCenterX, amberCenterY, Math.max(w, h) * 0.68
-        );
-        if (isLight) {
-          amberGrad.addColorStop(0.0, 'rgba(200, 121, 41, 0.16)');
-          amberGrad.addColorStop(0.36, 'rgba(185, 92, 48, 0.075)');
-          amberGrad.addColorStop(0.74, 'rgba(234, 226, 212, 0.04)');
-          amberGrad.addColorStop(1.0, 'rgba(244, 239, 229, 0)');
-        } else {
-          amberGrad.addColorStop(0.0, 'rgba(255, 158, 69, 0.135)');
-          amberGrad.addColorStop(0.34, 'rgba(217, 107, 54, 0.065)');
-          amberGrad.addColorStop(0.7, 'rgba(25, 27, 32, 0.04)');
-          amberGrad.addColorStop(1.0, 'rgba(16, 17, 20, 0)');
-        }
-        atmoCtx.fillStyle = amberGrad;
-        atmoCtx.fillRect(0, 0, w, h);
-
-        // Secondary cool atmospheric counter-balance glow
-        const coolX = w * 0.22 - driftX * 0.7 - px * 0.6;
-        const coolY = h * 0.72 - driftY * 0.6 - py * 0.6;
-        const coolGrad = atmoCtx.createRadialGradient(
-          coolX, coolY, 8,
-          coolX, coolY, Math.max(w, h) * 0.52
-        );
-        if (isLight) {
-          coolGrad.addColorStop(0.0, 'rgba(76, 111, 158, 0.08)');
-          coolGrad.addColorStop(0.5, 'rgba(39, 140, 150, 0.03)');
-          coolGrad.addColorStop(1.0, 'rgba(244, 239, 229, 0)');
-        } else {
-          coolGrad.addColorStop(0.0, 'rgba(100, 134, 185, 0.085)');
-          coolGrad.addColorStop(0.48, 'rgba(99, 201, 208, 0.03)');
-          coolGrad.addColorStop(1.0, 'rgba(16, 17, 20, 0)');
-        }
-        atmoCtx.fillStyle = coolGrad;
-        atmoCtx.fillRect(0, 0, w, h);
-
-        // Subtle floating dust particles
-        if (dustParticles.length > 0) {
-          for (let i = 0; i < dustParticles.length; i++) {
-            const p = dustParticles[i];
-            p.x += p.vx * dt;
-            p.y += p.vy * dt;
-            if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
-            if (p.x < -0.02) p.x = 1.02;
-            if (p.x > 1.02) p.x = -0.02;
-
-            const shimmer = 0.65 + 0.35 * Math.sin(t * 0.9 + p.phase);
-            const alpha = p.alpha * shimmer;
-            const sx = p.x * w + px * p.depth;
-            const sy = p.y * h + py * p.depth;
-
-            atmoCtx.beginPath();
-            atmoCtx.arc(sx, sy, p.r, 0, Math.PI * 2);
-            atmoCtx.fillStyle = isLight
-              ? `rgba(185, 92, 48, ${(alpha * 0.72).toFixed(3)})`
-              : `rgba(255, 186, 118, ${alpha.toFixed(3)})`;
-            atmoCtx.fill();
-          }
-        }
-      }
-
-      initDustParticles();
-      resizeAtmosphere();
-      renderAtmosphereFrame(0, 0.016);
-
-      /* -----------------------------------------------------------------------
-         4. DAMPED MAGNETIC BUTTON PHYSICS CONTROLLER (DESKTOP ONLY)
-         ----------------------------------------------------------------------- */
       const magneticStates = new Map();
       const canMagnet = () =>
         window.matchMedia &&
@@ -2056,7 +1917,7 @@
       ];
 
       /* -----------------------------------------------------------------------
-         6. DUAL THREE.JS SCENES
+         6. DUAL THREE.JS SCENES, ACES FILMIC TONE MAPPING & WARM AMBER STUDIO ENV
          ----------------------------------------------------------------------- */
       const bgContainer = document.getElementById('webgl-bg');
       const fgContainer = document.getElementById('webgl-fg');
@@ -2071,30 +1932,217 @@
 
       const dpr = Math.min(window.devicePixelRatio, 2);
 
+      function configureRenderer(renderer) {
+        renderer.setPixelRatio(dpr);
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x000000, 0);
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = THEMES[currentThemeKey].exposure;
+      }
+
       const bgRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-      bgRenderer.setPixelRatio(dpr);
-      bgRenderer.setSize(window.innerWidth, window.innerHeight);
-      bgRenderer.setClearColor(0x000000, 0);
+      configureRenderer(bgRenderer);
       bgContainer.appendChild(bgRenderer.domElement);
 
       const fgRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-      fgRenderer.setPixelRatio(dpr);
-      fgRenderer.setSize(window.innerWidth, window.innerHeight);
-      fgRenderer.setClearColor(0x000000, 0);
+      configureRenderer(fgRenderer);
       fgRenderer.clear();
       fgContainer.style.visibility = 'hidden';
       fgContainer.appendChild(fgRenderer.domElement);
 
+      /* -----------------------------------------------------------------------
+         6A. BANDING-FREE PROCEDURAL DUSTY GRAIN SHADER BACKDROP (GPU FLOAT32)
+             Smooth multi-octave fBM atmospheric dust + warm amber diffusion +
+             triangular-dithered micro-grain. Zero dots, zero circular rings.
+         ----------------------------------------------------------------------- */
+      const backdropUniforms = {
+        uTime:       { value: 0 },
+        uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+        uParallax:   { value: new THREE.Vector2(0, 0) },
+        uBgColor:    { value: THEMES[currentThemeKey].bgColor.clone() },
+        uHazeWarm:   { value: THEMES[currentThemeKey].hazeWarm.clone() },
+        uHazeAmber:  { value: THEMES[currentThemeKey].hazeAmber.clone() },
+        uHazeCool:   { value: THEMES[currentThemeKey].hazeCool.clone() },
+        uIsLight:    { value: THEMES[currentThemeKey].isLight }
+      };
+
+      const backdropMat = new THREE.ShaderMaterial({
+        uniforms: backdropUniforms,
+        depthTest: false,
+        depthWrite: false,
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = vec4(position.xy, 0.9999, 1.0);
+          }
+        `,
+        fragmentShader: `
+          precision highp float;
+          varying vec2 vUv;
+
+          uniform float uTime;
+          uniform vec2 uResolution;
+          uniform vec2 uParallax;
+          uniform vec3 uBgColor;
+          uniform vec3 uHazeWarm;
+          uniform vec3 uHazeAmber;
+          uniform vec3 uHazeCool;
+          uniform float uIsLight;
+
+          float hash21(vec2 p) {
+            p = fract(p * vec2(234.34, 435.345));
+            p += dot(p, p + 34.23);
+            return fract(p.x * p.y);
+          }
+
+          float vnoise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            float a = hash21(i);
+            float b = hash21(i + vec2(1.0, 0.0));
+            float c = hash21(i + vec2(0.0, 1.0));
+            float d = hash21(i + vec2(1.0, 1.0));
+            return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+          }
+
+          float fbm(vec2 p) {
+            float v = 0.0;
+            float a = 0.5;
+            mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+            for (int i = 0; i < 4; i++) {
+              v += a * vnoise(p);
+              p = rot * p * 2.03 + vec2(13.7, 9.2);
+              a *= 0.5;
+            }
+            return v;
+          }
+
+          void main() {
+            vec2 uv = vUv;
+            float aspect = uResolution.x / max(uResolution.y, 1.0);
+            vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+
+            float t = uTime * 0.028;
+            vec2 drift = vec2(sin(t * 0.7) * 0.14, cos(t * 0.55) * 0.11);
+            vec2 par = uParallax * 0.055;
+
+            // Layered smooth atmospheric dust texture (no sharp edges or geometric rings)
+            vec2 np1 = p * 1.45 + drift + par;
+            float dustBase = fbm(np1);
+            float dustFine = fbm(p * 3.1 - drift * 1.3 + vec2(dustBase * 0.65));
+            float dustField = mix(dustBase, dustFine, 0.42);
+
+            // Soft diagonal warm amber atmospheric wash modulated by dust
+            float diagWarm = smoothstep(-1.15, 1.15, p.x * 0.68 - p.y * 0.42 + (dustField - 0.5) * 0.65);
+            float softGlow = exp(-dot(p - vec2(0.18, 0.06) - par * 0.8, p - vec2(0.18, 0.06) - par * 0.8) * 1.15);
+            float coolWash = exp(-dot(p + vec2(0.42, 0.28) + par * 0.5, p + vec2(0.42, 0.28) + par * 0.5) * 1.35);
+
+            vec3 col = uBgColor;
+            if (uIsLight < 0.5) {
+              // Dark mode: deep charcoal with warm dusty amber diffusion and subtle cool slate depth
+              col = mix(col, uHazeWarm, (0.045 + 0.075 * dustField) * diagWarm);
+              col += uHazeAmber * (softGlow * (0.065 + 0.055 * dustField));
+              col += uHazeCool * (coolWash * (0.042 + 0.03 * dustBase));
+              // Subtle organic dusty texture modulation
+              col += (dustField - 0.48) * vec3(0.036, 0.028, 0.022);
+            } else {
+              // Light mode: warm desert parchment with soft ochre mist and mineral dust texture
+              col = mix(col, uHazeWarm, (0.08 + 0.12 * dustField) * diagWarm);
+              col = mix(col, uHazeAmber, softGlow * (0.055 + 0.045 * dustField));
+              col = mix(col, uHazeCool, coolWash * (0.065 + 0.035 * dustBase));
+              col += (dustField - 0.5) * vec3(0.032, 0.027, 0.021);
+            }
+
+            // Ultra-smooth edge falloff computed in float32 (zero banding)
+            float edge = dot(p * vec2(0.68, 0.92), p * vec2(0.68, 0.92));
+            float vig = 1.0 - smoothstep(0.18, 1.55, edge) * (uIsLight < 0.5 ? 0.38 : 0.14);
+            col *= vig;
+
+            // Fine continuous 35mm film grain + triangular dithering to eliminate 8-bit banding completely
+            vec2 px = gl_FragCoord.xy;
+            float n1 = hash21(px + fract(uTime * 0.0013) * 0.0);
+            float n2 = hash21(px * 1.37 + vec2(47.1, 19.3));
+            float triGrain = (n1 + n2 - 1.0);
+
+            float grainStrength = (uIsLight < 0.5) ? 0.024 : 0.021;
+            col += triGrain * grainStrength;
+
+            gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+          }
+        `
+      });
+
+      const backdropMesh = new THREE.Mesh(new THREE.PlaneBufferGeometry(2, 2), backdropMat);
+      backdropMesh.frustumCulled = false;
+      backdropMesh.renderOrder = -1000;
+      bgScene.add(backdropMesh);
+
+      /* -----------------------------------------------------------------------
+         6B. PROCEDURAL WARM-AMBER STUDIO ENVIRONMENT MAPS (PMREM)
+             Gives metallic surfaces and smoked glass crisp specular reflections
+         ----------------------------------------------------------------------- */
+      function buildStudioEnvMap(renderer, themeKey) {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        pmrem.compileEquirectangularShader();
+
+        const envScene = new THREE.Scene();
+        const isLight = themeKey === 'light';
+        envScene.background = new THREE.Color(isLight ? 0xEFE7DA : 0x0B0C0F);
+
+        const addPanel = (colorHex, w, h, pos, lookAt) => {
+          const mat = new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide });
+          const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+          panel.position.set(...pos);
+          panel.lookAt(...lookAt);
+          envScene.add(panel);
+        };
+
+        if (!isLight) {
+          // Dark mode studio: warm amber key softbox, burnt-orange side strip, cool cyan rim, overhead ivory fill
+          addPanel(0xFFAF63, 18, 10, [14, 12, 12], [0, 0, 0]);
+          addPanel(0xD96B36, 14, 8,  [12, -4, -10], [0, 0, 0]);
+          addPanel(0x63C9D0, 16, 9,  [-16, 8, -10], [0, 0, 0]);
+          addPanel(0xFFE7C8, 22, 6,  [0, 18, 2], [0, 0, 0]);
+          addPanel(0x2A3244, 20, 10, [-10, -14, 8], [0, 0, 0]);
+        } else {
+          // Light mode studio: warm sunlit sand dome with golden ochre key & slate-blue sky fill
+          addPanel(0xFFF6E6, 24, 14, [12, 16, 12], [0, 0, 0]);
+          addPanel(0xD8893A, 16, 9,  [14, 2, -10], [0, 0, 0]);
+          addPanel(0x6C8FB8, 18, 10, [-16, 10, -8], [0, 0, 0]);
+          addPanel(0xE8DCCA, 24, 14, [0, -16, 0], [0, 0, 0]);
+        }
+
+        const rt = pmrem.fromScene(envScene, 0.045);
+        pmrem.dispose();
+        return rt.texture;
+      }
+
+      const bgEnvMaps = {
+        dark: buildStudioEnvMap(bgRenderer, 'dark'),
+        light: buildStudioEnvMap(bgRenderer, 'light')
+      };
+      const fgEnvMaps = {
+        dark: buildStudioEnvMap(fgRenderer, 'dark'),
+        light: buildStudioEnvMap(fgRenderer, 'light')
+      };
+
+      bgScene.environment = bgEnvMaps[currentThemeKey];
+      fgScene.environment = fgEnvMaps[currentThemeKey];
+
       function addStudioLights(targetScene) {
-        const hemi = new THREE.HemisphereLight(0xE9E3D8, 0x101114, 1.15);
-        const key = new THREE.DirectionalLight(0xFFF3E2, 1.08);
-        key.position.set(11, 18, 15);
-        const fill = new THREE.DirectionalLight(THEMES[currentThemeKey].accentHex, 0.64);
-        fill.position.set(-12, -8, 10);
-        const rim = new THREE.DirectionalLight(THEMES[currentThemeKey].secondaryHex, 0.85);
-        rim.position.set(-13, 8, -14);
+        const t = THEMES[currentThemeKey];
+        const hemi = new THREE.HemisphereLight(t.hemiSky, t.hemiGround, 0.85);
+        const key = new THREE.DirectionalLight(t.keyLight, 1.35);
+        key.position.set(12, 16, 14);
+        const fill = new THREE.DirectionalLight(t.fillLight, 0.92);
+        fill.position.set(10, -6, 10);
+        const rim = new THREE.DirectionalLight(t.rimLight, 0.96);
+        rim.position.set(-14, 9, -12);
         targetScene.add(hemi, key, fill, rim);
-        return { fill, rim };
+        return { hemi, key, fill, rim };
       }
 
       const bgLights = addStudioLights(bgScene);
@@ -2108,7 +2156,7 @@
         return theme.accentHex;
       }
 
-      function makeLineMat(role = 'primary', opacity = 0.84) {
+      function makeLineMat(role = 'primary', opacity = 0.86) {
         const mat = new THREE.LineBasicMaterial({
           color: getRoleColor(role),
           transparent: true,
@@ -2120,12 +2168,14 @@
       }
 
       function makeGlassMat(role = 'primary', opacity = 0.28) {
+        const t = THEMES[currentThemeKey];
         const mat = new THREE.MeshPhysicalMaterial({
-          color: getRoleColor(role),
-          roughness: 0.16,
-          metalness: 0.22,
-          clearcoat: 0.9,
-          clearcoatRoughness: 0.14,
+          color: role === 'primary' ? t.glassTint : getRoleColor(role, t),
+          roughness: 0.12,
+          metalness: 0.16,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.08,
+          envMapIntensity: 1.45,
           transparent: true,
           opacity,
           side: THREE.DoubleSide,
@@ -2135,13 +2185,18 @@
         return mat;
       }
 
-      function makeSolidMat(role = 'primary', opacity = 0.96) {
+      function makeSolidMat(role = 'primary', opacity = 0.98) {
+        const t = THEMES[currentThemeKey];
+        const isAccent = role === 'accent';
         const mat = new THREE.MeshPhysicalMaterial({
-          color: getRoleColor(role),
-          roughness: 0.24,
-          metalness: 0.52,
-          clearcoat: 0.78,
+          color: getRoleColor(role, t),
+          emissive: isAccent ? new THREE.Color(t.accentEmissive) : new THREE.Color(0x000000),
+          emissiveIntensity: isAccent ? t.accentEmissiveInt : 0.0,
+          roughness: isAccent ? 0.2 : 0.26,
+          metalness: isAccent ? 0.8 : 0.72,
+          clearcoat: isAccent ? 0.9 : 0.55,
           clearcoatRoughness: 0.16,
+          envMapIntensity: isAccent ? 1.55 : 1.35,
           transparent: opacity < 1,
           opacity
         });
@@ -2158,13 +2213,13 @@
         return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), makeLineMat(role, opacity));
       }
 
-      function makeTubeRing(radius, tubeRadius = 0.014, radialSegs = 12, tubularSegs = 96, role = 'primary', opacity = 0.9) {
+      function makeTubeRing(radius, tubeRadius = 0.014, radialSegs = 12, tubularSegs = 96, role = 'primary', opacity = 0.92) {
         const geo = new THREE.TorusGeometry(radius, tubeRadius, radialSegs, tubularSegs);
         geo.rotateX(Math.PI / 2);
         return new THREE.Mesh(geo, makeSolidMat(role, opacity));
       }
 
-      function makeStrut(pA, pB, radius = 0.013, role = 'secondary', opacity = 0.74) {
+      function makeStrut(pA, pB, radius = 0.013, role = 'secondary', opacity = 0.78) {
         const dir = new THREE.Vector3().subVectors(pB, pA);
         const len = dir.length();
         const geo = new THREE.CylinderGeometry(radius, radius, len, 10, 1);
@@ -2185,18 +2240,18 @@
 
       const corePearl = new THREE.Mesh(new THREE.SphereGeometry(0.36, 32, 32), makeSolidMat('accent', 0.98));
       const coreOctGeo = new THREE.OctahedronGeometry(0.76, 0);
-      const coreOctFill = new THREE.Mesh(coreOctGeo, makeGlassMat('primary', 0.3));
-      const coreOctEdges = new THREE.LineSegments(new THREE.EdgesGeometry(coreOctGeo), makeLineMat('accent', 0.92));
+      const coreOctFill = new THREE.Mesh(coreOctGeo, makeGlassMat('primary', 0.28));
+      const coreOctEdges = new THREE.LineSegments(new THREE.EdgesGeometry(coreOctGeo), makeLineMat('accent', 0.94));
       coreGroup.add(corePearl, coreOctFill, coreOctEdges);
 
-      const gRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.021, 14, 112), makeSolidMat('primary', 0.92));
+      const gRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.022, 16, 112), makeSolidMat('primary', 0.96));
       gRing1.rotation.x = Math.PI / 2.4;
 
-      const gRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.017, 14, 112), makeSolidMat('secondary', 0.86));
+      const gRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.018, 16, 112), makeSolidMat('secondary', 0.92));
       gRing2.rotation.y = Math.PI / 3;
       gRing2.rotation.x = -Math.PI / 4;
 
-      const gRing3 = new THREE.Mesh(new THREE.TorusGeometry(2.04, 0.013, 12, 112), makeSolidMat('accent', 0.66));
+      const gRing3 = new THREE.Mesh(new THREE.TorusGeometry(2.04, 0.014, 14, 112), makeSolidMat('accent', 0.82));
       gRing3.rotation.z = Math.PI / 6;
 
       const coreHitMesh = new THREE.Mesh(
@@ -2230,7 +2285,7 @@
         if (index === 0) {
           // 01 PROFILE: Sculpted Torus-Knot + Solid Tubular Spine + Machined Gyro Hoops
           const knotGeo = new THREE.TorusKnotGeometry(0.62, 0.145, 220, 32, 2, 3);
-          const knotMesh = new THREE.Mesh(knotGeo, makeGlassMat('primary', 0.38));
+          const knotMesh = new THREE.Mesh(knotGeo, makeGlassMat('primary', 0.36));
           parts.push(registerPart(container, knotMesh, { hover: [0, 0.08, 0] }));
 
           class KnotCurve extends THREE.Curve {
@@ -2241,14 +2296,14 @@
             }
           }
           const spineTube = new THREE.Mesh(
-            new THREE.TubeGeometry(new KnotCurve(), 180, 0.022, 12, true),
-            makeSolidMat('accent', 0.96)
+            new THREE.TubeGeometry(new KnotCurve(), 180, 0.023, 12, true),
+            makeSolidMat('accent', 0.98)
           );
           parts.push(registerPart(container, spineTube, { hover: [0, 0.08, 0], explode: [0, 0, 0.32] }));
 
           const hoop1Group = new THREE.Group();
           hoop1Group.rotation.x = Math.PI / 2.25;
-          hoop1Group.add(new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.02, 14, 112), makeSolidMat('secondary', 0.9)));
+          hoop1Group.add(new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.021, 14, 112), makeSolidMat('secondary', 0.94)));
           const satGeo = new THREE.SphereGeometry(0.068, 20, 20);
           const satA = new THREE.Mesh(satGeo, makeSolidMat('primary', 0.98));
           satA.position.set(1.16, 0, 0);
@@ -2257,7 +2312,7 @@
           hoop1Group.add(satA, satB);
           parts.push(registerPart(container, hoop1Group, { hover: [0, 0.18, 0], focus: [0, 0.12, 0], explode: [0, 0.66, 0.14] }));
 
-          const hoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.014, 12, 112), makeSolidMat('primary', 0.76));
+          const hoop2 = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.015, 12, 112), makeSolidMat('primary', 0.84));
           hoop2.rotation.set(-Math.PI / 3, Math.PI / 4, 0);
           parts.push(registerPart(container, hoop2, { hover: [0, -0.16, 0], focus: [0, -0.12, 0], explode: [0, -0.66, -0.14] }));
 
@@ -2273,7 +2328,7 @@
             layerGroup.add(new THREE.Mesh(hexGeo, makeGlassMat(role, 0.28)));
             layerGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(hexGeo), makeLineMat(role, 0.92)));
 
-            const innerHex = makeCircleLoop(0.48, 6, role, 0.6);
+            const innerHex = makeCircleLoop(0.48, 6, role, 0.62);
             innerHex.rotation.y = Math.PI / 6;
             layerGroup.add(innerHex);
 
@@ -2288,7 +2343,7 @@
               const atom = new THREE.Mesh(atomGeo, atomMat);
               atom.position.set(vx, 0, vz);
               layerGroup.add(atom);
-              layerGroup.add(makeStrut(new THREE.Vector3(0, 0, 0), new THREE.Vector3(vx, 0, vz), 0.011, role, 0.6));
+              layerGroup.add(makeStrut(new THREE.Vector3(0, 0, 0), new THREE.Vector3(vx, 0, vz), 0.011, role, 0.66));
             }
 
             const dir = li - 1;
@@ -2308,7 +2363,7 @@
               new THREE.Vector3(vx, 0.62, vz),
               0.012,
               'secondary',
-              0.56
+              0.62
             )));
           }
 
@@ -2319,14 +2374,14 @@
             const maxH = 0.96;
             const maxR = 0.84;
 
-            const veil = new THREE.Mesh(new THREE.ConeGeometry(maxR, maxH, 72, 1, true), makeGlassMat(role, 0.22));
+            const veil = new THREE.Mesh(new THREE.ConeGeometry(maxR, maxH, 72, 1, true), makeGlassMat(role, 0.24));
             if (sign > 0) veil.rotation.x = Math.PI;
             veil.position.y = sign * (maxH * 0.5);
             halfGroup.add(veil);
 
             [0.28, 0.52, 0.76, 1.0].forEach((f, fi) => {
-              const tubeR = fi === 3 ? 0.018 : 0.011;
-              const ring = makeTubeRing(maxR * f, tubeR, 12, 96, role, fi === 3 ? 0.94 : 0.72);
+              const tubeR = fi === 3 ? 0.019 : 0.011;
+              const ring = makeTubeRing(maxR * f, tubeR, 12, 96, role, fi === 3 ? 0.96 : 0.78);
               ring.position.y = sign * (maxH * f);
               halfGroup.add(ring);
             });
@@ -2338,7 +2393,7 @@
                 new THREE.Vector3(Math.cos(a) * maxR, sign * maxH, Math.sin(a) * maxR),
                 0.01,
                 role,
-                0.62
+                0.68
               ));
             }
             return halfGroup;
@@ -2347,9 +2402,9 @@
           parts.push(registerPart(container, buildDiracHalf(1, 'primary'), { hover: [0, 0.14, 0], focus: [0, 0.14, 0], explode: [0, 0.52, 0] }));
           parts.push(registerPart(container, buildDiracHalf(-1, 'secondary'), { hover: [0, -0.14, 0], focus: [0, -0.14, 0], explode: [0, -0.52, 0] }));
 
-          parts.push(registerPart(container, new THREE.Mesh(new THREE.SphereGeometry(0.115, 28, 28), makeSolidMat('accent', 0.98))));
+          parts.push(registerPart(container, new THREE.Mesh(new THREE.SphereGeometry(0.118, 28, 28), makeSolidMat('accent', 0.98))));
 
-          const fermiRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.017, 14, 112), makeSolidMat('primary', 0.9));
+          const fermiRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.018, 14, 112), makeSolidMat('primary', 0.94));
           fermiRing.rotation.x = Math.PI / 2;
           parts.push(registerPart(container, fermiRing, { explode: [0, 0, 0.45] }));
 
@@ -2357,9 +2412,9 @@
           // 04 ARCHIVE: Faceted Brillouin-Zone Polyhedron + Orbital Nodes
           const dodecaGeo = new THREE.DodecahedronGeometry(0.84, 0);
           const hullGroup = new THREE.Group();
-          hullGroup.add(new THREE.Mesh(dodecaGeo, makeGlassMat('primary', 0.26)));
+          hullGroup.add(new THREE.Mesh(dodecaGeo, makeGlassMat('primary', 0.28)));
           hullGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(dodecaGeo), makeLineMat('primary', 0.92)));
-          hullGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), makeSolidMat('secondary', 0.8)));
+          hullGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), makeSolidMat('secondary', 0.88)));
           parts.push(registerPart(container, hullGroup));
 
           const coords = [
@@ -2367,14 +2422,14 @@
             [-0.44, -0.7, -0.74], [0.68, 0.4, -0.78], [-0.72, 0.72, -0.36]
           ];
           const nodeGeo = new THREE.SphereGeometry(0.105, 24, 24);
-          const ringGeo = new THREE.TorusGeometry(0.155, 0.011, 10, 48);
+          const ringGeo = new THREE.TorusGeometry(0.155, 0.012, 10, 48);
 
           coords.forEach((c, ni) => {
             const nodeGroup = new THREE.Group();
             nodeGroup.position.set(...c);
             const role = ni % 2 === 0 ? 'primary' : 'secondary';
             nodeGroup.add(new THREE.Mesh(nodeGeo, makeSolidMat(role, 0.98)));
-            const collar = new THREE.Mesh(ringGeo, makeSolidMat('accent', 0.84));
+            const collar = new THREE.Mesh(ringGeo, makeSolidMat('accent', 0.92));
             collar.lookAt(0, 0, 0);
             nodeGroup.add(collar);
 
@@ -2390,7 +2445,7 @@
               new THREE.Vector3(...c),
               0.012,
               'secondary',
-              0.58
+              0.64
             )));
           });
 
@@ -2398,24 +2453,24 @@
           // 05 CONTACT: Geodesic Armillary Globe + Bhopal-to-Grenoble Signal Arc
           const globeGroup = new THREE.Group();
           const R = 0.88;
-          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.96, 48, 36), makeGlassMat('primary', 0.22)));
+          globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.96, 48, 36), makeGlassMat('primary', 0.24)));
 
           [-0.58, -0.29, 0, 0.29, 0.58].forEach((latY, li) => {
             const rLat = Math.sqrt(Math.max(0.01, R * R - latY * latY));
             const isEq = li === 2;
-            const latTube = makeTubeRing(rLat, isEq ? 0.015 : 0.009, 10, 96, isEq ? 'primary' : 'secondary', isEq ? 0.9 : 0.56);
+            const latTube = makeTubeRing(rLat, isEq ? 0.016 : 0.009, 10, 96, isEq ? 'primary' : 'secondary', isEq ? 0.94 : 0.64);
             latTube.position.y = latY;
             globeGroup.add(latTube);
           });
 
           for (let m = 0; m < 6; m++) {
-            const mer = new THREE.Mesh(new THREE.TorusGeometry(R, 0.009, 10, 96), makeSolidMat('primary', 0.56));
+            const mer = new THREE.Mesh(new THREE.TorusGeometry(R, 0.009, 10, 96), makeSolidMat('primary', 0.64));
             mer.rotation.y = (m / 6) * Math.PI;
             globeGroup.add(mer);
           }
           parts.push(registerPart(container, globeGroup));
 
-          const eqOrbit = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.015, 12, 112), makeSolidMat('secondary', 0.8));
+          const eqOrbit = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.016, 12, 112), makeSolidMat('secondary', 0.86));
           eqOrbit.rotation.x = Math.PI / 2.25;
           parts.push(registerPart(container, eqOrbit, { hover: [0, 0.15, 0], explode: [0, 0.62, 0] }));
 
@@ -2424,8 +2479,8 @@
           const midArc = new THREE.Vector3(0.06, 1.24, 0.96);
           signalCurveRef = new THREE.QuadraticBezierCurve3(pBhopal, midArc, pGrenoble);
           const arcTube = new THREE.Mesh(
-            new THREE.TubeGeometry(signalCurveRef, 64, 0.016, 12, false),
-            makeSolidMat('accent', 0.96)
+            new THREE.TubeGeometry(signalCurveRef, 64, 0.017, 12, false),
+            makeSolidMat('accent', 0.98)
           );
           parts.push(registerPart(container, arcTube, { hover: [0, 0.12, 0.1], explode: [0, 0.42, 0.36] }));
 
@@ -2433,7 +2488,7 @@
             const bGroup = new THREE.Group();
             bGroup.position.copy(pos);
             bGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.088, 24, 24), makeSolidMat(role, 0.98)));
-            const halo = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.01, 10, 48), makeSolidMat('accent', 0.88));
+            const halo = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.011, 10, 48), makeSolidMat('accent', 0.92));
             halo.lookAt(pos.clone().multiplyScalar(2));
             bGroup.add(halo);
             parts.push(registerPart(container, bGroup, { explode: explodeVec }));
@@ -2884,15 +2939,35 @@
         localStorage.setItem('theme', key);
         themeLabel.textContent = t.label;
 
-        renderFilmGrain(key);
+        backdropUniforms.uBgColor.value.copy(t.bgColor);
+        backdropUniforms.uHazeWarm.value.copy(t.hazeWarm);
+        backdropUniforms.uHazeAmber.value.copy(t.hazeAmber);
+        backdropUniforms.uHazeCool.value.copy(t.hazeCool);
+        backdropUniforms.uIsLight.value = t.isLight;
 
-        bgLights.rim.color.setHex(t.secondaryHex);
-        fgLights.rim.color.setHex(t.secondaryHex);
-        bgLights.fill.color.setHex(t.accentHex);
-        fgLights.fill.color.setHex(t.accentHex);
+        bgScene.environment = bgEnvMaps[key];
+        fgScene.environment = fgEnvMaps[key];
+        bgRenderer.toneMappingExposure = t.exposure;
+        fgRenderer.toneMappingExposure = t.exposure;
+
+        [bgLights, fgLights].forEach((rig) => {
+          rig.hemi.color.setHex(t.hemiSky);
+          rig.hemi.groundColor.setHex(t.hemiGround);
+          rig.key.color.setHex(t.keyLight);
+          rig.fill.color.setHex(t.fillLight);
+          rig.rim.color.setHex(t.rimLight);
+        });
 
         materialRegistry.forEach(entry => {
-          entry.mat.color.setHex(getRoleColor(entry.role, t));
+          if (entry.kind === 'glass') {
+            entry.mat.color.setHex(entry.role === 'primary' ? t.glassTint : getRoleColor(entry.role, t));
+          } else {
+            entry.mat.color.setHex(getRoleColor(entry.role, t));
+          }
+          if (entry.kind === 'solid' && entry.role === 'accent') {
+            entry.mat.emissive.setHex(t.accentEmissive);
+            entry.mat.emissiveIntensity = t.accentEmissiveInt;
+          }
           entry.mat.needsUpdate = true;
         });
 
@@ -3073,7 +3148,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         13. FLUID FRAME-RATE-INDEPENDENT RENDER LOOP (DUAL PASS + ATMOSPHERE)
+         13. FLUID FRAME-RATE-INDEPENDENT RENDER LOOP
          ----------------------------------------------------------------------- */
       const clock = new THREE.Clock();
 
@@ -3086,7 +3161,16 @@
         const dt = Math.min(clock.getDelta(), 0.05);
         const t = clock.elapsedTime;
 
-        renderAtmosphereFrame(t, dt);
+        const pFactor = 1 - Math.exp(-4.0 * dt);
+        parallaxX += (targetParallaxX - parallaxX) * pFactor;
+        parallaxY += (targetParallaxY - parallaxY) * pFactor;
+
+        backdropUniforms.uTime.value = prefersReducedMotion() ? 0 : t;
+        backdropUniforms.uParallax.value.set(
+          window.innerWidth < 768 ? 0 : parallaxX,
+          window.innerWidth < 768 ? 0 : -parallaxY
+        );
+
         stepMagneticButtons(dt);
 
         coreHoverAmount = damp(coreHoverAmount, isCoreHovered ? 1 : 0, 8, dt);
@@ -3184,8 +3268,8 @@
       window.addEventListener('resize', () => {
         const w = window.innerWidth;
         const h = window.innerHeight;
-        resizeAtmosphere();
-        initDustParticles();
+        renderFilmGrainOverlay();
+        backdropUniforms.uResolution.value.set(w, h);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         bgRenderer.setSize(w, h);
