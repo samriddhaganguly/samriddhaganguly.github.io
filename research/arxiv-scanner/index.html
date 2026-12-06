@@ -32,6 +32,22 @@
   <!-- D3.js v7 for Interactive Editorial Plots -->
   <script defer src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
   <style>
     /* =========================================================================
        1. DARK MODE: OBSIDIAN / DEEP GRAPHITE / OXIDIZED TEAL / AGED BRASS
@@ -2032,6 +2048,10 @@
         transform: none !important;
       }
     }
+.corr-cell { cursor: pointer; stroke: var(--bg); stroke-width: 1.5; }
+.corr-cell:hover { stroke: var(--accent-vivid); stroke-width: 2; }
+.corr-label { font-family: var(--mono); font-size: 10px; fill: var(--text-muted); }
+.corr-val { font-family: var(--mono); font-size: 10px; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -2310,6 +2330,7 @@
               <button type="button" role="tab" data-an-tab="mom" class="ui-btn analytics-tab-btn mag-target" data-mag="3">This Month vs Last Month</button>
               <button type="button" role="tab" data-an-tab="cat" class="ui-btn analytics-tab-btn mag-target" data-mag="3">Category Trends</button>
               <button type="button" role="tab" data-an-tab="batch" class="ui-btn analytics-tab-btn mag-target" data-mag="3">Live Batch Diagnostics</button>
+              <button type="button" role="tab" data-an-tab="corr" class="ui-btn analytics-tab-btn mag-target" data-mag="3">Tag Correlation</button>
             </div>
 
             <div class="analytics-control-group">
@@ -2350,8 +2371,28 @@
             <div id="batch-info-controls" class="analytics-control-group hidden">
               <span class="field-label">Computed instantaneously from the live scanned feed. Click any term or author bar to filter results.</span>
             </div>
+            <div id="corr-info-controls" class="analytics-control-group hidden">
+  <label for="corr-depth" class="field-label">Papers</label>
+  <select id="corr-depth" class="ui-select ui-input-mono analytics-select-sm">
+    <option value="200">200</option>
+    <option value="500" selected>500</option>
+    <option value="1000">1000</option>
+  </select>
+  <label for="corr-metric" class="field-label">Metric</label>
+  <select id="corr-metric" class="ui-select ui-input-mono analytics-select-sm">
+    <option value="phi" selected>Phi (r)</option>
+    <option value="jaccard">Jaccard</option>
+  </select>
+  <label for="corr-pair" class="field-label">Time series</label>
+  <select id="corr-pair" class="ui-select ui-input-mono analytics-select-sm"><option value="top">Top 5 pairs</option></select>
+</div>
           </div>
+           
 
+          
+
+
+          
           <!-- Sync Progress Bar -->
           <div id="analytics-progress-wrap" class="analytics-progress-wrap hidden">
             <div class="analytics-progress-meta">
@@ -2974,7 +3015,7 @@
         'cs-math': 'CS, AI & Math',
         'custom': 'Custom Categories'
       };
-
+      const MAX_CATS = 10;
       const STORAGE_KEYS = {
         selectedCats: 'arxiv_daily_selected_cats',
         customCats: 'arxiv_daily_custom_cats',
@@ -3034,7 +3075,11 @@
           cache: loadJSON(STORAGE_KEYS.analyticsCache, {}),
           yoyData: null,
           momData: null,
-          catData: null
+          catData: null,
+          corrData: null,
+          corrDepth: 500,
+          corrMetric: 'phi',
+          corrPair: 'top'
         }
       };
 
@@ -3251,7 +3296,7 @@
         });
 
         els.categoryGroupsContainer.innerHTML = html;
-        els.selectedCatCount.textContent = `${state.selectedCategories.size} selected`;
+        els.selectedCatCount.textContent = `${state.selectedCategories.size} / ${MAX_CATS} selected`;
 
         els.categoryGroupsContainer.querySelectorAll('[data-cat-code]').forEach((btn) => {
           btn.addEventListener('click', (e) => {
@@ -3269,7 +3314,10 @@
             }
             const code = btn.dataset.catCode;
             if (state.selectedCategories.has(code)) state.selectedCategories.delete(code);
-            else state.selectedCategories.add(code);
+            else {
+              if (state.selectedCategories.size >= MAX_CATS) { showToast(`Maximum ${MAX_CATS} categories at once.`, 'error'); return; }
+              state.selectedCategories.add(code);
+            }
             persistSelectedCategories();
             renderCategories();
           });
@@ -3292,7 +3340,7 @@
           btn.addEventListener('click', () => {
             const wl = state.watchlists[Number(btn.dataset.wlApply)];
             if (!wl) return;
-            state.selectedCategories = new Set(wl.categories || []);
+            state.selectedCategories = new Set((wl.categories || []).slice(0, MAX_CATS));
             state.keywords = Array.isArray(wl.keywords) ? [...wl.keywords] : [];
             state.scopes = wl.scopes ? { ...wl.scopes } : { title: true, abstract: true, authors: true };
             state.matchLogic = wl.matchLogic || 'OR';
@@ -3546,7 +3594,7 @@
         });
       }
 
-      async function fetchArxivCascading(arxivUrl, cats, outerSignal = null) {
+            async function fetchArxivCascading(arxivUrl, cats, outerSignal = null, skipDailyFeed = false) {
         const diagnosticErrors = [];
 
         if (state.customProxy) {
@@ -3576,7 +3624,7 @@
         }
 
         // 2. Direct arXiv Daily RSS Atom feed for daily windows
-        if (state.dateWindow === 'latest_day' || state.dateWindow === 'today_utc') {
+        if (!skipDailyFeed && (state.dateWindow === 'latest_day' || state.dateWindow === 'today_utc')) {
           try {
             const rssAtomUrl = `https://rss.arxiv.org/atom/${cats.map(encodeURIComponent).join('+')}`;
             const rssXml = await fetchWithTimeout(rssAtomUrl, 9000, outerSignal);
@@ -4421,7 +4469,7 @@
           if (forceUserTrigger) showToast('Trend sync paused');
           return;
         }
-
+        if (tab === 'corr') { runCorrelationFetch(forceUserTrigger); return; }
         const controller = new AbortController();
         state.analytics.syncController = controller;
         state.analytics.isSyncing = true;
@@ -5653,7 +5701,310 @@
           showToast(`Filtering by author "${author}"`);
         });
       }
+/* ---- Tag correlation: matrix + correlation over time ---- */
+function corrCatHit(p, code) {
+  return (p.categories || []).some((c) => c === code || c.startsWith(code + '.'));
+}
 
+function computeCorrelation(papers, cats) {
+  const k = cats.length, n = papers.length;
+  const cnt = new Array(k).fill(0);
+  const co = Array.from({ length: k }, () => new Array(k).fill(0));
+  let multi = 0;
+  papers.forEach((p) => {
+    const hit = cats.map((c) => corrCatHit(p, c));
+    if (hit.filter(Boolean).length >= 2) multi++;
+    for (let i = 0; i < k; i++) {
+      if (!hit[i]) continue;
+      cnt[i]++;
+      for (let j = 0; j < k; j++) if (hit[j]) co[i][j]++;
+    }
+  });
+  const phi = [], jac = [];
+  for (let i = 0; i < k; i++) {
+    phi.push([]); jac.push([]);
+    for (let j = 0; j < k; j++) {
+      const n11 = co[i][j], a = cnt[i], b = cnt[j];
+      const n10 = a - n11, n01 = b - n11, n00 = n - a - b + n11;
+      const den = Math.sqrt(a * (n - a) * b * (n - b));
+      phi[i].push(den > 0 ? (n11 * n00 - n10 * n01) / den : null);
+      const uni = a + b - n11;
+      jac[i].push(uni > 0 ? n11 / uni : null);
+    }
+  }
+  return { n, cnt, co, phi, jac, multi };
+}
+
+function corrBucketKey(dateStr, gran) {
+  if (gran === 'month') return dateStr.slice(0, 7);
+  const d = new Date(dateStr + 'T00:00:00Z');
+  if (gran === 'week') d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+}
+
+function corrTimeSeries(papers, cats, pairs, metric) {
+  const dates = papers.map((p) => p.publishedDate).filter(Boolean).sort();
+  if (dates.length < 2) return null;
+  const span = (Date.parse(dates[dates.length - 1]) - Date.parse(dates[0])) / 86400000;
+  const gran = span <= 21 ? 'day' : span <= 150 ? 'week' : 'month';
+  const win = gran === 'day' ? 7 : 3;
+  const map = new Map();
+  papers.forEach((p) => {
+    if (!p.publishedDate) return;
+    const key = corrBucketKey(p.publishedDate, gran);
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push(p);
+  });
+  const keys = Array.from(map.keys()).sort();
+  const series = pairs.map(([i, j]) => ({ i, j, label: `${cats[i]} / ${cats[j]}`, pts: [] }));
+  keys.forEach((key, idx) => {
+    const slice = keys.slice(Math.max(0, idx - win + 1), idx + 1).flatMap((k) => map.get(k));
+    if (slice.length < 25) return;
+    const r = computeCorrelation(slice, cats);
+    const M = metric === 'phi' ? r.phi : r.jac;
+    series.forEach((s) => { const v = M[s.i][s.j]; if (v !== null) s.pts.push({ key, v, n: slice.length }); });
+  });
+  return { gran, win, keys, series };
+}
+
+async function runCorrelationFetch(userTriggered) {
+  const a = state.analytics;
+  const cats = Array.from(state.selectedCategories).slice(0, MAX_CATS);
+  if (cats.length < 2) {
+    if (userTriggered) showToast('Select at least two categories for correlation.', 'error');
+    renderAnalyticsView();
+    return;
+  }
+  const controller = new AbortController();
+  a.syncController = controller;
+  a.isSyncing = true;
+  updateSyncAnalyticsBtnUI(true);
+  updateAnalyticsProgressUI(true, 0, 1, `Fetching latest ${a.corrDepth} tagged papers...`);
+  try {
+    const catQuery = cats.map((c) => `cat:${encodeURIComponent(c)}`).join('+OR+');
+    const url = `https://export.arxiv.org/api/query?search_query=${catQuery}&sortBy=submittedDate&sortOrder=descending&start=0&max_results=${a.corrDepth}`;
+    const res = await fetchArxivCascading(url, cats, controller.signal, true);
+    if (res.type !== 'atom') throw new Error('Feed bridge lacks cross-list tags; retry or set a custom proxy.');
+    const papers = parseArxivAtom(res.xmlText);
+    a.corrData = { cats: [...cats], papers };
+    els.analyticsStatusNote.textContent = `Correlation computed from ${papers.length} papers (${cats.length} categories).`;
+    renderAnalyticsView();
+  } catch (err) {
+    if (!controller.signal.aborted) showToast(`Correlation fetch failed: ${err.message || 'unknown error'}`, 'error');
+  } finally {
+    if (a.syncController === controller) {
+      a.isSyncing = false;
+      a.syncController = null;
+      updateSyncAnalyticsBtnUI(false);
+      updateAnalyticsProgressUI(false);
+    }
+  }
+}
+
+function renderCorrView() {
+  const a = state.analytics, d = a.corrData, pal = getPlotPalette();
+  const grid = els.analyticsPlotsGrid;
+  const pairSel = document.getElementById('corr-pair');
+
+  if (!d) {
+    renderKpiCards([
+      { label: 'Papers Analyzed', value: '--', sub: 'Click Sync Archive Trends' },
+      { label: 'Strongest Pair', value: '--', sub: 'Highest co-tagging' },
+      { label: 'Weakest Pair', value: '--', sub: 'Lowest value' },
+      { label: 'Multi-Tag Share', value: '--', sub: 'Papers in 2+ selected' }
+    ]);
+    grid.className = 'plots-grid';
+    grid.innerHTML = `<div class="state-panel"><h3>Ready to compute tag correlations</h3><p>Select 2 to ${MAX_CATS} categories, then click <strong>Sync Archive Trends</strong> to fetch recent papers and measure which tags appear together.</p></div>`;
+    pairSel.innerHTML = '<option value="top">Top 5 pairs</option>';
+    return;
+  }
+
+  const cats = d.cats, k = cats.length, metric = a.corrMetric;
+  const selNow = Array.from(state.selectedCategories).slice(0, MAX_CATS).sort().join('|');
+  if (selNow !== [...cats].sort().join('|')) {
+    els.analyticsStatusNote.textContent = 'Category selection changed since the last sync. Click Sync Archive Trends to update.';
+  }
+
+  const res = computeCorrelation(d.papers, cats);
+  const M = metric === 'phi' ? res.phi : res.jac;
+  const metricName = metric === 'phi' ? 'Phi (r)' : 'Jaccard';
+  const pairs = [];
+  for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) if (M[i][j] !== null) pairs.push({ i, j, v: M[i][j] });
+  pairs.sort((x, y) => y.v - x.v);
+
+  pairSel.innerHTML = '<option value="top">Top 5 pairs</option>' + pairs.map((p) =>
+    `<option value="${p.i}-${p.j}">${escapeHtml(cats[p.i])} / ${escapeHtml(cats[p.j])}</option>`).join('');
+  if (!Array.from(pairSel.options).some((o) => o.value === a.corrPair)) a.corrPair = 'top';
+  pairSel.value = a.corrPair;
+
+  const strongest = pairs[0], weakest = pairs[pairs.length - 1];
+  renderKpiCards([
+    { label: 'Papers Analyzed', value: formatInt(res.n), sub: `${k} categories` },
+    { label: 'Strongest Pair', value: strongest ? strongest.v.toFixed(2) : '--', sub: strongest ? `${cats[strongest.i]} / ${cats[strongest.j]}` : '' },
+    { label: 'Weakest Pair', value: weakest ? weakest.v.toFixed(2) : '--', sub: weakest ? `${cats[weakest.i]} / ${cats[weakest.j]}` : '' },
+    { label: 'Multi-Tag Share', value: res.n ? `${((res.multi / res.n) * 100).toFixed(1)}%` : '--', sub: 'Papers in 2+ selected tags' }
+  ]);
+
+  const chosen = a.corrPair === 'top' ? pairs.slice(0, 5).map((p) => [p.i, p.j]) : [a.corrPair.split('-').map(Number)];
+  const ts = corrTimeSeries(d.papers, cats, chosen, metric);
+
+  grid.className = 'plots-grid';
+  grid.innerHTML = `
+    <div class="plot-card">
+      <div class="plot-card-head"><div>
+        <h3 class="plot-card-title">Tag Co-occurrence Correlation Matrix</h3>
+        <p class="plot-card-sub">${metricName} over the latest ${formatInt(res.n)} papers tagged with any selected category. Click a cell to plot its time series.</p>
+      </div></div>
+      <div id="corr-heatmap" class="plot-canvas-box"></div>
+    </div>
+    <div class="plot-card">
+      <div class="plot-card-head"><div>
+        <h3 class="plot-card-title">Correlation Over Time</h3>
+        <p class="plot-card-sub" id="corr-time-sub"></p>
+      </div>
+      <div class="plot-legend" id="corr-time-legend"></div></div>
+      <div id="corr-time" class="plot-canvas-box"></div>
+    </div>`;
+
+  if (typeof window.d3 === 'undefined') return;
+
+  /* Heatmap */
+  const box = document.getElementById('corr-heatmap');
+  const left = 118, top = 98, legendW = 78;
+  const avail = Math.max(360, box.clientWidth || 720);
+  const cell = Math.max(28, Math.min(58, (avail - left - legendW) / k));
+  const W = Math.max(avail, left + cell * k + legendW);
+  const H = top + cell * k + 14;
+  const dmin = metric === 'phi' ? -1 : 0;
+  const neutral = currentThemeKey === 'light' ? '#f2ebe2' : '#232b28';
+  const interp = metric === 'phi'
+    ? d3.interpolateRgbBasis([pal.negative, neutral, pal.positive])
+    : d3.interpolateRgbBasis([neutral, pal.positive]);
+  const color = (v) => interp((v - dmin) / (1 - dmin));
+
+  const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('data-export-name', `arxiv-tag-correlation-${metric}`);
+  const defs = svg.append('defs');
+  const grad = defs.append('linearGradient').attr('id', 'corrLegendGrad').attr('x1', 0).attr('y1', 1).attr('x2', 0).attr('y2', 0);
+  for (let s = 0; s <= 10; s++) {
+    grad.append('stop').attr('offset', `${s * 10}%`).attr('stop-color', color(dmin + (s / 10) * (1 - dmin)));
+  }
+  const g = svg.append('g').attr('transform', `translate(${left},${top})`);
+
+  g.selectAll('text.row-lbl').data(cats).join('text')
+    .attr('class', 'corr-label').attr('x', -8).attr('y', (c, i) => i * cell + cell / 2 + 3.5)
+    .attr('text-anchor', 'end').text((c) => c);
+  g.selectAll('text.col-lbl').data(cats).join('text')
+    .attr('class', 'corr-label')
+    .attr('transform', (c, i) => `translate(${i * cell + cell / 2},-8) rotate(-40)`)
+    .attr('text-anchor', 'start').text((c) => c);
+
+  const cells = [];
+  for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) cells.push({ i, j, v: M[i][j] });
+
+  g.selectAll('rect.corr-cell').data(cells).join('rect')
+    .attr('class', 'corr-cell')
+    .attr('x', (c) => c.j * cell).attr('y', (c) => c.i * cell)
+    .attr('width', cell).attr('height', cell).attr('rx', 2)
+    .attr('fill', (c) => (c.v === null ? pal.grid : color(c.v)))
+    .on('mousemove', (event, c) => {
+      const other = metric === 'phi' ? res.jac[c.i][c.j] : res.phi[c.i][c.j];
+      showChartTooltip(event, `${cats[c.i]} / ${cats[c.j]}`, [
+        { label: metricName, value: c.v === null ? '--' : c.v.toFixed(3) },
+        { label: metric === 'phi' ? 'Jaccard' : 'Phi (r)', value: other === null ? '--' : other.toFixed(3) },
+        { label: 'Joint papers', value: formatInt(res.co[c.i][c.j]) },
+        { label: cats[c.i], value: formatInt(res.cnt[c.i]) },
+        { label: cats[c.j], value: formatInt(res.cnt[c.j]) }
+      ]);
+    })
+    .on('mouseleave', hideChartTooltip)
+    .on('click', (event, c) => {
+      if (c.i === c.j) return;
+      a.corrPair = `${Math.min(c.i, c.j)}-${Math.max(c.i, c.j)}`;
+      hideChartTooltip();
+      renderCorrView();
+    });
+
+  if (cell >= 34) {
+    g.selectAll('text.corr-val').data(cells.filter((c) => c.v !== null)).join('text')
+      .attr('class', 'corr-val')
+      .attr('x', (c) => c.j * cell + cell / 2).attr('y', (c) => c.i * cell + cell / 2 + 3.5)
+      .attr('text-anchor', 'middle')
+      .attr('fill', (c) => (d3.hsl(color(c.v)).l > 0.6 ? '#171B1A' : '#F2EBE2'))
+      .text((c) => c.v.toFixed(2));
+  }
+
+  /* Heatmap legend (vertical colour bar with axis) */
+  const legH = Math.min(cell * k, 220);
+  const lg = svg.append('g').attr('transform', `translate(${left + cell * k + 24},${top})`);
+  lg.append('text').attr('class', 'corr-label').attr('x', 0).attr('y', -10).text(metricName);
+  lg.append('rect').attr('width', 12).attr('height', legH).attr('rx', 2).attr('fill', 'url(#corrLegendGrad)')
+    .attr('stroke', pal.grid);
+  const ly = d3.scaleLinear().domain([dmin, 1]).range([legH, 0]);
+  lg.append('g').attr('class', 'plot-axis').attr('transform', 'translate(12,0)')
+    .call(d3.axisRight(ly).ticks(5).tickFormat(d3.format(metric === 'phi' ? '+.1f' : '.1f')));
+
+  /* Correlation over time */
+  const subEl = document.getElementById('corr-time-sub');
+  const box2 = document.getElementById('corr-time');
+  if (!ts || ts.series.every((s) => s.pts.length < 2)) {
+    subEl.textContent = 'Not enough papers per time window.';
+    box2.innerHTML = '<p class="plot-card-sub" style="padding:1rem 0;">Increase the paper count and resync. Each window needs at least 25 papers.</p>';
+    return;
+  }
+  subEl.textContent = `${metricName}, ${ts.gran} buckets, trailing ${ts.win}-bucket window, min 25 papers per window`;
+  document.getElementById('corr-time-legend').innerHTML = ts.series.map((s, idx) =>
+    `<span class="legend-item"><span class="legend-line-swatch" style="background:${pal.series[idx % pal.series.length]};"></span>${escapeHtml(s.label)}</span>`).join('');
+
+  const w2 = Math.max(320, box2.clientWidth || 720), h2 = 290;
+  const m2 = { top: 16, right: 18, bottom: 34, left: 48 };
+  const iw2 = w2 - m2.left - m2.right, ih2 = h2 - m2.top - m2.bottom;
+  const vals = ts.series.flatMap((s) => s.pts.map((p) => p.v));
+  const lo = Math.min(0, d3.min(vals)), hi = Math.max(0.1, d3.max(vals));
+  const x2 = d3.scalePoint().domain(ts.keys).range([0, iw2]).padding(0.1);
+  const y2 = d3.scaleLinear().domain([lo - 0.05, hi + 0.05]).nice().range([ih2, 0]);
+
+  const svg2 = d3.select(box2).append('svg').attr('viewBox', `0 0 ${w2} ${h2}`).attr('data-export-name', 'arxiv-correlation-over-time');
+  const g2 = svg2.append('g').attr('transform', `translate(${m2.left},${m2.top})`);
+  g2.append('g').attr('class', 'plot-grid').call(d3.axisLeft(y2).ticks(5).tickSize(-iw2).tickFormat(''));
+  g2.append('g').attr('class', 'plot-axis').call(d3.axisLeft(y2).ticks(5).tickFormat(d3.format('.2f')));
+  const every = Math.max(1, Math.ceil(ts.keys.length / 8));
+  g2.append('g').attr('class', 'plot-axis').attr('transform', `translate(0,${ih2})`)
+    .call(d3.axisBottom(x2).tickValues(ts.keys.filter((_, i) => i % every === 0))
+      .tickFormat((kk) => (ts.gran === 'month' ? kk : kk.slice(5))));
+  if (lo < 0) {
+    g2.append('line').attr('x1', 0).attr('x2', iw2).attr('y1', y2(0)).attr('y2', y2(0))
+      .attr('stroke', pal.axis).attr('stroke-width', 1);
+  }
+
+  const lineGen = d3.line().x((p) => x2(p.key)).y((p) => y2(p.v)).curve(d3.curveMonotoneX);
+  ts.series.forEach((s, idx) => {
+    const col = pal.series[idx % pal.series.length];
+    if (s.pts.length > 1) g2.append('path').datum(s.pts).attr('fill', 'none').attr('stroke', col).attr('stroke-width', 2.2).attr('d', lineGen);
+    g2.selectAll(null).data(s.pts).join('circle').attr('cx', (p) => x2(p.key)).attr('cy', (p) => y2(p.v)).attr('r', 3).attr('fill', col);
+  });
+
+  const hoverLine = g2.append('line').attr('y1', 0).attr('y2', ih2).attr('stroke', pal.axis).attr('stroke-dasharray', '2,2').style('opacity', 0);
+  const step = x2.step();
+  g2.selectAll('.corr-hover').data(ts.keys).join('rect')
+    .attr('x', (kk) => x2(kk) - step / 2).attr('y', 0).attr('width', step).attr('height', ih2)
+    .attr('fill', 'transparent').style('cursor', 'crosshair')
+    .on('mousemove', (event, kk) => {
+      hoverLine.attr('x1', x2(kk)).attr('x2', x2(kk)).style('opacity', 0.7);
+      showChartTooltip(event, kk, ts.series.map((s, idx) => {
+        const pt = s.pts.find((p) => p.key === kk);
+        return { label: s.label, value: pt ? pt.v.toFixed(3) : '--', color: pal.series[idx % pal.series.length] };
+      }));
+    })
+    .on('mouseleave', () => { hoverLine.style('opacity', 0); hideChartTooltip(); });
+}
+
+function bindCorrEvents() {
+  const a = state.analytics;
+  document.getElementById('corr-depth').addEventListener('change', (e) => { a.corrDepth = Number(e.target.value); });
+  document.getElementById('corr-metric').addEventListener('change', (e) => { a.corrMetric = e.target.value; renderAnalyticsView(); });
+  document.getElementById('corr-pair').addEventListener('change', (e) => { a.corrPair = e.target.value; renderAnalyticsView(); });
+}
       function renderAnalyticsView() {
         const tab = state.analytics.activeTab;
         els.yoyYearControls.classList.toggle('hidden', tab !== 'yoy');
@@ -5661,10 +6012,12 @@
         els.momInfoControls.classList.toggle('hidden', tab !== 'mom');
         els.catInfoControls.classList.toggle('hidden', tab !== 'cat');
         els.batchInfoControls.classList.toggle('hidden', tab !== 'batch');
-
+                document.getElementById('corr-info-controls').classList.toggle('hidden', tab !== 'corr');
+        
         if (tab === 'yoy') renderYoYView();
         else if (tab === 'mom') renderMoMView();
         else if (tab === 'cat') renderCategoryTrendsView();
+        else if (tab === 'corr') renderCorrView();
         else renderBatchDiagnosticsView();
       }
 
@@ -5691,6 +6044,9 @@
           .plot-axis path, .plot-axis line { stroke: ${pal.grid}; }
           .plot-grid line { stroke: ${pal.grid}; stroke-dasharray: 2,3; }
           .plot-grid path { stroke: none; }
+          .corr-label { font-family: monospace; font-size: 10px; fill: ${pal.axis}; }
+          .corr-val { font-family: monospace; font-size: 10px; }
+          .corr-cell { stroke: ${pal.bgExport}; stroke-width: 1.5; }
         `;
         clone.insertBefore(styleEl, clone.firstChild);
         clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
@@ -5729,6 +6085,13 @@
             rows.push([c, ...entry.monthly.map((v) => v ?? ''), entry.ytdTotal ?? '']);
           });
           filename = 'arxiv-category-trends.csv';
+                  } else if (tab === 'corr' && state.analytics.corrData) {
+          const d = state.analytics.corrData;
+          const r = computeCorrelation(d.papers, d.cats);
+          const M = state.analytics.corrMetric === 'phi' ? r.phi : r.jac;
+          rows.push(['', ...d.cats]);
+          d.cats.forEach((c, i) => rows.push([c, ...M[i].map((v) => (v === null ? '' : v.toFixed(4)))]));
+          filename = `arxiv-correlation-${state.analytics.corrMetric}.csv`;
         } else {
           const diag = computeBatchDiagnostics();
           rows.push(['Date_UTC', 'Preprints', 'Moving_Avg_3D']);
@@ -5775,6 +6138,7 @@
             state.customCategories.push(code);
             try { localStorage.setItem(STORAGE_KEYS.customCats, JSON.stringify(state.customCategories)); } catch {}
           }
+          if (state.selectedCategories.size >= MAX_CATS) { showToast(`Maximum ${MAX_CATS} categories at once.`, 'error'); return; }
           state.selectedCategories.add(code);
           persistSelectedCategories();
           els.customCatInput.value = '';
@@ -5951,7 +6315,8 @@
             if (nextTab !== 'batch') {
               const hasData = (nextTab === 'yoy' && state.analytics.yoyData)
                 || (nextTab === 'mom' && state.analytics.momData)
-                || (nextTab === 'cat' && state.analytics.catData);
+                || (nextTab === 'cat' && state.analytics.catData)
+                || (nextTab === 'corr' && state.analytics.corrData);
               if (!hasData && state.selectedCategories.size > 0) {
                 syncHistoricalAnalytics(false);
               }
@@ -6089,6 +6454,7 @@
         updateSavedBadge();
         renderAnalyticsView();
         bindEvents();
+        bindCorrEvents();
 
         triggerEntranceAnimations();
         scanArxiv();
