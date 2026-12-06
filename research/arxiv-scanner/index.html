@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>arXiv Daily — Preprint Scanner</title>
+  <title>arXiv Daily: Preprint Scanner</title>
   <meta name="description" content="Daily arXiv preprint scanner across selectable categories with keyword filtering across titles, abstracts, and authors." />
 
   <!-- Instant pre-paint theme sync (defaults to light mode unless dark is saved) -->
@@ -28,6 +28,9 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- D3.js v7 for Interactive Editorial Plots -->
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 
   <style>
     /* =========================================================================
@@ -259,13 +262,13 @@
     }
 
     /* =========================================================================
-       4. MINIMALIST LOADING & ROUTE TRANSITION VEIL (NO PERSONAL BRANDING)
+       4. OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION VEIL (NO PERSONAL BRANDING)
        ========================================================================= */
     #page-stage {
       position: relative;
       z-index: 2;
       opacity: 1;
-      transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
     }
     #page-stage.stage-hidden {
       opacity: 0;
@@ -287,7 +290,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.44s ease;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
     }
     #physics-transition-veil.visible {
       opacity: 1;
@@ -1497,6 +1500,348 @@
     }
 
     /* =========================================================================
+       10B. ANALYTICS & INTERACTIVE D3 PLOTS
+       ========================================================================= */
+    .analytics-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+    }
+
+    .analytics-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .analytics-tab-btn {
+      padding: 0.42rem 0.84rem;
+      font-size: 9.5px;
+    }
+
+    .analytics-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .analytics-control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .analytics-select-sm {
+      padding: 0.36rem 0.62rem;
+      font-size: 11px;
+    }
+
+    .analytics-progress-wrap {
+      margin-bottom: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .analytics-progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .analytics-progress-track {
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .analytics-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-vivid);
+      transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      padding: 0.85rem 1rem;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--well-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .kpi-value {
+      font-family: var(--display);
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .kpi-delta-pos { color: var(--accent); }
+    .kpi-delta-neg { color: var(--accent2); }
+
+    .plots-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+
+    .plots-grid.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 860px) {
+      .plots-grid.two-col { grid-template-columns: 1fr; }
+    }
+
+    .plot-card {
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--well-shadow);
+      padding: 1rem 1.1rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .plot-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .plot-card-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: -0.014em;
+      color: var(--text);
+    }
+
+    .plot-card-sub {
+      margin: 0.16rem 0 0;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+    }
+
+    .plot-legend {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      padding: 0.15rem 0.35rem;
+      border-radius: 3px;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+    .legend-item:hover {
+      background: var(--bg-row-hover);
+      color: var(--text);
+    }
+    .legend-item.is-dimmed { opacity: 0.35; }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .legend-line-swatch {
+      width: 14px;
+      height: 2px;
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+
+    .plot-canvas-box {
+      width: 100%;
+      min-height: 280px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plot-canvas-box.compact {
+      min-height: 235px;
+    }
+
+    .plot-canvas-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .plot-axis text {
+      font-family: var(--mono);
+      font-size: 10px;
+      fill: var(--text-dim);
+    }
+
+    .plot-axis path,
+    .plot-axis line {
+      stroke: var(--border-subtle);
+      shape-rendering: crispEdges;
+    }
+
+    .plot-grid line {
+      stroke: var(--border-subtle);
+      stroke-dasharray: 2, 3;
+      shape-rendering: crispEdges;
+    }
+    .plot-grid path { stroke: none; }
+
+    .plot-bar-interactive {
+      cursor: pointer;
+      transition: opacity 0.16s ease;
+    }
+    .plot-bar-interactive:hover {
+      opacity: 0.86;
+    }
+
+    .analytics-footnote {
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    .chart-tooltip {
+      position: fixed;
+      z-index: 160;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hover);
+      box-shadow: var(--panel-shadow);
+      border-radius: 5px;
+      padding: 0.58rem 0.78rem;
+      min-width: 155px;
+      max-width: 280px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tt-head {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      padding-bottom: 0.28rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      padding: 0.12rem 0;
+    }
+
+    .tt-row strong {
+      color: var(--text);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tt-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      margin-right: 0.38rem;
+    }
+
+    /* =========================================================================
        11. OPEN EDITORIAL FOOTER
        ========================================================================= */
     .site-footer {
@@ -1695,22 +2040,22 @@
   <div class="atmosphere-vignette" aria-hidden="true"></div>
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Minimalist Loading & Route Transition Veil (No Personal Branding) -->
-  <div id="physics-transition-veil" class="visible" role="status" aria-live="polite">
+  <!-- Outbound-Only Minimalist Route Transition Veil (No Personal Branding) -->
+  <div id="physics-transition-veil" role="status" aria-live="polite">
     <div class="loader-inner">
       <div class="loader-name" id="loader-sub">arXiv Daily</div>
       <div class="loader-track" aria-hidden="true">
         <div class="loader-bar" id="loader-bar"></div>
       </div>
       <div class="loader-meta">
-        <span class="loader-label" id="loader-label">INITIALIZING INDEX</span>
+        <span class="loader-label" id="loader-label">LOADING</span>
         <span id="loader-pct">00%</span>
       </div>
     </div>
   </div>
 
   <!-- Main Page Stage -->
-  <div id="page-stage" class="stage-hidden">
+  <div id="page-stage">
     <!-- MINIMAL GLASSY TOP HEADER -->
     <header class="site-nav" id="top">
       <div class="nav-inner">
@@ -1755,6 +2100,7 @@
           <a href="#categories" class="ui-btn is-active mag-target" data-mag="3.5" data-target="categories">01 Categories</a>
           <a href="#controls" class="ui-btn mag-target" data-mag="3.5" data-target="controls">02 Keywords &amp; Window</a>
           <a href="#feed" class="ui-btn mag-target" data-mag="3.5" data-target="feed">03 Daily Feed</a>
+          <a href="#analytics" class="ui-btn mag-target" data-mag="3.5" data-target="analytics">04 Analytics &amp; Trends</a>
         </div>
         <span id="hero-utc-date" class="sub-nav-date"></span>
       </div>
@@ -1766,7 +2112,7 @@
         <div class="eyebrow anim-item" style="--d: 40ms;">Live Atom API &middot; Daily Preprint Index</div>
         <h1 class="page-title word-reveal" data-word-delay="85" data-word-step="70">arXiv <span class="accent-word">Daily Scanner</span></h1>
         <p class="page-subtitle anim-item" style="--d: 250ms;">
-          Select one or multiple arXiv categories, filter titles, abstracts, and authors in real time with LaTeX math rendering, and curate persistent daily watchlists.
+          Select one or multiple arXiv categories, filter titles, abstracts, and authors in real time with LaTeX math rendering, and inspect archive trends.
         </p>
 
         <!-- Daily Watchlists Strip -->
@@ -1912,10 +2258,10 @@
         <!-- Telemetry Strip -->
         <div class="telemetry-bar anim-item" style="--d: 140ms;">
           <div class="telemetry-metrics">
-            <span>Fetched<strong id="tel-fetched">&mdash;</strong></span>
-            <span>Latest Day<strong id="tel-latest-date">&mdash;</strong></span>
-            <span>Matched<strong id="tel-matched">&mdash;</strong></span>
-            <span>Route<strong id="tel-route">&mdash;</strong></span>
+            <span>Fetched<strong id="tel-fetched">--</strong></span>
+            <span>Latest Day<strong id="tel-latest-date">--</strong></span>
+            <span>Matched<strong id="tel-matched">--</strong></span>
+            <span>Route<strong id="tel-route">--</strong></span>
           </div>
           <div class="telemetry-actions">
             <button id="toggle-abstracts-btn" type="button" class="ui-btn mag-target" data-mag="3" style="padding: 0.36rem 0.78rem; font-size: 9.5px;">Collapse Abstracts</button>
@@ -1936,6 +2282,102 @@
         <!-- Results Feed -->
         <div id="results-container" class="anim-item" style="--d: 190ms;">
           <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- SECTION 04: ANALYTICS & INTERACTIVE TREND PLOTS -->
+      <section id="analytics" class="editorial-section anchor-target anim-section">
+        <div class="section-head-row">
+          <div>
+            <div class="eyebrow anim-item" style="--d: 40ms;">Scanner / 04</div>
+            <h2 class="section-title word-reveal" data-word-delay="80" data-word-step="60">Archive <span class="accent-word">Analytics &amp; Trends</span></h2>
+            <p class="section-desc anim-item" style="--d: 140ms;">
+              Interactive publication trends across your selected categories: year-over-year monthly trajectories, month-over-month pace, multi-category comparisons, and live batch diagnostics.
+            </p>
+          </div>
+
+          <div class="analytics-control-group anim-item" style="--d: 170ms;">
+            <button id="export-chart-svg-btn" type="button" class="ui-btn mag-target" data-mag="3" style="padding: 0.4rem 0.78rem; font-size: 9.5px;">Export SVG</button>
+            <button id="export-analytics-csv-btn" type="button" class="ui-btn mag-target" data-mag="3" style="padding: 0.4rem 0.78rem; font-size: 9.5px;">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="indented-tray anim-item" style="--d: 200ms;">
+          <!-- Mode Tabs & Live Sync Controls -->
+          <div class="analytics-toolbar">
+            <div class="analytics-tabs" role="tablist" aria-label="Analytics Views">
+              <button type="button" role="tab" data-an-tab="yoy" class="ui-btn analytics-tab-btn is-active mag-target" data-mag="3">Year vs Year (Monthly)</button>
+              <button type="button" role="tab" data-an-tab="mom" class="ui-btn analytics-tab-btn mag-target" data-mag="3">This Month vs Last Month</button>
+              <button type="button" role="tab" data-an-tab="cat" class="ui-btn analytics-tab-btn mag-target" data-mag="3">Category Trends</button>
+              <button type="button" role="tab" data-an-tab="batch" class="ui-btn analytics-tab-btn mag-target" data-mag="3">Live Batch Diagnostics</button>
+            </div>
+
+            <div class="analytics-control-group">
+              <button id="an-kw-toggle-btn" type="button" class="ui-btn mag-target" data-mag="3" style="padding: 0.4rem 0.78rem; font-size: 9.5px;" title="Include active keywords in historical archive trend queries">
+                Scope: Categories Only
+              </button>
+              <button id="sync-analytics-btn" type="button" class="ui-btn is-primary mag-target" data-mag="3.5" style="padding: 0.44rem 0.92rem; font-size: 9.5px;">
+                Sync Archive Trends
+              </button>
+            </div>
+          </div>
+
+          <!-- Context Controls Bar (YoY selectors / Chart style) -->
+          <div id="analytics-subcontrols" class="analytics-controls-bar">
+            <div id="yoy-year-controls" class="analytics-control-group">
+              <label for="yoy-year-a" class="field-label">Primary Year</label>
+              <select id="yoy-year-a" class="ui-select ui-input-mono analytics-select-sm"></select>
+              <span class="field-label" style="color: var(--text-dim);">vs</span>
+              <label for="yoy-year-b" class="field-label">Baseline Year</label>
+              <select id="yoy-year-b" class="ui-select ui-input-mono analytics-select-sm"></select>
+            </div>
+
+            <div id="yoy-style-controls" class="analytics-control-group">
+              <span class="field-label">Plot Type</span>
+              <button type="button" data-plot-style="bars" class="ui-btn an-style-btn is-active mag-target" data-mag="3" style="padding: 0.34rem 0.68rem; font-size: 9px;">Grouped Bars</button>
+              <button type="button" data-plot-style="lines" class="ui-btn an-style-btn mag-target" data-mag="3" style="padding: 0.34rem 0.68rem; font-size: 9px;">Trend Lines</button>
+              <button type="button" data-plot-style="delta" class="ui-btn an-style-btn mag-target" data-mag="3" style="padding: 0.34rem 0.68rem; font-size: 9px;">YoY Delta %</button>
+            </div>
+
+            <div id="mom-info-controls" class="analytics-control-group hidden">
+              <span class="field-label" id="mom-range-label">Comparing current month against previous month across intra-month intervals.</span>
+            </div>
+
+            <div id="cat-info-controls" class="analytics-control-group hidden">
+              <span class="field-label">Rolling 6-month trajectory &amp; annual share across selected categories (click legend to isolate).</span>
+            </div>
+
+            <div id="batch-info-controls" class="analytics-control-group hidden">
+              <span class="field-label">Computed instantaneously from the live scanned feed. Click any term or author bar to filter results.</span>
+            </div>
+          </div>
+
+          <!-- Sync Progress Bar -->
+          <div id="analytics-progress-wrap" class="analytics-progress-wrap hidden">
+            <div class="analytics-progress-meta">
+              <span id="analytics-progress-label">Querying arXiv archive index...</span>
+              <span id="analytics-progress-count">0 / 0</span>
+            </div>
+            <div class="analytics-progress-track">
+              <div id="analytics-progress-fill" class="analytics-progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- KPI Metric Cards -->
+          <div id="analytics-kpi-grid" class="kpi-grid">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Interactive D3 Plot Cards Container -->
+          <div id="analytics-plots-grid" class="plots-grid">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Footnote & Cache Info -->
+          <div class="analytics-footnote">
+            <span id="analytics-status-note">Counts are retrieved directly from arXiv opensearch:totalResults and cached locally.</span>
+            <button id="clear-analytics-cache-btn" type="button" class="text-link-btn">Clear Trend Cache</button>
+          </div>
         </div>
       </section>
 
@@ -2011,6 +2453,9 @@
 
   <!-- TOAST CONTAINER -->
   <div id="toast-container" aria-live="polite"></div>
+
+  <!-- FLOATING PLOT TOOLTIP -->
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" aria-hidden="true"></div>
 
   <!-- =========================================================================
        FILM GRAIN BACKDROP, MAGNETIC PHYSICS, REVEALS, TRANSITIONS & ARXIV ENGINE
@@ -2145,7 +2590,10 @@
       let resizeTimer = null;
       window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => renderBackdropTexture(currentThemeKey), 90);
+        resizeTimer = setTimeout(() => {
+          renderBackdropTexture(currentThemeKey);
+          if (typeof renderAnalyticsView === 'function') renderAnalyticsView();
+        }, 90);
       });
 
       /* -----------------------------------------------------------------------
@@ -2161,6 +2609,7 @@
         try { localStorage.setItem('theme', currentThemeKey); } catch {}
         themeLabel.textContent = currentThemeKey === 'dark' ? 'LIGHT' : 'DARK';
         renderBackdropTexture(currentThemeKey);
+        if (typeof renderAnalyticsView === 'function') renderAnalyticsView();
       }
 
       function toggleThemeAnimated(event) {
@@ -2260,7 +2709,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         5. MINIMALIST ENTRY LOADER & OUTBOUND ROUTE TRANSITION VEIL
+         5. OUTBOUND-ONLY MINIMALIST ROUTE TRANSITION VEIL
          ----------------------------------------------------------------------- */
       const pageStage = document.getElementById('page-stage');
       const transitionVeil = document.getElementById('physics-transition-veil');
@@ -2276,7 +2725,7 @@
 
       function startLoaderProgress(durationMs, onComplete) {
         const startTime = performance.now();
-        const dur = Math.max(1, durationMs || 620);
+        const dur = Math.max(1, durationMs || 580);
         if (loaderBar) loaderBar.style.width = '0%';
         if (loaderPct) loaderPct.textContent = '00%';
         stopLoaderProgress();
@@ -2307,25 +2756,6 @@
           cancelAnimationFrame(loaderRafId);
           loaderRafId = null;
         }
-      }
-
-      function runInitialMinimalLoader() {
-        if (prefersReducedMotion()) {
-          transitionVeil.classList.remove('visible');
-          pageStage.classList.remove('stage-hidden');
-          triggerEntranceAnimations();
-          return;
-        }
-
-        loaderSub.textContent = 'arXiv Daily';
-        loaderLabel.textContent = 'LOADING INDEX';
-        startLoaderProgress(660, () => {
-          setTimeout(() => {
-            transitionVeil.classList.remove('visible');
-            pageStage.classList.remove('stage-hidden');
-            triggerEntranceAnimations();
-          }, 90);
-        });
       }
 
       function inferRouteLabel(urlStr, explicitLabel) {
@@ -2384,7 +2814,7 @@
       });
 
       /* -----------------------------------------------------------------------
-         6. DAMPED MAGNETIC PHYSICS CONTROLLER (EXACT SITE FEEL)
+         6. DAMPED MAGNETIC PHYSICS CONTROLLER
          ----------------------------------------------------------------------- */
       const magneticStates = new Map();
       const canMagnet = () =>
@@ -2503,7 +2933,7 @@
             }
           });
         }, { rootMargin: '-32% 0px -56% 0px' });
-        ['categories', 'controls', 'feed'].forEach((id) => {
+        ['categories', 'controls', 'feed', 'analytics'].forEach((id) => {
           const node = document.getElementById(id);
           if (node) secObs.observe(node);
         });
@@ -2550,7 +2980,8 @@
         customCats: 'arxiv_daily_custom_cats',
         watchlists: 'arxiv_daily_watchlists',
         savedPapers: 'arxiv_daily_saved_papers',
-        customProxy: 'arxiv_daily_custom_proxy'
+        customProxy: 'arxiv_daily_custom_proxy',
+        analyticsCache: 'arxiv_daily_analytics_cache_v1'
       };
 
       function loadJSON(key, fallback) {
@@ -2564,6 +2995,9 @@
         }
       }
 
+      const nowUtc = new Date();
+      const currentUtcYear = nowUtc.getUTCFullYear();
+
       const state = {
         activeDiscipline: 'all',
         customCategories: loadJSON(STORAGE_KEYS.customCats, []),
@@ -2573,19 +3007,35 @@
         scopes: { title: true, abstract: true, authors: true },
         matchLogic: 'OR',
         dateWindow: 'latest_day',
-        specificDate: new Date().toISOString().slice(0, 10),
+        specificDate: nowUtc.toISOString().slice(0, 10),
         scanDepth: 50,
         customProxy: localStorage.getItem(STORAGE_KEYS.customProxy) || '',
         fetchedPapers: [],
         latestArxivDate: null,
         lastQueryUrl: '',
-        lastRoute: '—',
+        lastRoute: '--',
+        preferredRelay: null,
         isScanning: false,
         activeScanController: null,
         currentScanId: 0,
         abstractsExpanded: true,
         watchlists: loadJSON(STORAGE_KEYS.watchlists, []),
-        savedPapers: loadJSON(STORAGE_KEYS.savedPapers, {})
+        savedPapers: loadJSON(STORAGE_KEYS.savedPapers, {}),
+        analytics: {
+          activeTab: 'yoy',
+          yearA: currentUtcYear,
+          yearB: currentUtcYear - 1,
+          yoyStyle: 'bars',
+          includeKeywords: false,
+          isSyncing: false,
+          syncController: null,
+          hasAutoSynced: false,
+          isolatedCategory: null,
+          cache: loadJSON(STORAGE_KEYS.analyticsCache, {}),
+          yoyData: null,
+          momData: null,
+          catData: null
+        }
       };
 
       /* -----------------------------------------------------------------------
@@ -2645,7 +3095,29 @@
 
         shortcutsModal: document.getElementById('shortcuts-modal'),
         closeShortcutsBtn: document.getElementById('close-shortcuts-btn'),
-        toastContainer: document.getElementById('toast-container')
+        toastContainer: document.getElementById('toast-container'),
+        chartTooltip: document.getElementById('chart-tooltip'),
+
+        anKwToggleBtn: document.getElementById('an-kw-toggle-btn'),
+        syncAnalyticsBtn: document.getElementById('sync-analytics-btn'),
+        exportChartSvgBtn: document.getElementById('export-chart-svg-btn'),
+        exportAnalyticsCsvBtn: document.getElementById('export-analytics-csv-btn'),
+        yoyYearControls: document.getElementById('yoy-year-controls'),
+        yoyStyleControls: document.getElementById('yoy-style-controls'),
+        momInfoControls: document.getElementById('mom-info-controls'),
+        momRangeLabel: document.getElementById('mom-range-label'),
+        catInfoControls: document.getElementById('cat-info-controls'),
+        batchInfoControls: document.getElementById('batch-info-controls'),
+        yoyYearA: document.getElementById('yoy-year-a'),
+        yoyYearB: document.getElementById('yoy-year-b'),
+        analyticsProgressWrap: document.getElementById('analytics-progress-wrap'),
+        analyticsProgressLabel: document.getElementById('analytics-progress-label'),
+        analyticsProgressCount: document.getElementById('analytics-progress-count'),
+        analyticsProgressFill: document.getElementById('analytics-progress-fill'),
+        analyticsKpiGrid: document.getElementById('analytics-kpi-grid'),
+        analyticsPlotsGrid: document.getElementById('analytics-plots-grid'),
+        analyticsStatusNote: document.getElementById('analytics-status-note'),
+        clearAnalyticsCacheBtn: document.getElementById('clear-analytics-cache-btn')
       };
 
       function escapeHtml(str) {
@@ -2662,7 +3134,7 @@
       }
 
       function formatDisplayDate(isoString) {
-        if (!isoString) return '—';
+        if (!isoString) return '--';
         const d = new Date(isoString);
         if (Number.isNaN(d.getTime())) return isoString.slice(0, 10);
         return d.toLocaleDateString('en-US', {
@@ -3054,6 +3526,7 @@
                   settled = true;
                   if (outerSignal) outerSignal.removeEventListener('abort', onOuterAbort);
                   raceController.abort('winner_found');
+                  state.preferredRelay = route;
                   resolve({ type: 'atom', xmlText: payload, routeName: route.name });
                 } else {
                   throw new Error('Invalid Atom XML payload');
@@ -3066,7 +3539,7 @@
                 if (remaining === 0) {
                   settled = true;
                   if (outerSignal) outerSignal.removeEventListener('abort', onOuterAbort);
-                  reject(new Error(errors.join(' · ')));
+                  reject(new Error(errors.join(' | ')));
                 }
               });
           });
@@ -3094,7 +3567,10 @@
         // 1. Direct arXiv API
         try {
           const directXml = await fetchWithTimeout(arxivUrl, 12000, outerSignal);
-          if (isValidAtomFeed(directXml)) return { type: 'atom', xmlText: directXml, routeName: 'Direct arXiv API' };
+          if (isValidAtomFeed(directXml)) {
+            state.preferredRelay = { name: 'Direct arXiv API', buildUrl: (u) => u, isJsonWrapper: false };
+            return { type: 'atom', xmlText: directXml, routeName: 'Direct arXiv API' };
+          }
         } catch {
           if (outerSignal && outerSignal.aborted) throw new Error('Request cancelled');
         }
@@ -3115,13 +3591,13 @@
         // 3. Parallel race across public no-key CORS relays
         const encodedUrl = encodeURIComponent(arxivUrl);
         const proxyRoutes = [
-          { name: 'Relay (cors.lol)', url: `https://api.cors.lol/?url=${encodedUrl}` },
-          { name: 'Relay (corsproxy.org)', url: `https://corsproxy.org/?url=${encodedUrl}` },
-          { name: 'Relay (hexlet raw)', url: `https://allorigins.hexlet.app/raw?url=${encodedUrl}` },
-          { name: 'Relay (hexlet json)', url: `https://allorigins.hexlet.app/get?url=${encodedUrl}`, isJsonWrapper: true },
-          { name: 'Relay (thingproxy)', url: `https://thingproxy.freeboard.io/fetch/${arxivUrl}` },
-          { name: 'Relay (allorigins raw)', url: `https://api.allorigins.win/raw?url=${encodedUrl}` },
-          { name: 'Relay (allorigins json)', url: `https://api.allorigins.win/get?url=${encodedUrl}`, isJsonWrapper: true }
+          { name: 'Relay (cors.lol)', url: `https://api.cors.lol/?url=${encodedUrl}`, buildUrl: (u) => `https://api.cors.lol/?url=${encodeURIComponent(u)}` },
+          { name: 'Relay (corsproxy.org)', url: `https://corsproxy.org/?url=${encodedUrl}`, buildUrl: (u) => `https://corsproxy.org/?url=${encodeURIComponent(u)}` },
+          { name: 'Relay (hexlet raw)', url: `https://allorigins.hexlet.app/raw?url=${encodedUrl}`, buildUrl: (u) => `https://allorigins.hexlet.app/raw?url=${encodeURIComponent(u)}` },
+          { name: 'Relay (hexlet json)', url: `https://allorigins.hexlet.app/get?url=${encodedUrl}`, buildUrl: (u) => `https://allorigins.hexlet.app/get?url=${encodeURIComponent(u)}`, isJsonWrapper: true },
+          { name: 'Relay (thingproxy)', url: `https://thingproxy.freeboard.io/fetch/${arxivUrl}`, buildUrl: (u) => `https://thingproxy.freeboard.io/fetch/${u}` },
+          { name: 'Relay (allorigins raw)', url: `https://api.allorigins.win/raw?url=${encodedUrl}`, buildUrl: (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}` },
+          { name: 'Relay (allorigins json)', url: `https://api.allorigins.win/get?url=${encodedUrl}`, buildUrl: (u) => `https://api.allorigins.win/get?url=${encodeURIComponent(u)}`, isJsonWrapper: true }
         ];
 
         try {
@@ -3145,7 +3621,7 @@
           diagnosticErrors.push(`Feed Bridge: ${err.message}`);
         }
 
-        throw new Error(diagnosticErrors.join(' · '));
+        throw new Error(diagnosticErrors.join(' | '));
       }
 
       function stripHtmlTags(str) {
@@ -3274,20 +3750,6 @@
         });
       }
 
-      function ingestParsedPapers(papers, routeName) {
-        state.fetchedPapers = papers;
-        state.lastRoute = routeName;
-        state.latestArxivDate = papers.length > 0
-          ? papers.reduce((max, p) => (p.publishedDate > max ? p.publishedDate : max), papers[0].publishedDate)
-          : null;
-
-        els.telFetched.textContent = String(papers.length);
-        els.telLatestDate.textContent = state.latestArxivDate || '—';
-        els.telRoute.textContent = routeName;
-        els.statusSummaryText.textContent = `Scanned ${papers.length} preprints via ${routeName}.`;
-        renderResults();
-      }
-
       function updateScanButtonUI(loading) {
         els.scanArxivBtn.disabled = loading;
         els.scanIconIdle.classList.toggle('hidden', loading);
@@ -3310,6 +3772,27 @@
             </div>
           </div>
         `).join('')}</div>`;
+      }
+
+      function ingestParsedPapers(papers, routeName) {
+        state.fetchedPapers = papers;
+        state.lastRoute = routeName;
+        state.latestArxivDate = papers.length > 0
+          ? papers.reduce((max, p) => (p.publishedDate > max ? p.publishedDate : max), papers[0].publishedDate)
+          : null;
+
+        els.telFetched.textContent = String(papers.length);
+        els.telLatestDate.textContent = state.latestArxivDate || '--';
+        els.telRoute.textContent = routeName;
+        els.statusSummaryText.textContent = `Scanned ${papers.length} preprints via ${routeName}.`;
+        renderResults();
+
+        if (state.analytics.activeTab === 'batch') {
+          renderAnalyticsView();
+        } else if (!state.analytics.hasAutoSynced && state.selectedCategories.size > 0) {
+          state.analytics.hasAutoSynced = true;
+          syncHistoricalAnalytics(false);
+        }
       }
 
       async function scanArxiv() {
@@ -3639,6 +4122,1627 @@
         });
 
         renderMathInContainer(els.resultsContainer);
+        if (state.analytics.activeTab === 'batch') {
+          renderAnalyticsView();
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         13B. ANALYTICS ENGINE & INTERACTIVE D3 PLOTS
+         ----------------------------------------------------------------------- */
+      const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const STOP_WORDS = new Set([
+        'about', 'above', 'across', 'after', 'against', 'along', 'also', 'among', 'analysis', 'approach',
+        'based', 'been', 'being', 'between', 'both', 'characterization', 'demonstrate', 'dependent',
+        'different', 'during', 'effect', 'effects', 'efficient', 'energy', 'field', 'find', 'first',
+        'framework', 'from', 'general', 'have', 'here', 'high', 'into', 'investigate', 'large', 'learning',
+        'local', 'method', 'methods', 'model', 'models', 'more', 'most', 'near', 'novel', 'number',
+        'observed', 'only', 'order', 'other', 'over', 'paper', 'phase', 'properties', 'propose',
+        'proposed', 'provide', 'regime', 'results', 'role', 'show', 'shown', 'single', 'small', 'some',
+        'state', 'states', 'strong', 'structure', 'study', 'such', 'system', 'systems', 'than', 'that',
+        'their', 'them', 'then', 'there', 'these', 'they', 'this', 'through', 'time', 'toward', 'towards',
+        'under', 'using', 'very', 'well', 'were', 'what', 'when', 'where', 'which', 'while', 'with', 'within', 'without'
+      ]);
+
+      function getPlotPalette() {
+        const isLight = currentThemeKey === 'light';
+        return isLight
+          ? {
+              series: ['#232636', '#6E7385', '#495867', '#8C7A6B', '#586F7C', '#9A6B5C'],
+              primary: '#232636',
+              secondary: '#767B8C',
+              positive: '#2F5D50',
+              negative: '#8F4A42',
+              grid: 'rgba(35, 38, 54, 0.14)',
+              axis: '#3a404e',
+              text: '#232636',
+              bgExport: '#e2d6c7'
+            }
+          : {
+              series: ['#9BB9A9', '#C2A878', '#7FA1B0', '#B88974', '#B5C7BD', '#D8D0BF'],
+              primary: '#9BB9A9',
+              secondary: '#C2A878',
+              positive: '#9BB9A9',
+              negative: '#C98474',
+              grid: 'rgba(155, 185, 169, 0.14)',
+              axis: '#929D96',
+              text: '#D8D0BF',
+              bgExport: '#171B1A'
+            };
+      }
+
+      function formatInt(n) {
+        if (n === null || n === undefined || Number.isNaN(n)) return '--';
+        return Math.round(n).toLocaleString('en-US');
+      }
+
+      function formatPctDelta(curr, prev) {
+        if (curr === null || prev === null || prev === 0 || Number.isNaN(curr) || Number.isNaN(prev)) {
+          return { text: '--', cls: '' };
+        }
+        const pct = ((curr - prev) / prev) * 100;
+        const sign = pct > 0 ? '+' : '';
+        return {
+          text: `${sign}${pct.toFixed(1)}%`,
+          cls: pct >= 0 ? 'kpi-delta-pos' : 'kpi-delta-neg',
+          value: pct
+        };
+      }
+
+      function showChartTooltip(event, title, rows) {
+        const tt = els.chartTooltip;
+        if (!tt) return;
+        tt.innerHTML = `
+          <div class="tt-head">${escapeHtml(title)}</div>
+          ${rows.map((r) => `
+            <div class="tt-row">
+              <span>${r.color ? `<span class="tt-dot" style="background:${r.color};"></span>` : ''}${escapeHtml(r.label)}</span>
+              <strong>${escapeHtml(r.value)}</strong>
+            </div>
+          `).join('')}
+        `;
+        tt.classList.add('visible');
+        tt.setAttribute('aria-hidden', 'false');
+        positionChartTooltip(event);
+      }
+
+      function positionChartTooltip(event) {
+        const tt = els.chartTooltip;
+        if (!tt || !event) return;
+        const pad = 14;
+        const rect = tt.getBoundingClientRect();
+        let left = event.clientX + pad;
+        let top = event.clientY - rect.height / 2;
+        if (left + rect.width > window.innerWidth - 12) {
+          left = event.clientX - rect.width - pad;
+        }
+        if (top < 12) top = 12;
+        if (top + rect.height > window.innerHeight - 12) {
+          top = window.innerHeight - rect.height - 12;
+        }
+        tt.style.left = `${Math.max(8, left)}px`;
+        tt.style.top = `${Math.max(8, top)}px`;
+      }
+
+      function hideChartTooltip() {
+        const tt = els.chartTooltip;
+        if (!tt) return;
+        tt.classList.remove('visible');
+        tt.setAttribute('aria-hidden', 'true');
+      }
+
+      function persistAnalyticsCache() {
+        try {
+          const entries = Object.entries(state.analytics.cache);
+          if (entries.length > 600) {
+            entries.sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+            state.analytics.cache = Object.fromEntries(entries.slice(0, 500));
+          }
+          localStorage.setItem(STORAGE_KEYS.analyticsCache, JSON.stringify(state.analytics.cache));
+        } catch {}
+      }
+
+      function buildAnalyticsKeywordQuery() {
+        if (!state.analytics.includeKeywords) return '';
+        const kws = getActiveKeywords();
+        if (kws.length === 0) return '';
+        const joiner = state.matchLogic === 'AND' ? '+AND+' : '+OR+';
+        const parts = kws.map((kw) => {
+          const clean = kw.replace(/"/g, '').trim();
+          return clean.includes(' ')
+            ? `all:${encodeURIComponent(`"${clean}"`)}`
+            : `all:${encodeURIComponent(clean)}`;
+        });
+        return parts.length === 1 ? parts[0] : `(${parts.join(joiner)})`;
+      }
+
+      function parseOpenSearchTotal(xmlText) {
+        const match = String(xmlText || '').match(/<opensearch:totalResults[^>]*>\s*(\d+)\s*<\/opensearch:totalResults>/i)
+          || String(xmlText || '').match(/<totalResults[^>]*>\s*(\d+)\s*<\/totalResults>/i);
+        if (match) return parseInt(match[1], 10);
+
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(xmlText, 'application/xml');
+        const node = doc.getElementsByTagNameNS('http://a9.com/-/spec/opensearch/1.1/', 'totalResults')[0]
+          || doc.getElementsByTagName('totalResults')[0];
+        return node ? parseInt(node.textContent.trim(), 10) : null;
+      }
+
+      async function fetchArxivCountRaw(arxivUrl, signal) {
+        const tryRoute = async (route) => {
+          const targetUrl = route.buildUrl ? route.buildUrl(arxivUrl) : route.url;
+          const rawText = await fetchWithTimeout(targetUrl, 16000, signal);
+          let payload = rawText;
+          if (route.isJsonWrapper) {
+            const parsed = JSON.parse(rawText);
+            payload = parsed && typeof parsed.contents === 'string' ? parsed.contents : '';
+          }
+          if (!isValidAtomFeed(payload)) throw new Error('Invalid Atom XML');
+          const total = parseOpenSearchTotal(payload);
+          if (total === null || Number.isNaN(total)) throw new Error('Missing totalResults');
+          return total;
+        };
+
+        if (state.customProxy) {
+          try {
+            const prefix = state.customProxy.trim();
+            const url = prefix.includes('=')
+              ? `${prefix}${encodeURIComponent(arxivUrl)}`
+              : `${prefix.replace(/\/$/, '')}/${arxivUrl}`;
+            return await tryRoute({ url, isJsonWrapper: false });
+          } catch (err) {
+            if (signal && signal.aborted) throw err;
+          }
+        }
+
+        if (state.preferredRelay && state.preferredRelay.buildUrl) {
+          try {
+            return await tryRoute(state.preferredRelay);
+          } catch (err) {
+            if (signal && signal.aborted) throw err;
+          }
+        }
+
+        try {
+          const total = await tryRoute({ buildUrl: (u) => u, isJsonWrapper: false });
+          state.preferredRelay = { name: 'Direct arXiv API', buildUrl: (u) => u, isJsonWrapper: false };
+          return total;
+        } catch (err) {
+          if (signal && signal.aborted) throw err;
+        }
+
+        const encoded = encodeURIComponent(arxivUrl);
+        const relays = [
+          { name: 'Relay (cors.lol)', url: `https://api.cors.lol/?url=${encoded}`, buildUrl: (u) => `https://api.cors.lol/?url=${encodeURIComponent(u)}` },
+          { name: 'Relay (corsproxy.org)', url: `https://corsproxy.org/?url=${encoded}`, buildUrl: (u) => `https://corsproxy.org/?url=${encodeURIComponent(u)}` },
+          { name: 'Relay (hexlet raw)', url: `https://allorigins.hexlet.app/raw?url=${encoded}`, buildUrl: (u) => `https://allorigins.hexlet.app/raw?url=${encodeURIComponent(u)}` },
+          { name: 'Relay (hexlet json)', url: `https://allorigins.hexlet.app/get?url=${encoded}`, buildUrl: (u) => `https://allorigins.hexlet.app/get?url=${encodeURIComponent(u)}`, isJsonWrapper: true },
+          { name: 'Relay (allorigins raw)', url: `https://api.allorigins.win/raw?url=${encoded}`, buildUrl: (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}` }
+        ];
+        const res = await raceProxyRoutes(relays, 22000, signal);
+        const total = parseOpenSearchTotal(res.xmlText);
+        if (total === null || Number.isNaN(total)) throw new Error('Missing totalResults');
+        return total;
+      }
+
+      async function getCachedArxivCount(cats, kwQuery, startYmd, endYmd, isHistoricalClosed, signal) {
+        const catKey = [...cats].sort().join('|');
+        const cacheKey = `${catKey}::${kwQuery}::${startYmd}_${endYmd}`;
+        const cached = state.analytics.cache[cacheKey];
+        const ttlMs = isHistoricalClosed ? 30 * 24 * 3600 * 1000 : 4 * 3600 * 1000;
+
+        if (cached && typeof cached.count === 'number' && (Date.now() - (cached.ts || 0)) < ttlMs) {
+          return { count: cached.count, fromCache: true };
+        }
+
+        const catExpr = cats.length === 1
+          ? `cat:${encodeURIComponent(cats[0])}`
+          : `(${cats.map((c) => `cat:${encodeURIComponent(c)}`).join('+OR+')})`;
+        const parts = [catExpr];
+        if (kwQuery) parts.push(kwQuery);
+        parts.push(`submittedDate:[${startYmd}0000+TO+${endYmd}2359]`);
+        const url = `https://export.arxiv.org/api/query?search_query=${parts.join('+AND+')}&start=0&max_results=1`;
+
+        const count = await fetchArxivCountRaw(url, signal);
+        state.analytics.cache[cacheKey] = { count, ts: Date.now() };
+        persistAnalyticsCache();
+        return { count, fromCache: false };
+      }
+
+      function ymd(year, monthIndex0, day) {
+        return `${year}${String(monthIndex0 + 1).padStart(2, '0')}${String(day).padStart(2, '0')}`;
+      }
+
+      function daysInMonthUtc(year, monthIndex0) {
+        return new Date(Date.UTC(year, monthIndex0 + 1, 0)).getUTCDate();
+      }
+
+      async function runTaskPool(tasks, concurrency, signal, onTaskDone) {
+        let index = 0;
+        let completed = 0;
+        const total = tasks.length;
+
+        async function worker() {
+          while (index < total) {
+            if (signal && signal.aborted) return;
+            const currentIdx = index++;
+            try {
+              const result = await tasks[currentIdx]();
+              completed++;
+              if (onTaskDone) onTaskDone(completed, total, result);
+              if (result && !result.fromCache && index < total) {
+                await new Promise((r) => setTimeout(r, 220));
+              }
+            } catch (err) {
+              completed++;
+              if (signal && signal.aborted) return;
+              if (onTaskDone) onTaskDone(completed, total, { error: err });
+            }
+          }
+        }
+
+        const workers = Array.from({ length: Math.min(concurrency, Math.max(1, total)) }, () => worker());
+        await Promise.all(workers);
+      }
+
+      function updateAnalyticsProgressUI(active, done, total, label) {
+        els.analyticsProgressWrap.classList.toggle('hidden', !active);
+        if (!active) return;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        els.analyticsProgressLabel.textContent = label || 'Syncing arXiv archive counts...';
+        els.analyticsProgressCount.textContent = `${done} / ${total}`;
+        els.analyticsProgressFill.style.width = `${pct}%`;
+      }
+
+      function updateSyncAnalyticsBtnUI(syncing) {
+        els.syncAnalyticsBtn.textContent = syncing ? 'Stop Sync' : 'Sync Archive Trends';
+      }
+
+      async function syncHistoricalAnalytics(forceUserTrigger = true) {
+        const tab = state.analytics.activeTab;
+        if (tab === 'batch') {
+          renderAnalyticsView();
+          return;
+        }
+
+        const cats = Array.from(state.selectedCategories);
+        if (cats.length === 0) {
+          if (forceUserTrigger) showToast('Select at least one category to analyze trends.', 'error');
+          renderAnalyticsView();
+          return;
+        }
+
+        if (state.analytics.isSyncing && state.analytics.syncController) {
+          state.analytics.syncController.abort('user_stop');
+          state.analytics.isSyncing = false;
+          state.analytics.syncController = null;
+          updateSyncAnalyticsBtnUI(false);
+          updateAnalyticsProgressUI(false);
+          if (forceUserTrigger) showToast('Trend sync paused');
+          return;
+        }
+
+        const controller = new AbortController();
+        state.analytics.syncController = controller;
+        state.analytics.isSyncing = true;
+        updateSyncAnalyticsBtnUI(true);
+
+        const kwQuery = buildAnalyticsKeywordQuery();
+        const now = new Date();
+        const curY = now.getUTCFullYear();
+        const curM = now.getUTCMonth();
+        const curD = now.getUTCDate();
+
+        try {
+          if (tab === 'yoy') {
+            const yearA = state.analytics.yearA;
+            const yearB = state.analytics.yearB;
+            const months = Array.from({ length: 12 }, (_, m) => ({
+              monthIndex: m,
+              label: MONTH_NAMES[m],
+              valA: null,
+              valB: null
+            }));
+
+            state.analytics.yoyData = {
+              cats: [...cats],
+              kwQuery,
+              yearA,
+              yearB,
+              months
+            };
+            renderAnalyticsView();
+
+            const tasks = [];
+            for (let m = 0; m < 12; m++) {
+              const isFutureA = yearA > curY || (yearA === curY && m > curM);
+              const isFutureB = yearB > curY || (yearB === curY && m > curM);
+
+              if (!isFutureA) {
+                const lastDayA = (yearA === curY && m === curM) ? curD : daysInMonthUtc(yearA, m);
+                const closedA = yearA < curY || (yearA === curY && m < curM);
+                tasks.push(async () => {
+                  const r = await getCachedArxivCount(cats, kwQuery, ymd(yearA, m, 1), ymd(yearA, m, lastDayA), closedA, controller.signal);
+                  months[m].valA = r.count;
+                  return r;
+                });
+              }
+
+              if (!isFutureB) {
+                const lastDayB = (yearB === curY && m === curM) ? curD : daysInMonthUtc(yearB, m);
+                const closedB = yearB < curY || (yearB === curY && m < curM);
+                tasks.push(async () => {
+                  const r = await getCachedArxivCount(cats, kwQuery, ymd(yearB, m, 1), ymd(yearB, m, lastDayB), closedB, controller.signal);
+                  months[m].valB = r.count;
+                  return r;
+                });
+              }
+            }
+
+            updateAnalyticsProgressUI(true, 0, tasks.length, `Fetching ${yearA} vs ${yearB} monthly totals from arXiv...`);
+            await runTaskPool(tasks, 2, controller.signal, (done, total) => {
+              updateAnalyticsProgressUI(true, done, total, `Synced ${done} of ${total} monthly intervals (${yearA} vs ${yearB})`);
+              renderAnalyticsView();
+            });
+          } else if (tab === 'mom') {
+            const currMonthDate = new Date(Date.UTC(curY, curM, 1));
+            const prevMonthDate = new Date(Date.UTC(curY, curM - 1, 1));
+            const currY = currMonthDate.getUTCFullYear();
+            const currM = currMonthDate.getUTCMonth();
+            const prevY = prevMonthDate.getUTCFullYear();
+            const prevM = prevMonthDate.getUTCMonth();
+
+            const currDaysTotal = daysInMonthUtc(currY, currM);
+            const prevDaysTotal = daysInMonthUtc(prevY, prevM);
+            const currMonthLabel = `${MONTH_NAMES[currM]} ${currY}`;
+            const prevMonthLabel = `${MONTH_NAMES[prevM]} ${prevY}`;
+
+            const buckets = [
+              { label: 'Days 1-7', start: 1, end: 7, curr: null, prev: null },
+              { label: 'Days 8-14', start: 8, end: 14, curr: null, prev: null },
+              { label: 'Days 15-21', start: 15, end: 21, curr: null, prev: null },
+              { label: 'Days 22-End', start: 22, end: 31, curr: null, prev: null }
+            ];
+
+            state.analytics.momData = {
+              cats: [...cats],
+              kwQuery,
+              currMonthLabel,
+              prevMonthLabel,
+              currDayOfMonth: curD,
+              currDaysTotal,
+              prevDaysTotal,
+              prevSameDayCount: null,
+              buckets
+            };
+            renderAnalyticsView();
+
+            const tasks = [];
+            buckets.forEach((b) => {
+              const prevEnd = Math.min(b.end, prevDaysTotal);
+              tasks.push(async () => {
+                const r = await getCachedArxivCount(cats, kwQuery, ymd(prevY, prevM, b.start), ymd(prevY, prevM, prevEnd), true, controller.signal);
+                b.prev = r.count;
+                return r;
+              });
+
+              if (curD >= b.start) {
+                const currEnd = Math.min(b.end, curD, currDaysTotal);
+                const closed = curD > b.end;
+                tasks.push(async () => {
+                  const r = await getCachedArxivCount(cats, kwQuery, ymd(currY, currM, b.start), ymd(currY, currM, currEnd), closed, controller.signal);
+                  b.curr = r.count;
+                  return r;
+                });
+              } else {
+                b.curr = null;
+              }
+            });
+
+            const compPrevDay = Math.min(curD, prevDaysTotal);
+            tasks.push(async () => {
+              const r = await getCachedArxivCount(cats, kwQuery, ymd(prevY, prevM, 1), ymd(prevY, prevM, compPrevDay), true, controller.signal);
+              state.analytics.momData.prevSameDayCount = r.count;
+              return r;
+            });
+
+            updateAnalyticsProgressUI(true, 0, tasks.length, `Comparing ${currMonthLabel} vs ${prevMonthLabel}...`);
+            await runTaskPool(tasks, 2, controller.signal, (done, total) => {
+              updateAnalyticsProgressUI(true, done, total, `Synced ${done} of ${total} interval counts`);
+              renderAnalyticsView();
+            });
+          } else if (tab === 'cat') {
+            const targetCats = cats.slice(0, 6);
+            const monthSlots = [];
+            for (let offset = 5; offset >= 0; offset--) {
+              const dt = new Date(Date.UTC(curY, curM - offset, 1));
+              const y = dt.getUTCFullYear();
+              const m = dt.getUTCMonth();
+              const lastD = (y === curY && m === curM) ? curD : daysInMonthUtc(y, m);
+              const closed = y < curY || (y === curY && m < curM);
+              monthSlots.push({
+                key: `${y}-${String(m + 1).padStart(2, '0')}`,
+                label: `${MONTH_NAMES[m]} ${String(y).slice(2)}`,
+                startYmd: ymd(y, m, 1),
+                endYmd: ymd(y, m, lastD),
+                closed
+              });
+            }
+
+            const seriesMap = {};
+            targetCats.forEach((c) => {
+              seriesMap[c] = {
+                code: c,
+                monthly: monthSlots.map(() => null),
+                ytdTotal: null
+              };
+            });
+
+            state.analytics.catData = {
+              cats: targetCats,
+              kwQuery,
+              year: curY,
+              monthSlots,
+              seriesMap
+            };
+            renderAnalyticsView();
+
+            const tasks = [];
+            targetCats.forEach((catCode) => {
+              monthSlots.forEach((slot, sIdx) => {
+                tasks.push(async () => {
+                  const r = await getCachedArxivCount([catCode], kwQuery, slot.startYmd, slot.endYmd, slot.closed, controller.signal);
+                  seriesMap[catCode].monthly[sIdx] = r.count;
+                  return r;
+                });
+              });
+              tasks.push(async () => {
+                const r = await getCachedArxivCount([catCode], kwQuery, ymd(curY, 0, 1), ymd(curY, curM, curD), false, controller.signal);
+                seriesMap[catCode].ytdTotal = r.count;
+                return r;
+              });
+            });
+
+            updateAnalyticsProgressUI(true, 0, tasks.length, `Comparing ${targetCats.length} categories over the last 6 months...`);
+            await runTaskPool(tasks, 2, controller.signal, (done, total) => {
+              updateAnalyticsProgressUI(true, done, total, `Synced ${done} of ${total} category intervals`);
+              renderAnalyticsView();
+            });
+          }
+
+          if (!controller.signal.aborted) {
+            els.analyticsStatusNote.textContent = `Synced live archive counts for ${cats.join(', ')} (${kwQuery ? 'with active keywords' : 'all topics'}).`;
+          }
+        } catch (err) {
+          if (!controller.signal.aborted) {
+            showToast(`Analytics sync warning: ${err.message || 'Partial data loaded'}`, 'error');
+          }
+        } finally {
+          if (state.analytics.syncController === controller) {
+            state.analytics.isSyncing = false;
+            state.analytics.syncController = null;
+            updateSyncAnalyticsBtnUI(false);
+            updateAnalyticsProgressUI(false);
+          }
+        }
+      }
+
+      function computeBatchDiagnostics() {
+        const keywords = getActiveKeywords();
+        const papers = state.fetchedPapers.filter((p) => evaluatePaperKeywords(p, keywords).matched);
+
+        const dateMap = new Map();
+        const primaryCatMap = new Map();
+        const crossCatMap = new Map();
+        const termMap = new Map();
+        const authorMap = new Map();
+
+        papers.forEach((p) => {
+          const d = p.publishedDate || 'Unknown';
+          dateMap.set(d, (dateMap.get(d) || 0) + 1);
+
+          if (p.primaryCategory) {
+            primaryCatMap.set(p.primaryCategory, (primaryCatMap.get(p.primaryCategory) || 0) + 1);
+          }
+          (p.categories || []).forEach((c) => {
+            if (c !== p.primaryCategory) {
+              crossCatMap.set(c, (crossCatMap.get(c) || 0) + 1);
+            }
+          });
+
+          (p.authors || []).forEach((au) => {
+            const cleanAu = au.trim();
+            if (cleanAu) authorMap.set(cleanAu, (authorMap.get(cleanAu) || 0) + 1);
+          });
+
+          const cleanText = `${p.title || ''} ${p.abstract || ''}`
+            .replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+?\$/g, ' ')
+            .replace(/\\[a-zA-Z]+/g, ' ')
+            .toLowerCase();
+          const words = cleanText.match(/[a-z][a-z0-9-]{3,}/g) || [];
+          const seenInPaper = new Set();
+          words.forEach((w) => {
+            const trimmed = w.replace(/^-+|-+$/g, '');
+            if (trimmed.length < 4 || STOP_WORDS.has(trimmed) || /^\d+$/.test(trimmed)) return;
+            seenInPaper.add(trimmed);
+          });
+          seenInPaper.forEach((w) => {
+            termMap.set(w, (termMap.get(w) || 0) + 1);
+          });
+        });
+
+        const dailySeries = Array.from(dateMap.entries())
+          .filter(([d]) => d !== 'Unknown')
+          .sort((a, b) => a[0].localeCompare(b[0]))
+          .map(([date, count], idx, arr) => {
+            const win = arr.slice(Math.max(0, idx - 2), idx + 1);
+            const ma3 = win.reduce((s, x) => s + x[1], 0) / win.length;
+            return { date, label: date.slice(5), count, ma3 };
+          });
+
+        const allCatKeys = new Set([...primaryCatMap.keys(), ...crossCatMap.keys()]);
+        const catBreakdown = Array.from(allCatKeys)
+          .map((code) => ({
+            code,
+            primary: primaryCatMap.get(code) || 0,
+            cross: crossCatMap.get(code) || 0,
+            total: (primaryCatMap.get(code) || 0) + (crossCatMap.get(code) || 0)
+          }))
+          .sort((a, b) => b.total - a.total)
+          .slice(0, 10);
+
+        const topTerms = Array.from(termMap.entries())
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 12)
+          .map(([term, count]) => ({ term, count }));
+
+        const topAuthors = Array.from(authorMap.entries())
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 10)
+          .map(([author, count]) => ({ author, count }));
+
+        return { totalPapers: papers.length, dailySeries, catBreakdown, topTerms, topAuthors };
+      }
+
+      function renderKpiCards(cards) {
+        els.analyticsKpiGrid.innerHTML = cards.map((c) => `
+          <div class="kpi-card">
+            <span class="kpi-label">${escapeHtml(c.label)}</span>
+            <span class="kpi-value ${c.valueClass || ''}">${escapeHtml(c.value)}</span>
+            <span class="kpi-sub">${escapeHtml(c.sub || '')}</span>
+          </div>
+        `).join('');
+      }
+
+      function renderYoYView() {
+        const d = state.analytics.yoyData;
+        const pal = getPlotPalette();
+        const yearA = state.analytics.yearA;
+        const yearB = state.analytics.yearB;
+
+        if (!d) {
+          renderKpiCards([
+            { label: `${yearA} Total`, value: '--', sub: 'Click Sync Archive Trends' },
+            { label: `${yearB} Total`, value: '--', sub: 'Monthly comparison' },
+            { label: 'YoY Delta', value: '--', sub: 'Comparable months' },
+            { label: 'Peak Month', value: '--', sub: 'Highest volume' }
+          ]);
+          els.analyticsPlotsGrid.className = 'plots-grid';
+          els.analyticsPlotsGrid.innerHTML = `
+            <div class="state-panel">
+              <h3>Ready to load ${yearA} vs ${yearB} monthly trends</h3>
+              <p>Click <strong>Sync Archive Trends</strong> above to fetch live monthly submission totals from arXiv for your selected categories.</p>
+            </div>
+          `;
+          return;
+        }
+
+        let totalA = 0;
+        let totalB = 0;
+        let compA = 0;
+        let compB = 0;
+        let compMonths = 0;
+        let peakMonth = { label: '--', val: -1, year: yearA };
+
+        d.months.forEach((m) => {
+          if (typeof m.valA === 'number') {
+            totalA += m.valA;
+            if (m.valA > peakMonth.val) peakMonth = { label: m.label, val: m.valA, year: yearA };
+          }
+          if (typeof m.valB === 'number') {
+            totalB += m.valB;
+            if (m.valB > peakMonth.val) peakMonth = { label: m.label, val: m.valB, year: yearB };
+          }
+          if (typeof m.valA === 'number' && typeof m.valB === 'number') {
+            compA += m.valA;
+            compB += m.valB;
+            compMonths++;
+          }
+        });
+
+        const delta = formatPctDelta(compA, compB);
+        renderKpiCards([
+          { label: `${d.yearA} Submissions`, value: totalA > 0 ? formatInt(totalA) : '--', sub: `${d.cats.slice(0, 2).join(', ')}${d.cats.length > 2 ? ` +${d.cats.length - 2}` : ''}` },
+          { label: `${d.yearB} Submissions`, value: totalB > 0 ? formatInt(totalB) : '--', sub: 'Baseline full/YTD' },
+          { label: 'Comparable YoY Change', value: delta.text, valueClass: delta.cls, sub: compMonths > 0 ? `Across ${compMonths} matched months` : 'Awaiting data' },
+          { label: 'Peak Monthly Volume', value: peakMonth.val >= 0 ? `${peakMonth.label} ${peakMonth.year}` : '--', sub: peakMonth.val >= 0 ? `${formatInt(peakMonth.val)} preprints` : 'Awaiting data' }
+        ]);
+
+        els.analyticsPlotsGrid.className = 'plots-grid';
+        els.analyticsPlotsGrid.innerHTML = `
+          <div class="plot-card">
+            <div class="plot-card-head">
+              <div>
+                <h3 class="plot-card-title">Monthly Preprint Volume: ${d.yearA} vs ${d.yearB}</h3>
+                <p class="plot-card-sub">Categories: ${escapeHtml(d.cats.join(', '))}${d.kwQuery ? ' | Filtered by active keywords' : ''}</p>
+              </div>
+              <div class="plot-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:${pal.primary};"></span>${d.yearA}</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:${pal.secondary};"></span>${d.yearB}</span>
+              </div>
+            </div>
+            <div id="yoy-main-plot" class="plot-canvas-box"></div>
+          </div>
+        `;
+
+        if (typeof window.d3 === 'undefined') return;
+        const container = document.getElementById('yoy-main-plot');
+        const width = Math.max(320, container.clientWidth || 720);
+        const height = 310;
+        const margin = { top: 20, right: 20, bottom: 34, left: 52 };
+        const innerW = width - margin.left - margin.right;
+        const innerH = height - margin.top - margin.bottom;
+
+        const svg = d3.select(container)
+          .append('svg')
+          .attr('viewBox', `0 0 ${width} ${height}`)
+          .attr('data-export-name', `arxiv-yoy-${d.yearA}-vs-${d.yearB}`);
+
+        const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+        const x0 = d3.scaleBand().domain(d.months.map((m) => m.label)).range([0, innerW]).padding(0.24);
+
+        if (state.analytics.yoyStyle === 'delta') {
+          const deltas = d.months.map((m) => {
+            const pct = (typeof m.valA === 'number' && typeof m.valB === 'number' && m.valB > 0)
+              ? ((m.valA - m.valB) / m.valB) * 100
+              : null;
+            return { ...m, pct };
+          });
+          const absMax = Math.max(15, d3.max(deltas, (m) => (m.pct !== null ? Math.abs(m.pct) : 0)) || 20);
+          const y = d3.scaleLinear().domain([-absMax * 1.15, absMax * 1.15]).nice().range([innerH, 0]);
+
+          g.append('g').attr('class', 'plot-grid')
+            .call(d3.axisLeft(y).ticks(6).tickSize(-innerW).tickFormat(''));
+
+          g.append('line')
+            .attr('x1', 0).attr('x2', innerW)
+            .attr('y1', y(0)).attr('y2', y(0))
+            .attr('stroke', pal.axis).attr('stroke-width', 1);
+
+          g.append('g').attr('class', 'plot-axis')
+            .call(d3.axisLeft(y).ticks(6).tickFormat((v) => `${v > 0 ? '+' : ''}${v}%`));
+
+          g.append('g').attr('class', 'plot-axis')
+            .attr('transform', `translate(0,${innerH})`)
+            .call(d3.axisBottom(x0));
+
+          g.selectAll('.delta-bar')
+            .data(deltas.filter((m) => m.pct !== null))
+            .join('rect')
+            .attr('class', 'plot-bar-interactive')
+            .attr('x', (m) => x0(m.label) + x0.bandwidth() * 0.12)
+            .attr('width', x0.bandwidth() * 0.76)
+            .attr('y', (m) => (m.pct >= 0 ? y(m.pct) : y(0)))
+            .attr('height', (m) => Math.max(2, Math.abs(y(m.pct) - y(0))))
+            .attr('rx', 2.5)
+            .attr('fill', (m) => (m.pct >= 0 ? pal.positive : pal.negative))
+            .on('mousemove', (event, m) => {
+              showChartTooltip(event, `${m.label}: ${d.yearA} vs ${d.yearB}`, [
+                { label: String(d.yearA), value: formatInt(m.valA), color: pal.primary },
+                { label: String(d.yearB), value: formatInt(m.valB), color: pal.secondary },
+                { label: 'YoY Delta', value: `${m.pct > 0 ? '+' : ''}${m.pct.toFixed(1)}%` }
+              ]);
+            })
+            .on('mouseleave', hideChartTooltip);
+          return;
+        }
+
+        const maxVal = Math.max(10, d3.max(d.months, (m) => Math.max(m.valA || 0, m.valB || 0)) || 10);
+        const y = d3.scaleLinear().domain([0, maxVal * 1.14]).nice().range([innerH, 0]);
+
+        g.append('g').attr('class', 'plot-grid')
+          .call(d3.axisLeft(y).ticks(5).tickSize(-innerW).tickFormat(''));
+
+        g.append('g').attr('class', 'plot-axis')
+          .call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('~s')));
+
+        g.append('g').attr('class', 'plot-axis')
+          .attr('transform', `translate(0,${innerH})`)
+          .call(d3.axisBottom(x0));
+
+        if (state.analytics.yoyStyle === 'bars') {
+          const x1 = d3.scaleBand().domain(['A', 'B']).range([0, x0.bandwidth()]).padding(0.12);
+
+          const groups = g.selectAll('.month-g')
+            .data(d.months)
+            .join('g')
+            .attr('transform', (m) => `translate(${x0(m.label)},0)`);
+
+          groups.each(function (m) {
+            const sel = d3.select(this);
+            const items = [
+              { key: 'A', val: m.valA, color: pal.primary },
+              { key: 'B', val: m.valB, color: pal.secondary }
+            ];
+            items.forEach((item) => {
+              if (typeof item.val !== 'number') return;
+              sel.append('rect')
+                .attr('class', 'plot-bar-interactive')
+                .attr('x', x1(item.key))
+                .attr('y', y(item.val))
+                .attr('width', x1.bandwidth())
+                .attr('height', Math.max(1, innerH - y(item.val)))
+                .attr('rx', 2)
+                .attr('fill', item.color)
+                .on('mousemove', (event) => {
+                  const diff = formatPctDelta(m.valA, m.valB);
+                  showChartTooltip(event, `${m.label} (${d.yearA} vs ${d.yearB})`, [
+                    { label: String(d.yearA), value: formatInt(m.valA), color: pal.primary },
+                    { label: String(d.yearB), value: formatInt(m.valB), color: pal.secondary },
+                    { label: 'Change', value: diff.text }
+                  ]);
+                })
+                .on('mouseleave', hideChartTooltip);
+            });
+          });
+        } else {
+          const xMid = (label) => x0(label) + x0.bandwidth() / 2;
+
+          const defs = svg.append('defs');
+          const gradA = defs.append('linearGradient').attr('id', 'yoyAreaGradA').attr('x1', '0').attr('y1', '0').attr('x2', '0').attr('y2', '1');
+          gradA.append('stop').attr('offset', '0%').attr('stop-color', pal.primary).attr('stop-opacity', 0.24);
+          gradA.append('stop').attr('offset', '100%').attr('stop-color', pal.primary).attr('stop-opacity', 0.01);
+
+          const ptsA = d.months.filter((m) => typeof m.valA === 'number');
+          const ptsB = d.months.filter((m) => typeof m.valB === 'number');
+
+          const areaA = d3.area()
+            .x((m) => xMid(m.label))
+            .y0(innerH)
+            .y1((m) => y(m.valA))
+            .curve(d3.curveMonotoneX);
+
+          const lineA = d3.line()
+            .x((m) => xMid(m.label))
+            .y((m) => y(m.valA))
+            .curve(d3.curveMonotoneX);
+
+          const lineB = d3.line()
+            .x((m) => xMid(m.label))
+            .y((m) => y(m.valB))
+            .curve(d3.curveMonotoneX);
+
+          if (ptsA.length > 1) {
+            g.append('path').datum(ptsA).attr('fill', 'url(#yoyAreaGradA)').attr('d', areaA);
+          }
+          if (ptsB.length > 1) {
+            g.append('path').datum(ptsB)
+              .attr('fill', 'none')
+              .attr('stroke', pal.secondary)
+              .attr('stroke-width', 2)
+              .attr('stroke-dasharray', '5,4')
+              .attr('d', lineB);
+          }
+          if (ptsA.length > 1) {
+            g.append('path').datum(ptsA)
+              .attr('fill', 'none')
+              .attr('stroke', pal.primary)
+              .attr('stroke-width', 2.4)
+              .attr('d', lineA);
+          }
+
+          g.selectAll('.dot-b')
+            .data(ptsB)
+            .join('circle')
+            .attr('cx', (m) => xMid(m.label))
+            .attr('cy', (m) => y(m.valB))
+            .attr('r', 3.5)
+            .attr('fill', pal.secondary);
+
+          g.selectAll('.dot-a')
+            .data(ptsA)
+            .join('circle')
+            .attr('cx', (m) => xMid(m.label))
+            .attr('cy', (m) => y(m.valA))
+            .attr('r', 4)
+            .attr('fill', pal.primary);
+
+          const hoverLine = g.append('line')
+            .attr('y1', 0).attr('y2', innerH)
+            .attr('stroke', pal.axis)
+            .attr('stroke-dasharray', '2,2')
+            .style('opacity', 0);
+
+          g.selectAll('.hover-col')
+            .data(d.months)
+            .join('rect')
+            .attr('x', (m) => x0(m.label))
+            .attr('y', 0)
+            .attr('width', x0.bandwidth())
+            .attr('height', innerH)
+            .attr('fill', 'transparent')
+            .style('cursor', 'crosshair')
+            .on('mousemove', (event, m) => {
+              hoverLine.attr('x1', xMid(m.label)).attr('x2', xMid(m.label)).style('opacity', 0.7);
+              const diff = formatPctDelta(m.valA, m.valB);
+              showChartTooltip(event, `${m.label} (${d.yearA} vs ${d.yearB})`, [
+                { label: String(d.yearA), value: formatInt(m.valA), color: pal.primary },
+                { label: String(d.yearB), value: formatInt(m.valB), color: pal.secondary },
+                { label: 'YoY Delta', value: diff.text }
+              ]);
+            })
+            .on('mouseleave', () => {
+              hoverLine.style('opacity', 0);
+              hideChartTooltip();
+            });
+        }
+      }
+
+      function renderMoMView() {
+        const d = state.analytics.momData;
+        const pal = getPlotPalette();
+
+        if (!d) {
+          renderKpiCards([
+            { label: 'This Month (MTD)', value: '--', sub: 'Click Sync Archive Trends' },
+            { label: 'Last Month Total', value: '--', sub: 'Full calendar month' },
+            { label: 'Projected Run-Rate', value: '--', sub: 'End-of-month estimate' },
+            { label: 'Pace vs Last Month', value: '--', sub: 'Matched day-of-month' }
+          ]);
+          els.analyticsPlotsGrid.className = 'plots-grid';
+          els.analyticsPlotsGrid.innerHTML = `
+            <div class="state-panel">
+              <h3>Ready to compare This Month vs Last Month</h3>
+              <p>Click <strong>Sync Archive Trends</strong> to query intra-month intervals and compute run-rate pace from arXiv.</p>
+            </div>
+          `;
+          return;
+        }
+
+        els.momRangeLabel.textContent = `${d.currMonthLabel} (Day ${d.currDayOfMonth} of ${d.currDaysTotal}) vs ${d.prevMonthLabel}`;
+
+        const currMtd = d.buckets.reduce((s, b) => s + (typeof b.curr === 'number' ? b.curr : 0), 0);
+        const hasCurr = d.buckets.some((b) => typeof b.curr === 'number');
+        const prevTotal = d.buckets.reduce((s, b) => s + (typeof b.prev === 'number' ? b.prev : 0), 0);
+        const hasPrev = d.buckets.some((b) => typeof b.prev === 'number');
+        const projected = hasCurr && d.currDayOfMonth > 0
+          ? Math.round((currMtd / d.currDayOfMonth) * d.currDaysTotal)
+          : null;
+        const paceDelta = formatPctDelta(hasCurr ? currMtd : null, d.prevSameDayCount);
+
+        renderKpiCards([
+          { label: `${d.currMonthLabel} (MTD)`, value: hasCurr ? formatInt(currMtd) : '--', sub: `Through Day ${d.currDayOfMonth} UTC` },
+          { label: `${d.prevMonthLabel} Total`, value: hasPrev ? formatInt(prevTotal) : '--', sub: `${d.prevDaysTotal} calendar days` },
+          { label: 'Projected Month-End', value: projected !== null ? formatInt(projected) : '--', sub: 'Linear daily pace estimate' },
+          { label: `Pace vs ${d.prevMonthLabel}`, value: paceDelta.text, valueClass: paceDelta.cls, sub: d.prevSameDayCount !== null ? `vs ${formatInt(d.prevSameDayCount)} by Day ${d.currDayOfMonth}` : 'Matching elapsed days' }
+        ]);
+
+        els.analyticsPlotsGrid.className = 'plots-grid two-col';
+        els.analyticsPlotsGrid.innerHTML = `
+          <div class="plot-card">
+            <div class="plot-card-head">
+              <div>
+                <h3 class="plot-card-title">Intra-Month Interval Volume</h3>
+                <p class="plot-card-sub">${escapeHtml(d.currMonthLabel)} vs ${escapeHtml(d.prevMonthLabel)}</p>
+              </div>
+              <div class="plot-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:${pal.primary};"></span>${escapeHtml(d.currMonthLabel)}</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:${pal.secondary};"></span>${escapeHtml(d.prevMonthLabel)}</span>
+              </div>
+            </div>
+            <div id="mom-bars-plot" class="plot-canvas-box compact"></div>
+          </div>
+
+          <div class="plot-card">
+            <div class="plot-card-head">
+              <div>
+                <h3 class="plot-card-title">Cumulative Pace &amp; Projection</h3>
+                <p class="plot-card-sub">Running monthly accumulation (dashed = projected)</p>
+              </div>
+              <div class="plot-legend">
+                <span class="legend-item"><span class="legend-line-swatch" style="background:${pal.primary};"></span>${escapeHtml(d.currMonthLabel)}</span>
+                <span class="legend-item"><span class="legend-line-swatch" style="background:${pal.secondary};"></span>${escapeHtml(d.prevMonthLabel)}</span>
+              </div>
+            </div>
+            <div id="mom-cum-plot" class="plot-canvas-box compact"></div>
+          </div>
+        `;
+
+        if (typeof window.d3 === 'undefined') return;
+
+        const box1 = document.getElementById('mom-bars-plot');
+        const w1 = Math.max(280, box1.clientWidth || 440);
+        const h1 = 250;
+        const m1 = { top: 16, right: 16, bottom: 32, left: 46 };
+        const iw1 = w1 - m1.left - m1.right;
+        const ih1 = h1 - m1.top - m1.bottom;
+
+        const svg1 = d3.select(box1).append('svg')
+          .attr('viewBox', `0 0 ${w1} ${h1}`)
+          .attr('data-export-name', 'arxiv-mom-intervals');
+        const g1 = svg1.append('g').attr('transform', `translate(${m1.left},${m1.top})`);
+
+        const x0 = d3.scaleBand().domain(d.buckets.map((b) => b.label)).range([0, iw1]).padding(0.28);
+        const x1 = d3.scaleBand().domain(['curr', 'prev']).range([0, x0.bandwidth()]).padding(0.12);
+        const max1 = Math.max(10, d3.max(d.buckets, (b) => Math.max(b.curr || 0, b.prev || 0)) || 10);
+        const y1 = d3.scaleLinear().domain([0, max1 * 1.15]).nice().range([ih1, 0]);
+
+        g1.append('g').attr('class', 'plot-grid').call(d3.axisLeft(y1).ticks(5).tickSize(-iw1).tickFormat(''));
+        g1.append('g').attr('class', 'plot-axis').call(d3.axisLeft(y1).ticks(5).tickFormat(d3.format('~s')));
+        g1.append('g').attr('class', 'plot-axis').attr('transform', `translate(0,${ih1})`).call(d3.axisBottom(x0));
+
+        const bGroups = g1.selectAll('.mom-b').data(d.buckets).join('g').attr('transform', (b) => `translate(${x0(b.label)},0)`);
+        bGroups.each(function (b) {
+          const sel = d3.select(this);
+          [
+            { k: 'curr', v: b.curr, c: pal.primary },
+            { k: 'prev', v: b.prev, c: pal.secondary }
+          ].forEach((it) => {
+            if (typeof it.v !== 'number') return;
+            sel.append('rect')
+              .attr('class', 'plot-bar-interactive')
+              .attr('x', x1(it.k))
+              .attr('y', y1(it.v))
+              .attr('width', x1.bandwidth())
+              .attr('height', Math.max(2, ih1 - y1(it.v)))
+              .attr('rx', 2)
+              .attr('fill', it.c)
+              .on('mousemove', (event) => {
+                showChartTooltip(event, b.label, [
+                  { label: d.currMonthLabel, value: formatInt(b.curr), color: pal.primary },
+                  { label: d.prevMonthLabel, value: formatInt(b.prev), color: pal.secondary }
+                ]);
+              })
+              .on('mouseleave', hideChartTooltip);
+          });
+        });
+
+        const box2 = document.getElementById('mom-cum-plot');
+        const w2 = Math.max(280, box2.clientWidth || 440);
+        const h2 = 250;
+        const m2 = { top: 16, right: 18, bottom: 32, left: 48 };
+        const iw2 = w2 - m2.left - m2.right;
+        const ih2 = h2 - m2.top - m2.bottom;
+
+        const cumPrev = [{ label: 'Start', v: 0 }];
+        const cumCurr = [{ label: 'Start', v: 0 }];
+        let runP = 0;
+        let runC = 0;
+        d.buckets.forEach((b) => {
+          if (typeof b.prev === 'number') {
+            runP += b.prev;
+            cumPrev.push({ label: b.label, v: runP });
+          }
+          if (typeof b.curr === 'number') {
+            runC += b.curr;
+            cumCurr.push({ label: b.label, v: runC });
+          }
+        });
+
+        const labels2 = ['Start', ...d.buckets.map((b) => b.label)];
+        const x2 = d3.scalePoint().domain(labels2).range([0, iw2]).padding(0.15);
+        const max2 = Math.max(10, runP, runC, projected || 0);
+        const y2 = d3.scaleLinear().domain([0, max2 * 1.15]).nice().range([ih2, 0]);
+
+        const svg2 = d3.select(box2).append('svg')
+          .attr('viewBox', `0 0 ${w2} ${h2}`)
+          .attr('data-export-name', 'arxiv-mom-cumulative');
+        const g2 = svg2.append('g').attr('transform', `translate(${m2.left},${m2.top})`);
+
+        g2.append('g').attr('class', 'plot-grid').call(d3.axisLeft(y2).ticks(5).tickSize(-iw2).tickFormat(''));
+        g2.append('g').attr('class', 'plot-axis').call(d3.axisLeft(y2).ticks(5).tickFormat(d3.format('~s')));
+        g2.append('g').attr('class', 'plot-axis').attr('transform', `translate(0,${ih2})`).call(d3.axisBottom(x2));
+
+        const lineGen = d3.line().x((pt) => x2(pt.label)).y((pt) => y2(pt.v)).curve(d3.curveMonotoneX);
+
+        if (cumPrev.length > 1) {
+          g2.append('path').datum(cumPrev)
+            .attr('fill', 'none').attr('stroke', pal.secondary).attr('stroke-width', 2).attr('stroke-dasharray', '4,4')
+            .attr('d', lineGen);
+        }
+        if (cumCurr.length > 1) {
+          g2.append('path').datum(cumCurr)
+            .attr('fill', 'none').attr('stroke', pal.primary).attr('stroke-width', 2.4)
+            .attr('d', lineGen);
+        }
+        if (projected !== null && cumCurr.length > 1 && cumCurr.length < labels2.length) {
+          const lastCurrPt = cumCurr[cumCurr.length - 1];
+          const projLine = [lastCurrPt, { label: labels2[labels2.length - 1], v: projected }];
+          g2.append('path').datum(projLine)
+            .attr('fill', 'none').attr('stroke', pal.primary).attr('stroke-width', 1.8).attr('stroke-dasharray', '3,4').attr('opacity', 0.72)
+            .attr('d', lineGen);
+          g2.append('circle')
+            .attr('cx', x2(labels2[labels2.length - 1]))
+            .attr('cy', y2(projected))
+            .attr('r', 4)
+            .attr('fill', 'none')
+            .attr('stroke', pal.primary)
+            .attr('stroke-width', 2);
+        }
+
+        g2.selectAll('.cum-p-dot').data(cumPrev.slice(1)).join('circle')
+          .attr('cx', (pt) => x2(pt.label)).attr('cy', (pt) => y2(pt.v)).attr('r', 3.5).attr('fill', pal.secondary)
+          .style('cursor', 'pointer')
+          .on('mousemove', (event, pt) => {
+            const matchC = cumCurr.find((x) => x.label === pt.label);
+            showChartTooltip(event, `Cumulative: ${pt.label}`, [
+              { label: d.currMonthLabel, value: matchC ? formatInt(matchC.v) : '--', color: pal.primary },
+              { label: d.prevMonthLabel, value: formatInt(pt.v), color: pal.secondary }
+            ]);
+          })
+          .on('mouseleave', hideChartTooltip);
+
+        g2.selectAll('.cum-c-dot').data(cumCurr.slice(1)).join('circle')
+          .attr('cx', (pt) => x2(pt.label)).attr('cy', (pt) => y2(pt.v)).attr('r', 4).attr('fill', pal.primary)
+          .style('cursor', 'pointer')
+          .on('mousemove', (event, pt) => {
+            const matchP = cumPrev.find((x) => x.label === pt.label);
+            showChartTooltip(event, `Cumulative: ${pt.label}`, [
+              { label: d.currMonthLabel, value: formatInt(pt.v), color: pal.primary },
+              { label: d.prevMonthLabel, value: matchP ? formatInt(matchP.v) : '--', color: pal.secondary }
+            ]);
+          })
+          .on('mouseleave', hideChartTooltip);
+      }
+
+      function renderCategoryTrendsView() {
+        const d = state.analytics.catData;
+        const pal = getPlotPalette();
+
+        if (!d) {
+          renderKpiCards([
+            { label: 'Tracked Categories', value: String(state.selectedCategories.size), sub: 'Up to 6 plotted at once' },
+            { label: 'Largest Category', value: '--', sub: 'Click Sync Archive Trends' },
+            { label: '6-Month Combined', value: '--', sub: 'Across selected categories' },
+            { label: 'Fastest Momentum', value: '--', sub: 'Recent vs prior 3 months' }
+          ]);
+          els.analyticsPlotsGrid.className = 'plots-grid';
+          els.analyticsPlotsGrid.innerHTML = `
+            <div class="state-panel">
+              <h3>Ready to compare selected categories</h3>
+              <p>Click <strong>Sync Archive Trends</strong> to plot 6-month trajectories and annual share across each selected category.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const catSummaries = d.cats.map((code, idx) => {
+          const entry = d.seriesMap[code];
+          const sixMoTotal = entry.monthly.reduce((s, v) => s + (typeof v === 'number' ? v : 0), 0);
+          const firstHalf = entry.monthly.slice(0, 3).reduce((s, v) => s + (typeof v === 'number' ? v : 0), 0);
+          const secondHalf = entry.monthly.slice(3, 6).reduce((s, v) => s + (typeof v === 'number' ? v : 0), 0);
+          const momentum = firstHalf > 0 ? ((secondHalf - firstHalf) / firstHalf) * 100 : null;
+          return {
+            code,
+            color: pal.series[idx % pal.series.length],
+            monthly: entry.monthly,
+            ytdTotal: entry.ytdTotal,
+            sixMoTotal,
+            momentum
+          };
+        });
+
+        const sortedByYtd = [...catSummaries].sort((a, b) => (b.ytdTotal || 0) - (a.ytdTotal || 0));
+        const leader = sortedByYtd[0];
+        const combinedSixMo = catSummaries.reduce((s, c) => s + c.sixMoTotal, 0);
+        const fastest = [...catSummaries].filter((c) => c.momentum !== null).sort((a, b) => b.momentum - a.momentum)[0];
+
+        renderKpiCards([
+          { label: 'Tracked Categories', value: String(catSummaries.length), sub: 'Showing up to 6 active boxes' },
+          { label: `Top Category (${d.year})`, value: leader && leader.ytdTotal !== null ? leader.code : '--', sub: leader && leader.ytdTotal !== null ? `${formatInt(leader.ytdTotal)} preprints YTD` : 'Syncing...' },
+          { label: '6-Month Combined', value: combinedSixMo > 0 ? formatInt(combinedSixMo) : '--', sub: `${d.monthSlots[0].label} to ${d.monthSlots[d.monthSlots.length - 1].label}` },
+          { label: 'Strongest 3M Momentum', value: fastest ? fastest.code : '--', valueClass: fastest && fastest.momentum >= 0 ? 'kpi-delta-pos' : '', sub: fastest ? `${fastest.momentum >= 0 ? '+' : ''}${fastest.momentum.toFixed(1)}% vs prior 3 mo` : 'Calculating...' }
+        ]);
+
+        els.analyticsPlotsGrid.className = 'plots-grid two-col';
+        els.analyticsPlotsGrid.innerHTML = `
+          <div class="plot-card">
+            <div class="plot-card-head">
+              <div>
+                <h3 class="plot-card-title">6-Month Trajectory by Category</h3>
+                <p class="plot-card-sub">Click a category in the legend to isolate its curve</p>
+              </div>
+              <div id="cat-trend-legend" class="plot-legend">
+                ${catSummaries.map((c) => `
+                  <span class="legend-item ${state.analytics.isolatedCategory && state.analytics.isolatedCategory !== c.code ? 'is-dimmed' : ''}" data-iso-cat="${escapeHtml(c.code)}">
+                    <span class="legend-swatch" style="background:${c.color};"></span>${escapeHtml(c.code)}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+            <div id="cat-lines-plot" class="plot-canvas-box compact"></div>
+          </div>
+
+          <div class="plot-card">
+            <div class="plot-card-head">
+              <div>
+                <h3 class="plot-card-title">${d.year} Volume Share by Category</h3>
+                <p class="plot-card-sub">Year-to-date archive totals per selected category</p>
+              </div>
+            </div>
+            <div id="cat-share-plot" class="plot-canvas-box compact"></div>
+          </div>
+        `;
+
+        document.querySelectorAll('#cat-trend-legend [data-iso-cat]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const code = el.dataset.isoCat;
+            state.analytics.isolatedCategory = state.analytics.isolatedCategory === code ? null : code;
+            renderCategoryTrendsView();
+          });
+        });
+
+        if (typeof window.d3 === 'undefined') return;
+
+        const box1 = document.getElementById('cat-lines-plot');
+        const w1 = Math.max(280, box1.clientWidth || 440);
+        const h1 = 250;
+        const m1 = { top: 16, right: 16, bottom: 32, left: 48 };
+        const iw1 = w1 - m1.left - m1.right;
+        const ih1 = h1 - m1.top - m1.bottom;
+
+        const x1 = d3.scalePoint().domain(d.monthSlots.map((s) => s.label)).range([0, iw1]).padding(0.15);
+        const activeSeries = state.analytics.isolatedCategory
+          ? catSummaries.filter((c) => c.code === state.analytics.isolatedCategory)
+          : catSummaries;
+        const maxY1 = Math.max(10, d3.max(activeSeries, (c) => d3.max(c.monthly, (v) => v || 0)) || 10);
+        const y1 = d3.scaleLinear().domain([0, maxY1 * 1.15]).nice().range([ih1, 0]);
+
+        const svg1 = d3.select(box1).append('svg')
+          .attr('viewBox', `0 0 ${w1} ${h1}`)
+          .attr('data-export-name', 'arxiv-category-6m-trends');
+        const g1 = svg1.append('g').attr('transform', `translate(${m1.left},${m1.top})`);
+
+        g1.append('g').attr('class', 'plot-grid').call(d3.axisLeft(y1).ticks(5).tickSize(-iw1).tickFormat(''));
+        g1.append('g').attr('class', 'plot-axis').call(d3.axisLeft(y1).ticks(5).tickFormat(d3.format('~s')));
+        g1.append('g').attr('class', 'plot-axis').attr('transform', `translate(0,${ih1})`).call(d3.axisBottom(x1));
+
+        const lineGen = d3.line().x((pt) => x1(pt.label)).y((pt) => y1(pt.val)).curve(d3.curveMonotoneX);
+
+        catSummaries.forEach((cat) => {
+          const dimmed = state.analytics.isolatedCategory && state.analytics.isolatedCategory !== cat.code;
+          const pts = cat.monthly
+            .map((val, idx) => ({ label: d.monthSlots[idx].label, val }))
+            .filter((pt) => typeof pt.val === 'number');
+          if (pts.length > 1) {
+            g1.append('path')
+              .datum(pts)
+              .attr('fill', 'none')
+              .attr('stroke', cat.color)
+              .attr('stroke-width', dimmed ? 1.2 : 2.3)
+              .attr('opacity', dimmed ? 0.2 : 1)
+              .attr('d', lineGen);
+          }
+          g1.selectAll(`.cdot-${cat.code.replace(/[^a-z0-9]/gi, '')}`)
+            .data(pts)
+            .join('circle')
+            .attr('cx', (pt) => x1(pt.label))
+            .attr('cy', (pt) => y1(pt.val))
+            .attr('r', dimmed ? 2.5 : 3.8)
+            .attr('fill', cat.color)
+            .attr('opacity', dimmed ? 0.2 : 1);
+        });
+
+        const hoverLine = g1.append('line').attr('y1', 0).attr('y2', ih1).attr('stroke', pal.axis).attr('stroke-dasharray', '2,2').style('opacity', 0);
+        const colW = iw1 / Math.max(1, d.monthSlots.length);
+
+        g1.selectAll('.cat-hover-slot')
+          .data(d.monthSlots)
+          .join('rect')
+          .attr('x', (slot) => x1(slot.label) - colW / 2)
+          .attr('y', 0)
+          .attr('width', colW)
+          .attr('height', ih1)
+          .attr('fill', 'transparent')
+          .style('cursor', 'crosshair')
+          .on('mousemove', (event, slot) => {
+            const sIdx = d.monthSlots.indexOf(slot);
+            hoverLine.attr('x1', x1(slot.label)).attr('x2', x1(slot.label)).style('opacity', 0.7);
+            showChartTooltip(event, `Month: ${slot.label}`, catSummaries.map((c) => ({
+              label: c.code,
+              value: formatInt(c.monthly[sIdx]),
+              color: c.color
+            })));
+          })
+          .on('mouseleave', () => {
+            hoverLine.style('opacity', 0);
+            hideChartTooltip();
+          });
+
+        const box2 = document.getElementById('cat-share-plot');
+        const w2 = Math.max(280, box2.clientWidth || 440);
+        const h2 = 250;
+        const m2 = { top: 12, right: 56, bottom: 26, left: 118 };
+        const iw2 = w2 - m2.left - m2.right;
+        const ih2 = h2 - m2.top - m2.bottom;
+
+        const totalYtdAll = sortedByYtd.reduce((s, c) => s + (c.ytdTotal || 0), 0);
+        const max2 = Math.max(10, d3.max(sortedByYtd, (c) => c.ytdTotal || 0) || 10);
+        const y2 = d3.scaleBand().domain(sortedByYtd.map((c) => c.code)).range([0, ih2]).padding(0.28);
+        const x2 = d3.scaleLinear().domain([0, max2 * 1.08]).nice().range([0, iw2]);
+
+        const svg2 = d3.select(box2).append('svg')
+          .attr('viewBox', `0 0 ${w2} ${h2}`)
+          .attr('data-export-name', `arxiv-category-share-${d.year}`);
+        const g2 = svg2.append('g').attr('transform', `translate(${m2.left},${m2.top})`);
+
+        g2.append('g').attr('class', 'plot-grid').call(d3.axisBottom(x2).ticks(4).tickSize(ih2).tickFormat(''));
+        g2.append('g').attr('class', 'plot-axis').call(d3.axisLeft(y2).tickSize(0));
+        g2.append('g').attr('class', 'plot-axis').attr('transform', `translate(0,${ih2})`).call(d3.axisBottom(x2).ticks(4).tickFormat(d3.format('~s')));
+
+        g2.selectAll('.cat-bar')
+          .data(sortedByYtd.filter((c) => typeof c.ytdTotal === 'number'))
+          .join('rect')
+          .attr('class', 'plot-bar-interactive')
+          .attr('x', 0)
+          .attr('y', (c) => y2(c.code))
+          .attr('width', (c) => Math.max(2, x2(c.ytdTotal)))
+          .attr('height', y2.bandwidth())
+          .attr('rx', 2.5)
+          .attr('fill', (c) => c.color)
+          .on('mousemove', (event, c) => {
+            const share = totalYtdAll > 0 ? `${((c.ytdTotal / totalYtdAll) * 100).toFixed(1)}%` : '--';
+            showChartTooltip(event, c.code, [
+              { label: `${d.year} YTD`, value: formatInt(c.ytdTotal), color: c.color },
+              { label: 'Share of Selected', value: share },
+              { label: '6M Total', value: formatInt(c.sixMoTotal) }
+            ]);
+          })
+          .on('mouseleave', hideChartTooltip);
+
+        g2.selectAll('.cat-val-lbl')
+          .data(sortedByYtd.filter((c) => typeof c.ytdTotal === 'number'))
+          .join('text')
+          .attr('x', (c) => x2(c.ytdTotal) + 6)
+          .attr('y', (c) => y2(c.code) + y2.bandwidth() / 2 + 3.5)
+          .style('font-family', 'var(--mono)')
+          .style('font-size', '10px')
+          .style('fill', pal.axis)
+          .text((c) => formatInt(c.ytdTotal));
+      }
+
+      function renderBatchDiagnosticsView() {
+        const diag = computeBatchDiagnostics();
+        const pal = getPlotPalette();
+
+        if (diag.totalPapers === 0) {
+          renderKpiCards([
+            { label: 'Analyzed Papers', value: '0', sub: 'Run Scan arXiv first' },
+            { label: 'Active Dates', value: '--', sub: 'In scanned batch' },
+            { label: 'Top Term', value: '--', sub: 'Title + Abstract frequency' },
+            { label: 'Top Primary Archive', value: '--', sub: 'Highest volume' }
+          ]);
+          els.analyticsPlotsGrid.className = 'plots-grid';
+          els.analyticsPlotsGrid.innerHTML = `
+            <div class="state-panel">
+              <h3>No scanned papers available for diagnostics</h3>
+              <p>Run <strong>Scan arXiv</strong> (or clear restrictive keyword filters) to inspect daily cadence, category overlap, top terms, and active authors.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const avgPerDay = diag.dailySeries.length > 0
+          ? (diag.totalPapers / diag.dailySeries.length).toFixed(1)
+          : '--';
+
+        renderKpiCards([
+          { label: 'Analyzed Papers', value: formatInt(diag.totalPapers), sub: getActiveKeywords().length > 0 ? 'Matched active keywords' : 'Full scanned batch' },
+          { label: 'Batch Cadence', value: `${avgPerDay} / day`, sub: `Across ${diag.dailySeries.length} posting days` },
+          { label: 'Top Technical Term', value: diag.topTerms[0] ? diag.topTerms[0].term : '--', sub: diag.topTerms[0] ? `In ${diag.topTerms[0].count} papers` : '' },
+          { label: 'Leading Archive', value: diag.catBreakdown[0] ? diag.catBreakdown[0].code : '--', sub: diag.catBreakdown[0] ? `${diag.catBreakdown[0].primary} primary / ${diag.catBreakdown[0].cross} cross-list` : '' }
+        ]);
+
+        els.analyticsPlotsGrid.className = 'plots-grid two-col';
+        els.analyticsPlotsGrid.innerHTML = `
+          <div class="plot-card">
+            <div class="plot-card-head">
+              <div>
+                <h3 class="plot-card-title">Daily Submission Cadence (Batch)</h3>
+                <p class="plot-card-sub">Preprints per UTC posting date + 3-day moving average</p>
+              </div>
+              <div class="plot-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:${pal.primary};"></span>Daily</span>
+                <span class="legend-item"><span class="legend-line-swatch" style="background:${pal.secondary};"></span>3D Avg</span>
+              </div>
+            </div>
+            <div id="batch-cadence-plot" class="plot-canvas-box compact"></div>
+          </div>
+
+          <div class="plot-card">
+            <div class="plot-card-head">
+              <div>
+                <h3 class="plot-card-title">Primary vs Cross-Listed Categories</h3>
+                <p class="plot-card-sub">Category footprint across scanned papers</p>
+              </div>
+              <div class="plot-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:${pal.primary};"></span>Primary</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:${pal.secondary};"></span>Cross-list</span>
+              </div>
+            </div>
+            <div id="batch-cats-plot" class="plot-canvas-box compact"></div>
+          </div>
+
+          <div class="plot-card">
+            <div class="plot-card-head">
+              <div>
+                <h3 class="plot-card-title">Top Recurring Technical Terms</h3>
+                <p class="plot-card-sub">Click any bar to add term to keyword filter</p>
+              </div>
+            </div>
+            <div id="batch-terms-plot" class="plot-canvas-box compact"></div>
+          </div>
+
+          <div class="plot-card">
+            <div class="plot-card-head">
+              <div>
+                <h3 class="plot-card-title">Most Active Authors in Batch</h3>
+                <p class="plot-card-sub">Click any bar to filter by author</p>
+              </div>
+            </div>
+            <div id="batch-authors-plot" class="plot-canvas-box compact"></div>
+          </div>
+        `;
+
+        if (typeof window.d3 === 'undefined') return;
+
+        const box1 = document.getElementById('batch-cadence-plot');
+        const w1 = Math.max(280, box1.clientWidth || 440);
+        const h1 = 235;
+        const m1 = { top: 14, right: 14, bottom: 36, left: 38 };
+        const iw1 = w1 - m1.left - m1.right;
+        const ih1 = h1 - m1.top - m1.bottom;
+
+        const svg1 = d3.select(box1).append('svg').attr('viewBox', `0 0 ${w1} ${h1}`).attr('data-export-name', 'arxiv-batch-cadence');
+        const g1 = svg1.append('g').attr('transform', `translate(${m1.left},${m1.top})`);
+
+        const x1 = d3.scaleBand().domain(diag.dailySeries.map((d) => d.label)).range([0, iw1]).padding(0.24);
+        const y1 = d3.scaleLinear().domain([0, Math.max(4, d3.max(diag.dailySeries, (d) => d.count) || 4) * 1.15]).nice().range([ih1, 0]);
+
+        g1.append('g').attr('class', 'plot-grid').call(d3.axisLeft(y1).ticks(4).tickSize(-iw1).tickFormat(''));
+        g1.append('g').attr('class', 'plot-axis').call(d3.axisLeft(y1).ticks(4).tickFormat(d3.format('d')));
+
+        const tickEvery = Math.max(1, Math.ceil(diag.dailySeries.length / 7));
+        g1.append('g').attr('class', 'plot-axis').attr('transform', `translate(0,${ih1})`)
+          .call(d3.axisBottom(x1).tickValues(diag.dailySeries.filter((_, i) => i % tickEvery === 0).map((d) => d.label)));
+
+        g1.selectAll('.cad-bar')
+          .data(diag.dailySeries)
+          .join('rect')
+          .attr('class', 'plot-bar-interactive')
+          .attr('x', (d) => x1(d.label))
+          .attr('y', (d) => y1(d.count))
+          .attr('width', x1.bandwidth())
+          .attr('height', (d) => Math.max(2, ih1 - y1(d.count)))
+          .attr('rx', 2)
+          .attr('fill', pal.primary)
+          .on('mousemove', (event, d) => {
+            showChartTooltip(event, d.date, [
+              { label: 'Preprints', value: formatInt(d.count), color: pal.primary },
+              { label: '3-Day Avg', value: d.ma3.toFixed(1), color: pal.secondary }
+            ]);
+          })
+          .on('mouseleave', hideChartTooltip);
+
+        if (diag.dailySeries.length > 1) {
+          const maLine = d3.line()
+            .x((d) => x1(d.label) + x1.bandwidth() / 2)
+            .y((d) => y1(d.ma3))
+            .curve(d3.curveMonotoneX);
+          g1.append('path').datum(diag.dailySeries)
+            .attr('fill', 'none').attr('stroke', pal.secondary).attr('stroke-width', 2)
+            .attr('d', maLine);
+        }
+
+        const box2 = document.getElementById('batch-cats-plot');
+        const w2 = Math.max(280, box2.clientWidth || 440);
+        const h2 = 235;
+        const m2 = { top: 8, right: 36, bottom: 24, left: 118 };
+        const iw2 = w2 - m2.left - m2.right;
+        const ih2 = h2 - m2.top - m2.bottom;
+
+        const svg2 = d3.select(box2).append('svg').attr('viewBox', `0 0 ${w2} ${h2}`).attr('data-export-name', 'arxiv-batch-categories');
+        const g2 = svg2.append('g').attr('transform', `translate(${m2.left},${m2.top})`);
+
+        const y2 = d3.scaleBand().domain(diag.catBreakdown.map((c) => c.code)).range([0, ih2]).padding(0.24);
+        const x2 = d3.scaleLinear().domain([0, Math.max(4, d3.max(diag.catBreakdown, (c) => c.total) || 4) * 1.1]).nice().range([0, iw2]);
+
+        g2.append('g').attr('class', 'plot-grid').call(d3.axisBottom(x2).ticks(4).tickSize(ih2).tickFormat(''));
+        g2.append('g').attr('class', 'plot-axis').call(d3.axisLeft(y2).tickSize(0));
+        g2.append('g').attr('class', 'plot-axis').attr('transform', `translate(0,${ih2})`).call(d3.axisBottom(x2).ticks(4).tickFormat(d3.format('d')));
+
+        g2.selectAll('.cat-p-bar')
+          .data(diag.catBreakdown)
+          .join('rect')
+          .attr('class', 'plot-bar-interactive')
+          .attr('x', 0).attr('y', (c) => y2(c.code))
+          .attr('width', (c) => x2(c.primary)).attr('height', y2.bandwidth())
+          .attr('rx', 2).attr('fill', pal.primary)
+          .on('mousemove', (event, c) => {
+            showChartTooltip(event, c.code, [
+              { label: 'Primary', value: formatInt(c.primary), color: pal.primary },
+              { label: 'Cross-Listed', value: formatInt(c.cross), color: pal.secondary },
+              { label: 'Total Footprint', value: formatInt(c.total) }
+            ]);
+          })
+          .on('mouseleave', hideChartTooltip);
+
+        g2.selectAll('.cat-c-bar')
+          .data(diag.catBreakdown.filter((c) => c.cross > 0))
+          .join('rect')
+          .attr('class', 'plot-bar-interactive')
+          .attr('x', (c) => x2(c.primary)).attr('y', (c) => y2(c.code))
+          .attr('width', (c) => x2(c.cross)).attr('height', y2.bandwidth())
+          .attr('rx', 2).attr('fill', pal.secondary)
+          .on('mousemove', (event, c) => {
+            showChartTooltip(event, c.code, [
+              { label: 'Primary', value: formatInt(c.primary), color: pal.primary },
+              { label: 'Cross-Listed', value: formatInt(c.cross), color: pal.secondary },
+              { label: 'Total Footprint', value: formatInt(c.total) }
+            ]);
+          })
+          .on('mouseleave', hideChartTooltip);
+
+        function drawClickableHBar(containerId, exportName, items, labelKey, barColor, onPick) {
+          const box = document.getElementById(containerId);
+          const w = Math.max(280, box.clientWidth || 440);
+          const h = 245;
+          const m = { top: 8, right: 34, bottom: 24, left: 122 };
+          const iw = w - m.left - m.right;
+          const ih = h - m.top - m.bottom;
+
+          const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('data-export-name', exportName);
+          const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`);
+
+          const y = d3.scaleBand().domain(items.map((it) => it[labelKey])).range([0, ih]).padding(0.24);
+          const x = d3.scaleLinear().domain([0, Math.max(2, d3.max(items, (it) => it.count) || 2) * 1.15]).nice().range([0, iw]);
+
+          g.append('g').attr('class', 'plot-grid').call(d3.axisBottom(x).ticks(4).tickSize(ih).tickFormat(''));
+          g.append('g').attr('class', 'plot-axis').call(d3.axisLeft(y).tickSize(0).tickFormat((s) => (s.length > 17 ? `${s.slice(0, 16)}..` : s)));
+          g.append('g').attr('class', 'plot-axis').attr('transform', `translate(0,${ih})`).call(d3.axisBottom(x).ticks(4).tickFormat(d3.format('d')));
+
+          g.selectAll('.h-bar')
+            .data(items)
+            .join('rect')
+            .attr('class', 'plot-bar-interactive')
+            .attr('x', 0).attr('y', (it) => y(it[labelKey]))
+            .attr('width', (it) => Math.max(3, x(it.count)))
+            .attr('height', y.bandwidth())
+            .attr('rx', 2)
+            .attr('fill', barColor)
+            .on('mousemove', (event, it) => {
+              showChartTooltip(event, it[labelKey], [
+                { label: 'Papers in Batch', value: formatInt(it.count), color: barColor },
+                { label: 'Action', value: 'Click to filter' }
+              ]);
+            })
+            .on('mouseleave', hideChartTooltip)
+            .on('click', (_, it) => {
+              hideChartTooltip();
+              onPick(it[labelKey]);
+            });
+
+          g.selectAll('.h-lbl')
+            .data(items)
+            .join('text')
+            .attr('x', (it) => x(it.count) + 5)
+            .attr('y', (it) => y(it[labelKey]) + y.bandwidth() / 2 + 3.5)
+            .style('font-family', 'var(--mono)')
+            .style('font-size', '10px')
+            .style('fill', pal.axis)
+            .text((it) => it.count);
+        }
+
+        drawClickableHBar('batch-terms-plot', 'arxiv-batch-top-terms', diag.topTerms, 'term', pal.primary, (term) => {
+          commitKeywordInput(term);
+          showToast(`Added "${term}" to keyword filter`);
+        });
+
+        drawClickableHBar('batch-authors-plot', 'arxiv-batch-top-authors', diag.topAuthors, 'author', pal.secondary, (author) => {
+          commitKeywordInput(author);
+          showToast(`Filtering by author "${author}"`);
+        });
+      }
+
+      function renderAnalyticsView() {
+        const tab = state.analytics.activeTab;
+        els.yoyYearControls.classList.toggle('hidden', tab !== 'yoy');
+        els.yoyStyleControls.classList.toggle('hidden', tab !== 'yoy');
+        els.momInfoControls.classList.toggle('hidden', tab !== 'mom');
+        els.catInfoControls.classList.toggle('hidden', tab !== 'cat');
+        els.batchInfoControls.classList.toggle('hidden', tab !== 'batch');
+
+        if (tab === 'yoy') renderYoYView();
+        else if (tab === 'mom') renderMoMView();
+        else if (tab === 'cat') renderCategoryTrendsView();
+        else renderBatchDiagnosticsView();
+      }
+
+      function exportActiveChartSVG() {
+        const svgEl = els.analyticsPlotsGrid.querySelector('svg');
+        if (!svgEl) {
+          showToast('No chart available to export yet.', 'error');
+          return;
+        }
+        const clone = svgEl.cloneNode(true);
+        const pal = getPlotPalette();
+        const vb = (clone.getAttribute('viewBox') || '0 0 720 310').split(/\s+/).map(Number);
+        const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        bgRect.setAttribute('x', '0');
+        bgRect.setAttribute('y', '0');
+        bgRect.setAttribute('width', String(vb[2] || 720));
+        bgRect.setAttribute('height', String(vb[3] || 310));
+        bgRect.setAttribute('fill', pal.bgExport);
+        clone.insertBefore(bgRect, clone.firstChild);
+
+        const styleEl = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+        styleEl.textContent = `
+          .plot-axis text { font-family: monospace; font-size: 10px; fill: ${pal.axis}; }
+          .plot-axis path, .plot-axis line { stroke: ${pal.grid}; }
+          .plot-grid line { stroke: ${pal.grid}; stroke-dasharray: 2,3; }
+          .plot-grid path { stroke: none; }
+        `;
+        clone.insertBefore(styleEl, clone.firstChild);
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+
+        const xml = new XMLSerializer().serializeToString(clone);
+        const name = svgEl.getAttribute('data-export-name') || 'arxiv-analytics-chart';
+        downloadTextFile(`${name}.svg`, xml, 'image/svg+xml;charset=utf-8');
+        showToast(`Exported ${name}.svg`);
+      }
+
+      function exportActiveAnalyticsCSV() {
+        const tab = state.analytics.activeTab;
+        let rows = [];
+        let filename = `arxiv-analytics-${tab}.csv`;
+
+        if (tab === 'yoy' && state.analytics.yoyData) {
+          const d = state.analytics.yoyData;
+          rows.push(['Month', String(d.yearA), String(d.yearB), 'YoY_Delta_Pct']);
+          d.months.forEach((m) => {
+            const pct = (typeof m.valA === 'number' && typeof m.valB === 'number' && m.valB > 0)
+              ? (((m.valA - m.valB) / m.valB) * 100).toFixed(2)
+              : '';
+            rows.push([m.label, m.valA ?? '', m.valB ?? '', pct]);
+          });
+          filename = `arxiv-yoy-${d.yearA}-vs-${d.yearB}.csv`;
+        } else if (tab === 'mom' && state.analytics.momData) {
+          const d = state.analytics.momData;
+          rows.push(['Interval', d.currMonthLabel, d.prevMonthLabel]);
+          d.buckets.forEach((b) => rows.push([b.label, b.curr ?? '', b.prev ?? '']));
+          filename = 'arxiv-mom-comparison.csv';
+        } else if (tab === 'cat' && state.analytics.catData) {
+          const d = state.analytics.catData;
+          rows.push(['Category', ...d.monthSlots.map((s) => s.label), `${d.year}_YTD`]);
+          d.cats.forEach((c) => {
+            const entry = d.seriesMap[c];
+            rows.push([c, ...entry.monthly.map((v) => v ?? ''), entry.ytdTotal ?? '']);
+          });
+          filename = 'arxiv-category-trends.csv';
+        } else {
+          const diag = computeBatchDiagnostics();
+          rows.push(['Date_UTC', 'Preprints', 'Moving_Avg_3D']);
+          diag.dailySeries.forEach((pt) => rows.push([pt.date, pt.count, pt.ma3.toFixed(2)]));
+          filename = 'arxiv-batch-cadence.csv';
+        }
+
+        if (rows.length <= 1) {
+          showToast('Sync or scan data before exporting CSV.', 'error');
+          return;
+        }
+        const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        downloadTextFile(filename, csv, 'text/csv;charset=utf-8');
+        showToast(`Exported ${filename}`);
       }
 
       /* -----------------------------------------------------------------------
@@ -3651,7 +5755,6 @@
       }
 
       function bindEvents() {
-        // Discipline filter tabs
         document.querySelectorAll('.disc-tab').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.activeDiscipline = btn.dataset.disc;
@@ -3660,7 +5763,6 @@
           });
         });
 
-        // Custom category add
         els.customCatForm.addEventListener('submit', (e) => {
           e.preventDefault();
           const code = els.customCatInput.value.trim();
@@ -3687,7 +5789,6 @@
           showToast('Cleared category selections');
         });
 
-        // Watchlist save
         els.saveWatchlistBtn.addEventListener('click', () => {
           const name = els.watchlistNameInput.value.trim();
           if (!name) {
@@ -3713,7 +5814,6 @@
           showToast(`Saved watchlist "${name}"`);
         });
 
-        // Keyword well interactions
         els.keywordWell.addEventListener('click', () => els.keywordInput.focus());
 
         els.keywordInput.addEventListener('input', (e) => {
@@ -3746,7 +5846,6 @@
           renderResults();
         });
 
-        // Scopes & Logic
         document.querySelectorAll('.scope-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const sc = btn.dataset.scope;
@@ -3764,7 +5863,6 @@
           });
         });
 
-        // Date window & depth
         els.dateWindowSelect.addEventListener('change', () => {
           state.dateWindow = els.dateWindowSelect.value;
           els.specificDateInput.classList.toggle('hidden', state.dateWindow !== 'specific');
@@ -3780,13 +5878,11 @@
           state.scanDepth = Number(els.scanDepthSelect.value) || 50;
         });
 
-        // Scan CTA
         els.scanArxivBtn.addEventListener('click', () => {
           commitKeywordInput(els.keywordInput.value);
           scanArxiv();
         });
 
-        // Expand/collapse abstracts
         els.toggleAbstractsBtn.addEventListener('click', () => {
           state.abstractsExpanded = !state.abstractsExpanded;
           els.toggleAbstractsBtn.textContent = state.abstractsExpanded ? 'Collapse Abstracts' : 'Expand Abstracts';
@@ -3798,7 +5894,6 @@
           });
         });
 
-        // Query inspector & custom proxy
         els.toggleQueryBtn.addEventListener('click', () => {
           els.queryInspector.classList.toggle('hidden');
         });
@@ -3812,7 +5907,6 @@
           showToast(state.customProxy ? 'Custom proxy saved' : 'Custom proxy cleared');
         });
 
-        // Saved papers modal
         const openSaved = () => { renderSavedModal(); setModal(els.savedModal, true); };
         els.openSavedBtn.addEventListener('click', openSaved);
         els.footerSavedBtn.addEventListener('click', openSaved);
@@ -3833,15 +5927,86 @@
           const list = Object.values(state.savedPapers);
           if (list.length === 0) { showToast('No saved papers to export.', 'error'); return; }
           const md = [
-            `# arXiv Daily — Saved Papers (${new Date().toISOString().slice(0, 10)})`,
+            `# arXiv Daily: Saved Papers (${new Date().toISOString().slice(0, 10)})`,
             '',
-            ...list.map((p) => `- **${p.title}** (${p.primaryCategory}, ${formatDisplayDate(p.published)})  \n  *${(p.authors || []).join(', ')}* — [arXiv:${p.id}](${p.absUrl}) | [PDF](${p.pdfUrl})`)
+            ...list.map((p) => `- **${p.title}** (${p.primaryCategory}, ${formatDisplayDate(p.published)})  \n  *${(p.authors || []).join(', ')}* - [arXiv:${p.id}](${p.absUrl}) | [PDF](${p.pdfUrl})`)
           ].join('\n');
           downloadTextFile(`arxiv-daily-${new Date().toISOString().slice(0, 10)}.md`, md, 'text/markdown;charset=utf-8');
           showToast(`Exported ${list.length} Markdown items`);
         });
 
-        // Shortcuts modal
+        document.querySelectorAll('.analytics-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const nextTab = btn.dataset.anTab;
+            if (state.analytics.isSyncing && state.analytics.syncController) {
+              state.analytics.syncController.abort('tab_switch');
+              state.analytics.isSyncing = false;
+              state.analytics.syncController = null;
+              updateSyncAnalyticsBtnUI(false);
+              updateAnalyticsProgressUI(false);
+            }
+            state.analytics.activeTab = nextTab;
+            document.querySelectorAll('.analytics-tab-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+            renderAnalyticsView();
+            if (nextTab !== 'batch') {
+              const hasData = (nextTab === 'yoy' && state.analytics.yoyData)
+                || (nextTab === 'mom' && state.analytics.momData)
+                || (nextTab === 'cat' && state.analytics.catData);
+              if (!hasData && state.selectedCategories.size > 0) {
+                syncHistoricalAnalytics(false);
+              }
+            }
+          });
+        });
+
+        els.yoyYearA.addEventListener('change', () => {
+          state.analytics.yearA = Number(els.yoyYearA.value);
+          state.analytics.yoyData = null;
+          syncHistoricalAnalytics(false);
+        });
+
+        els.yoyYearB.addEventListener('change', () => {
+          state.analytics.yearB = Number(els.yoyYearB.value);
+          state.analytics.yoyData = null;
+          syncHistoricalAnalytics(false);
+        });
+
+        document.querySelectorAll('.an-style-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.analytics.yoyStyle = btn.dataset.plotStyle;
+            document.querySelectorAll('.an-style-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+            renderAnalyticsView();
+          });
+        });
+
+        els.anKwToggleBtn.addEventListener('click', () => {
+          state.analytics.includeKeywords = !state.analytics.includeKeywords;
+          els.anKwToggleBtn.classList.toggle('is-active', state.analytics.includeKeywords);
+          els.anKwToggleBtn.textContent = state.analytics.includeKeywords ? 'Scope: Categories + Keywords' : 'Scope: Categories Only';
+          state.analytics.yoyData = null;
+          state.analytics.momData = null;
+          state.analytics.catData = null;
+          if (state.analytics.activeTab !== 'batch') {
+            syncHistoricalAnalytics(false);
+          } else {
+            renderAnalyticsView();
+          }
+        });
+
+        els.syncAnalyticsBtn.addEventListener('click', () => syncHistoricalAnalytics(true));
+        els.exportChartSvgBtn.addEventListener('click', exportActiveChartSVG);
+        els.exportAnalyticsCsvBtn.addEventListener('click', exportActiveAnalyticsCSV);
+
+        els.clearAnalyticsCacheBtn.addEventListener('click', () => {
+          state.analytics.cache = {};
+          state.analytics.yoyData = null;
+          state.analytics.momData = null;
+          state.analytics.catData = null;
+          try { localStorage.removeItem(STORAGE_KEYS.analyticsCache); } catch {}
+          renderAnalyticsView();
+          showToast('Cleared cached trend counts');
+        });
+
         const openShortcuts = () => setModal(els.shortcutsModal, true);
         els.openShortcutsBtn.addEventListener('click', openShortcuts);
         els.footerShortcutsBtn.addEventListener('click', openShortcuts);
@@ -3850,7 +6015,6 @@
           if (e.target === els.shortcutsModal) setModal(els.shortcutsModal, false);
         });
 
-        // Global keyboard shortcuts
         window.addEventListener('keydown', (e) => {
           const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
           const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
@@ -3892,6 +6056,18 @@
       /* -----------------------------------------------------------------------
          15. INITIALIZATION
          ----------------------------------------------------------------------- */
+      function populateAnalyticsYearSelectors() {
+        const years = [];
+        for (let y = currentUtcYear; y >= Math.max(2016, currentUtcYear - 10); y--) {
+          years.push(y);
+        }
+        const optionsHtml = years.map((y) => `<option value="${y}">${y}</option>`).join('');
+        els.yoyYearA.innerHTML = optionsHtml;
+        els.yoyYearB.innerHTML = optionsHtml;
+        els.yoyYearA.value = String(state.analytics.yearA);
+        els.yoyYearB.value = String(state.analytics.yearB);
+      }
+
       function init() {
         els.heroUtcDate.textContent = new Date().toLocaleDateString('en-US', {
           weekday: 'short',
@@ -3903,6 +6079,7 @@
 
         els.specificDateInput.value = state.specificDate;
         els.customProxyInput.value = state.customProxy;
+        populateAnalyticsYearSelectors();
 
         renderCategories();
         renderWatchlists();
@@ -3910,9 +6087,10 @@
         updateScopeButtons();
         updateLogicButtons();
         updateSavedBadge();
+        renderAnalyticsView();
         bindEvents();
 
-        runInitialMinimalLoader();
+        triggerEntranceAnimations();
         scanArxiv();
       }
 
@@ -3921,6 +6099,12 @@
       } else {
         init();
       }
+
+      // Re-render KaTeX and D3 plots once deferred CDN scripts finish loading
+      window.addEventListener('load', () => {
+        renderMathInContainer(document.body);
+        renderAnalyticsView();
+      });
     })();
   </script>
 </body>
