@@ -1,1 +1,3927 @@
-hey
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>arXiv Daily — Preprint Scanner</title>
+  <meta name="description" content="Daily arXiv preprint scanner across selectable categories with keyword filtering across titles, abstracts, and authors." />
+
+  <!-- Instant pre-paint theme sync (defaults to light mode unless dark is saved) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Typography: Neue Montreal (display), Inter (body), IBM Plex Mono (metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.cdnfonts.com/css/neue-montreal" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for Mathematical Expressions in Titles & Abstracts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* =========================================================================
+       1. DARK MODE: OBSIDIAN / DEEP GRAPHITE / OXIDIZED TEAL / AGED BRASS
+          LIGHT MODE: MOON HAZE (DEFAULT)
+       ========================================================================= */
+    :root {
+      --display: 'Neue Montreal', 'PP Neue Montreal', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --bg: #171B1A;
+      --bg-intermediary: #171B1A;
+      --bg-intermediary-glow: rgba(83, 103, 94, 0.22);
+      --intermediary-ink: #D8D0BF;
+      --intermediary-sub: #929D96;
+      --intermediary-track: rgba(155, 185, 169, 0.16);
+      --intermediary-bar: #9BB9A9;
+
+      --bg-nav: rgba(32, 39, 37, 0.84);
+      --bg-subnav: rgba(23, 27, 26, 0.78);
+      --bg-panel: rgba(41, 51, 47, 0.92);
+      --bg-tray: rgba(20, 24, 23, 0.72);
+      --bg-well: rgba(32, 39, 37, 0.86);
+      --bg-well-hover: rgba(52, 65, 59, 0.9);
+      --bg-well-active: rgba(83, 103, 94, 0.36);
+      --bg-row-hover: rgba(52, 65, 59, 0.34);
+
+      --accent: #9BB9A9;
+      --accent-vivid: #C2A878;
+      --accent-ice: #D8D0BF;
+      --accent-rgb: 155, 185, 169;
+      --accent-ice-rgb: 216, 208, 191;
+      --accent2: #C2A878;
+
+      --text: #D8D0BF;
+      --text-muted: #929D96;
+      --text-dim: #B0AAA0;
+
+      --border: rgba(83, 103, 94, 0.5);
+      --border-hover: rgba(155, 185, 169, 0.72);
+      --border-subtle: rgba(119, 107, 84, 0.32);
+      --rule: rgba(83, 103, 94, 0.42);
+
+      --highlight-bg: rgba(194, 168, 120, 0.26);
+      --highlight-ink: #F2E7CF;
+      --dot-active: #9BB9A9;
+      --dot-glow: rgba(155, 185, 169, 0.25);
+
+      --well-shadow:
+        inset 0 2px 5px rgba(10, 12, 11, 0.86),
+        inset 0 1px 1px rgba(10, 12, 11, 0.92),
+        inset 0 -1px 0 rgba(155, 185, 169, 0.14),
+        0 1px 0 rgba(216, 208, 191, 0.05);
+      --well-shadow-hover:
+        inset 0 2px 6px rgba(10, 12, 11, 0.78),
+        inset 0 -1px 0 rgba(194, 168, 120, 0.28),
+        0 0 0 1px rgba(155, 185, 169, 0.28),
+        0 6px 18px -8px rgba(15, 18, 17, 0.65);
+      --well-shadow-active:
+        inset 0 3px 8px rgba(10, 12, 11, 0.9),
+        inset 0 0 0 1px rgba(194, 168, 120, 0.42),
+        0 1px 0 rgba(155, 185, 169, 0.14);
+      --tray-shadow:
+        inset 0 2px 9px rgba(8, 10, 9, 0.82),
+        inset 0 -1px 0 rgba(155, 185, 169, 0.12),
+        0 1px 0 rgba(216, 208, 191, 0.04);
+      --panel-shadow:
+        0 24px 60px -18px rgba(8, 10, 9, 0.82),
+        inset 0 1px 0 rgba(216, 208, 191, 0.14),
+        0 0 0 1px rgba(83, 103, 94, 0.32);
+      --vignette-edge: rgba(12, 15, 14, 0.7);
+      --swatch-next: #E2D6C7;
+
+      --max-w: 1080px;
+      --nav-h: 64px;
+      --subnav-h: 50px;
+    }
+
+    [data-theme="light"] {
+      --bg: #e2d6c7;
+      --bg-intermediary: #e2d6c7;
+      --bg-intermediary-glow: rgba(161, 157, 155, 0.34);
+      --intermediary-ink: #232636;
+      --intermediary-sub: rgba(58, 64, 78, 0.82);
+      --intermediary-track: rgba(35, 38, 54, 0.15);
+      --intermediary-bar: #3a404e;
+
+      --bg-nav: rgba(235, 226, 214, 0.86);
+      --bg-subnav: rgba(230, 220, 207, 0.82);
+      --bg-panel: rgba(242, 235, 226, 0.95);
+      --bg-tray: rgba(215, 205, 193, 0.56);
+      --bg-well: rgba(221, 211, 199, 0.84);
+      --bg-well-hover: rgba(204, 195, 185, 0.92);
+      --bg-well-active: rgba(116, 118, 131, 0.22);
+      --bg-row-hover: rgba(58, 64, 78, 0.06);
+
+      --accent: #3a404e;
+      --accent-vivid: #232636;
+      --accent-ice: #e2d6c7;
+      --accent-rgb: 58, 64, 78;
+      --accent-ice-rgb: 226, 214, 199;
+      --accent2: #5c606e;
+
+      --text: #232636;
+      --text-muted: #3a404e;
+      --text-dim: #656875;
+
+      --border: rgba(35, 38, 54, 0.22);
+      --border-hover: rgba(35, 38, 54, 0.58);
+      --border-subtle: rgba(35, 38, 54, 0.14);
+      --rule: rgba(35, 38, 54, 0.18);
+
+      --highlight-bg: rgba(58, 64, 78, 0.16);
+      --highlight-ink: #171923;
+      --dot-active: #3a404e;
+      --dot-glow: rgba(58, 64, 78, 0.2);
+
+      --well-shadow:
+        inset 0 2px 4px rgba(35, 38, 54, 0.16),
+        inset 0 1px 1px rgba(35, 38, 54, 0.12),
+        inset 0 -1px 0 rgba(250, 246, 240, 0.86),
+        0 1px 0 rgba(250, 246, 240, 0.52);
+      --well-shadow-hover:
+        inset 0 2px 5px rgba(35, 38, 54, 0.2),
+        inset 0 -1px 0 rgba(250, 246, 240, 0.94),
+        0 0 0 1px rgba(58, 64, 78, 0.22),
+        0 6px 16px -8px rgba(35, 38, 54, 0.26);
+      --well-shadow-active:
+        inset 0 3px 7px rgba(35, 38, 54, 0.24),
+        inset 0 0 0 1px rgba(58, 64, 78, 0.36),
+        0 1px 0 rgba(250, 246, 240, 0.78);
+      --tray-shadow:
+        inset 0 2px 7px rgba(35, 38, 54, 0.15),
+        inset 0 -1px 0 rgba(250, 246, 240, 0.72),
+        0 1px 0 rgba(250, 246, 240, 0.45);
+      --panel-shadow:
+        0 24px 56px -18px rgba(35, 38, 54, 0.28),
+        inset 0 1px 0 rgba(250, 246, 240, 0.9),
+        0 0 0 1px rgba(58, 64, 78, 0.18);
+      --vignette-edge: rgba(58, 64, 78, 0.24);
+      --swatch-next: #3a404e;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-weight: 400;
+      font-size: 15.5px;
+      line-height: 1.68;
+      font-variant-numeric: lining-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .katex {
+      font-size: 1.02em;
+      color: var(--text);
+    }
+
+    /* =========================================================================
+       2. RADIAL IRIS THEME TRANSITION (VIEW TRANSITIONS API)
+       ========================================================================= */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-new(root) {
+      animation: themeIrisReveal 0.54s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes themeIrisReveal {
+      from { clip-path: circle(0px at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
+      to { clip-path: circle(150vmax at var(--sg-tx, 50%) var(--sg-ty, 50%)); }
+    }
+
+    /* =========================================================================
+       3. FIXED FILM GRAIN BACKDROP, VIGNETTE & SCROLL PROGRESS
+       ========================================================================= */
+    #texture-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .atmosphere-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 35%, transparent 54%, var(--vignette-edge) 100%);
+      transition: background 0.45s ease;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 95;
+      background: var(--accent-vivid);
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================================================
+       4. MINIMALIST LOADING & ROUTE TRANSITION VEIL (NO PERSONAL BRANDING)
+       ========================================================================= */
+    #page-stage {
+      position: relative;
+      z-index: 2;
+      opacity: 1;
+      transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #page-stage.stage-hidden {
+      opacity: 0;
+      transform: scale(0.992);
+      pointer-events: none;
+    }
+
+    #physics-transition-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
+      background-color: var(--bg-intermediary);
+      background-image: radial-gradient(circle at 50% 48%, var(--bg-intermediary-glow) 0%, transparent 60%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.44s ease;
+    }
+    #physics-transition-veil.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .loader-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 260px;
+      transform: translateY(6px);
+      opacity: 0;
+      transition: transform 0.46s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
+    }
+    #physics-transition-veil.visible .loader-inner {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .loader-name {
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--intermediary-ink);
+      text-align: center;
+    }
+
+    .loader-track {
+      width: 100%;
+      height: 1.5px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--intermediary-track);
+      position: relative;
+    }
+
+    .loader-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: 2px;
+      background: var(--intermediary-bar);
+      will-change: width;
+    }
+
+    .loader-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--intermediary-sub);
+    }
+
+    .loader-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       5. INDENTED MAGNETIC BUTTONS, PILLS & SELECTABLE BOXES
+       ========================================================================= */
+    .ui-btn,
+    .ui-pill {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      overflow: hidden;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      box-shadow: var(--well-shadow);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 0.56rem 1.05rem;
+      will-change: transform;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition:
+        color 0.2s ease,
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+
+    .ui-btn::after,
+    .ui-pill::after,
+    .cat-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(84px circle at var(--mx) var(--my), rgba(var(--accent-ice-rgb), 0.22), transparent 72%);
+      transition: opacity 0.25s ease;
+    }
+    .ui-btn:hover::after,
+    .ui-pill:hover::after,
+    .cat-box:hover::after { opacity: 1; }
+
+    .ui-btn:hover,
+    .ui-pill:hover {
+      color: var(--text);
+      background: var(--bg-well-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+
+    .ui-btn:active,
+    .ui-pill:active {
+      box-shadow: var(--well-shadow-active);
+      transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1px), 0) scale(0.975);
+    }
+
+    .ui-btn:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .ui-btn.is-primary,
+    .ui-btn.is-active,
+    .ui-pill.is-active {
+      color: var(--text);
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
+    }
+
+    .ui-btn.is-primary::before,
+    .ui-btn.is-active::before,
+    .ui-pill.is-active::before {
+      content: '';
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent-vivid);
+      pointer-events: none;
+    }
+
+    .ui-icon-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+    }
+
+    .theme-swatch {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--swatch-next);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.45);
+      transition: background-color 0.35s ease;
+    }
+
+    /* Recessed Indented Tray */
+    .indented-tray {
+      background: var(--bg-tray);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      box-shadow: var(--tray-shadow);
+      padding: clamp(1rem, 2.2vw, 1.4rem);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    /* Selectable Magnetic Category Box */
+    .cat-box {
+      --mag-x: 0px;
+      --mag-y: 0px;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      border-radius: 5px;
+      padding: 0.72rem 0.85rem;
+      min-height: 68px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--well-shadow);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.38rem;
+      user-select: none;
+      will-change: transform;
+      transform: translate3d(var(--mag-x), var(--mag-y), 0);
+      transition:
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+
+    .cat-box:hover {
+      background: var(--bg-well-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+
+    .cat-box.selected {
+      background: var(--bg-well-active);
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-active);
+    }
+
+    .cat-box.selected::before {
+      content: '';
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent-vivid);
+      pointer-events: none;
+    }
+
+    .cat-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .cat-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cat-name {
+      font-family: var(--body);
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hover);
+      background: transparent;
+      flex-shrink: 0;
+      transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .cat-box.selected .status-dot {
+      background: var(--accent-vivid);
+      border-color: var(--accent-vivid);
+      box-shadow: 0 0 0 3px var(--dot-glow);
+    }
+
+    /* =========================================================================
+       6. MINIMAL GLASSY TOP HEADER & STICKY ANCHOR SUB-NAV
+       ========================================================================= */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--nav-h);
+      background: var(--bg-nav);
+      backdrop-filter: blur(22px) saturate(125%);
+      -webkit-backdrop-filter: blur(22px) saturate(125%);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 3.5vw, 2.25rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 1.22rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.2s ease;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-logo:hover { color: var(--accent); }
+
+    .nav-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .nav-back-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-back-btn {
+      padding: 0.4rem 0.78rem;
+      font-size: 9.5px;
+      letter-spacing: 0.13em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .nav-theme-btn {
+      padding: 0.44rem 0.82rem;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+    }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 16px;
+      padding: 0 5px;
+      border-radius: 3px;
+      background: var(--bg-tray);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .nav-divider { display: none; }
+      .nav-back-btn .back-word { display: none; }
+      .hide-xs { display: none !important; }
+    }
+
+    .sub-nav {
+      position: sticky;
+      top: var(--nav-h);
+      z-index: 50;
+      height: var(--subnav-h);
+      background: var(--bg-subnav);
+      backdrop-filter: blur(18px) saturate(122%);
+      -webkit-backdrop-filter: blur(18px) saturate(122%);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .sub-nav-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 3.5vw, 2.25rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sub-nav-inner::-webkit-scrollbar { display: none; }
+
+    .sub-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .sub-nav a {
+      padding: 0.36rem 0.78rem;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sub-nav-date {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       7. OPEN EDITORIAL JOURNAL SHELL & HAIRLINE DIVIDERS
+       ========================================================================= */
+    .page-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 3.5vw, 2.25rem);
+    }
+
+    .editorial-section {
+      position: relative;
+      padding: clamp(2.4rem, 4.8vw, 3.8rem) 0;
+    }
+    .editorial-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--rule);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-section.in-view::before { transform: scaleX(1); }
+    .editorial-section.hero-section::before { display: none; }
+    .editorial-section.hero-section {
+      padding-top: clamp(2.4rem, 4.8vw, 3.8rem);
+      padding-bottom: clamp(2rem, 3.8vw, 3rem);
+    }
+
+    .anchor-target {
+      scroll-margin-top: calc(var(--nav-h) + var(--subnav-h) + 16px);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.7rem;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+    }
+    .in-view .eyebrow::before { transform: scaleX(1); }
+
+    .page-title {
+      margin: 0 0 0.85rem;
+      font-family: var(--display);
+      font-size: clamp(2.35rem, 5vw, 3.9rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.028em;
+      color: var(--text);
+    }
+    .page-title .accent-word,
+    .section-title .accent-word {
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      font-size: clamp(0.96rem, 1.25vw, 1.06rem);
+      line-height: 1.74;
+      color: var(--text-muted);
+      max-width: 64ch;
+    }
+
+    .section-head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: clamp(1.35rem, 2.6vw, 2rem);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.022em;
+      color: var(--text);
+    }
+
+    .section-desc {
+      margin: 0.45rem 0 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       8. WORD-BY-WORD MASKED REVEAL & STAGGERED ENTRANCE CHOREOGRAPHY
+       ========================================================================= */
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+    .word-inner {
+      display: inline-block;
+      transform: translateY(108%);
+      opacity: 0;
+      transition:
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--wd, 0ms),
+        opacity 0.52s ease var(--wd, 0ms);
+      will-change: transform, opacity;
+    }
+    .in-view .word-inner {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .anim-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+      will-change: transform, opacity;
+    }
+    .in-view .anim-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       9. WATCHLIST STRIP, INPUTS & CONTROLS
+       ========================================================================= */
+    .watchlist-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .watchlist-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent2);
+    }
+
+    .watchlist-chips {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .wl-chip {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--well-shadow);
+      overflow: hidden;
+    }
+
+    .wl-chip button {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 0.36rem 0.7rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .wl-chip button:hover {
+      background: var(--bg-well-hover);
+    }
+
+    .wl-chip .wl-del {
+      border-left: 1px solid var(--border-subtle);
+      color: var(--text-dim);
+      padding: 0.36rem 0.52rem;
+    }
+
+    .watchlist-form {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .ui-input,
+    .ui-select,
+    .ui-textarea {
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      box-shadow: var(--well-shadow);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 13px;
+      padding: 0.5rem 0.78rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ui-input:focus,
+    .ui-select:focus,
+    .ui-textarea:focus {
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+
+    .ui-input::placeholder,
+    .ui-textarea::placeholder {
+      color: var(--text-dim);
+      opacity: 0.82;
+    }
+
+    .ui-select {
+      cursor: pointer;
+      appearance: auto;
+    }
+
+    .ui-input-mono {
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+
+    /* Category Grid Layout */
+    .disc-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .disc-tab {
+      padding: 0.38rem 0.78rem;
+      font-size: 9.5px;
+    }
+
+    .cat-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .cat-group-title {
+      margin: 0 0 0.65rem;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent2);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 960px) {
+      .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .cat-footer-row {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .custom-cat-form {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+      min-width: 240px;
+      max-width: 440px;
+    }
+
+    .custom-cat-form .ui-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .text-link-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      border-bottom: 1px solid transparent;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .text-link-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    /* Keyword Well */
+    .keyword-well {
+      min-height: 50px;
+      padding: 0.42rem 0.6rem;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--well-shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: text;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .keyword-well:focus-within {
+      border-color: var(--border-hover);
+      box-shadow: var(--well-shadow-hover);
+    }
+
+    .kw-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.24rem 0.58rem;
+      border-radius: 4px;
+      background: var(--bg-well-active);
+      border: 1px solid var(--border-hover);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text);
+    }
+
+    .kw-chip button {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .kw-chip button:hover { color: var(--text); }
+
+    .keyword-input-bare {
+      flex: 1;
+      min-width: 190px;
+      border: none;
+      background: transparent;
+      outline: none;
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 14px;
+      padding: 0.25rem 0.2rem;
+    }
+    .keyword-input-bare::placeholder {
+      color: var(--text-dim);
+      opacity: 0.82;
+    }
+
+    /* Controls Grid */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1.15fr 0.78fr;
+      gap: 1rem;
+      align-items: end;
+      margin-top: 1.15rem;
+    }
+
+    @media (max-width: 900px) {
+      .controls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .controls-grid { grid-template-columns: 1fr; }
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .pill-row .ui-btn {
+      padding: 0.46rem 0.8rem;
+      font-size: 9.5px;
+    }
+
+    .scan-cta-row {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .status-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dot-active);
+      box-shadow: 0 0 0 3px var(--dot-glow);
+      flex-shrink: 0;
+    }
+
+    .scan-btn-main {
+      padding: 0.65rem 1.35rem;
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+    }
+
+    /* =========================================================================
+       10. TELEMETRY BAR & BIBLIOGRAPHY-STYLE DAILY FEED
+       ========================================================================= */
+    .telemetry-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1.25rem;
+    }
+
+    .telemetry-metrics {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem 1.4rem;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .telemetry-metrics strong {
+      color: var(--text);
+      font-weight: 500;
+      margin-left: 0.35rem;
+    }
+
+    .telemetry-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .query-inspector {
+      margin-bottom: 1.4rem;
+    }
+
+    .query-url-box {
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      word-break: break-all;
+      padding: 0.75rem 0.9rem;
+      border-radius: 5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--well-shadow);
+    }
+
+    .proxy-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    .proxy-row .ui-input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    /* Journal Bibliography Paper Feed */
+    .bib-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .bib-entry {
+      display: grid;
+      grid-template-columns: 116px minmax(0, 1fr) auto;
+      gap: 1.25rem;
+      align-items: start;
+      padding: 1.55rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      opacity: 0;
+      transform: translateY(12px);
+      animation: paperFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes paperFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .bib-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      padding-top: 3px;
+    }
+
+    .bib-id {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .bib-date {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    .bib-ti {
+      margin: 0 0 0.42rem;
+      font-family: var(--display);
+      font-size: clamp(1.14rem, 1.8vw, 1.32rem);
+      font-weight: 500;
+      letter-spacing: -0.016em;
+      line-height: 1.32;
+      color: var(--text);
+    }
+
+    .bib-ti a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .bib-ti a:hover {
+      color: var(--accent);
+    }
+
+    .bib-au {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      line-height: 1.55;
+    }
+
+    .bib-ve {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent2);
+      line-height: 1.55;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.65rem;
+    }
+
+    .bib-hit-badge {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.14rem 0.45rem;
+      border-radius: 3px;
+      background: var(--bg-well-active);
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+    }
+
+    .bib-actions-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+      margin-top: 0.85rem;
+    }
+
+    .bib-action-btn {
+      padding: 0.32rem 0.74rem;
+      font-size: 9.5px;
+    }
+
+    .bib-tag {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    .bib-tag::before {
+      content: '/';
+      margin-right: 0.38rem;
+      color: var(--border-hover);
+    }
+
+    .bib-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.45rem;
+    }
+
+    /* Smooth CSS grid accordion for abstracts */
+    .expand-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition:
+        grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.3s ease,
+        margin-top 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .expand-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.95rem;
+    }
+    .expand-drawer-inner {
+      overflow: hidden;
+    }
+
+    .abs-note {
+      padding: 0.25rem 0 0.25rem 1.1rem;
+      border-left: 1.5px solid var(--accent-vivid);
+      font-size: 0.92rem;
+      line-height: 1.76;
+      color: var(--text-muted);
+      max-width: 72ch;
+    }
+
+    mark.kw-hit {
+      background: var(--highlight-bg);
+      color: var(--highlight-ink);
+      padding: 0.04em 0.22em;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 760px) {
+      .bib-entry {
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+        padding: 1.35rem 0;
+      }
+      .bib-left-col {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .bib-side {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    /* Loading Skeleton & Empty States */
+    .state-panel {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-radius: 6px;
+      background: var(--bg-tray);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--tray-shadow);
+    }
+
+    .state-panel h3 {
+      margin: 0 0 0.5rem;
+      font-family: var(--display);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .state-panel p {
+      margin: 0 auto 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 56ch;
+    }
+
+    .skeleton-line {
+      height: 12px;
+      border-radius: 3px;
+      background: var(--bg-well);
+      animation: skelPulse 1.35s ease-in-out infinite;
+    }
+
+    @keyframes skelPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spin-icon {
+      animation: spin 0.75s linear infinite;
+    }
+
+    /* =========================================================================
+       11. OPEN EDITORIAL FOOTER
+       ========================================================================= */
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      padding: 2rem 0 3.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      padding: 0.38rem 0.78rem;
+      font-size: 9.5px;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    .footer-copy a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(var(--accent-rgb), 0.38);
+    }
+    .footer-copy a:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    /* =========================================================================
+       12. MODALS (SAVED PAPERS & KEYBOARD SHORTCUTS) + TOASTS
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(12, 15, 14, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 84vh;
+      border-radius: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--panel-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-panel.modal-sm {
+      max-width: 440px;
+    }
+
+    .modal-head {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .modal-sub {
+      margin: 0.18rem 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .modal-body {
+      padding: 1.15rem 1.25rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .shortcut-row:last-child { border-bottom: none; }
+
+    kbd.keycap {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--well-shadow);
+      color: var(--text);
+    }
+
+    #toast-container {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.62rem 0.95rem;
+      border-radius: 5px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hover);
+      box-shadow: var(--panel-shadow);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       13. REDUCED MOTION OVERRIDE
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      ::view-transition-old(root),
+      ::view-transition-new(root),
+      #physics-transition-veil,
+      #page-stage,
+      .editorial-section::before,
+      .eyebrow::before,
+      .word-inner,
+      .anim-item,
+      .expand-drawer,
+      .bib-entry {
+        animation: none !important;
+        transition: none !important;
+      }
+      .editorial-section::before,
+      .eyebrow::before { transform: scaleX(1) !important; }
+      .word-inner,
+      .anim-item,
+      .bib-entry {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Procedural Film Grain Backdrop (Dark & Light) -->
+  <canvas id="texture-backdrop" aria-hidden="true"></canvas>
+  <div class="atmosphere-vignette" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Minimalist Loading & Route Transition Veil (No Personal Branding) -->
+  <div id="physics-transition-veil" class="visible" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-name" id="loader-sub">arXiv Daily</div>
+      <div class="loader-track" aria-hidden="true">
+        <div class="loader-bar" id="loader-bar"></div>
+      </div>
+      <div class="loader-meta">
+        <span class="loader-label" id="loader-label">INITIALIZING INDEX</span>
+        <span id="loader-pct">00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Page Stage -->
+  <div id="page-stage" class="stage-hidden">
+    <!-- MINIMAL GLASSY TOP HEADER -->
+    <header class="site-nav" id="top">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <a href="#top" class="nav-logo">arXiv<span>.</span>Daily</a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <div class="nav-back-group" aria-label="Return navigation">
+            <a href="/research/" class="ui-btn nav-back-btn mag-target" data-mag="3.5" data-transition-label="RESEARCH">
+              <span aria-hidden="true">&larr;</span>
+              <span class="back-word">Research</span>
+            </a>
+            <a href="/home/" class="ui-btn nav-back-btn mag-target" data-mag="3.5" data-transition-label="HOME">
+              <span aria-hidden="true">&larr;</span>
+              <span class="back-word">Home</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <button id="open-shortcuts-btn" type="button" class="ui-pill nav-theme-btn mag-target hide-xs" data-mag="3.5" title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">
+            <span>?</span>
+            <span>KEYS</span>
+          </button>
+
+          <button id="open-saved-btn" type="button" class="ui-pill nav-theme-btn mag-target" data-mag="4" aria-label="Open Saved Papers">
+            <span class="hide-xs">SAVED</span>
+            <span id="saved-count-badge" class="badge-count">0</span>
+          </button>
+
+          <button id="theme-btn" type="button" class="ui-pill nav-theme-btn mag-target" data-mag="4.5" aria-label="Switch Light or Dark Theme" title="Toggle Theme (T)">
+            <span class="theme-swatch" aria-hidden="true"></span>
+            <span id="theme-label">DARK</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- STICKY SECTION ANCHOR SUB-NAV -->
+    <nav class="sub-nav" id="sectionNav" aria-label="Scanner Sections">
+      <div class="sub-nav-inner">
+        <div class="sub-nav-links">
+          <a href="#categories" class="ui-btn is-active mag-target" data-mag="3.5" data-target="categories">01 Categories</a>
+          <a href="#controls" class="ui-btn mag-target" data-mag="3.5" data-target="controls">02 Keywords &amp; Window</a>
+          <a href="#feed" class="ui-btn mag-target" data-mag="3.5" data-target="feed">03 Daily Feed</a>
+        </div>
+        <span id="hero-utc-date" class="sub-nav-date"></span>
+      </div>
+    </nav>
+
+    <main class="page-shell">
+      <!-- PAGE HEADER -->
+      <header id="page-hero" class="editorial-section hero-section anim-section">
+        <div class="eyebrow anim-item" style="--d: 40ms;">Live Atom API &middot; Daily Preprint Index</div>
+        <h1 class="page-title word-reveal" data-word-delay="85" data-word-step="70">arXiv <span class="accent-word">Daily Scanner</span></h1>
+        <p class="page-subtitle anim-item" style="--d: 250ms;">
+          Select one or multiple arXiv categories, filter titles, abstracts, and authors in real time with LaTeX math rendering, and curate persistent daily watchlists.
+        </p>
+
+        <!-- Daily Watchlists Strip -->
+        <div class="watchlist-bar anim-item" style="--d: 310ms;">
+          <div class="watchlist-left">
+            <span class="field-label">Watchlists</span>
+            <div id="watchlist-chips" class="watchlist-chips"></div>
+          </div>
+          <div class="watchlist-form">
+            <input id="watchlist-name-input" type="text" class="ui-input" placeholder="Save preset as..." style="width: 170px;" />
+            <button id="save-watchlist-btn" type="button" class="ui-btn mag-target" data-mag="3.5" style="padding: 0.46rem 0.82rem;">+ Save</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION 01: SELECTABLE MAGNETIC CATEGORY BOXES -->
+      <section id="categories" class="editorial-section anchor-target anim-section">
+        <div class="section-head-row">
+          <div>
+            <div class="eyebrow anim-item" style="--d: 40ms;">Scanner / 01</div>
+            <h2 class="section-title word-reveal" data-word-delay="80" data-word-step="60">Select <span class="accent-word">Categories</span></h2>
+            <p class="section-desc anim-item" style="--d: 140ms;">
+              Choose one or multiple archives. Active selections are highlighted and saved locally (<span id="selected-cat-count" style="font-family: var(--mono); color: var(--accent);">2 selected</span>).
+            </p>
+          </div>
+
+          <div class="disc-tabs anim-item" style="--d: 170ms;" role="group" aria-label="Filter category discipline">
+            <button type="button" data-disc="all" class="ui-btn disc-tab is-active mag-target" data-mag="3">All</button>
+            <button type="button" data-disc="cond-mat" class="ui-btn disc-tab mag-target" data-mag="3">Condensed Matter</button>
+            <button type="button" data-disc="physics" class="ui-btn disc-tab mag-target" data-mag="3">Physics &amp; Quantum</button>
+            <button type="button" data-disc="cs-math" class="ui-btn disc-tab mag-target" data-mag="3">CS, AI &amp; Math</button>
+          </div>
+        </div>
+
+        <div class="indented-tray anim-item" style="--d: 200ms;">
+          <div id="category-groups-container" class="cat-groups">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="cat-footer-row">
+            <form id="custom-cat-form" class="custom-cat-form">
+              <input id="custom-cat-input" type="text" class="ui-input ui-input-mono" placeholder="Add custom code (e.g., nlin.CD, physics.app-ph)" />
+              <button type="submit" class="ui-btn mag-target" data-mag="3.5" style="padding: 0.5rem 0.85rem;">+ Add</button>
+            </form>
+            <button id="clear-cats-btn" type="button" class="text-link-btn">Clear all selections</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: KEYWORDS, SCOPE & DAILY WINDOW -->
+      <section id="controls" class="editorial-section anchor-target anim-section">
+        <div class="eyebrow anim-item" style="--d: 40ms;">Scanner / 02</div>
+        <h2 class="section-title word-reveal" data-word-delay="80" data-word-step="60">Keywords, Scope &amp; <span class="accent-word">Daily Window</span></h2>
+        <p class="section-desc anim-item" style="--d: 140ms; margin-bottom: 1.5rem;">
+          Match keywords or author names instantaneously across scanned titles, abstracts, and author lists. Leave blank to display every preprint on the selected day.
+        </p>
+
+        <div class="indented-tray anim-item" style="--d: 190ms;">
+          <!-- Keyword Input Well -->
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.45rem;">
+            <label for="keyword-input" class="field-label">Keywords, Phrases or Authors <span class="hide-xs" style="opacity: 0.72;">(Press / to focus)</span></label>
+            <button id="clear-keywords-btn" type="button" class="text-link-btn hidden">Clear keywords</button>
+          </div>
+          <div id="keyword-well" class="keyword-well">
+            <div id="keyword-chips-container" style="display: contents;"></div>
+            <input
+              id="keyword-input"
+              type="text"
+              class="keyword-input-bare"
+              placeholder="Type keyword or author and press Enter or comma (e.g., Majorana, altermagnet, Kitaev)..."
+            />
+          </div>
+
+          <!-- Filter Controls Grid -->
+          <div class="controls-grid">
+            <div class="control-group">
+              <span class="field-label">Scan In</span>
+              <div class="pill-row">
+                <button type="button" data-scope="title" class="ui-btn scope-btn is-active mag-target" data-mag="3">Titles</button>
+                <button type="button" data-scope="abstract" class="ui-btn scope-btn is-active mag-target" data-mag="3">Abstracts</button>
+                <button type="button" data-scope="authors" class="ui-btn scope-btn is-active mag-target" data-mag="3">Authors</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="field-label">Match Logic</span>
+              <div class="pill-row">
+                <button type="button" data-logic="OR" class="ui-btn logic-btn is-active mag-target" data-mag="3" style="flex: 1;">Any (OR)</button>
+                <button type="button" data-logic="AND" class="ui-btn logic-btn mag-target" data-mag="3" style="flex: 1;">All (AND)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="date-window-select" class="field-label">Daily Window</label>
+              <select id="date-window-select" class="ui-select">
+                <option value="latest_day">Latest arXiv Day (Auto)</option>
+                <option value="today_utc">Today (UTC)</option>
+                <option value="48h">Last 48 Hours</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="specific">Specific Date...</option>
+                <option value="all">All Scanned Batch</option>
+              </select>
+              <input id="specific-date-input" type="date" class="ui-input ui-input-mono hidden" />
+            </div>
+
+            <div class="control-group">
+              <label for="scan-depth-select" class="field-label">Depth</label>
+              <select id="scan-depth-select" class="ui-select ui-input-mono">
+                <option value="25">25 papers</option>
+                <option value="50" selected>50 papers</option>
+                <option value="100">100 papers</option>
+                <option value="200">200 papers</option>
+                <option value="300">300 papers</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Status & Scan CTA -->
+          <div class="scan-cta-row">
+            <div class="status-line">
+              <span class="status-pulse-dot" aria-hidden="true"></span>
+              <span id="status-summary-text">Ready to query arXiv Atom feed.</span>
+            </div>
+
+            <button id="scan-arxiv-btn" type="button" class="ui-btn is-primary scan-btn-main mag-target" data-mag="4.5">
+              <svg id="scan-icon-idle" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+              <svg id="scan-icon-spin" class="hidden spin-icon" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" d="M12 3a9 9 0 109 9" />
+              </svg>
+              <span id="scan-btn-label">Scan arXiv</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: DAILY PREPRINT FEED -->
+      <section id="feed" class="editorial-section anchor-target anim-section">
+        <div class="eyebrow anim-item" style="--d: 40ms;">Scanner / 03</div>
+        <h2 class="section-title word-reveal" data-word-delay="80" data-word-step="60" style="margin-bottom: 1.35rem;">Daily <span class="accent-word">Preprint Feed</span></h2>
+
+        <!-- Telemetry Strip -->
+        <div class="telemetry-bar anim-item" style="--d: 140ms;">
+          <div class="telemetry-metrics">
+            <span>Fetched<strong id="tel-fetched">&mdash;</strong></span>
+            <span>Latest Day<strong id="tel-latest-date">&mdash;</strong></span>
+            <span>Matched<strong id="tel-matched">&mdash;</strong></span>
+            <span>Route<strong id="tel-route">&mdash;</strong></span>
+          </div>
+          <div class="telemetry-actions">
+            <button id="toggle-abstracts-btn" type="button" class="ui-btn mag-target" data-mag="3" style="padding: 0.36rem 0.78rem; font-size: 9.5px;">Collapse Abstracts</button>
+            <button id="toggle-query-btn" type="button" class="text-link-btn">Inspect API Query</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Query & Custom Proxy Inspector -->
+        <div id="query-inspector" class="query-inspector indented-tray hidden">
+          <div id="tel-query-string" class="query-url-box">No query executed yet.</div>
+          <div class="proxy-row">
+            <label for="custom-proxy-input" class="field-label">Custom Proxy Prefix (optional)</label>
+            <input id="custom-proxy-input" type="url" class="ui-input ui-input-mono" placeholder="e.g., https://my-worker.workers.dev/?url=" />
+            <button id="save-proxy-btn" type="button" class="ui-btn mag-target" data-mag="3" style="padding: 0.45rem 0.82rem;">Save</button>
+          </div>
+        </div>
+
+        <!-- Results Feed -->
+        <div id="results-container" class="anim-item" style="--d: 190ms;">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- OPEN EDITORIAL FOOTER -->
+      <footer class="site-footer anim-section">
+        <a href="#top" class="nav-logo anim-item" style="--d: 40ms;">arXiv<span>.</span>Daily</a>
+        <ul class="footer-links anim-item" style="--d: 110ms;">
+          <li><a href="/research/" class="ui-btn is-active mag-target" data-mag="3" data-transition-label="RESEARCH">&larr; Research</a></li>
+          <li><a href="/home/" class="ui-btn mag-target" data-mag="3" data-transition-label="HOME">&larr; Home</a></li>
+          <li><button type="button" id="footer-saved-btn" class="ui-btn mag-target" data-mag="3">Saved Papers</button></li>
+          <li><button type="button" id="footer-shortcuts-btn" class="ui-btn mag-target" data-mag="3">Shortcuts (?)</button></li>
+        </ul>
+        <span class="footer-copy anim-item" style="--d: 180ms;">
+          Open Access via <a href="https://arxiv.org" target="_blank" rel="noopener noreferrer">arXiv.org</a> Atom API
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- SAVED PAPERS MODAL -->
+  <div id="saved-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="saved-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3 id="saved-modal-title" class="modal-title">Saved Papers</h3>
+          <p class="modal-sub">Bookmarked preprints stored locally in your browser.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.45rem;">
+          <button id="export-bib-btn" type="button" class="ui-btn mag-target" data-mag="3" style="padding: 0.36rem 0.72rem;">Export .bib</button>
+          <button id="export-md-btn" type="button" class="ui-btn mag-target" data-mag="3" style="padding: 0.36rem 0.72rem;">Export .md</button>
+          <button id="close-saved-modal-btn" type="button" class="ui-btn ui-icon-btn mag-target" data-mag="3" aria-label="Close saved papers">&times;</button>
+        </div>
+      </div>
+      <div id="saved-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- KEYBOARD SHORTCUTS MODAL -->
+  <div id="shortcuts-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-title">
+    <div class="modal-panel modal-sm">
+      <div class="modal-head">
+        <h3 id="shortcuts-modal-title" class="modal-title" style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;">Keyboard Shortcuts</h3>
+        <button id="close-shortcuts-btn" type="button" class="ui-btn mag-target" data-mag="3" style="padding: 0.28rem 0.62rem;">ESC</button>
+      </div>
+      <div class="modal-body" style="gap: 0.2rem;">
+        <div class="shortcut-row">
+          <span>Focus keyword search</span>
+          <span><kbd class="keycap">/</kbd> or <kbd class="keycap">&#8984;K</kbd></span>
+        </div>
+        <div class="shortcut-row">
+          <span>Toggle light / dark theme</span>
+          <kbd class="keycap">T</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span>Rescan arXiv feed</span>
+          <kbd class="keycap">R</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span>Open saved papers</span>
+          <kbd class="keycap">S</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span>Show or hide shortcuts</span>
+          <kbd class="keycap">?</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span>Close overlay or panel</span>
+          <kbd class="keycap">Esc</kbd>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       FILM GRAIN BACKDROP, MAGNETIC PHYSICS, REVEALS, TRANSITIONS & ARXIV ENGINE
+       ========================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* -----------------------------------------------------------------------
+         1. THEME INITIALIZATION (SHARED 'theme' KEY, DEFAULTS TO LIGHT)
+         ----------------------------------------------------------------------- */
+      let currentThemeKey = 'light';
+      try {
+        currentThemeKey = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+      } catch {}
+      document.documentElement.setAttribute('data-theme', currentThemeKey);
+      document.body.classList.toggle('light', currentThemeKey === 'light');
+
+      /* -----------------------------------------------------------------------
+         2. PROCEDURAL FILM GRAIN BACKDROP (DARK: OBSIDIAN, LIGHT: MOON HAZE)
+         ----------------------------------------------------------------------- */
+      const textureCanvas = document.getElementById('texture-backdrop');
+      const grainTileCache = {};
+
+      function hash2D(ix, iy) {
+        const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
+        return n - Math.floor(n);
+      }
+
+      function buildFilmGrainTile(themeKey) {
+        const size = 256;
+        const tile = document.createElement('canvas');
+        tile.width = size;
+        tile.height = size;
+        const tctx = tile.getContext('2d');
+        const img = tctx.createImageData(size, size);
+        const data = img.data;
+        const isLight = themeKey === 'light';
+
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const idx = (y * size + x) * 4;
+            const g = (hash2D(x * 1.17 + 13.4, y * 1.63 + 27.9) + hash2D(x * 2.41 + 71.2, y * 1.29 + 5.7)) * 0.5;
+            const delta = (g - 0.5) * 2;
+            if (delta >= 0) {
+              data[idx] = isLight ? 248 : 216;
+              data[idx + 1] = isLight ? 242 : 208;
+              data[idx + 2] = isLight ? 234 : 191;
+              data[idx + 3] = Math.round(delta * (isLight ? 22 : 24));
+            } else {
+              data[idx] = isLight ? 35 : 23;
+              data[idx + 1] = isLight ? 38 : 27;
+              data[idx + 2] = isLight ? 54 : 26;
+              data[idx + 3] = Math.round(-delta * (isLight ? 24 : 30));
+            }
+          }
+        }
+        tctx.putImageData(img, 0, 0);
+        return tile;
+      }
+
+      function renderBackdropTexture(themeKey) {
+        const ctx = textureCanvas.getContext('2d');
+        if (!ctx) return;
+
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        textureCanvas.width = Math.floor(w * ratio);
+        textureCanvas.height = Math.floor(h * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        if (!grainTileCache[themeKey]) {
+          grainTileCache[themeKey] = buildFilmGrainTile(themeKey);
+        }
+
+        if (themeKey === 'dark') {
+          const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
+          baseGrad.addColorStop(0.0,  '#202725');
+          baseGrad.addColorStop(0.28, '#29332F');
+          baseGrad.addColorStop(0.56, '#1E2422');
+          baseGrad.addColorStop(0.82, '#1A1F1E');
+          baseGrad.addColorStop(1.0,  '#171B1A');
+          ctx.fillStyle = baseGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const ambientSheen = ctx.createRadialGradient(
+            w * 0.68, h * 0.46, 10,
+            w * 0.62, h * 0.48, Math.max(w, h) * 0.72
+          );
+          ambientSheen.addColorStop(0.0,  'rgba(155, 185, 169, 0.14)');
+          ambientSheen.addColorStop(0.36, 'rgba(83, 103, 94, 0.1)');
+          ambientSheen.addColorStop(0.68, 'rgba(119, 107, 84, 0.06)');
+          ambientSheen.addColorStop(1.0,  'rgba(23, 27, 26, 0)');
+          ctx.fillStyle = ambientSheen;
+          ctx.fillRect(0, 0, w, h);
+        } else {
+          const baseGrad = ctx.createLinearGradient(0, 0, w * 0.18, h);
+          baseGrad.addColorStop(0.0,  '#b5b2b0');
+          baseGrad.addColorStop(0.24, '#cfc6ba');
+          baseGrad.addColorStop(0.50, '#e2d6c7');
+          baseGrad.addColorStop(0.78, '#b4b1b3');
+          baseGrad.addColorStop(1.0,  '#747683');
+          ctx.fillStyle = baseGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const moonGlow = ctx.createRadialGradient(
+            w * 0.62, h * 0.46, 16,
+            w * 0.56, h * 0.48, Math.max(w, h) * 0.76
+          );
+          moonGlow.addColorStop(0.0,  'rgba(247, 240, 232, 0.58)');
+          moonGlow.addColorStop(0.42, 'rgba(226, 214, 199, 0.28)');
+          moonGlow.addColorStop(1.0,  'rgba(58, 64, 78, 0.12)');
+          ctx.fillStyle = moonGlow;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        const pat = ctx.createPattern(grainTileCache[themeKey], 'repeat');
+        if (pat) {
+          ctx.save();
+          ctx.fillStyle = pat;
+          ctx.fillRect(0, 0, w, h);
+          ctx.restore();
+        }
+      }
+
+      renderBackdropTexture(currentThemeKey);
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => renderBackdropTexture(currentThemeKey), 90);
+      });
+
+      /* -----------------------------------------------------------------------
+         3. RADIAL IRIS THEME SWITCHER (LIGHT <-> DARK)
+         ----------------------------------------------------------------------- */
+      const themeBtn = document.getElementById('theme-btn');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(key) {
+        currentThemeKey = key === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', currentThemeKey);
+        document.body.classList.toggle('light', currentThemeKey === 'light');
+        try { localStorage.setItem('theme', currentThemeKey); } catch {}
+        themeLabel.textContent = currentThemeKey === 'dark' ? 'LIGHT' : 'DARK';
+        renderBackdropTexture(currentThemeKey);
+      }
+
+      function toggleThemeAnimated(event) {
+        const nextKey = currentThemeKey === 'dark' ? 'light' : 'dark';
+        const x = event && typeof event.clientX === 'number' && event.clientX > 0 ? event.clientX : window.innerWidth - 60;
+        const y = event && typeof event.clientY === 'number' && event.clientY > 0 ? event.clientY : 32;
+        document.documentElement.style.setProperty('--sg-tx', `${x}px`);
+        document.documentElement.style.setProperty('--sg-ty', `${y}px`);
+
+        if (document.startViewTransition && !prefersReducedMotion()) {
+          document.startViewTransition(() => applyTheme(nextKey));
+        } else {
+          applyTheme(nextKey);
+        }
+      }
+
+      themeLabel.textContent = currentThemeKey === 'dark' ? 'LIGHT' : 'DARK';
+      themeBtn.addEventListener('click', toggleThemeAnimated);
+
+      window.addEventListener('site-theme-changed', (e) => {
+        const nextKey = e.detail && e.detail.theme === 'dark' ? 'dark' : 'light';
+        if (nextKey !== currentThemeKey) applyTheme(nextKey);
+      });
+
+      /* -----------------------------------------------------------------------
+         4. WORD-BY-WORD MASKED REVEAL & ENTRANCE CHOREOGRAPHY
+         ----------------------------------------------------------------------- */
+      function prepareWordReveals() {
+        document.querySelectorAll('.word-reveal').forEach((el) => {
+          const baseDelay = parseInt(el.dataset.wordDelay || '60', 10);
+          const stepDelay = parseInt(el.dataset.wordStep || '55', 10);
+          let wordIndex = 0;
+
+          function wrapNode(node) {
+            if (node.nodeType === Node.TEXT_NODE) {
+              const frag = document.createDocumentFragment();
+              node.textContent.split(/(\s+)/).forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  frag.appendChild(document.createTextNode(part));
+                } else {
+                  const mask = document.createElement('span');
+                  mask.className = 'word-mask';
+                  const inner = document.createElement('span');
+                  inner.className = 'word-inner';
+                  inner.style.setProperty('--wd', `${baseDelay + wordIndex * stepDelay}ms`);
+                  inner.textContent = part;
+                  mask.appendChild(inner);
+                  frag.appendChild(mask);
+                  wordIndex++;
+                }
+              });
+              return frag;
+            }
+            if (node.nodeType === Node.ELEMENT_NODE) {
+              const clone = node.cloneNode(false);
+              Array.from(node.childNodes).forEach((child) => clone.appendChild(wrapNode(child)));
+              return clone;
+            }
+            return node.cloneNode(true);
+          }
+
+          const wrapped = Array.from(el.childNodes).map((c) => wrapNode(c));
+          el.textContent = '';
+          wrapped.forEach((c) => el.appendChild(c));
+        });
+      }
+
+      prepareWordReveals();
+
+      function triggerEntranceAnimations() {
+        const sections = document.querySelectorAll('.anim-section');
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+          sections.forEach((s) => s.classList.add('in-view'));
+          return;
+        }
+
+        const hero = document.getElementById('page-hero');
+        if (hero) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => hero.classList.add('in-view'));
+          });
+        }
+
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -32px 0px' });
+
+        sections.forEach((s) => {
+          if (s.id !== 'page-hero') io.observe(s);
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         5. MINIMALIST ENTRY LOADER & OUTBOUND ROUTE TRANSITION VEIL
+         ----------------------------------------------------------------------- */
+      const pageStage = document.getElementById('page-stage');
+      const transitionVeil = document.getElementById('physics-transition-veil');
+      const loaderBar = document.getElementById('loader-bar');
+      const loaderLabel = document.getElementById('loader-label');
+      const loaderSub = document.getElementById('loader-sub');
+      const loaderPct = document.getElementById('loader-pct');
+
+      let loaderRafId = null;
+      let loaderRunning = false;
+      let isNavigatingOut = false;
+      let navTimer = null;
+
+      function startLoaderProgress(durationMs, onComplete) {
+        const startTime = performance.now();
+        const dur = Math.max(1, durationMs || 620);
+        if (loaderBar) loaderBar.style.width = '0%';
+        if (loaderPct) loaderPct.textContent = '00%';
+        stopLoaderProgress();
+        loaderRunning = true;
+
+        function tick(now) {
+          if (!loaderRunning) return;
+          const rawP = Math.max(0, Math.min(1, (now - startTime) / dur));
+          const easedP = 1 - Math.pow(1 - rawP, 2.8);
+          if (loaderBar) loaderBar.style.width = `${(easedP * 100).toFixed(1)}%`;
+          if (loaderPct) loaderPct.textContent = `${String(Math.round(easedP * 100)).padStart(2, '0')}%`;
+
+          if (rawP < 1) {
+            loaderRafId = requestAnimationFrame(tick);
+          } else {
+            loaderRunning = false;
+            loaderRafId = null;
+            if (typeof onComplete === 'function') onComplete();
+          }
+        }
+
+        loaderRafId = requestAnimationFrame(tick);
+      }
+
+      function stopLoaderProgress() {
+        loaderRunning = false;
+        if (loaderRafId) {
+          cancelAnimationFrame(loaderRafId);
+          loaderRafId = null;
+        }
+      }
+
+      function runInitialMinimalLoader() {
+        if (prefersReducedMotion()) {
+          transitionVeil.classList.remove('visible');
+          pageStage.classList.remove('stage-hidden');
+          triggerEntranceAnimations();
+          return;
+        }
+
+        loaderSub.textContent = 'arXiv Daily';
+        loaderLabel.textContent = 'LOADING INDEX';
+        startLoaderProgress(660, () => {
+          setTimeout(() => {
+            transitionVeil.classList.remove('visible');
+            pageStage.classList.remove('stage-hidden');
+            triggerEntranceAnimations();
+          }, 90);
+        });
+      }
+
+      function inferRouteLabel(urlStr, explicitLabel) {
+        if (explicitLabel) return explicitLabel.toUpperCase();
+        try {
+          const parsed = new URL(urlStr, window.location.origin);
+          const clean = parsed.pathname.replace(/^\/+|\/+$/g, '');
+          if (!clean) return 'HOME';
+          const firstSeg = clean.split('/')[0].toLowerCase();
+          return firstSeg.replace(/[-_]/g, ' ').toUpperCase();
+        } catch {
+          return 'LOADING';
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (link.target && link.target !== '_self') return;
+        if (link.hasAttribute('download')) return;
+
+        const rawHref = link.getAttribute('href') || '';
+        if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+          return;
+        }
+
+        e.preventDefault();
+        if (isNavigatingOut) return;
+        isNavigatingOut = true;
+
+        const dwell = prefersReducedMotion() ? 180 : 580;
+        const customLabel = link.getAttribute('data-transition-label') || '';
+        const routeLabel = inferRouteLabel(link.href, customLabel);
+
+        loaderSub.textContent = routeLabel === 'RESEARCH' ? 'Research' : routeLabel === 'HOME' ? 'Home' : 'arXiv Daily';
+        loaderLabel.textContent = `RETURNING TO ${routeLabel}`;
+
+        pageStage.classList.add('stage-hidden');
+        transitionVeil.classList.add('visible');
+        startLoaderProgress(dwell);
+
+        navTimer = setTimeout(() => {
+          window.location.href = link.href;
+        }, dwell);
+      });
+
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) {
+          isNavigatingOut = false;
+          if (navTimer) { clearTimeout(navTimer); navTimer = null; }
+          transitionVeil.classList.remove('visible');
+          pageStage.classList.remove('stage-hidden');
+          stopLoaderProgress();
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         6. DAMPED MAGNETIC PHYSICS CONTROLLER (EXACT SITE FEEL)
+         ----------------------------------------------------------------------- */
+      const magneticStates = new Map();
+      const canMagnet = () =>
+        window.matchMedia &&
+        window.matchMedia('(pointer: fine)').matches &&
+        !prefersReducedMotion();
+
+      let activeMagnetEl = null;
+      let magRafId = null;
+      let magLastTime = 0;
+
+      function ensureMagLoop() {
+        if (magRafId) return;
+        magLastTime = performance.now();
+        magRafId = requestAnimationFrame(stepMagneticButtons);
+      }
+
+      function stepMagneticButtons(now) {
+        const dt = Math.min((now - magLastTime) / 1000, 0.05);
+        magLastTime = now;
+        const factor = 1 - Math.exp(-13 * dt);
+
+        magneticStates.forEach((st, el) => {
+          if (!el.isConnected) {
+            magneticStates.delete(el);
+            return;
+          }
+          st.cx += (st.tx - st.cx) * factor;
+          st.cy += (st.ty - st.cy) * factor;
+          if (Math.abs(st.cx) < 0.04 && Math.abs(st.cy) < 0.04 && st.tx === 0 && st.ty === 0) {
+            el.style.setProperty('--mag-x', '0px');
+            el.style.setProperty('--mag-y', '0px');
+            magneticStates.delete(el);
+          } else {
+            el.style.setProperty('--mag-x', `${st.cx.toFixed(2)}px`);
+            el.style.setProperty('--mag-y', `${st.cy.toFixed(2)}px`);
+          }
+        });
+
+        if (magneticStates.size > 0) {
+          magRafId = requestAnimationFrame(stepMagneticButtons);
+        } else {
+          magRafId = null;
+        }
+      }
+
+      document.addEventListener('pointermove', (e) => {
+        if (!canMagnet()) return;
+        const target = e.target.closest('.mag-target');
+
+        if (activeMagnetEl && activeMagnetEl !== target) {
+          const prev = magneticStates.get(activeMagnetEl);
+          if (prev) { prev.tx = 0; prev.ty = 0; }
+          activeMagnetEl = null;
+        }
+
+        if (target) {
+          activeMagnetEl = target;
+          const rect = target.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const relX = (e.clientX - rect.left) / rect.width;
+            const relY = (e.clientY - rect.top) / rect.height;
+            const nx = Math.max(-1, Math.min(1, (relX - 0.5) * 2));
+            const ny = Math.max(-1, Math.min(1, (relY - 0.5) * 2));
+            const strength = parseFloat(target.dataset.mag || '3.8');
+
+            target.style.setProperty('--mx', `${(relX * 100).toFixed(1)}%`);
+            target.style.setProperty('--my', `${(relY * 100).toFixed(1)}%`);
+
+            let st = magneticStates.get(target);
+            if (!st) {
+              st = { cx: 0, cy: 0, tx: 0, ty: 0 };
+              magneticStates.set(target, st);
+            }
+            st.tx = nx * strength;
+            st.ty = ny * (strength * 0.78);
+            ensureMagLoop();
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', () => {
+        magneticStates.forEach((st) => { st.tx = 0; st.ty = 0; });
+        activeMagnetEl = null;
+        if (magneticStates.size > 0) ensureMagLoop();
+      });
+
+      /* -----------------------------------------------------------------------
+         7. SCROLL PROGRESS & SUB-NAV ACTIVE HIGHLIGHT
+         ----------------------------------------------------------------------- */
+      const scrollProgress = document.getElementById('scroll-progress');
+      let scrollTicking = false;
+
+      function updateScrollProgress() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        scrollProgress.style.width = `${pct.toFixed(2)}%`;
+        scrollTicking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollProgress);
+        }
+      }, { passive: true });
+      updateScrollProgress();
+
+      const subNavLinks = document.querySelectorAll('#sectionNav a[data-target]');
+      if ('IntersectionObserver' in window) {
+        const secObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              subNavLinks.forEach((l) => l.classList.toggle('is-active', l.dataset.target === entry.target.id));
+            }
+          });
+        }, { rootMargin: '-32% 0px -56% 0px' });
+        ['categories', 'controls', 'feed'].forEach((id) => {
+          const node = document.getElementById(id);
+          if (node) secObs.observe(node);
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         8. ARXIV DAILY STATE & CATALOG
+         ----------------------------------------------------------------------- */
+      const DEFAULT_CATEGORIES = [
+        { code: 'cond-mat.supr-con', name: 'Superconductivity', group: 'cond-mat' },
+        { code: 'cond-mat.str-el', name: 'Strongly Correlated Electrons', group: 'cond-mat' },
+        { code: 'cond-mat.mes-hall', name: 'Mesoscale & Nanoscale', group: 'cond-mat' },
+        { code: 'cond-mat.mtrl-sci', name: 'Materials Science', group: 'cond-mat' },
+        { code: 'cond-mat.stat-mech', name: 'Statistical Mechanics', group: 'cond-mat' },
+        { code: 'cond-mat.quant-gas', name: 'Quantum Gases', group: 'cond-mat' },
+        { code: 'cond-mat.dis-nn', name: 'Disordered Systems', group: 'cond-mat' },
+
+        { code: 'quant-ph', name: 'Quantum Physics', group: 'physics' },
+        { code: 'hep-th', name: 'High Energy Theory', group: 'physics' },
+        { code: 'hep-ph', name: 'High Energy Phenom.', group: 'physics' },
+        { code: 'gr-qc', name: 'General Relativity', group: 'physics' },
+        { code: 'astro-ph', name: 'Astrophysics', group: 'physics' },
+        { code: 'physics.optics', name: 'Optics', group: 'physics' },
+        { code: 'physics.comp-ph', name: 'Computational Physics', group: 'physics' },
+
+        { code: 'cs.AI', name: 'Artificial Intelligence', group: 'cs-math' },
+        { code: 'cs.LG', name: 'Machine Learning', group: 'cs-math' },
+        { code: 'cs.CL', name: 'Computation & Language', group: 'cs-math' },
+        { code: 'cs.CV', name: 'Computer Vision', group: 'cs-math' },
+        { code: 'math-ph', name: 'Mathematical Physics', group: 'cs-math' },
+        { code: 'math.CO', name: 'Combinatorics', group: 'cs-math' },
+        { code: 'stat.ML', name: 'Machine Learning Stats', group: 'cs-math' }
+      ];
+
+      const GROUP_LABELS = {
+        'cond-mat': 'Condensed Matter',
+        'physics': 'Physics & Quantum',
+        'cs-math': 'CS, AI & Math',
+        'custom': 'Custom Categories'
+      };
+
+      const STORAGE_KEYS = {
+        selectedCats: 'arxiv_daily_selected_cats',
+        customCats: 'arxiv_daily_custom_cats',
+        watchlists: 'arxiv_daily_watchlists',
+        savedPapers: 'arxiv_daily_saved_papers',
+        customProxy: 'arxiv_daily_custom_proxy'
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed !== null && parsed !== undefined ? parsed : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      const state = {
+        activeDiscipline: 'all',
+        customCategories: loadJSON(STORAGE_KEYS.customCats, []),
+        selectedCategories: new Set(loadJSON(STORAGE_KEYS.selectedCats, ['cond-mat.supr-con', 'quant-ph'])),
+        keywords: [],
+        liveInputText: '',
+        scopes: { title: true, abstract: true, authors: true },
+        matchLogic: 'OR',
+        dateWindow: 'latest_day',
+        specificDate: new Date().toISOString().slice(0, 10),
+        scanDepth: 50,
+        customProxy: localStorage.getItem(STORAGE_KEYS.customProxy) || '',
+        fetchedPapers: [],
+        latestArxivDate: null,
+        lastQueryUrl: '',
+        lastRoute: '—',
+        isScanning: false,
+        activeScanController: null,
+        currentScanId: 0,
+        abstractsExpanded: true,
+        watchlists: loadJSON(STORAGE_KEYS.watchlists, []),
+        savedPapers: loadJSON(STORAGE_KEYS.savedPapers, {})
+      };
+
+      /* -----------------------------------------------------------------------
+         9. DOM CACHE & UTILITIES
+         ----------------------------------------------------------------------- */
+      const els = {
+        heroUtcDate: document.getElementById('hero-utc-date'),
+        openSavedBtn: document.getElementById('open-saved-btn'),
+        footerSavedBtn: document.getElementById('footer-saved-btn'),
+        savedCountBadge: document.getElementById('saved-count-badge'),
+        openShortcutsBtn: document.getElementById('open-shortcuts-btn'),
+        footerShortcutsBtn: document.getElementById('footer-shortcuts-btn'),
+
+        watchlistChips: document.getElementById('watchlist-chips'),
+        watchlistNameInput: document.getElementById('watchlist-name-input'),
+        saveWatchlistBtn: document.getElementById('save-watchlist-btn'),
+
+        selectedCatCount: document.getElementById('selected-cat-count'),
+        categoryGroupsContainer: document.getElementById('category-groups-container'),
+        customCatForm: document.getElementById('custom-cat-form'),
+        customCatInput: document.getElementById('custom-cat-input'),
+        clearCatsBtn: document.getElementById('clear-cats-btn'),
+
+        keywordWell: document.getElementById('keyword-well'),
+        keywordChipsContainer: document.getElementById('keyword-chips-container'),
+        keywordInput: document.getElementById('keyword-input'),
+        clearKeywordsBtn: document.getElementById('clear-keywords-btn'),
+
+        dateWindowSelect: document.getElementById('date-window-select'),
+        specificDateInput: document.getElementById('specific-date-input'),
+        scanDepthSelect: document.getElementById('scan-depth-select'),
+
+        statusSummaryText: document.getElementById('status-summary-text'),
+        scanArxivBtn: document.getElementById('scan-arxiv-btn'),
+        scanIconIdle: document.getElementById('scan-icon-idle'),
+        scanIconSpin: document.getElementById('scan-icon-spin'),
+        scanBtnLabel: document.getElementById('scan-btn-label'),
+
+        telFetched: document.getElementById('tel-fetched'),
+        telLatestDate: document.getElementById('tel-latest-date'),
+        telMatched: document.getElementById('tel-matched'),
+        telRoute: document.getElementById('tel-route'),
+        toggleAbstractsBtn: document.getElementById('toggle-abstracts-btn'),
+        toggleQueryBtn: document.getElementById('toggle-query-btn'),
+        queryInspector: document.getElementById('query-inspector'),
+        telQueryString: document.getElementById('tel-query-string'),
+        customProxyInput: document.getElementById('custom-proxy-input'),
+        saveProxyBtn: document.getElementById('save-proxy-btn'),
+
+        resultsContainer: document.getElementById('results-container'),
+
+        savedModal: document.getElementById('saved-modal'),
+        exportBibBtn: document.getElementById('export-bib-btn'),
+        exportMdBtn: document.getElementById('export-md-btn'),
+        closeSavedModalBtn: document.getElementById('close-saved-modal-btn'),
+        savedModalBody: document.getElementById('saved-modal-body'),
+
+        shortcutsModal: document.getElementById('shortcuts-modal'),
+        closeShortcutsBtn: document.getElementById('close-shortcuts-btn'),
+        toastContainer: document.getElementById('toast-container')
+      };
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function escapeRegExp(str) {
+        return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function formatDisplayDate(isoString) {
+        if (!isoString) return '—';
+        const d = new Date(isoString);
+        if (Number.isNaN(d.getTime())) return isoString.slice(0, 10);
+        return d.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          timeZone: 'UTC'
+        });
+      }
+
+      function showToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = 'toast-item';
+        const dotColor = type === 'error' ? '#D96B6B' : 'var(--accent-vivid)';
+        toast.innerHTML = `<span style="width:6px;height:6px;border-radius:50%;background:${dotColor};flex-shrink:0;"></span><span>${escapeHtml(message)}</span>`;
+        els.toastContainer.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(6px)';
+          setTimeout(() => toast.remove(), 220);
+        }, 2800);
+      }
+
+      function copyToClipboard(text, successMsg = 'Copied to clipboard') {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast(successMsg);
+            return;
+          }
+        } catch {}
+        showToast('Unable to copy automatically in this browser.', 'error');
+      }
+
+      function downloadTextFile(filename, content, mimeType = 'text/plain;charset=utf-8') {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      /* -----------------------------------------------------------------------
+         10. CATEGORY BOXES & WATCHLISTS
+         ----------------------------------------------------------------------- */
+      function getAllCategories() {
+        const customMapped = state.customCategories.map((code) => ({
+          code,
+          name: 'Custom Archive',
+          group: 'custom'
+        }));
+        return [...DEFAULT_CATEGORIES, ...customMapped];
+      }
+
+      function persistSelectedCategories() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.selectedCats, JSON.stringify(Array.from(state.selectedCategories)));
+        } catch {}
+      }
+
+      function renderCategories() {
+        const allCats = getAllCategories();
+        const groupsToShow = state.activeDiscipline === 'all'
+          ? ['cond-mat', 'physics', 'cs-math', 'custom']
+          : [state.activeDiscipline, 'custom'];
+
+        let html = '';
+        groupsToShow.forEach((groupKey) => {
+          const items = allCats.filter((c) => c.group === groupKey);
+          if (items.length === 0) return;
+
+          html += `
+            <div>
+              <h3 class="cat-group-title">${escapeHtml(GROUP_LABELS[groupKey] || groupKey)}</h3>
+              <div class="cat-grid">
+                ${items.map((cat) => {
+                  const isSel = state.selectedCategories.has(cat.code);
+                  const isCustom = cat.group === 'custom';
+                  return `
+                    <button
+                      type="button"
+                      data-cat-code="${escapeHtml(cat.code)}"
+                      data-mag="3.5"
+                      aria-pressed="${isSel ? 'true' : 'false'}"
+                      class="cat-box mag-target ${isSel ? 'selected' : ''}"
+                    >
+                      <div class="cat-box-top">
+                        <span class="cat-code">${escapeHtml(cat.code)}</span>
+                        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                          ${isCustom ? `<span data-remove-custom="${escapeHtml(cat.code)}" title="Remove custom category" style="font-size:13px;color:var(--text-dim);padding:0 3px;">&times;</span>` : ''}
+                          <span class="status-dot"></span>
+                        </div>
+                      </div>
+                      <span class="cat-name">${escapeHtml(cat.name)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        });
+
+        els.categoryGroupsContainer.innerHTML = html;
+        els.selectedCatCount.textContent = `${state.selectedCategories.size} selected`;
+
+        els.categoryGroupsContainer.querySelectorAll('[data-cat-code]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            const removeTarget = e.target.closest('[data-remove-custom]');
+            if (removeTarget) {
+              e.stopPropagation();
+              const codeToRemove = removeTarget.dataset.removeCustom;
+              state.customCategories = state.customCategories.filter((c) => c !== codeToRemove);
+              state.selectedCategories.delete(codeToRemove);
+              try { localStorage.setItem(STORAGE_KEYS.customCats, JSON.stringify(state.customCategories)); } catch {}
+              persistSelectedCategories();
+              renderCategories();
+              showToast(`Removed ${codeToRemove}`);
+              return;
+            }
+            const code = btn.dataset.catCode;
+            if (state.selectedCategories.has(code)) state.selectedCategories.delete(code);
+            else state.selectedCategories.add(code);
+            persistSelectedCategories();
+            renderCategories();
+          });
+        });
+      }
+
+      function renderWatchlists() {
+        if (state.watchlists.length === 0) {
+          els.watchlistChips.innerHTML = `<span style="font-size: 12.5px; color: var(--text-dim); font-style: italic;">No saved presets yet.</span>`;
+          return;
+        }
+        els.watchlistChips.innerHTML = state.watchlists.map((wl, idx) => `
+          <div class="wl-chip">
+            <button type="button" data-wl-apply="${idx}">${escapeHtml(wl.name)}</button>
+            <button type="button" class="wl-del" data-wl-del="${idx}" aria-label="Delete watchlist ${escapeHtml(wl.name)}">&times;</button>
+          </div>
+        `).join('');
+
+        els.watchlistChips.querySelectorAll('[data-wl-apply]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const wl = state.watchlists[Number(btn.dataset.wlApply)];
+            if (!wl) return;
+            state.selectedCategories = new Set(wl.categories || []);
+            state.keywords = Array.isArray(wl.keywords) ? [...wl.keywords] : [];
+            state.scopes = wl.scopes ? { ...wl.scopes } : { title: true, abstract: true, authors: true };
+            state.matchLogic = wl.matchLogic || 'OR';
+            els.keywordInput.value = '';
+            state.liveInputText = '';
+
+            state.selectedCategories.forEach((code) => {
+              if (!getAllCategories().some((c) => c.code === code)) {
+                state.customCategories.push(code);
+              }
+            });
+            try { localStorage.setItem(STORAGE_KEYS.customCats, JSON.stringify(state.customCategories)); } catch {}
+            persistSelectedCategories();
+
+            renderCategories();
+            renderKeywordChips();
+            updateScopeButtons();
+            updateLogicButtons();
+            showToast(`Loaded "${wl.name}"`);
+            scanArxiv();
+          });
+        });
+
+        els.watchlistChips.querySelectorAll('[data-wl-del]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.wlDel);
+            const removed = state.watchlists.splice(idx, 1)[0];
+            try { localStorage.setItem(STORAGE_KEYS.watchlists, JSON.stringify(state.watchlists)); } catch {}
+            renderWatchlists();
+            if (removed) showToast(`Deleted "${removed.name}"`);
+          });
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         11. KEYWORDS, SCOPES & SAVED PAPERS
+         ----------------------------------------------------------------------- */
+      function getActiveKeywords() {
+        const list = [...state.keywords];
+        const live = (state.liveInputText || '').trim();
+        if (live && !list.some((k) => k.toLowerCase() === live.toLowerCase())) {
+          list.push(live);
+        }
+        return list;
+      }
+
+      function renderKeywordChips() {
+        els.keywordChipsContainer.innerHTML = state.keywords.map((kw, idx) => `
+          <span class="kw-chip">
+            <span>${escapeHtml(kw)}</span>
+            <button type="button" data-kw-index="${idx}" aria-label="Remove ${escapeHtml(kw)}">&times;</button>
+          </span>
+        `).join('');
+
+        els.clearKeywordsBtn.classList.toggle('hidden', state.keywords.length === 0 && !state.liveInputText.trim());
+
+        els.keywordChipsContainer.querySelectorAll('[data-kw-index]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.keywords.splice(Number(btn.dataset.kwIndex), 1);
+            renderKeywordChips();
+            renderResults();
+          });
+        });
+      }
+
+      function commitKeywordInput(rawStr) {
+        const parts = String(rawStr || '').split(',').map((s) => s.trim()).filter(Boolean);
+        let added = false;
+        parts.forEach((part) => {
+          if (!state.keywords.some((k) => k.toLowerCase() === part.toLowerCase())) {
+            state.keywords.push(part);
+            added = true;
+          }
+        });
+        if (added) {
+          els.keywordInput.value = '';
+          state.liveInputText = '';
+          renderKeywordChips();
+          renderResults();
+        }
+      }
+
+      function updateScopeButtons() {
+        document.querySelectorAll('.scope-btn').forEach((btn) => {
+          btn.classList.toggle('is-active', Boolean(state.scopes[btn.dataset.scope]));
+        });
+      }
+
+      function updateLogicButtons() {
+        document.querySelectorAll('.logic-btn').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.logic === state.matchLogic);
+        });
+      }
+
+      function updateSavedBadge() {
+        els.savedCountBadge.textContent = String(Object.keys(state.savedPapers).length);
+      }
+
+      function toggleSavePaper(paper) {
+        if (!paper || !paper.id) return;
+        if (state.savedPapers[paper.id]) {
+          delete state.savedPapers[paper.id];
+          showToast('Removed from Saved Papers');
+        } else {
+          state.savedPapers[paper.id] = paper;
+          showToast('Saved paper');
+        }
+        try { localStorage.setItem(STORAGE_KEYS.savedPapers, JSON.stringify(state.savedPapers)); } catch {}
+        updateSavedBadge();
+        renderResults();
+        if (els.savedModal.classList.contains('open')) renderSavedModal();
+      }
+
+      function renderSavedModal() {
+        const papers = Object.values(state.savedPapers);
+        if (papers.length === 0) {
+          els.savedModalBody.innerHTML = `
+            <div class="state-panel">
+              <h3>No saved papers yet</h3>
+              <p style="margin-bottom: 0;">Use the Save button on any preprint entry to bookmark it locally.</p>
+            </div>
+          `;
+          return;
+        }
+
+        els.savedModalBody.innerHTML = papers.map((p) => `
+          <div class="indented-tray" style="padding: 0.9rem 1rem;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;">
+              <a href="${escapeHtml(p.absUrl)}" target="_blank" rel="noopener noreferrer" style="font-family:var(--display);font-size:1.05rem;font-weight:500;color:var(--text);text-decoration:none;line-height:1.32;">${escapeHtml(p.title)}</a>
+              <button type="button" data-unsave-id="${escapeHtml(p.id)}" class="ui-btn" style="padding:0.28rem 0.62rem;flex-shrink:0;">Remove</button>
+            </div>
+            <p style="margin:0.35rem 0;font-size:13px;color:var(--text-muted);">${escapeHtml((p.authors || []).join(', '))}</p>
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;font-family:var(--mono);font-size:10px;color:var(--text-dim);">
+              <span>arXiv:${escapeHtml(p.id)}</span>
+              <span>&middot;</span>
+              <span>${escapeHtml(p.primaryCategory || '')}</span>
+              <span>&middot;</span>
+              <span>${escapeHtml(formatDisplayDate(p.published))}</span>
+              <a href="${escapeHtml(p.pdfUrl)}" target="_blank" rel="noopener noreferrer" style="margin-left:auto;color:var(--accent);text-decoration:none;">PDF &rarr;</a>
+            </div>
+          </div>
+        `).join('');
+
+        els.savedModalBody.querySelectorAll('[data-unsave-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            delete state.savedPapers[btn.dataset.unsaveId];
+            try { localStorage.setItem(STORAGE_KEYS.savedPapers, JSON.stringify(state.savedPapers)); } catch {}
+            updateSavedBadge();
+            renderSavedModal();
+            renderResults();
+          });
+        });
+
+        renderMathInContainer(els.savedModalBody);
+      }
+
+      /* -----------------------------------------------------------------------
+         12. MULTI-ROUTE ARXIV API SCANNER (DIRECT + RSS + CORS RELAYS + RSS2JSON)
+         ----------------------------------------------------------------------- */
+      async function fetchWithTimeout(url, timeoutMs = 28000, externalSignal = null) {
+        const controller = new AbortController();
+        let timedOut = false;
+
+        const onExternalAbort = () => controller.abort(externalSignal.reason || 'cancelled');
+        if (externalSignal) {
+          if (externalSignal.aborted) throw new Error('Request cancelled');
+          externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+        }
+
+        const timer = setTimeout(() => {
+          timedOut = true;
+          controller.abort('timeout');
+        }, timeoutMs);
+
+        try {
+          const res = await fetch(url, { signal: controller.signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.text();
+        } catch (err) {
+          if (timedOut) throw new Error(`Timed out after ${Math.round(timeoutMs / 1000)}s`);
+          if ((err && err.name === 'AbortError') || controller.signal.aborted) throw new Error('Request cancelled');
+          throw err instanceof Error ? err : new Error(String(err));
+        } finally {
+          clearTimeout(timer);
+          if (externalSignal) externalSignal.removeEventListener('abort', onExternalAbort);
+        }
+      }
+
+      function isValidAtomFeed(xmlText) {
+        return Boolean(
+          xmlText &&
+          xmlText.includes('<feed') &&
+          (xmlText.includes('http://www.w3.org/2005/Atom') || xmlText.includes('<entry'))
+        );
+      }
+
+      function raceProxyRoutes(routes, timeoutMs, outerSignal) {
+        return new Promise((resolve, reject) => {
+          const raceController = new AbortController();
+          const errors = [];
+          let settled = false;
+          let remaining = routes.length;
+
+          const onOuterAbort = () => {
+            if (!settled) {
+              settled = true;
+              raceController.abort('superseded');
+              reject(new Error('Request cancelled'));
+            }
+          };
+
+          if (outerSignal) {
+            if (outerSignal.aborted) { onOuterAbort(); return; }
+            outerSignal.addEventListener('abort', onOuterAbort, { once: true });
+          }
+
+          routes.forEach((route) => {
+            fetchWithTimeout(route.url, timeoutMs, raceController.signal)
+              .then((rawText) => {
+                if (settled) return;
+                let payload = rawText;
+                if (route.isJsonWrapper) {
+                  try {
+                    const parsed = JSON.parse(rawText);
+                    payload = parsed && typeof parsed.contents === 'string' ? parsed.contents : '';
+                  } catch {
+                    throw new Error('Invalid JSON proxy payload');
+                  }
+                }
+                if (isValidAtomFeed(payload)) {
+                  settled = true;
+                  if (outerSignal) outerSignal.removeEventListener('abort', onOuterAbort);
+                  raceController.abort('winner_found');
+                  resolve({ type: 'atom', xmlText: payload, routeName: route.name });
+                } else {
+                  throw new Error('Invalid Atom XML payload');
+                }
+              })
+              .catch((err) => {
+                if (settled) return;
+                errors.push(`${route.name}: ${err && err.message ? err.message : 'Failed'}`);
+                remaining -= 1;
+                if (remaining === 0) {
+                  settled = true;
+                  if (outerSignal) outerSignal.removeEventListener('abort', onOuterAbort);
+                  reject(new Error(errors.join(' · ')));
+                }
+              });
+          });
+        });
+      }
+
+      async function fetchArxivCascading(arxivUrl, cats, outerSignal = null) {
+        const diagnosticErrors = [];
+
+        if (state.customProxy) {
+          try {
+            const prefix = state.customProxy.trim();
+            const customUrl = prefix.includes('=')
+              ? `${prefix}${encodeURIComponent(arxivUrl)}`
+              : `${prefix.replace(/\/$/, '')}/${arxivUrl}`;
+            const xmlText = await fetchWithTimeout(customUrl, 25000, outerSignal);
+            if (isValidAtomFeed(xmlText)) return { type: 'atom', xmlText, routeName: 'Custom Proxy' };
+            diagnosticErrors.push('Custom Proxy: Invalid XML');
+          } catch (err) {
+            if (outerSignal && outerSignal.aborted) throw new Error('Request cancelled');
+            diagnosticErrors.push(`Custom Proxy: ${err.message}`);
+          }
+        }
+
+        // 1. Direct arXiv API
+        try {
+          const directXml = await fetchWithTimeout(arxivUrl, 12000, outerSignal);
+          if (isValidAtomFeed(directXml)) return { type: 'atom', xmlText: directXml, routeName: 'Direct arXiv API' };
+        } catch {
+          if (outerSignal && outerSignal.aborted) throw new Error('Request cancelled');
+        }
+
+        // 2. Direct arXiv Daily RSS Atom feed for daily windows
+        if (state.dateWindow === 'latest_day' || state.dateWindow === 'today_utc') {
+          try {
+            const rssAtomUrl = `https://rss.arxiv.org/atom/${cats.map(encodeURIComponent).join('+')}`;
+            const rssXml = await fetchWithTimeout(rssAtomUrl, 9000, outerSignal);
+            if (isValidAtomFeed(rssXml) && rssXml.includes('<entry')) {
+              return { type: 'atom', xmlText: rssXml, routeName: 'Direct arXiv Daily Feed' };
+            }
+          } catch {
+            if (outerSignal && outerSignal.aborted) throw new Error('Request cancelled');
+          }
+        }
+
+        // 3. Parallel race across public no-key CORS relays
+        const encodedUrl = encodeURIComponent(arxivUrl);
+        const proxyRoutes = [
+          { name: 'Relay (cors.lol)', url: `https://api.cors.lol/?url=${encodedUrl}` },
+          { name: 'Relay (corsproxy.org)', url: `https://corsproxy.org/?url=${encodedUrl}` },
+          { name: 'Relay (hexlet raw)', url: `https://allorigins.hexlet.app/raw?url=${encodedUrl}` },
+          { name: 'Relay (hexlet json)', url: `https://allorigins.hexlet.app/get?url=${encodedUrl}`, isJsonWrapper: true },
+          { name: 'Relay (thingproxy)', url: `https://thingproxy.freeboard.io/fetch/${arxivUrl}` },
+          { name: 'Relay (allorigins raw)', url: `https://api.allorigins.win/raw?url=${encodedUrl}` },
+          { name: 'Relay (allorigins json)', url: `https://api.allorigins.win/get?url=${encodedUrl}`, isJsonWrapper: true }
+        ];
+
+        try {
+          return await raceProxyRoutes(proxyRoutes, 28000, outerSignal);
+        } catch (proxyErr) {
+          if (outerSignal && outerSignal.aborted) throw new Error('Request cancelled');
+          diagnosticErrors.push(proxyErr.message);
+        }
+
+        // 4. Native-CORS rss2json fallback
+        try {
+          const rss2jsonUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodedUrl}`;
+          const rawJson = await fetchWithTimeout(rss2jsonUrl, 20000, outerSignal);
+          const parsed = JSON.parse(rawJson);
+          if (parsed && parsed.status === 'ok' && Array.isArray(parsed.items) && parsed.items.length > 0) {
+            return { type: 'rss2json', payload: parsed, routeName: 'Feed Bridge (rss2json)' };
+          }
+          diagnosticErrors.push(`Feed Bridge: ${parsed && parsed.message ? parsed.message : 'Empty response'}`);
+        } catch (err) {
+          if (outerSignal && outerSignal.aborted) throw new Error('Request cancelled');
+          diagnosticErrors.push(`Feed Bridge: ${err.message}`);
+        }
+
+        throw new Error(diagnosticErrors.join(' · '));
+      }
+
+      function stripHtmlTags(str) {
+        return String(str || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+      }
+
+      function parseArxivAtom(xmlText) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(xmlText, 'application/xml');
+        if (doc.querySelector('parsererror')) throw new Error('Failed to parse arXiv XML feed.');
+
+        const ATOM_NS = 'http://www.w3.org/2005/Atom';
+        const ARXIV_NS = 'http://arxiv.org/schemas/atom';
+        let entries = Array.from(doc.getElementsByTagNameNS(ATOM_NS, 'entry'));
+        if (entries.length === 0) entries = Array.from(doc.getElementsByTagName('entry'));
+
+        return entries.map((entry) => {
+          const getAtomText = (tag) => {
+            const node = entry.getElementsByTagNameNS(ATOM_NS, tag)[0] || entry.getElementsByTagName(tag)[0];
+            return node ? node.textContent.trim() : '';
+          };
+          const getArxivText = (tag) => {
+            const node = entry.getElementsByTagNameNS(ARXIV_NS, tag)[0];
+            return node ? node.textContent.trim() : '';
+          };
+
+          const rawId = getAtomText('id');
+          let arxivId = rawId;
+          const absMatch = rawId.match(/abs\/(.+)$/);
+          const oaiMatch = rawId.match(/oai:arXiv\.org:(.+)$/i);
+          if (absMatch) arxivId = absMatch[1];
+          else if (oaiMatch) arxivId = oaiMatch[1];
+
+          const title = stripHtmlTags(getAtomText('title'));
+          let abstract = stripHtmlTags(getAtomText('summary'));
+          let announceType = getArxivText('announce_type');
+
+          const rssSummaryMatch = abstract.match(/^arXiv:\S+\s+Announce Type:\s*(\S+)\s+Abstract:\s*(.*)$/i);
+          if (rssSummaryMatch) {
+            if (!announceType) announceType = rssSummaryMatch[1];
+            abstract = rssSummaryMatch[2].trim();
+          }
+
+          const published = getAtomText('published') || getAtomText('updated');
+          const updated = getAtomText('updated') || published;
+          const publishedDate = published ? published.slice(0, 10) : '';
+
+          const authorNodes = Array.from(entry.getElementsByTagNameNS(ATOM_NS, 'author'));
+          let authors = authorNodes.map((a) => {
+            const n = a.getElementsByTagNameNS(ATOM_NS, 'name')[0] || a.getElementsByTagName('name')[0];
+            return n ? stripHtmlTags(n.textContent) : '';
+          }).filter(Boolean);
+
+          if (authors.length === 1 && authors[0].includes(',')) {
+            authors = authors[0].split(',').map((s) => s.trim()).filter(Boolean);
+          }
+
+          const primaryCatNode = entry.getElementsByTagNameNS(ARXIV_NS, 'primary_category')[0];
+          const primaryCategory = primaryCatNode ? primaryCatNode.getAttribute('term') : '';
+          const catNodes = Array.from(entry.getElementsByTagNameNS(ATOM_NS, 'category'));
+          const categories = catNodes.map((c) => c.getAttribute('term')).filter(Boolean);
+
+          return {
+            id: arxivId,
+            title,
+            abstract,
+            authors,
+            published,
+            updated,
+            publishedDate,
+            primaryCategory: primaryCategory || categories[0] || '',
+            categories,
+            announceType,
+            comment: getArxivText('comment'),
+            journalRef: getArxivText('journal_ref'),
+            absUrl: `https://arxiv.org/abs/${arxivId}`,
+            pdfUrl: `https://arxiv.org/pdf/${arxivId}.pdf`
+          };
+        });
+      }
+
+      function parseRss2JsonPayload(payload, selectedCats) {
+        return (payload.items || []).map((item) => {
+          const rawLink = item.link || item.guid || '';
+          const idMatch = rawLink.match(/abs\/(.+)$/) || String(item.guid || '').match(/oai:arXiv\.org:(.+)$/i);
+          const arxivId = idMatch ? idMatch[1].trim() : rawLink;
+
+          const title = stripHtmlTags(item.title);
+          let abstract = stripHtmlTags(item.description || item.content || '');
+          const rssMatch = abstract.match(/^arXiv:\S+\s+Announce Type:\s*(\S+)\s+Abstract:\s*(.*)$/i);
+          let announceType = '';
+          if (rssMatch) {
+            announceType = rssMatch[1];
+            abstract = rssMatch[2].trim();
+          }
+
+          const pubRaw = item.pubDate || '';
+          const parsedDate = pubRaw ? new Date(pubRaw.replace(' ', 'T') + (pubRaw.includes('Z') ? '' : 'Z')) : null;
+          const published = parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate.toISOString() : '';
+          const publishedDate = published ? published.slice(0, 10) : pubRaw.slice(0, 10);
+
+          const authors = item.author
+            ? stripHtmlTags(item.author).split(',').map((a) => a.trim()).filter(Boolean)
+            : ['arXiv Authors'];
+
+          const categories = Array.isArray(item.categories) && item.categories.length > 0
+            ? item.categories
+            : selectedCats.slice(0, 1);
+
+          return {
+            id: arxivId,
+            title,
+            abstract,
+            authors,
+            published,
+            updated: published,
+            publishedDate,
+            primaryCategory: categories[0] || selectedCats[0] || '',
+            categories,
+            announceType,
+            comment: '',
+            journalRef: '',
+            absUrl: arxivId.startsWith('http') ? arxivId : `https://arxiv.org/abs/${arxivId}`,
+            pdfUrl: arxivId.startsWith('http') ? arxivId.replace('/abs/', '/pdf/') + '.pdf' : `https://arxiv.org/pdf/${arxivId}.pdf`
+          };
+        });
+      }
+
+      function ingestParsedPapers(papers, routeName) {
+        state.fetchedPapers = papers;
+        state.lastRoute = routeName;
+        state.latestArxivDate = papers.length > 0
+          ? papers.reduce((max, p) => (p.publishedDate > max ? p.publishedDate : max), papers[0].publishedDate)
+          : null;
+
+        els.telFetched.textContent = String(papers.length);
+        els.telLatestDate.textContent = state.latestArxivDate || '—';
+        els.telRoute.textContent = routeName;
+        els.statusSummaryText.textContent = `Scanned ${papers.length} preprints via ${routeName}.`;
+        renderResults();
+      }
+
+      function updateScanButtonUI(loading) {
+        els.scanArxivBtn.disabled = loading;
+        els.scanIconIdle.classList.toggle('hidden', loading);
+        els.scanIconSpin.classList.toggle('hidden', !loading);
+        els.scanBtnLabel.textContent = loading ? 'Scanning...' : 'Scan arXiv';
+      }
+
+      function renderLoadingSkeleton() {
+        els.resultsContainer.innerHTML = `<div class="bib-list">${Array.from({ length: 4 }).map(() => `
+          <div class="bib-entry" style="animation:none;opacity:1;transform:none;">
+            <div class="bib-left-col">
+              <div class="skeleton-line" style="width: 82px;"></div>
+              <div class="skeleton-line" style="width: 64px; height: 9px;"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.6rem;">
+              <div class="skeleton-line" style="width: 82%; height: 18px;"></div>
+              <div class="skeleton-line" style="width: 54%;"></div>
+              <div class="skeleton-line" style="width: 96%;"></div>
+              <div class="skeleton-line" style="width: 78%;"></div>
+            </div>
+          </div>
+        `).join('')}</div>`;
+      }
+
+      async function scanArxiv() {
+        const cats = Array.from(state.selectedCategories);
+        if (cats.length === 0) {
+          showToast('Please select at least one arXiv category.', 'error');
+          return;
+        }
+
+        if (state.activeScanController) state.activeScanController.abort('superseded');
+        const scanController = new AbortController();
+        state.activeScanController = scanController;
+        const scanId = ++state.currentScanId;
+
+        state.isScanning = true;
+        updateScanButtonUI(true);
+        els.statusSummaryText.textContent = `Fetching latest ${state.scanDepth} preprints from arXiv...`;
+        renderLoadingSkeleton();
+
+        const catQuery = cats.map((c) => `cat:${encodeURIComponent(c)}`).join('+OR+');
+        const arxivUrl = `https://export.arxiv.org/api/query?search_query=${catQuery}&sortBy=submittedDate&sortOrder=descending&start=0&max_results=${state.scanDepth}`;
+        state.lastQueryUrl = arxivUrl;
+        els.telQueryString.textContent = arxivUrl;
+
+        try {
+          const result = await fetchArxivCascading(arxivUrl, cats, scanController.signal);
+          if (scanId !== state.currentScanId) return;
+
+          const papers = result.type === 'rss2json'
+            ? parseRss2JsonPayload(result.payload, cats)
+            : parseArxivAtom(result.xmlText);
+
+          ingestParsedPapers(papers, result.routeName);
+        } catch (err) {
+          if (scanId !== state.currentScanId || scanController.signal.aborted) return;
+
+          const errorMessage = err && err.message ? err.message : 'Network or CORS relay timeout.';
+          console.warn('arXiv scan failed:', errorMessage);
+          els.statusSummaryText.textContent = 'Connection error while scanning arXiv.';
+          els.telRoute.textContent = 'Failed';
+
+          els.resultsContainer.innerHTML = `
+            <div class="state-panel">
+              <h3>Unable to reach arXiv API automatically</h3>
+              <p style="font-family: var(--mono); font-size: 11px; word-break: break-word;">${escapeHtml(errorMessage)}</p>
+              <p>Your network may be blocking public CORS relays. Retry, configure a custom proxy in <strong>Inspect API Query</strong>, or paste the live XML feed below.</p>
+              <div style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.55rem;">
+                <button type="button" id="retry-scan-btn" class="ui-btn is-primary mag-target" data-mag="3.5">Retry Scan</button>
+                <a href="${escapeHtml(arxivUrl)}" target="_blank" rel="noopener noreferrer" class="ui-btn mag-target" data-mag="3.5">Open Live arXiv XML &rarr;</a>
+                <button type="button" id="toggle-manual-xml-btn" class="ui-btn mag-target" data-mag="3.5">Paste XML Feed</button>
+              </div>
+              <div id="manual-xml-box" class="hidden" style="max-width:560px;margin:1rem auto 0;text-align:left;display:flex;flex-direction:column;gap:0.55rem;">
+                <textarea id="manual-xml-input" rows="4" class="ui-textarea ui-input-mono" placeholder="Open the Live arXiv XML link above, copy all XML (Ctrl+A, Ctrl+C), and paste here..."></textarea>
+                <div>
+                  <button type="button" id="parse-manual-xml-btn" class="ui-btn is-primary">Load Pasted XML</button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const retryBtn = document.getElementById('retry-scan-btn');
+          if (retryBtn) retryBtn.addEventListener('click', scanArxiv);
+
+          const toggleXmlBtn = document.getElementById('toggle-manual-xml-btn');
+          const manualXmlBox = document.getElementById('manual-xml-box');
+          if (toggleXmlBtn && manualXmlBox) {
+            toggleXmlBtn.addEventListener('click', () => manualXmlBox.classList.toggle('hidden'));
+          }
+
+          const parseManualBtn = document.getElementById('parse-manual-xml-btn');
+          if (parseManualBtn) {
+            parseManualBtn.addEventListener('click', () => {
+              const raw = (document.getElementById('manual-xml-input')?.value || '').trim();
+              if (!isValidAtomFeed(raw)) {
+                showToast('Please paste valid arXiv Atom XML.', 'error');
+                return;
+              }
+              try {
+                const parsed = parseArxivAtom(raw);
+                ingestParsedPapers(parsed, 'Manual XML Import');
+                showToast(`Loaded ${parsed.length} papers from XML`);
+              } catch (parseErr) {
+                showToast(parseErr.message, 'error');
+              }
+            });
+          }
+        } finally {
+          if (scanId === state.currentScanId) {
+            state.isScanning = false;
+            state.activeScanController = null;
+            updateScanButtonUI(false);
+          }
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         13. FILTERING, MATH-SAFE HIGHLIGHTING, BIBTEX & BIBLIOGRAPHY FEED RENDER
+         ----------------------------------------------------------------------- */
+      function matchesDateWindow(paper) {
+        const win = state.dateWindow;
+        if (win === 'all') return true;
+        if (win === 'latest_day') return !state.latestArxivDate || paper.publishedDate === state.latestArxivDate;
+        if (win === 'today_utc') return paper.publishedDate === new Date().toISOString().slice(0, 10);
+        if (win === 'specific') return paper.publishedDate === state.specificDate;
+        const pubTime = Date.parse(paper.published);
+        if (Number.isNaN(pubTime)) return true;
+        const now = Date.now();
+        if (win === '48h') return (now - pubTime) <= 48 * 3600 * 1000;
+        if (win === '7d') return (now - pubTime) <= 7 * 24 * 3600 * 1000;
+        return true;
+      }
+
+      function evaluatePaperKeywords(paper, keywords) {
+        if (keywords.length === 0) return { matched: true, hitScopes: [] };
+        if (!state.scopes.title && !state.scopes.abstract && !state.scopes.authors) {
+          return { matched: false, hitScopes: [] };
+        }
+
+        const titleLower = (paper.title || '').toLowerCase();
+        const abstractLower = (paper.abstract || '').toLowerCase();
+        const authorsLower = (paper.authors || []).join(' ').toLowerCase();
+        const hitScopeSet = new Set();
+
+        const checkKw = (kw) => {
+          const needle = kw.toLowerCase();
+          let hit = false;
+          if (state.scopes.title && titleLower.includes(needle)) { hit = true; hitScopeSet.add('Title'); }
+          if (state.scopes.abstract && abstractLower.includes(needle)) { hit = true; hitScopeSet.add('Abstract'); }
+          if (state.scopes.authors && authorsLower.includes(needle)) { hit = true; hitScopeSet.add('Author'); }
+          return hit;
+        };
+
+        const matched = state.matchLogic === 'AND' ? keywords.every(checkKw) : keywords.some(checkKw);
+        return { matched, hitScopes: Array.from(hitScopeSet) };
+      }
+
+      function highlightTextMathSafe(text, keywords) {
+        const raw = String(text ?? '');
+        if (!keywords || keywords.length === 0) return escapeHtml(raw);
+
+        const pattern = keywords.filter(Boolean).sort((a, b) => b.length - a.length).map(escapeRegExp).join('|');
+        if (!pattern) return escapeHtml(raw);
+
+        const kwRegex = new RegExp(`(${pattern})`, 'gi');
+        const mathSplitRegex = /(\$\$[\s\S]*?\$\$|\$[^$\n]+?\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/g;
+        return raw.split(mathSplitRegex).map((seg, idx) => {
+          if (idx % 2 === 1) return escapeHtml(seg);
+          return escapeHtml(seg).replace(kwRegex, '<mark class="kw-hit">$1</mark>');
+        }).join('');
+      }
+
+      function generateBibTeX(paper) {
+        const firstAuthor = (paper.authors && paper.authors[0]) ? paper.authors[0] : 'arxiv';
+        const lastName = firstAuthor.split(/\s+/).pop().replace(/[^a-zA-Z0-9]/g, '').toLowerCase() || 'arxiv';
+        const year = (paper.publishedDate || '').slice(0, 4) || new Date().getFullYear();
+        const cleanId = (paper.id || '').replace(/v\d+$/, '');
+        const citeKey = `${lastName}${year}_${cleanId.replace(/[^a-zA-Z0-9]/g, '')}`;
+
+        return [
+          `@article{${citeKey},`,
+          `  title         = {${paper.title}},`,
+          `  author        = {${(paper.authors || []).join(' and ')}},`,
+          `  year          = {${year}},`,
+          `  eprint        = {${cleanId}},`,
+          `  archivePrefix = {arXiv},`,
+          `  primaryClass  = {${paper.primaryCategory || ''}},`,
+          `  url           = {${paper.absUrl}}`,
+          `}`
+        ].join('\n');
+      }
+
+      function renderMathInContainer(container) {
+        if (typeof window.renderMathInElement !== 'function' || !container) return;
+        try {
+          window.renderMathInElement(container, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\[', right: '\\]', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false }
+            ],
+            throwOnError: false,
+            strict: false
+          });
+        } catch {}
+      }
+
+      function renderResults() {
+        const keywords = getActiveKeywords();
+        const dateFiltered = state.fetchedPapers.filter(matchesDateWindow);
+        const matchedItems = [];
+
+        dateFiltered.forEach((paper) => {
+          const evalRes = evaluatePaperKeywords(paper, keywords);
+          if (evalRes.matched) matchedItems.push({ paper, hitScopes: evalRes.hitScopes });
+        });
+
+        els.telMatched.textContent = String(matchedItems.length);
+
+        if (state.fetchedPapers.length === 0) {
+          els.resultsContainer.innerHTML = `
+            <div class="state-panel">
+              <h3>No papers loaded yet</h3>
+              <p style="margin-bottom:0;">Select your arXiv categories above and press <strong>Scan arXiv</strong>.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (matchedItems.length === 0) {
+          const isTodayEmpty = state.dateWindow === 'today_utc' && state.latestArxivDate && state.latestArxivDate !== new Date().toISOString().slice(0, 10);
+          els.resultsContainer.innerHTML = `
+            <div class="state-panel">
+              <h3>No matching preprints in this daily window</h3>
+              <p>
+                ${isTodayEmpty
+                  ? `arXiv has not published a new UTC mailing today yet (latest mailing in this batch is ${escapeHtml(state.latestArxivDate)}). Switch Daily Window to <strong>Latest arXiv Day (Auto)</strong> or <strong>Last 48 Hours</strong>.`
+                  : `Scanned ${state.fetchedPapers.length} recent papers (${dateFiltered.length} in the chosen date window); none matched your active keywords &amp; scopes.`}
+              </p>
+              <div style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.55rem;">
+                ${state.dateWindow !== 'all' ? `<button type="button" id="widen-window-btn" class="ui-btn is-primary mag-target" data-mag="3.5">Show All ${state.fetchedPapers.length} Scanned Papers</button>` : ''}
+                ${keywords.length > 0 ? `<button type="button" id="reset-kw-inline-btn" class="ui-btn mag-target" data-mag="3.5">Clear Keywords</button>` : ''}
+              </div>
+            </div>
+          `;
+
+          const widenBtn = document.getElementById('widen-window-btn');
+          if (widenBtn) {
+            widenBtn.addEventListener('click', () => {
+              state.dateWindow = 'all';
+              els.dateWindowSelect.value = 'all';
+              els.specificDateInput.classList.add('hidden');
+              renderResults();
+            });
+          }
+
+          const resetKwBtn = document.getElementById('reset-kw-inline-btn');
+          if (resetKwBtn) {
+            resetKwBtn.addEventListener('click', () => {
+              state.keywords = [];
+              state.liveInputText = '';
+              els.keywordInput.value = '';
+              renderKeywordChips();
+              renderResults();
+            });
+          }
+          return;
+        }
+
+        els.resultsContainer.innerHTML = `<div class="bib-list">${matchedItems.map(({ paper, hitScopes }, idx) => {
+          const isSaved = Boolean(state.savedPapers[paper.id]);
+          const titleHtml = highlightTextMathSafe(paper.title, state.scopes.title ? keywords : []);
+          const authorsHtml = highlightTextMathSafe((paper.authors || []).join(', '), state.scopes.authors ? keywords : []);
+          const abstractHtml = highlightTextMathSafe(paper.abstract, state.scopes.abstract ? keywords : []);
+          const absDrawerId = `paper-abs-${idx}`;
+          const extraCats = (paper.categories || []).filter((c) => c !== paper.primaryCategory).slice(0, 3);
+          const delayMs = Math.min(idx * 35, 360);
+
+          return `
+            <article class="bib-entry" style="animation-delay: ${delayMs}ms;">
+              <div class="bib-left-col">
+                <span class="bib-id">${escapeHtml(paper.id)}</span>
+                <span class="bib-date">${escapeHtml(formatDisplayDate(paper.published))}</span>
+              </div>
+
+              <div>
+                <h3 class="bib-ti">
+                  <a href="${escapeHtml(paper.absUrl)}" target="_blank" rel="noopener noreferrer">${titleHtml}</a>
+                </h3>
+                <div class="bib-au">${authorsHtml}</div>
+                <div class="bib-ve">
+                  <span>${escapeHtml(paper.primaryCategory)}</span>
+                  ${paper.journalRef ? `<span>&middot; ${escapeHtml(paper.journalRef)}</span>` : ''}
+                  ${paper.comment ? `<span>&middot; ${escapeHtml(paper.comment.slice(0, 90))}${paper.comment.length > 90 ? '...' : ''}</span>` : ''}
+                  ${hitScopes.length > 0 ? `<span class="bib-hit-badge">Match: ${escapeHtml(hitScopes.join(' + '))}</span>` : ''}
+                </div>
+
+                <div class="bib-actions-row">
+                  <a class="ui-btn is-primary bib-action-btn mag-target" data-mag="3" href="${escapeHtml(paper.absUrl)}" target="_blank" rel="noopener noreferrer">arXiv &rarr;</a>
+                  <button type="button" class="ui-btn bib-action-btn paper-abs-toggle ${state.abstractsExpanded ? 'is-active' : ''} mag-target" data-mag="3" data-abs="${absDrawerId}" aria-expanded="${state.abstractsExpanded ? 'true' : 'false'}" aria-controls="${absDrawerId}">
+                    ${state.abstractsExpanded ? 'Abstract -' : 'Abstract +'}
+                  </button>
+                  <button type="button" class="ui-btn bib-action-btn copy-bib-btn mag-target" data-mag="3" data-paper-idx="${idx}">BibTeX</button>
+                  <button type="button" class="ui-btn bib-action-btn save-paper-btn ${isSaved ? 'is-active' : ''} mag-target" data-mag="3" data-paper-idx="${idx}">
+                    ${isSaved ? 'Saved' : 'Save'}
+                  </button>
+                  ${extraCats.map((c) => `<span class="bib-tag">${escapeHtml(c)}</span>`).join('')}
+                </div>
+
+                <div class="expand-drawer ${state.abstractsExpanded ? 'open' : ''}" id="${absDrawerId}">
+                  <div class="expand-drawer-inner">
+                    <div class="abs-note">${abstractHtml}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bib-side">
+                <a class="ui-btn bib-action-btn mag-target" data-mag="3" href="${escapeHtml(paper.pdfUrl)}" target="_blank" rel="noopener noreferrer">PDF &rarr;</a>
+              </div>
+            </article>
+          `;
+        }).join('')}</div>`;
+
+        els.resultsContainer.querySelectorAll('.paper-abs-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const drawer = document.getElementById(btn.dataset.abs);
+            if (!drawer) return;
+            const isOpen = drawer.classList.toggle('open');
+            btn.classList.toggle('is-active', isOpen);
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            btn.textContent = isOpen ? 'Abstract -' : 'Abstract +';
+          });
+        });
+
+        els.resultsContainer.querySelectorAll('.copy-bib-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = matchedItems[Number(btn.dataset.paperIdx)];
+            if (item) copyToClipboard(generateBibTeX(item.paper), 'BibTeX copied to clipboard');
+          });
+        });
+
+        els.resultsContainer.querySelectorAll('.save-paper-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = matchedItems[Number(btn.dataset.paperIdx)];
+            if (item) toggleSavePaper(item.paper);
+          });
+        });
+
+        renderMathInContainer(els.resultsContainer);
+      }
+
+      /* -----------------------------------------------------------------------
+         14. MODALS, EVENT WIRING & KEYBOARD SHORTCUTS
+         ----------------------------------------------------------------------- */
+      function setModal(modalEl, open) {
+        modalEl.classList.toggle('open', open);
+        const anyOpen = els.savedModal.classList.contains('open') || els.shortcutsModal.classList.contains('open');
+        document.body.classList.toggle('modal-open', anyOpen);
+      }
+
+      function bindEvents() {
+        // Discipline filter tabs
+        document.querySelectorAll('.disc-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeDiscipline = btn.dataset.disc;
+            document.querySelectorAll('.disc-tab').forEach((b) => b.classList.toggle('is-active', b === btn));
+            renderCategories();
+          });
+        });
+
+        // Custom category add
+        els.customCatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const code = els.customCatInput.value.trim();
+          if (!code) return;
+          if (!/^[a-zA-Z0-9._-]+$/.test(code)) {
+            showToast('Invalid category code format.', 'error');
+            return;
+          }
+          if (!getAllCategories().some((c) => c.code.toLowerCase() === code.toLowerCase())) {
+            state.customCategories.push(code);
+            try { localStorage.setItem(STORAGE_KEYS.customCats, JSON.stringify(state.customCategories)); } catch {}
+          }
+          state.selectedCategories.add(code);
+          persistSelectedCategories();
+          els.customCatInput.value = '';
+          renderCategories();
+          showToast(`Added ${code}`);
+        });
+
+        els.clearCatsBtn.addEventListener('click', () => {
+          state.selectedCategories.clear();
+          persistSelectedCategories();
+          renderCategories();
+          showToast('Cleared category selections');
+        });
+
+        // Watchlist save
+        els.saveWatchlistBtn.addEventListener('click', () => {
+          const name = els.watchlistNameInput.value.trim();
+          if (!name) {
+            showToast('Enter a name for this watchlist.', 'error');
+            els.watchlistNameInput.focus();
+            return;
+          }
+          if (state.selectedCategories.size === 0) {
+            showToast('Select at least one category first.', 'error');
+            return;
+          }
+          commitKeywordInput(els.keywordInput.value);
+          state.watchlists.push({
+            name,
+            categories: Array.from(state.selectedCategories),
+            keywords: [...state.keywords],
+            scopes: { ...state.scopes },
+            matchLogic: state.matchLogic
+          });
+          try { localStorage.setItem(STORAGE_KEYS.watchlists, JSON.stringify(state.watchlists)); } catch {}
+          els.watchlistNameInput.value = '';
+          renderWatchlists();
+          showToast(`Saved watchlist "${name}"`);
+        });
+
+        // Keyword well interactions
+        els.keywordWell.addEventListener('click', () => els.keywordInput.focus());
+
+        els.keywordInput.addEventListener('input', (e) => {
+          const val = e.target.value;
+          if (val.includes(',')) {
+            commitKeywordInput(val);
+          } else {
+            state.liveInputText = val;
+            els.clearKeywordsBtn.classList.toggle('hidden', state.keywords.length === 0 && !val.trim());
+            renderResults();
+          }
+        });
+
+        els.keywordInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commitKeywordInput(els.keywordInput.value);
+          } else if (e.key === 'Backspace' && !els.keywordInput.value && state.keywords.length > 0) {
+            state.keywords.pop();
+            renderKeywordChips();
+            renderResults();
+          }
+        });
+
+        els.clearKeywordsBtn.addEventListener('click', () => {
+          state.keywords = [];
+          state.liveInputText = '';
+          els.keywordInput.value = '';
+          renderKeywordChips();
+          renderResults();
+        });
+
+        // Scopes & Logic
+        document.querySelectorAll('.scope-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const sc = btn.dataset.scope;
+            state.scopes[sc] = !state.scopes[sc];
+            updateScopeButtons();
+            renderResults();
+          });
+        });
+
+        document.querySelectorAll('.logic-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.matchLogic = btn.dataset.logic;
+            updateLogicButtons();
+            renderResults();
+          });
+        });
+
+        // Date window & depth
+        els.dateWindowSelect.addEventListener('change', () => {
+          state.dateWindow = els.dateWindowSelect.value;
+          els.specificDateInput.classList.toggle('hidden', state.dateWindow !== 'specific');
+          renderResults();
+        });
+
+        els.specificDateInput.addEventListener('change', () => {
+          state.specificDate = els.specificDateInput.value;
+          renderResults();
+        });
+
+        els.scanDepthSelect.addEventListener('change', () => {
+          state.scanDepth = Number(els.scanDepthSelect.value) || 50;
+        });
+
+        // Scan CTA
+        els.scanArxivBtn.addEventListener('click', () => {
+          commitKeywordInput(els.keywordInput.value);
+          scanArxiv();
+        });
+
+        // Expand/collapse abstracts
+        els.toggleAbstractsBtn.addEventListener('click', () => {
+          state.abstractsExpanded = !state.abstractsExpanded;
+          els.toggleAbstractsBtn.textContent = state.abstractsExpanded ? 'Collapse Abstracts' : 'Expand Abstracts';
+          document.querySelectorAll('#results-container .expand-drawer').forEach((d) => d.classList.toggle('open', state.abstractsExpanded));
+          document.querySelectorAll('#results-container .paper-abs-toggle').forEach((b) => {
+            b.classList.toggle('is-active', state.abstractsExpanded);
+            b.setAttribute('aria-expanded', state.abstractsExpanded ? 'true' : 'false');
+            b.textContent = state.abstractsExpanded ? 'Abstract -' : 'Abstract +';
+          });
+        });
+
+        // Query inspector & custom proxy
+        els.toggleQueryBtn.addEventListener('click', () => {
+          els.queryInspector.classList.toggle('hidden');
+        });
+
+        els.saveProxyBtn.addEventListener('click', () => {
+          state.customProxy = els.customProxyInput.value.trim();
+          try {
+            if (state.customProxy) localStorage.setItem(STORAGE_KEYS.customProxy, state.customProxy);
+            else localStorage.removeItem(STORAGE_KEYS.customProxy);
+          } catch {}
+          showToast(state.customProxy ? 'Custom proxy saved' : 'Custom proxy cleared');
+        });
+
+        // Saved papers modal
+        const openSaved = () => { renderSavedModal(); setModal(els.savedModal, true); };
+        els.openSavedBtn.addEventListener('click', openSaved);
+        els.footerSavedBtn.addEventListener('click', openSaved);
+        els.closeSavedModalBtn.addEventListener('click', () => setModal(els.savedModal, false));
+        els.savedModal.addEventListener('click', (e) => {
+          if (e.target === els.savedModal) setModal(els.savedModal, false);
+        });
+
+        els.exportBibBtn.addEventListener('click', () => {
+          const list = Object.values(state.savedPapers);
+          if (list.length === 0) { showToast('No saved papers to export.', 'error'); return; }
+          const content = list.map(generateBibTeX).join('\n\n');
+          downloadTextFile(`arxiv-daily-${new Date().toISOString().slice(0, 10)}.bib`, content);
+          showToast(`Exported ${list.length} BibTeX entries`);
+        });
+
+        els.exportMdBtn.addEventListener('click', () => {
+          const list = Object.values(state.savedPapers);
+          if (list.length === 0) { showToast('No saved papers to export.', 'error'); return; }
+          const md = [
+            `# arXiv Daily — Saved Papers (${new Date().toISOString().slice(0, 10)})`,
+            '',
+            ...list.map((p) => `- **${p.title}** (${p.primaryCategory}, ${formatDisplayDate(p.published)})  \n  *${(p.authors || []).join(', ')}* — [arXiv:${p.id}](${p.absUrl}) | [PDF](${p.pdfUrl})`)
+          ].join('\n');
+          downloadTextFile(`arxiv-daily-${new Date().toISOString().slice(0, 10)}.md`, md, 'text/markdown;charset=utf-8');
+          showToast(`Exported ${list.length} Markdown items`);
+        });
+
+        // Shortcuts modal
+        const openShortcuts = () => setModal(els.shortcutsModal, true);
+        els.openShortcutsBtn.addEventListener('click', openShortcuts);
+        els.footerShortcutsBtn.addEventListener('click', openShortcuts);
+        els.closeShortcutsBtn.addEventListener('click', () => setModal(els.shortcutsModal, false));
+        els.shortcutsModal.addEventListener('click', (e) => {
+          if (e.target === els.shortcutsModal) setModal(els.shortcutsModal, false);
+        });
+
+        // Global keyboard shortcuts
+        window.addEventListener('keydown', (e) => {
+          const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+          const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            els.keywordInput.focus();
+            return;
+          }
+
+          if (e.key === 'Escape') {
+            setModal(els.savedModal, false);
+            setModal(els.shortcutsModal, false);
+            if (isTyping && e.target && typeof e.target.blur === 'function') e.target.blur();
+            return;
+          }
+
+          if (isTyping || e.metaKey || e.ctrlKey || e.altKey) return;
+
+          if (e.key === '/') {
+            e.preventDefault();
+            els.keywordInput.focus();
+          } else if (e.key.toLowerCase() === 't') {
+            e.preventDefault();
+            toggleThemeAnimated();
+          } else if (e.key.toLowerCase() === 'r') {
+            e.preventDefault();
+            scanArxiv();
+          } else if (e.key.toLowerCase() === 's') {
+            e.preventDefault();
+            openSaved();
+          } else if (e.key === '?') {
+            e.preventDefault();
+            setModal(els.shortcutsModal, !els.shortcutsModal.classList.contains('open'));
+          }
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         15. INITIALIZATION
+         ----------------------------------------------------------------------- */
+      function init() {
+        els.heroUtcDate.textContent = new Date().toLocaleDateString('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          timeZone: 'UTC'
+        }) + ' · UTC';
+
+        els.specificDateInput.value = state.specificDate;
+        els.customProxyInput.value = state.customProxy;
+
+        renderCategories();
+        renderWatchlists();
+        renderKeywordChips();
+        updateScopeButtons();
+        updateLogicButtons();
+        updateSavedBadge();
+        bindEvents();
+
+        runInitialMinimalLoader();
+        scanArxiv();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init, { once: true });
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
