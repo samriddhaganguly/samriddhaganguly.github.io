@@ -2389,7 +2389,16 @@
           </div>
            
 
-          
+                    <div id="corr-cat-picker" class="indented-tray hidden" style="margin-bottom: 1.1rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.65rem;">
+              <span class="field-label" id="corr-cat-count">Matrix categories</span>
+              <span style="display: flex; align-items: center; gap: 0.85rem;">
+                <button type="button" id="corr-cat-use-sel" class="text-link-btn">Use section 01 selection</button>
+                <button type="button" id="corr-cat-clear" class="text-link-btn">Clear</button>
+              </span>
+            </div>
+            <div id="corr-cat-chips" class="watchlist-chips"></div>
+          </div>
 
 
           
@@ -4455,7 +4464,7 @@
         }
 
         const cats = Array.from(state.selectedCategories);
-        if (cats.length === 0) {
+                if (cats.length === 0 && !(tab === 'corr' && state.analytics.corrCats)) {
           if (forceUserTrigger) showToast('Select at least one category to analyze trends.', 'error');
           renderAnalyticsView();
           return;
@@ -5770,7 +5779,7 @@ function corrTimeSeries(papers, cats, pairs, metric) {
 
 async function runCorrelationFetch(userTriggered) {
   const a = state.analytics;
-  const cats = Array.from(state.selectedCategories).slice(0, MAX_CATS);
+    const cats = getCorrCats();
   if (cats.length < 2) {
     if (userTriggered) showToast('Select at least two categories for correlation.', 'error');
     renderAnalyticsView();
@@ -5821,7 +5830,7 @@ function renderCorrView() {
   }
 
   const cats = d.cats, k = cats.length, metric = a.corrMetric;
-  const selNow = Array.from(state.selectedCategories).slice(0, MAX_CATS).sort().join('|');
+    const selNow = getCorrCats().slice().sort().join('|');
   if (selNow !== [...cats].sort().join('|')) {
     els.analyticsStatusNote.textContent = 'Category selection changed since the last sync. Click Sync Archive Trends to update.';
   }
@@ -6000,11 +6009,57 @@ function renderCorrView() {
     .on('mouseleave', () => { hoverLine.style('opacity', 0); hideChartTooltip(); });
 }
 
+function getCorrCats() {
+  const own = state.analytics.corrCats;
+  return (own === null ? Array.from(state.selectedCategories) : own).slice(0, MAX_CATS);
+}
+
+function renderCorrPicker() {
+  const box = document.getElementById('corr-cat-picker');
+  if (!box) return;
+  const isCorr = state.analytics.activeTab === 'corr';
+  box.classList.toggle('hidden', !isCorr);
+  if (!isCorr) return;
+
+  const active = new Set(getCorrCats());
+  const mode = state.analytics.corrCats === null ? 'following section 01' : 'custom set';
+  document.getElementById('corr-cat-count').textContent =
+    `Matrix categories: ${active.size} / ${MAX_CATS} (${mode})`;
+
+  const wrap = document.getElementById('corr-cat-chips');
+  wrap.innerHTML = getAllCategories().map((c) =>
+    `<button type="button" class="ui-btn ${active.has(c.code) ? 'is-active' : ''}" data-corr-cat="${escapeHtml(c.code)}" style="padding: 0.3rem 0.62rem; font-size: 9px;">${escapeHtml(c.code)}</button>`
+  ).join('');
+
+  wrap.querySelectorAll('[data-corr-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const code = btn.dataset.corrCat;
+      let list = getCorrCats();
+      if (list.includes(code)) {
+        list = list.filter((c) => c !== code);
+      } else {
+        if (list.length >= MAX_CATS) {
+          showToast(`Maximum ${MAX_CATS} categories at once.`, 'error');
+          return;
+        }
+        list = [...list, code];
+      }
+      state.analytics.corrCats = list;
+      renderCorrPicker();
+      if (state.analytics.corrData) renderCorrView();
+    });
+  });
+}
+
+      
+
 function bindCorrEvents() {
   const a = state.analytics;
   document.getElementById('corr-depth').addEventListener('change', (e) => { a.corrDepth = Number(e.target.value); });
   document.getElementById('corr-metric').addEventListener('change', (e) => { a.corrMetric = e.target.value; renderAnalyticsView(); });
   document.getElementById('corr-pair').addEventListener('change', (e) => { a.corrPair = e.target.value; renderAnalyticsView(); });
+    document.getElementById('corr-cat-use-sel').addEventListener('click', () => { a.corrCats = null; renderAnalyticsView(); });
+  document.getElementById('corr-cat-clear').addEventListener('click', () => { a.corrCats = []; renderAnalyticsView(); });
 }
       function renderAnalyticsView() {
         const tab = state.analytics.activeTab;
@@ -6014,6 +6069,7 @@ function bindCorrEvents() {
         els.catInfoControls.classList.toggle('hidden', tab !== 'cat');
         els.batchInfoControls.classList.toggle('hidden', tab !== 'batch');
                 document.getElementById('corr-info-controls').classList.toggle('hidden', tab !== 'corr');
+                renderCorrPicker();
         
         if (tab === 'yoy') renderYoYView();
         else if (tab === 'mom') renderMoMView();
